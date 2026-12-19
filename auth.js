@@ -64,6 +64,36 @@
     '#dd-focus-nav .dd-fn-btn.primary{background:#1b23e6;border-color:#4f6bff}' +
     '#dd-focus-nav .dd-fn-btn.primary:hover{background:#4f6bff}' +
     '@media(max-width:820px){#dd-focus-nav .dd-fn-mid,#dd-focus-nav .dd-fn-title{display:none}}' +
+    '/* ---- ALX-inspired Brand-Blue Step-by-Step LMS Shell ---- */' +
+    'body.dd-lms-active nav.toc,body.dd-lms-active footer.foot{display:none!important}' +
+    'body.dd-lms-active.dd-lms-compact-head header.head{display:none!important}' +
+    '#dd-lms-shell{max-width:1240px;margin:24px auto 48px;padding:0 clamp(14px,3vw,28px);display:grid;grid-template-columns:290px minmax(0,1fr);gap:28px;align-items:start;font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif}' +
+    '#dd-lms-side{position:sticky;top:74px;display:flex;flex-direction:column;gap:12px}' +
+    '#dd-lms-mod-select{width:100%;padding:11px 14px;border-radius:10px;border:1px solid #cfd5ee;background:#fff;color:#090e24;font:600 13.5px/1.3 "Plus Jakarta Sans",Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(6,10,36,.04)}' +
+    '#dd-lms-mod-select:focus{outline:2px solid #1b23e6;outline-offset:1px}' +
+    '.dd-lms-outline{background:#fff;border:1px solid #e4e7f5;border-radius:12px;overflow:hidden;box-shadow:0 6px 22px rgba(6,10,36,.05)}' +
+    '.dd-lms-outline-head{padding:13px 16px;background:#f6f8ff;border-bottom:1px solid #e4e7f5;font:700 13.5px/1.3 "Plus Jakarta Sans",Inter,system-ui,sans-serif;color:#090e24;display:flex;align-items:center;justify-content:space-between;cursor:pointer}' +
+    '.dd-lms-outline-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}' +
+    '.dd-lms-outline-item{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:12px 15px;border:0;border-bottom:1px solid #eef0f8;background:#fff;color:#1e2544;font:500 13.5px/1.4 "Plus Jakarta Sans",Inter,system-ui,sans-serif;cursor:pointer;transition:background .16s,color .16s}' +
+    '.dd-lms-outline-item:last-child{border-bottom:0}' +
+    '.dd-lms-outline-item:hover{background:#f6f8ff;color:#1b23e6}' +
+    '.dd-lms-outline-item.is-active{background:#1b23e6;color:#fff;font-weight:700}' +
+    '.dd-lms-outline-item .dd-lms-ic{flex-shrink:0;width:18px;height:18px;border-radius:50%;display:inline-grid;place-items:center;font-size:11px;font-weight:800;margin-top:1px;border:1.5px solid #cfd5ee;color:transparent}' +
+    '.dd-lms-outline-item.is-done .dd-lms-ic{background:#10b981;border-color:#10b981;color:#fff}' +
+    '.dd-lms-outline-item.is-active .dd-lms-ic{background:rgba(255,255,255,.22);border-color:#fff;color:#fff}' +
+    '#dd-lms-main{min-width:0}' +
+    '#dd-lms-stage{background:#fff;border:1px solid #e4e7f5;border-radius:16px;padding:clamp(20px,3vw,36px);box-shadow:0 8px 28px rgba(6,10,36,.05)}' +
+    '#dd-lms-stage section.lesson,#dd-lms-stage section.drill-sec{display:none!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important}' +
+    '#dd-lms-stage section.lesson.dd-step-active,#dd-lms-stage section.drill-sec.dd-step-active{display:block!important}' +
+    '#dd-lms-stage .col{max-width:100%!important;padding:0!important;margin:0!important}' +
+    '#dd-lms-pager{margin-top:24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}' +
+    '.dd-pager-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:10px;border:1px solid #cfd5ee;background:#fff;color:#090e24;font:700 14px/1.2 "Plus Jakarta Sans",Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none;box-shadow:0 2px 8px rgba(6,10,36,.05);transition:background .18s,border-color .18s,transform .15s}' +
+    '.dd-pager-btn:hover{background:#f6f8ff;border-color:#1b23e6;color:#1b23e6}' +
+    '.dd-pager-btn.next{background:#1b23e6;border-color:#1b23e6;color:#fff;box-shadow:0 8px 20px rgba(27,35,230,.24)}' +
+    '.dd-pager-btn.next:hover{background:#141bc2;color:#fff;transform:translateY(-1px)}' +
+    '.dd-pager-btn:disabled{opacity:.42;cursor:not-allowed;transform:none}' +
+    '.dd-pager-status{font:600 12.5px/1 "JetBrains Mono",ui-monospace,monospace;color:#667085}' +
+    '@media(max-width:960px){#dd-lms-shell{grid-template-columns:1fr;gap:16px}#dd-lms-side{position:static}.dd-lms-outline.is-collapsed .dd-lms-outline-list{display:none}}' +
     '#dd-gate{max-width:520px;margin:12vh auto;padding:32px;border:1px solid rgba(27,35,230,.18);border-radius:16px;background:#ffffff;color:#1e293b;font:16px/1.6 "Plus Jakarta Sans",Inter,system-ui,sans-serif;text-align:center;box-shadow:0 20px 50px -24px rgba(7,16,51,.25)}' +
     '#dd-gate h2{font:800 1.55rem "Plus Jakarta Sans",Inter,system-ui,sans-serif;color:#071033;margin:0 0 10px}' +
     '.dd-btn{display:inline-block;border:0;border-radius:10px;background:#1b23e6;color:#fff;padding:11px 20px;font:700 14.5px "Plus Jakarta Sans",Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none}' +
@@ -165,6 +195,190 @@
     document.body.insertBefore(nav, document.body.firstChild);
   }
 
+  // ---- step-by-step LMS lesson player (sidebar + Back/Next, no giant scroll)
+  function mountLmsLessonPlayer() {
+    if (!page || !isCoursePage || document.getElementById('dd-lms-shell')) return;
+    var sections = Array.prototype.slice.call(document.querySelectorAll('section.lesson, section.drill-sec'));
+    if (sections.length < 2) return;
+
+    document.body.classList.add('dd-lms-active');
+    var routes = CONFIG.COURSE_ROUTES[rawCourse] || [];
+    var routeIdx = routes.indexOf(path);
+    var storageKey = 'dd_lms_done_' + rawCourse + '_' + page.unit;
+    var doneSet = {};
+    try { doneSet = JSON.parse(localStorage.getItem(storageKey) || '{}') || {}; } catch (e) { doneSet = {}; }
+
+    function saveDone() {
+      try { localStorage.setItem(storageKey, JSON.stringify(doneSet)); } catch (e) {}
+    }
+
+    function routeLabel(r) {
+      if (/-capstone$/.test(r)) return 'Capstone Project';
+      var mm = r.match(/-module-(\d+)$/);
+      if (mm) return 'Module ' + parseInt(mm[1], 10);
+      return 'Course Overview';
+    }
+
+    var shell = el('div', { id: 'dd-lms-shell' });
+    var side = el('aside', { id: 'dd-lms-side', 'aria-label': 'Module lessons' });
+
+    // Module Switcher dropdown (like ALX top-left dropdown)
+    if (routes.length > 1) {
+      var sel = el('select', { id: 'dd-lms-mod-select', 'aria-label': 'Switch module' });
+      routes.forEach(function (r) {
+        var opt = el('option', { value: r }, routeLabel(r));
+        if (r === path) opt.selected = true;
+        sel.appendChild(opt);
+      });
+      sel.onchange = function () { location.href = sel.value; };
+      side.appendChild(sel);
+    }
+
+    // Lesson Outline Card
+    var outline = el('div', { class: 'dd-lms-outline' });
+    if (window.innerWidth <= 960) outline.classList.add('is-collapsed');
+    var headTitle = page.unit === 'capstone' ? 'Capstone Steps' : ('Module ' + page.num + ' Lessons');
+    var oHead = el('div', { class: 'dd-lms-outline-head' });
+    var oHeadText = el('span', {}, headTitle);
+    var oChevron = el('span', {}, window.innerWidth <= 960 ? '\u25BE' : '\u25B4');
+    oHead.appendChild(oHeadText);
+    oHead.appendChild(oChevron);
+    oHead.onclick = function () {
+      var collapsed = outline.classList.toggle('is-collapsed');
+      oChevron.textContent = collapsed ? '\u25BE' : '\u25B4';
+    };
+    outline.appendChild(oHead);
+
+    var oList = el('div', { class: 'dd-lms-outline-list', role: 'tablist' });
+    var stepItems = [];
+
+    sections.forEach(function (sec, i) {
+      var h2 = sec.querySelector('h2');
+      var numEl = sec.querySelector('.lesson-num b');
+      var title = h2 ? h2.textContent.trim() : (numEl ? numEl.textContent.trim() : ('Step ' + (i + 1)));
+      var btn = el('button', { type: 'button', class: 'dd-lms-outline-item', role: 'tab' });
+      var labelSpan = el('span', {}, title);
+      var ic = el('span', { class: 'dd-lms-ic', 'aria-hidden': 'true' }, '\u2713');
+      btn.appendChild(labelSpan);
+      btn.appendChild(ic);
+      btn.onclick = function () { showStep(i, true); };
+      oList.appendChild(btn);
+      stepItems.push({ sec: sec, btn: btn, title: title });
+    });
+
+    outline.appendChild(oList);
+    side.appendChild(outline);
+
+    // Main Lesson Stage + Bottom Back / Next Pager
+    var main = el('div', { id: 'dd-lms-main' });
+    var stage = el('div', { id: 'dd-lms-stage' });
+    var insertBeforeNode = sections[0];
+    insertBeforeNode.parentNode.insertBefore(shell, insertBeforeNode);
+
+    sections.forEach(function (sec) { stage.appendChild(sec); });
+
+    var pager = el('div', { id: 'dd-lms-pager' });
+    var backBtn = el('button', { type: 'button', class: 'dd-pager-btn back' }, '\u00AB Back');
+    var statusTxt = el('span', { class: 'dd-pager-status' });
+    var nextBtn = el('button', { type: 'button', class: 'dd-pager-btn next' }, 'Next \u00BB');
+    pager.appendChild(backBtn);
+    pager.appendChild(statusTxt);
+    pager.appendChild(nextBtn);
+
+    main.appendChild(stage);
+    main.appendChild(pager);
+    shell.appendChild(side);
+    shell.appendChild(main);
+
+    var current = 0;
+    if (location.hash) {
+      var targetId = location.hash.slice(1);
+      for (var k = 0; k < sections.length; k++) {
+        if (sections[k].id === targetId) { current = k; break; }
+      }
+    }
+
+    function updateTopProgress() {
+      var doneCount = 0;
+      for (var j = 0; j < sections.length; j++) if (doneSet[j]) doneCount++;
+      var pct = Math.round((doneCount / sections.length) * 100);
+      var fill = document.querySelector('#dd-focus-nav .dd-fn-fill');
+      var pctEl = document.querySelector('#dd-focus-nav .dd-fn-pct');
+      if (fill) fill.style.width = pct + '%';
+      if (pctEl) pctEl.textContent = pct + '%';
+    }
+
+    function showStep(idx, scrollTop) {
+      current = Math.max(0, Math.min(sections.length - 1, idx));
+      doneSet[current] = true;
+      saveDone();
+
+      document.body.classList.toggle('dd-lms-compact-head', current > 0);
+
+      stepItems.forEach(function (item, i) {
+        var active = i === current;
+        item.sec.classList.toggle('dd-step-active', active);
+        item.btn.classList.toggle('is-active', active);
+        item.btn.classList.toggle('is-done', !!doneSet[i]);
+        item.btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+
+      statusTxt.textContent = 'Lesson ' + (current + 1) + ' of ' + sections.length;
+
+      if (current === 0) {
+        if (routeIdx > 0) {
+          backBtn.disabled = false;
+          backBtn.textContent = '\u00AB Prev Module';
+        } else {
+          backBtn.disabled = true;
+          backBtn.textContent = '\u00AB Back';
+        }
+      } else {
+        backBtn.disabled = false;
+        backBtn.textContent = '\u00AB Back';
+      }
+
+      if (current === sections.length - 1) {
+        if (routeIdx >= 0 && routeIdx < routes.length - 1) {
+          nextBtn.disabled = false;
+          nextBtn.textContent = routeLabel(routes[routeIdx + 1]) + ' \u00BB';
+        } else {
+          nextBtn.disabled = false;
+          nextBtn.textContent = 'Back to Portal \u00BB';
+        }
+      } else {
+        nextBtn.disabled = false;
+        nextBtn.textContent = 'Next \u00BB';
+      }
+
+      updateTopProgress();
+
+      if (sections[current].id && history.replaceState) {
+        try { history.replaceState(null, '', '#' + sections[current].id); } catch (e) {}
+      }
+      if (scrollTop) {
+        var navEl = document.getElementById('dd-focus-nav');
+        var offset = navEl ? navEl.offsetHeight + 12 : 64;
+        var y = shell.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      }
+    }
+
+    backBtn.onclick = function () {
+      if (current > 0) { showStep(current - 1, true); }
+      else if (routeIdx > 0) { location.href = routes[routeIdx - 1]; }
+    };
+    nextBtn.onclick = function () {
+      doneSet[current] = true;
+      saveDone();
+      if (current < sections.length - 1) { showStep(current + 1, true); }
+      else if (routeIdx >= 0 && routeIdx < routes.length - 1) { location.href = routes[routeIdx + 1]; }
+      else { location.href = '/emberlern'; }
+    };
+
+    showStep(current, false);
+  }
+
   // ---- nav link ("Sign in" / "My courses")
   function addNavLink() {
     var label = DD.user ? 'My courses' : 'Sign in';
@@ -256,6 +470,7 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     mountCourseFocusNav();
+    mountLmsLessonPlayer();
     if (!configured) return;           // not set up yet: site unchanged
     DD.ready.then(function () {
       if (!DD.client) { document.documentElement.classList.remove('dd-gated'); return; }  // CDN blocked: fail open
