@@ -5,7 +5,7 @@
   1. Check `git status` and stage only the files you changed (avoid staging unrelated local changes if another session is working in parallel).
   2. Commit with a clear, descriptive message.
   3. Pull latest changes cleanly (`git pull --rebase --autostash origin main`).
-  4. Push to GitHub (`git push origin main` on `https://github.com/sumailasherif/datadiarieswithdee`).
+  4. Push to **both** GitHub remotes (`git push origin main` on `https://github.com/sumailasherif/datadiarieswithdee` **and** `git push team main` on `https://github.com/Debv122/The-Data-Diaries-With-Dee-Team`).
   5. Confirm the Vercel deployment is triggered/live on https://datadiarieswithdee.vercel.app (or trigger/redeploy via Vercel if auto-deploy did not run).
 - Do not leave completed work uncommitted, unpulled, unpushed, or undeployed at the end of a task.
 
