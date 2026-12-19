@@ -72,6 +72,28 @@ Because there are 4 full courses (~35+ module files, some up to ~500 KB like `co
      - Private **Supabase Storage** buckets or a `course_modules` Postgres table, served via a Vercel Serverless Function (`/api/module?course=03&unit=module-04`) that validates the user's Supabase JWT + active enrollment before returning the HTML; **OR**
      - Migrate the course shell into a lightweight **Next.js / Astro** app on Vercel with server-side rendering (SSR) so locked modules are never shipped to unauthenticated/unpaid browsers.
 
+### Where Each Tech Stack Item Is Needed for the Course / Learning Center (LC) Modules Setup
+
+| LC Module / Feature Area | Tech Stack Item Used | Exact Role in the Course Setup |
+| :--- | :--- | :--- |
+| **Course Catalog, Portal & Free Modules (1–3)** (`courses.html`, `emberlern.html`, `course-01..04`, `course-cyber`) | **Vercel** + **Custom Domain / Cloudflare DNS** | Fast static delivery of all course pages, clean URLs (`vercel.json`), and SSL. |
+| **Learner Accounts, Progress & Capstone Submissions** (`login.html`, `account.html`, `auth.js`) | **Supabase Auth + Postgres (RLS)** + **Google OAuth** | Handles Email & Google Sign-In, saves per-module completion (`progress`), capstone work (`submissions`), and cohort opt-ins (`community_members`). |
+| **Locked Paid Modules (4–10 + Capstones)** | **Vercel Serverless Functions** (`/api/module`) + **Supabase Storage** (private bucket) | Verifies the learner's JWT + `enrollments` row on the server before serving gated module content, datasets, and rubrics. |
+| **Course Checkout & Cohort Payments** | **Paystack** (GHS / MTN MoMo / Telecel) + **Stripe** (USD / Cards) | Unlocks paid courses/modules automatically via `/api/checkout-*` and `/api/webhook-*`. |
+| **Course Receipts, Welcome & Cohort Emails** | **Resend** + **Cloudflare DNS** (SPF/DKIM) | Sends enrollment confirmations, unlock receipts, and community onboarding emails from `thedatadiarieswithdee.com`. |
+
+#### Additional Tools Needed Specifically for the LC Modules
+1. **In-Browser Python & SQL Practice Labs (`Pyodide` + `sql.js`) — \$0 / mo:**
+   - Runs Python (pandas/data cleaning) and SQL queries directly inside the learner's browser via WebAssembly — **zero server execution cost** and works even on Vercel Hobby/Pro without needing a separate code-execution backend.
+2. **Downloadable Datasets & Templates (`Supabase Storage` or `GitHub/CDN`) — \$0 / mo (within Free 1 GB / Pro 100 GB):**
+   - Hosts `.csv`, `.xlsx`, `.pbix`, and `.ipynb` practice files; free-module datasets can be public, while capstone/paid datasets live in private Supabase Storage buckets with signed URLs.
+3. **Completion Certificate Generator (`pdf-lib` via Vercel Function) — \$0 / mo:**
+   - Generates personalized PDF certificates with the learner's name, course title, and verification ID once all modules + capstone are marked complete in Supabase.
+4. **Video Walkthroughs *(Optional — only if adding video lessons)*:**
+   - **Unlisted YouTube (\$0 / mo)** for Modules 1–3 free previews, or **Bunny Stream / Cloudflare Stream (~\$1–\$5 / mo)** for domain-locked paid module videos.
+5. **Learner Funnel & Module Drop-Off Analytics *(Optional)*:**
+   - **Vercel Web Analytics** (Free tier included) or **PostHog** (Free up to **1M events / mo**) to track which modules learners start, complete, or drop off on.
+
 ---
 
 ## 3. Freemium & Payment-Lock Plan 🔒 (Stripe + Mobile Money)
