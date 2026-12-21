@@ -27,6 +27,8 @@ import {
   renderMobileRailLinks,
   renderProjectMilestonePanel,
   renderReferencesAccordion,
+  renderVideoEmbedCard,
+  resolveLessonVideo,
   saveCourseStore,
 } from "./course-sync.js";
 
@@ -70,8 +72,21 @@ function initUniversalSavannaModule() {
         note: "",
       }));
 
+    const lessonId = `${moduleId}-${rawId}`;
+    const video = resolveLessonVideo({
+      courseId,
+      moduleId,
+      lessonId,
+      lessonCode: code,
+      lessonTitle: title,
+      order: idx + 1,
+      isDrill,
+      htmlVideoId: sec.getAttribute("data-video-id") || sec.getAttribute("data-video-url") || "",
+      htmlVideoTitle: sec.getAttribute("data-video-title") || "",
+    });
+
     return {
-      id: `${moduleId}-${rawId}`,
+      id: lessonId,
       anchor,
       rawId,
       order: idx + 1,
@@ -79,6 +94,7 @@ function initUniversalSavannaModule() {
       title,
       duration,
       isDrill,
+      video,
       inlineRefs,
       contentHtml: flowNode.innerHTML,
     };
@@ -290,6 +306,8 @@ function initUniversalSavannaModule() {
                 : `**Course finale:** Completing this capstone finishes **${courseConfig.courseTitle}**.`,
             ],
           })}
+
+          ${lesson.video ? renderVideoEmbedCard(lesson.video) : ""}
 
           <section class="lms-editorial-body">
             ${lesson.contentHtml}

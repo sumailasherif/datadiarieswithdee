@@ -546,6 +546,219 @@ export function formatFileSize(bytes) {
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
 
+export const COURSE_VIDEO_CONFIG = {
+  "course-01": {
+    defaultVideo: {
+      eyebrow: "Guided Video · Executive Operations",
+      title: "Building Reliable Operating Systems · The Data Diaries With Dee",
+      durationLabel: "Track Companion Video",
+      watchQuestionsLead: "Before you press play, keep these three watch questions in mind:",
+      watchQuestions: [
+        "What systems prevent recurring fires and inbox chaos before they reach the executive?",
+        "How does separating routine triage from high-judgment decisions protect client trust?",
+        "Which single habit from this session can you apply immediately to this module's workflow?",
+      ],
+      embedUrl: "https://www.youtube-nocookie.com/embed/XnAmpBkjkg8?rel=0",
+      fallbackUrl: "https://www.youtube.com/watch?v=XnAmpBkjkg8",
+      fallbackLabel: "Watch on YouTube (low-bandwidth fallback) ↗",
+      caption:
+        "Video: Designing Resilient Systems — The Data Diaries With Dee. Having trouble loading the embedded player?",
+    },
+    byModule: {},
+    byLesson: {},
+  },
+  "course-02": {
+    defaultVideo: {
+      eyebrow: "Guided Video · Customer Operations",
+      title: "Designing Resilient Support Workflows · The Data Diaries With Dee",
+      durationLabel: "Track Companion Video",
+      watchQuestionsLead: "Before you press play, keep these three watch questions in mind:",
+      watchQuestions: [
+        "How do resilient systems stop the same customer issue from coming back into the queue?",
+        "What signal shows a team is patching symptoms instead of fixing the root cause?",
+        "How can you turn one insight from this session into a clearer ticket or policy response?",
+      ],
+      embedUrl: "https://www.youtube-nocookie.com/embed/XnAmpBkjkg8?rel=0",
+      fallbackUrl: "https://www.youtube.com/watch?v=XnAmpBkjkg8",
+      fallbackLabel: "Watch on YouTube (low-bandwidth fallback) ↗",
+      caption:
+        "Video: Designing Resilient Systems — The Data Diaries With Dee. Having trouble loading the embedded player?",
+    },
+    byModule: {},
+    byLesson: {},
+  },
+  "course-03": {
+    defaultVideo: {
+      eyebrow: "Guided Video · Data Analytics",
+      title: "Designing Resilient Analytical Thinking · The Data Diaries With Dee",
+      durationLabel: "Track Companion Video",
+      watchQuestionsLead: "Before you press play, keep these three watch questions in mind:",
+      watchQuestions: [
+        "Where does the speaker separate observing baseline reality from diagnosing root causes?",
+        "What signal tells you a team is jumping to a fix before verifying the underlying metric?",
+        "How would you translate one resilience principle from this session into your analysis for this module?",
+      ],
+      embedUrl: "https://www.youtube-nocookie.com/embed/XnAmpBkjkg8?rel=0",
+      fallbackUrl: "https://www.youtube.com/watch?v=XnAmpBkjkg8",
+      fallbackLabel: "Watch on YouTube (low-bandwidth fallback) ↗",
+      caption:
+        "Video: Designing Resilient Systems — March Webinar Edition by The Data Diaries With Dee. Having trouble loading the embedded player?",
+    },
+    byModule: {},
+    byLesson: {},
+  },
+  "course-04": {
+    defaultVideo: {
+      eyebrow: "Guided Video · Customer Support Foundations",
+      title: "Keeping Customers Through Dependable Systems · The Data Diaries With Dee",
+      durationLabel: "Track Companion Video",
+      watchQuestionsLead: "Before you press play, keep these three watch questions in mind:",
+      watchQuestions: [
+        "Why does fixing the underlying workflow matter more than simply closing tickets fast?",
+        "Where do handoffs break down when support teams rely on memory instead of clear checklists?",
+        "What one change from this session would most improve customer retention in your work?",
+      ],
+      embedUrl: "https://www.youtube-nocookie.com/embed/XnAmpBkjkg8?rel=0",
+      fallbackUrl: "https://www.youtube.com/watch?v=XnAmpBkjkg8",
+      fallbackLabel: "Watch on YouTube (low-bandwidth fallback) ↗",
+      caption:
+        "Video: Designing Resilient Systems — The Data Diaries With Dee. Having trouble loading the embedded player?",
+    },
+    byModule: {},
+    byLesson: {},
+  },
+  "course-cyber": {
+    defaultVideo: {
+      eyebrow: "Guided Video · Cyber Security",
+      title: "Resilient Systems & Defensive Thinking · The Data Diaries With Dee",
+      durationLabel: "Track Companion Video",
+      watchQuestionsLead: "Before you press play, keep these three watch questions in mind:",
+      watchQuestions: [
+        "How does designing for resilience reduce blast radius when a component or control fails?",
+        "Which weak assumptions make systems predictable targets for attackers?",
+        "What defensive checkpoint would you add first based on this module's threat model?",
+      ],
+      embedUrl: "https://www.youtube-nocookie.com/embed/XnAmpBkjkg8?rel=0",
+      fallbackUrl: "https://www.youtube.com/watch?v=XnAmpBkjkg8",
+      fallbackLabel: "Watch on YouTube (low-bandwidth fallback) ↗",
+      caption:
+        "Video: Designing Resilient Systems — The Data Diaries With Dee. Having trouble loading the embedded player?",
+    },
+    byModule: {},
+    byLesson: {},
+  },
+};
+
+export function extractYouTubeVideoId(urlOrId) {
+  const raw = String(urlOrId || "").trim();
+  if (!raw) return "";
+  if (/^[a-zA-Z0-9_-]{11}$/.test(raw)) return raw;
+  const match = raw.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+  return match ? match[1] : "";
+}
+
+export function resolveLessonVideo({
+  courseId = "course-03",
+  moduleId = "",
+  lessonId = "",
+  lessonCode = "",
+  lessonTitle = "",
+  order = 1,
+  isDrill = false,
+  htmlVideoId = "",
+  htmlVideoTitle = "",
+} = {}) {
+  const courseEntry = COURSE_VIDEO_CONFIG[courseId] || COURSE_VIDEO_CONFIG["course-03"];
+  const base = courseEntry.defaultVideo;
+
+  const customYtId = extractYouTubeVideoId(htmlVideoId);
+  if (customYtId) {
+    return {
+      ...base,
+      id: `video-${lessonId || moduleId || courseId}`,
+      title: htmlVideoTitle || `${lessonCode ? `${lessonCode}: ` : ""}${lessonTitle || base.title}`,
+      durationLabel: lessonCode ? `${lessonCode} Media` : base.durationLabel,
+      embedUrl: `https://www.youtube-nocookie.com/embed/${customYtId}?rel=0`,
+      fallbackUrl: `https://www.youtube.com/watch?v=${customYtId}`,
+    };
+  }
+
+  if (courseEntry.byLesson && courseEntry.byLesson[lessonId]) {
+    return {
+      ...base,
+      id: `video-${lessonId}`,
+      ...courseEntry.byLesson[lessonId],
+    };
+  }
+
+  if (!isDrill && order === 1) {
+    const modOverride = (courseEntry.byModule && courseEntry.byModule[moduleId]) || {};
+    return {
+      ...base,
+      ...modOverride,
+      id: `video-${lessonId || moduleId || courseId}`,
+      durationLabel: modOverride.durationLabel || (lessonCode ? `${lessonCode} Media` : base.durationLabel),
+    };
+  }
+
+  return null;
+}
+
+export function renderVideoEmbedCard(video) {
+  if (!video || !video.embedUrl) return "";
+  const formatInline = (text) =>
+    escapeHtml(text)
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/\*([^*]+)\*/g, "<em>$1</em>");
+
+  const questionsHtml =
+    Array.isArray(video.watchQuestions) && video.watchQuestions.length
+      ? `<div class="lms-video-prompts">
+           <p class="lms-video-prompts-lead">${escapeHtml(video.watchQuestionsLead || "As you watch, keep these questions in mind:")}</p>
+           <ul class="lms-video-prompts-list">
+             ${video.watchQuestions.map((q) => `<li>${formatInline(q)}</li>`).join("")}
+           </ul>
+         </div>`
+      : "";
+
+  const videoId = video.id || "lms-lesson-video";
+  return `
+    <section class="lms-video-card" id="${escapeHtml(videoId)}" aria-labelledby="${escapeHtml(videoId)}-title">
+      <div class="lms-video-header">
+        <div class="lms-video-header-meta">
+          ${video.eyebrow ? `<span class="lms-video-eyebrow">${escapeHtml(video.eyebrow)}</span>` : ""}
+          <h2 class="lms-video-title" id="${escapeHtml(videoId)}-title">${escapeHtml(video.title)}</h2>
+        </div>
+        ${video.durationLabel ? `<span class="lms-video-duration lms-tabular">${escapeHtml(video.durationLabel)}</span>` : ""}
+      </div>
+      ${questionsHtml}
+      <div class="lms-video-frame aspect-video rounded-lg overflow-hidden">
+        <iframe
+          src="${escapeHtml(video.embedUrl)}"
+          title="${escapeHtml(video.title)}"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <div class="lms-video-caption">
+        <p class="lms-video-caption-text">${escapeHtml(video.caption || "Having trouble loading the embedded player?")}</p>
+        ${
+          video.fallbackUrl
+            ? `<a
+                 class="lms-video-fallback-link"
+                 href="${escapeHtml(video.fallbackUrl)}"
+                 target="_blank"
+                 rel="noopener noreferrer"
+               >${escapeHtml(video.fallbackLabel || "Watch on YouTube (low-bandwidth fallback) ↗")}</a>`
+            : ""
+        }
+      </div>
+    </section>
+  `;
+}
+
 export function renderReferencesAccordion({
   lessonId,
   title = "References",

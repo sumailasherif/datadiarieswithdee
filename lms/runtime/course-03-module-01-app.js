@@ -24,6 +24,7 @@ import {
   renderMobileRailLinks,
   renderProjectMilestonePanel,
   renderReminderCard,
+  renderVideoEmbedCard,
   saveCourseStore,
 } from "./course-sync.js";
 
@@ -978,48 +979,7 @@ function initCourseApp() {
   }
 
   function renderVideoEmbed(lesson) {
-    const video = lesson.video;
-    if (!video) return "";
-    const questionsHtml =
-      Array.isArray(video.watchQuestions) && video.watchQuestions.length
-        ? `<div class="lms-video-prompts">
-             <p class="lms-video-prompts-lead">${escapeHtml(video.watchQuestionsLead || "As you watch, keep these questions in mind:")}</p>
-             <ul class="lms-video-prompts-list">
-               ${video.watchQuestions.map((q) => `<li>${formatRichText(q)}</li>`).join("")}
-             </ul>
-           </div>`
-        : "";
-    return `
-      <section class="lms-video-card" id="${escapeHtml(video.id)}" aria-labelledby="${escapeHtml(video.id)}-title">
-        <div class="lms-video-header">
-          <div class="lms-video-header-meta">
-            ${video.eyebrow ? `<span class="lms-video-eyebrow">${escapeHtml(video.eyebrow)}</span>` : ""}
-            <h2 class="lms-video-title" id="${escapeHtml(video.id)}-title">${escapeHtml(video.title)}</h2>
-          </div>
-          ${video.durationLabel ? `<span class="lms-video-duration lms-tabular">${escapeHtml(video.durationLabel)}</span>` : ""}
-        </div>
-        ${questionsHtml}
-        <div class="lms-video-frame aspect-video rounded-lg overflow-hidden">
-          <iframe
-            src="${escapeHtml(video.embedUrl)}"
-            title="${escapeHtml(video.title)}"
-            loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen
-          ></iframe>
-        </div>
-        <div class="lms-video-caption">
-          <p class="lms-video-caption-text">${escapeHtml(video.caption)}</p>
-          <a
-            class="lms-video-fallback-link"
-            href="${escapeHtml(video.fallbackUrl)}"
-            target="_blank"
-            rel="noopener noreferrer"
-          >${escapeHtml(video.fallbackLabel || "Open video in new tab ↗")}</a>
-        </div>
-      </section>
-    `;
+    return renderVideoEmbedCard(lesson.video);
   }
 
   function renderReferencesAccordion(lesson) {
