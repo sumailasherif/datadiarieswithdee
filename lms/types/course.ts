@@ -51,7 +51,45 @@ export interface LessonBannerData {
   eyebrow: string;
   title: string;
   subtitle: string;
+  badge?: string;
   variant?: "dark-geometric" | "teal-accent";
+}
+
+export type QaCommentState = "pass" | "warning" | "failed";
+
+export interface ProjectMetadataStrip {
+  weight: string;
+  windowLabel: string;
+  windowStatus?: "open" | "closed";
+  qaReviewTimestamp: string;
+}
+
+export interface NutshellSummaryData {
+  title?: string;
+  metrics: Array<{
+    label: string;
+    value: string;
+  }>;
+  overallComment: {
+    state: QaCommentState;
+    author?: string;
+    body: string;
+  };
+}
+
+export interface MandatoryTaskCheck {
+  id: string;
+  label: string;
+  defaultPassed?: boolean;
+}
+
+export interface MandatoryTaskItem {
+  id: string;
+  index: number;
+  title: string;
+  badge?: "mandatory" | "advanced";
+  description: string;
+  checks: MandatoryTaskCheck[];
 }
 
 export interface LessonPagerRef {
@@ -80,6 +118,9 @@ export interface CourseLesson {
   xpValue: number;
   status: LessonStatus;
   banner: LessonBannerData;
+  projectMeta?: ProjectMetadataStrip;
+  nutshell?: NutshellSummaryData;
+  tasks?: MandatoryTaskItem[];
   hookIntro: string[];
   pullQuote?: string;
   caseStudy: CaseStudyBlockData;
@@ -108,6 +149,13 @@ export interface CourseModuleLessonRef {
   status: LessonStatus;
 }
 
+export interface CourseModuleSubGroup {
+  id: string;
+  title: string;
+  defaultOpen?: boolean;
+  lessons: CourseModuleLessonRef[];
+}
+
 export interface CourseModule {
   id: string;
   code: string;
@@ -116,6 +164,7 @@ export interface CourseModule {
   isCurrentPage?: boolean;
   isLocked?: boolean;
   lessons: CourseModuleLessonRef[];
+  subGroups?: CourseModuleSubGroup[];
 }
 
 export interface CourseTrackMeta {
