@@ -472,14 +472,11 @@ function initUniversalSavannaModule() {
       <div class="lms-backdrop" data-open="${state.mobileMenuOpen ? "true" : "false"}" data-close-mobile="true"></div>
 
       <div class="lms-shell">
-        ${renderAppIconRail(activeRailId, courseId)}
-
         <aside class="lms-sidebar" data-mobile-open="${state.mobileMenuOpen ? "true" : "false"}" aria-label="Module lessons">
           <div class="lms-sidebar-heading">
             <span>${escapeHtml(modMeta.code)} Outline</span>
             <button type="button" class="lms-sidebar-close" data-close-mobile="true" aria-label="Close navigation">×</button>
           </div>
-          ${renderMobileRailLinks(activeRailId, courseId)}
 
           ${
             prevModule
