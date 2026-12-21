@@ -56,13 +56,13 @@
     '#dd-focus-nav .dd-fn-badge{font:600 11px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase;color:#a5abff;background:rgba(27,35,230,.32);border:1px solid rgba(165,171,255,.32);padding:4px 9px;border-radius:999px;white-space:nowrap}' +
     '#dd-focus-nav .dd-fn-mid{flex:1;min-width:110px;max-width:220px;display:flex;align-items:center;gap:8px}' +
     '#dd-focus-nav .dd-fn-track{flex:1;height:6px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden}' +
-    '#dd-focus-nav .dd-fn-fill{height:100%;background:linear-gradient(90deg,#4f6bff,#93c5fd);border-radius:999px;transition:width .25s ease}' +
+    '#dd-focus-nav .dd-fn-fill{height:100%;background:var(--ember,#1b23e6);border-radius:999px;transition:width .25s ease}' +
     '#dd-focus-nav .dd-fn-pct{font:600 11px/1 "JetBrains Mono",ui-monospace,monospace;color:rgba(219,234,254,.78);white-space:nowrap}' +
     '#dd-focus-nav .dd-fn-right{display:flex;align-items:center;gap:7px;flex-wrap:wrap}' +
     '#dd-focus-nav .dd-fn-btn{color:#fff;text-decoration:none;font-weight:600;font-size:12.5px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);white-space:nowrap;transition:background .18s}' +
     '#dd-focus-nav .dd-fn-btn:hover{background:rgba(255,255,255,.18)}' +
-    '#dd-focus-nav .dd-fn-btn.primary{background:#1b23e6;border-color:#4f6bff}' +
-    '#dd-focus-nav .dd-fn-btn.primary:hover{background:#4f6bff}' +
+    '#dd-focus-nav .dd-fn-btn.primary{background:var(--ember,#1b23e6);border-color:var(--ember,#4f6bff)}' +
+    '#dd-focus-nav .dd-fn-btn.primary:hover{filter:brightness(1.12)}' +
     '@media(max-width:820px){#dd-focus-nav .dd-fn-mid,#dd-focus-nav .dd-fn-title{display:none}}' +
     '/* ---- ALX-inspired Brand-Blue Step-by-Step LMS Shell ---- */' +
     'body.dd-lms-active nav.toc,body.dd-lms-active footer.foot{display:none!important}' +

@@ -1,40 +1,114 @@
-/* DataDiarieswithDee — Consistent Brand Palette Overrides for Internal Course Pages
-   Pins legacy Emberlern course pages to the DataDiarieswithDee electric-blue & crisp-white brand theme. */
+/* DataDiarieswithDee — Per-Course Brand Palette Overrides & Subtle Motion
+   Gives each course overview page its own distinct color identity matching the Savanna LMS shell. */
 
 :root,
 :root:not([data-theme="light"]) {
-  --paper: #f5f7ff;
-  --sunk: #eaf0ff;
-  --ember: #1b23e6;
-  --ember-wash: rgba(27, 35, 230, 0.09);
-  --ember-edge: rgba(27, 35, 230, 0.28);
-  --dusk: #2563eb;
-  --dusk-wash: rgba(37, 99, 235, 0.10);
+  --paper: #f8fafc;
+  --surface: #ffffff;
+  --sunk: #f1f5f9;
+  --ink: #0f172a;
+  --body: #334155;
+  --muted: #5a6685;
+  --faint: #8492b4;
+  --ember: #c81e2b;
+  --ember-wash: rgba(200, 30, 43, 0.09);
+  --ember-edge: rgba(200, 30, 43, 0.28);
+  --dusk: #0f766e;
+  --dusk-wash: rgba(15, 118, 110, 0.10);
+  --line: rgba(15, 23, 42, 0.12);
+  --line-soft: rgba(15, 23, 42, 0.07);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root,
-  :root:not([data-theme="light"]) {
-    --paper: #f5f7ff;
-    --surface: #ffffff;
-    --sunk: #eaf0ff;
-    --ink: #071033;
-    --body: #334155;
-    --muted: #5a6685;
-    --faint: #8492b4;
-    --ember: #1b23e6;
-    --ember-wash: rgba(27, 35, 230, 0.09);
-    --ember-edge: rgba(27, 35, 230, 0.28);
-    --dusk: #2563eb;
-    --dusk-wash: rgba(37, 99, 235, 0.10);
-    --line: rgba(11, 22, 64, 0.13);
-    --line-soft: rgba(11, 22, 64, 0.07);
-  }
+/* Course 01 — Executive Operations (Warm Terracotta / Amber) */
+body[data-course="course-01"] {
+  --paper: #faf8f5;
+  --sunk: #f5efe6;
+  --ember: #b45309;
+  --ember-wash: rgba(180, 83, 9, 0.10);
+  --ember-edge: rgba(180, 83, 9, 0.30);
+  --dusk: #92400e;
+  --dusk-wash: rgba(146, 64, 14, 0.10);
+}
+
+/* Course 02 — Customer Operations (Royal Cobalt Blue) */
+body[data-course="course-02"] {
+  --paper: #f4f7ff;
+  --sunk: #e8efff;
+  --ember: #1d4ed8;
+  --ember-wash: rgba(29, 78, 216, 0.10);
+  --ember-edge: rgba(29, 78, 216, 0.30);
+  --dusk: #0284c7;
+  --dusk-wash: rgba(2, 132, 199, 0.10);
+}
+
+/* Course 03 — Data Analytics (Savanna Crimson) */
+body[data-course="course-03"] {
+  --paper: #f8fafc;
+  --sunk: #fef2f2;
+  --ember: #c81e2b;
+  --ember-wash: rgba(200, 30, 43, 0.10);
+  --ember-edge: rgba(200, 30, 43, 0.30);
+  --dusk: #0f766e;
+  --dusk-wash: rgba(15, 118, 110, 0.10);
+}
+
+/* Course 04 — Customer Support Foundations (Forest Teal) */
+body[data-course="course-04"] {
+  --paper: #f3faf8;
+  --sunk: #e6f6f2;
+  --ember: #0f766e;
+  --ember-wash: rgba(15, 118, 110, 0.10);
+  --ember-edge: rgba(15, 118, 110, 0.30);
+  --dusk: #059669;
+  --dusk-wash: rgba(5, 150, 105, 0.10);
+}
+
+/* Cyber Security — Electric Violet / Cyber Cyan */
+body[data-course="course-cyber"] {
+  --paper: #f7f5ff;
+  --sunk: #ede9fe;
+  --ember: #6d28d9;
+  --ember-wash: rgba(109, 40, 217, 0.10);
+  --ember-edge: rgba(109, 40, 217, 0.30);
+  --dusk: #0891b2;
+  --dusk-wash: rgba(8, 145, 178, 0.10);
 }
 
 .strip {
-  background: #071033 !important;
-  border-bottom: 1px solid rgba(147, 197, 253, 0.16);
+  background: #0f172a !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
-.strip a { color: #93c5fd !important; }
+.strip a { color: #e2e8f0 !important; }
 .strip a.r { color: rgba(255, 255, 255, 0.72) !important; }
+
+/* Tasteful Overview Motion */
+@keyframes dd-overview-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+body[data-course] header,
+body[data-course] main,
+body[data-course] section {
+  animation: dd-overview-rise 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+body[data-course] a,
+body[data-course] .card,
+body[data-course] .mod,
+body[data-course] .btn {
+  transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
