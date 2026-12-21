@@ -7,6 +7,7 @@
 
 import {
   applyCourseTheme,
+  buildModuleCheckpointData,
   detectCourseIdFromModuleId,
   escapeHtml,
   getAdjacentModules,
@@ -25,6 +26,7 @@ import {
   renderDeadlineCallout,
   renderInstructionBanner,
   renderMobileRailLinks,
+  renderModuleCheckpointCard,
   renderProjectMilestonePanel,
   renderReferencesAccordion,
   renderVideoEmbedCard,
@@ -338,6 +340,22 @@ function initUniversalSavannaModule() {
             ],
             isOpen: !!state.openReferencesByLessonId[lesson.id],
           })}
+
+          ${
+            !nextLesson
+              ? renderModuleCheckpointCard(
+                  buildModuleCheckpointData({
+                    courseId,
+                    moduleId,
+                    modMeta,
+                    nextModule,
+                    modCompleted,
+                    modPercent: metrics.modPercent,
+                    portalHref: courseConfig.portalHref,
+                  }),
+                )
+              : ""
+          }
 
           <nav class="lms-pager" aria-label="Lesson navigation">
             ${

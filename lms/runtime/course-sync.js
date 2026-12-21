@@ -1114,3 +1114,149 @@ export function handleMilestoneEvent({
   return false;
 }
 
+export const COURSE_CHECKPOINT_MEDIA = {
+  "course-01": {
+    headerImageUrl: "/IMAGES/training-01.jpg",
+    footerImageUrl: "/IMAGES/training-02.jpg",
+  },
+  "course-02": {
+    headerImageUrl: "/IMAGES/training-03.jpg",
+    footerImageUrl: "/IMAGES/training-04.jpg",
+  },
+  "course-03": {
+    headerImageUrl: "/IMAGES/training-05.jpg",
+    footerImageUrl: "/IMAGES/training-06.jpg",
+  },
+  "course-04": {
+    headerImageUrl: "/IMAGES/training-07.jpg",
+    footerImageUrl: "/IMAGES/training-08.jpg",
+  },
+  "course-cyber": {
+    headerImageUrl: "/IMAGES/training-09.jpg",
+    footerImageUrl: "/IMAGES/training-10.jpg",
+  },
+};
+
+export function buildModuleCheckpointData({
+  courseId = "course-03",
+  moduleId = "",
+  modMeta,
+  nextModule = null,
+  modCompleted = false,
+  modPercent = 0,
+  portalHref = "/emberlern",
+}) {
+  const media = COURSE_CHECKPOINT_MEDIA[courseId] || COURSE_CHECKPOINT_MEDIA["course-03"];
+  const code = (modMeta && modMeta.code) || "Module";
+  const avatarState = modCompleted ? "celebrate" : modPercent > 0 ? "encouraging" : "idle";
+
+  const title = modCompleted
+    ? nextModule
+      ? `${code} Cleared — ${nextModule.code} Unlocked!`
+      : `${code} Completed — Track Finale Achieved!`
+    : modPercent > 0
+      ? `You're ${modPercent}% Through ${code}`
+      : `${code} Checkpoint Ahead`;
+
+  const subtitle = modCompleted
+    ? nextModule
+      ? `Strong work finishing ${code}. Your progress is synced and ${nextModule.code}: ${nextModule.title} is ready.`
+      : `You completed every milestone in this track. Head back to the portal to view your overall progress.`
+    : nextModule
+      ? `Complete this milestone and click Mark as complete to unlock ${nextModule.code}: ${nextModule.title}.`
+      : `Finish your final deliverable and mark this capstone complete to wrap up the track.`;
+
+  const nextActionLabel = modCompleted
+    ? nextModule
+      ? `Continue to ${nextModule.code} →`
+      : "Return to Portal →"
+    : nextModule
+      ? `✓ Complete ${code} & Unlock ${nextModule.code}`
+      : `✓ Complete ${code}`;
+
+  const nextHref = modCompleted
+    ? nextModule
+      ? nextModule.href
+      : portalHref
+    : "#checkpoint-complete";
+
+  return {
+    id: `checkpoint-${moduleId || courseId}`,
+    title,
+    subtitle,
+    headerImageUrl: media.headerImageUrl,
+    footerImageUrl: media.footerImageUrl,
+    avatarState,
+    nextActionLabel,
+    nextHref,
+  };
+}
+
+export function renderModuleCheckpointCard(checkpoint) {
+  if (!checkpoint) return "";
+  const stateLabels = {
+    idle: "Checkpoint Ready",
+    encouraging: "Keep Going · Almost There",
+    celebrate: "Checkpoint Cleared!",
+  };
+  const stateIcons = {
+    idle: "🧭",
+    encouraging: "✨",
+    celebrate: "🎉",
+  };
+  const state = checkpoint.avatarState || "idle";
+  const badgeLabel = stateLabels[state] || stateLabels.idle;
+  const icon = stateIcons[state] || stateIcons.idle;
+  const isCompleteTrigger = checkpoint.nextHref === "#checkpoint-complete";
+
+  return `
+    <section
+      class="lms-checkpoint-card"
+      id="${escapeHtml(checkpoint.id)}"
+      data-avatar-state="${escapeHtml(state)}"
+      aria-labelledby="${escapeHtml(checkpoint.id)}-title"
+    >
+      <div class="lms-checkpoint-header">
+        <img
+          class="lms-checkpoint-header-img"
+          src="${escapeHtml(checkpoint.headerImageUrl)}"
+          alt=""
+          loading="lazy"
+        />
+        <div class="lms-checkpoint-header-scrim" aria-hidden="true"></div>
+        <div class="lms-checkpoint-header-content">
+          <div class="lms-checkpoint-avatar" data-avatar-state="${escapeHtml(state)}" aria-hidden="true">
+            <span class="lms-checkpoint-avatar-glyph">${icon}</span>
+          </div>
+          <span class="lms-checkpoint-state-pill">${escapeHtml(badgeLabel)}</span>
+        </div>
+      </div>
+
+      <div class="lms-checkpoint-body">
+        <div class="lms-checkpoint-copy">
+          <h2 class="lms-checkpoint-title" id="${escapeHtml(checkpoint.id)}-title">${escapeHtml(checkpoint.title)}</h2>
+          <p class="lms-checkpoint-subtitle">${escapeHtml(checkpoint.subtitle)}</p>
+        </div>
+        ${
+          isCompleteTrigger
+            ? `<button type="button" class="lms-btn lms-btn-primary lms-checkpoint-cta" data-pager-action="complete-module">${escapeHtml(checkpoint.nextActionLabel)}</button>`
+            : `<a class="lms-btn lms-btn-primary lms-checkpoint-cta" href="${escapeHtml(checkpoint.nextHref)}">${escapeHtml(checkpoint.nextActionLabel)}</a>`
+        }
+      </div>
+
+      ${
+        checkpoint.footerImageUrl
+          ? `<div class="lms-checkpoint-footer-media">
+               <img
+                 class="lms-checkpoint-footer-img"
+                 src="${escapeHtml(checkpoint.footerImageUrl)}"
+                 alt=""
+                 loading="lazy"
+               />
+             </div>`
+          : ""
+      }
+    </section>
+  `;
+}
+

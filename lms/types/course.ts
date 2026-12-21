@@ -152,6 +152,19 @@ export interface ReferencesData {
   items: ReferenceItem[];
 }
 
+export type AvatarMotionState = "idle" | "celebrate" | "encouraging";
+
+export interface ModuleCheckpointData {
+  id: string;
+  title: string;
+  subtitle: string;
+  headerImageUrl: string;
+  footerImageUrl?: string;
+  avatarState: AvatarMotionState;
+  nextActionLabel: string;
+  nextHref: string;
+}
+
 export interface CourseLesson {
   id: string;
   anchor: LessonAnchor;
@@ -183,6 +196,7 @@ export interface CourseLesson {
     body: string;
   };
   references?: ReferencesData;
+  checkpoint?: ModuleCheckpointData;
   prevLesson?: LessonPagerRef;
   nextLesson?: LessonPagerRef;
 }
@@ -212,6 +226,7 @@ export interface CourseModule {
   isLocked?: boolean;
   lessons: CourseModuleLessonRef[];
   subGroups?: CourseModuleSubGroup[];
+  checkpoint?: ModuleCheckpointData;
 }
 
 export interface CourseTrackMeta {

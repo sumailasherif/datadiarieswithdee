@@ -6,6 +6,7 @@
 
 import {
   applyCourseTheme,
+  buildModuleCheckpointData,
   COURSE_03_TRACK,
   escapeHtml,
   getAdjacentModules,
@@ -22,6 +23,7 @@ import {
   renderDeadlineCallout,
   renderInstructionBanner,
   renderMobileRailLinks,
+  renderModuleCheckpointCard,
   renderProjectMilestonePanel,
   renderReminderCard,
   renderVideoEmbedCard,
@@ -1493,6 +1495,21 @@ function initCourseApp() {
             ${renderOutcomes(lesson.outcomes)}
             ${renderReflection(lesson)}
             ${renderReferencesAccordion(lesson)}
+            ${
+              !lesson.nextLesson
+                ? renderModuleCheckpointCard(
+                    buildModuleCheckpointData({
+                      courseId: "course-03",
+                      moduleId: MODULE_ID,
+                      modMeta: MOD_META,
+                      nextModule: NEXT_MODULE,
+                      modCompleted: isModuleCompleted(store, MODULE_ID),
+                      modPercent: metrics.modPercent,
+                      portalHref: TRACK.portalHref,
+                    }),
+                  )
+                : ""
+            }
             ${renderPager(lesson)}
           </article>
         </main>
