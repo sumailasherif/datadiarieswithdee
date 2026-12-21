@@ -52,6 +52,7 @@ function defaultStore() {
     completedModules: [],
     completedLessonsByModule: {},
     notesByLessonId: {},
+    taskChecksByLessonId: {},
     lastVisitedByModule: {},
     updatedAt: new Date().toISOString(),
   };
@@ -73,6 +74,10 @@ export function loadCourseStore() {
             : {},
         notesByLessonId:
           parsed.notesByLessonId && typeof parsed.notesByLessonId === "object" ? parsed.notesByLessonId : {},
+        taskChecksByLessonId:
+          parsed.taskChecksByLessonId && typeof parsed.taskChecksByLessonId === "object"
+            ? parsed.taskChecksByLessonId
+            : {},
         lastVisitedByModule:
           parsed.lastVisitedByModule && typeof parsed.lastVisitedByModule === "object"
             ? parsed.lastVisitedByModule
@@ -175,3 +180,161 @@ export function escapeHtml(str) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 }
+
+export const SAVANNA_RAIL_ITEMS = [
+  {
+    id: "home",
+    label: "Home",
+    href: "/index.html",
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>',
+  },
+  {
+    id: "learning",
+    label: "Access my learning",
+    shortLabel: "Learning",
+    href: "/emberlern",
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 8l10-5 10 5-10 5-10-5z"/><path d="M6 10.5V16c0 1.8 2.7 3 6 3s6-1.2 6-3v-5.5"/></svg>',
+  },
+  {
+    id: "planning",
+    label: "My Planning",
+    shortLabel: "Planning",
+    href: "/course-03-module-01#drill",
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+  },
+  {
+    id: "projects",
+    label: "Projects",
+    href: "/course-03-capstone",
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 7h6l2 2h10v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>',
+  },
+  {
+    id: "courses",
+    label: "My courses",
+    shortLabel: "Courses",
+    href: "/courses",
+    active: true,
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+  },
+  {
+    id: "concepts",
+    label: "Concepts",
+    href: "#l2",
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>',
+  },
+  {
+    id: "sandboxes",
+    label: "Sandboxes",
+    href: "/account",
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+  },
+];
+
+export function renderAppIconRail(activeId = "courses") {
+  return `
+    <nav class="lms-app-rail" aria-label="Primary LMS navigation">
+      ${SAVANNA_RAIL_ITEMS.map((item) => {
+        const isActive = item.id === activeId;
+        return `
+          <a class="lms-rail-item" href="${item.href}" title="${escapeHtml(item.label)}" data-active="${isActive ? "true" : "false"}" ${isActive ? 'aria-current="page"' : ""}>
+            ${item.icon}
+            <span>${escapeHtml(item.shortLabel || item.label)}</span>
+          </a>`;
+      }).join("")}
+    </nav>
+  `;
+}
+
+export function renderMobileRailLinks(activeId = "courses") {
+  return `
+    <div class="lms-mobile-rail-links" aria-label="Quick navigation">
+      ${SAVANNA_RAIL_ITEMS.map((item) => {
+        const isActive = item.id === activeId;
+        return `<a class="lms-mobile-rail-link" href="${item.href}" data-active="${isActive ? "true" : "false"}">${escapeHtml(item.label)}</a>`;
+      }).join("")}
+    </div>
+  `;
+}
+
+export function getAvatarInitials() {
+  const email = window.DD && window.DD.user && window.DD.user.email;
+  if (email && typeof email === "string") {
+    return email.slice(0, 2).toUpperCase();
+  }
+  return "DD";
+}
+
+export function renderContextHeader({ modMeta, modPercent, completedModulesCount, totalModules, modCompleted }) {
+  return `
+    <div class="lms-context-header">
+      <span class="lms-context-program">Data Diaries Pathways · ${escapeHtml(modMeta.code)}</span>
+      <div class="lms-context-title-row">
+        <span class="lms-context-course">Course 03: ${escapeHtml(COURSE_03_TRACK.courseTitle)}</span>
+        <div class="lms-context-metrics lms-tabular">
+          <span>Average: <strong>${modPercent}%</strong></span>
+          <span>·</span>
+          <span>Modules: ${completedModulesCount}/${totalModules}</span>
+          <span class="lms-validated-badge">${modCompleted ? "✓ Validated" : "✓ Active Track"}</span>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+export function renderReminderCard(leadLabel, highlightedBody, metaStrip) {
+  const formatted = escapeHtml(highlightedBody)
+    .replace(/\[\[([^\]]+)\]\]/g, '<span class="lms-kw-chip">$1</span>')
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  return `
+    <div class="lms-reminder-wrap">
+      <aside class="lms-reminder-card" role="note" aria-label="${escapeHtml(leadLabel)}">
+        <p><strong class="lms-reminder-lead">${escapeHtml(leadLabel)} </strong>${formatted}</p>
+      </aside>
+      ${metaStrip ? `<p class="lms-reminder-meta">${escapeHtml(metaStrip)}</p>` : ""}
+    </div>
+  `;
+}
+
+export function renderDeadlineCallout({ label, rules, footnote }) {
+  return `
+    <aside class="lms-deadline-callout" aria-label="${escapeHtml(label)}">
+      <div class="lms-deadline-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="4" width="18" height="18" rx="2" />
+          <line x1="16" y1="2" x2="16" y2="6" />
+          <line x1="8" y1="2" x2="8" y2="6" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+        </svg>
+      </div>
+      <div class="lms-deadline-content">
+        <div class="lms-deadline-label">${escapeHtml(label)}</div>
+        <ul class="lms-deadline-rules">
+          ${rules
+            .map(
+              (r) =>
+                `<li>${escapeHtml(r)
+                  .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+                  .replace(/`([^`]+)`/g, "<code>$1</code>")}</li>`,
+            )
+            .join("")}
+        </ul>
+        ${footnote ? `<p class="lms-deadline-footnote">${escapeHtml(footnote)}</p>` : ""}
+      </div>
+    </aside>
+  `;
+}
+
+export function renderInstructionBanner({ eyebrow, title, subtitle, avatarText = "DD", actionLabel = "Open guide →", targetId }) {
+  return `
+    <a class="lms-instruction-banner" href="#${escapeHtml(targetId)}">
+      <div class="lms-inst-avatar" aria-hidden="true">${escapeHtml(avatarText)}</div>
+      <div class="lms-inst-copy">
+        <span class="lms-inst-eyebrow">${escapeHtml(eyebrow)}</span>
+        <strong class="lms-inst-title">${escapeHtml(title)}</strong>
+        <span class="lms-inst-sub">${escapeHtml(subtitle)}</span>
+      </div>
+      <span class="lms-inst-cta" aria-hidden="true">${escapeHtml(actionLabel)}</span>
+    </a>
+  `;
+}
+

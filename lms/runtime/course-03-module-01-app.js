@@ -8,12 +8,19 @@ import {
   COURSE_03_TRACK,
   escapeHtml,
   getAdjacentModules,
+  getAvatarInitials,
   getCourseSummary,
   getModuleMeta,
   isModuleCompleted,
   isModuleUnlocked,
   loadCourseStore,
   markModuleCompletedAndUnlockNext,
+  renderAppIconRail,
+  renderContextHeader,
+  renderDeadlineCallout,
+  renderInstructionBanner,
+  renderMobileRailLinks,
+  renderReminderCard,
   saveCourseStore,
 } from "./course-sync.js";
 
@@ -32,7 +39,28 @@ const CURRENT_MODULE = {
     { id: "course-03-module-01-l2", anchor: "#l2", code: "1.2", title: "The four questions every analysis answers", estimatedMinutes: 9 },
     { id: "course-03-module-01-l3", anchor: "#l3", code: "1.3", title: "The request behind the request", estimatedMinutes: 9 },
     { id: "course-03-module-01-l4", anchor: "#l4", code: "1.4", title: "Scoping: what you will and won't answer, in writing", estimatedMinutes: 8 },
-    { id: "course-03-module-01-drill", anchor: "#drill", code: "Drill", title: "Five vague requests, five scoped questions", estimatedMinutes: 45 },
+    { id: "course-03-module-01-drill", anchor: "#drill", code: "Milestone", title: "Project: Module 01 Milestone", estimatedMinutes: 45 },
+  ],
+  subGroups: [
+    {
+      id: "m1-core-lessons",
+      title: "Foundations & Question Framing",
+      defaultOpen: true,
+      lessons: [
+        { id: "course-03-module-01-l1", anchor: "#l1", code: "1.1", title: "What a company is paying an analyst to do", estimatedMinutes: 9 },
+        { id: "course-03-module-01-l2", anchor: "#l2", code: "1.2", title: "The four questions every analysis answers", estimatedMinutes: 9 },
+        { id: "course-03-module-01-l3", anchor: "#l3", code: "1.3", title: "The request behind the request", estimatedMinutes: 9 },
+        { id: "course-03-module-01-l4", anchor: "#l4", code: "1.4", title: "Scoping: what you will and won't answer, in writing", estimatedMinutes: 8 },
+      ],
+    },
+    {
+      id: "m1-test-and-milestone",
+      title: "Module 01 Test and Milestone",
+      defaultOpen: true,
+      lessons: [
+        { id: "course-03-module-01-drill", anchor: "#drill", code: "Milestone", title: "Project: Module 01 Milestone", estimatedMinutes: 45 },
+      ],
+    },
   ],
 };
 
@@ -138,10 +166,77 @@ const LESSONS = [
     xpValue: 100,
     banner: {
       eyebrow: "COURSE 03 · MODULE 01 · LESSON 1.2",
+      badge: "Milestone",
       title: "The four questions every analysis answers",
       subtitle: "Almost every request you will ever get, however it is worded, is really one of four questions. Sort the request before you touch a tool.",
       variant: "dark-geometric",
     },
+    projectMeta: {
+      weight: "Weight: 1 · Module 01 Diagnostic Checkpoint",
+      windowLabel: "Project window: Cohort 03 open (Dec 14, 2026 – Dec 28, 2026) · Self-paced checks active",
+      windowStatus: "open",
+      qaReviewTimestamp: "Manual QA review updated: Dec 18, 2026 at 14:30 UTC",
+    },
+    nutshell: {
+      title: "In a nutshell…",
+      metrics: [
+        { label: "Manual QA review", value: "Reviewed · 92.0%" },
+        { label: "Auto QA checks", value: "dynamic" },
+        { label: "Altogether", value: "dynamic" },
+      ],
+      overallComment: {
+        state: "pass",
+        author: "Dee · Lead Reviewer",
+        passBody:
+          "Strong classification instinct: you separated baseline metrics (what happened) from causal hypotheses (why) before proposing a forecast. Ready to move into stakeholder intake.",
+        warningBody:
+          "Partial coverage on mandatory checks: make sure every 'why' claim is anchored to a verified baseline metric and comparison window before moving to Lesson 1.3.",
+        failedBody:
+          "Required checks incomplete: complete the mandatory classification and sequencing checks below so your analysis does not jump straight to guessing causes.",
+      },
+    },
+    tasks: [
+      {
+        id: "l2-task-0",
+        index: 0,
+        title: "Classify incoming Sahara Mart requests into the four question types",
+        badge: "mandatory",
+        description:
+          "Before opening Excel or SQL, tag each business request as What happened, Why, What next, or What if so your deliverable matches the decision.",
+        checks: [
+          {
+            id: "l2-t0-c1",
+            label: "Distinguish a descriptive baseline ('what happened') from a causal question ('why').",
+            defaultPassed: true,
+          },
+          {
+            id: "l2-t0-c2",
+            label: "Identify when a stakeholder asks a 'why' question using 'what happened' wording.",
+            defaultPassed: true,
+          },
+        ],
+      },
+      {
+        id: "l2-task-1",
+        index: 1,
+        title: "Sequence baseline verification ahead of root-cause investigation",
+        badge: "mandatory",
+        description:
+          "Use the Yaba branch worked pass to verify revenue versus footfall first, ruling out low traffic before investigating basket size or product mix.",
+        checks: [
+          {
+            id: "l2-t1-c1",
+            label: "Confirm revenue (-9% MoM) and footfall (-2% MoM) before hypothesizing causes.",
+            defaultPassed: true,
+          },
+          {
+            id: "l2-t1-c2",
+            label: "Hold off on forecasting ('what next') until the primary cause is confirmed.",
+            defaultPassed: false,
+          },
+        ],
+      },
+    ],
     hookIntro: [
       "Learning to sort a vague request into one of **four question types** is most of the battle, because each one calls for a completely different kind of answer.",
       "People ask **\"why\"** questions in **\"what happened\"** language constantly. When Chidi asks *\"how's Abuja doing\"*, use one follow-up to confirm whether he wants a number (**what happened**) or already suspects a problem and wants the cause (**why**).",
@@ -395,11 +490,78 @@ const LESSONS = [
     estimatedMinutes: 45,
     xpValue: 150,
     banner: {
-      eyebrow: "COURSE 03 · MODULE 01 · APPLIED DRILL",
+      eyebrow: "COURSE 03 · MODULE 01 · APPLIED MILESTONE",
+      badge: "Milestone",
       title: "Five vague requests, five scoped questions",
       subtitle: "Five real, lightly anonymised messages from Chidi's analyst request channel. Sort, scope, and confirm every one before Module 2.",
       variant: "teal-accent",
     },
+    projectMeta: {
+      weight: "Weight: 2 · Module 01 Graded Milestone",
+      windowLabel: "Project over — Cohort 02 window closed (Nov 10, 2026 – Nov 24, 2026) · Practice review available",
+      windowStatus: "closed",
+      qaReviewTimestamp: "Manual QA review requested on Dec 19, 2026 at 09:15 UTC",
+    },
+    nutshell: {
+      title: "In a nutshell…",
+      metrics: [
+        { label: "Manual QA review", value: "Pending rubric sign-off" },
+        { label: "Auto QA checks", value: "dynamic" },
+        { label: "Altogether", value: "dynamic" },
+      ],
+      overallComment: {
+        state: "warning",
+        author: "Auto QA · Milestone Checker",
+        passBody:
+          "All mandatory milestone checks passed. Your five requests include explicit question types, scoped metrics, comparison windows, and scope confirmation lines.",
+        warningBody:
+          "Good progress on the milestone brief. Finish checking off your five scoped questions and scope confirmation lines to reach 100.0% readiness before unlocking Module 02.",
+        failedBody:
+          "Milestone checks are not yet completed. Review Chidi's five requests below and confirm your question type, scoped metric, and confirmation line for each.",
+      },
+    },
+    tasks: [
+      {
+        id: "drill-task-0",
+        index: 0,
+        title: "Sort all five Sahara Mart requests by question type",
+        badge: "mandatory",
+        description:
+          "Map Requests 1–5 to What happened, Why, What next, or What if and note when a baseline check must happen first.",
+        checks: [
+          {
+            id: "drill-t0-c1",
+            label: "Tag Lekki stockout (Req 1) and Abuja discounting (Req 5) with baseline-first checks.",
+            defaultPassed: true,
+          },
+          {
+            id: "drill-t0-c2",
+            label: "Identify Ikorodu tenth branch (Req 3) as a What-if simulation with trade-offs.",
+            defaultPassed: true,
+          },
+        ],
+      },
+      {
+        id: "drill-task-1",
+        index: 1,
+        title: "Write five scoped questions with explicit metrics and baselines",
+        badge: "mandatory",
+        description:
+          "Eliminate ambiguity (such as units vs. revenue in Request 4) so any two analysts would run the exact same query.",
+        checks: [
+          {
+            id: "drill-t1-c1",
+            label: "Specify exact metric, branch coverage, and comparison window for all five requests.",
+            defaultPassed: false,
+          },
+          {
+            id: "drill-t1-c2",
+            label: "Attach a clear one-line scope confirmation naming what is in, out, and when it lands.",
+            defaultPassed: false,
+          },
+        ],
+      },
+    ],
     hookIntro: [
       "For each of the five requests below, write: **(1)** which of the four question types it really is, **(2)** the precise, scoped question you'd go and answer, and **(3)** one line you'd send back to Chidi confirming that scope before you start.",
     ],
@@ -534,19 +696,55 @@ function initCourseApp() {
     ? savedDone
     : LESSONS.filter((l) => l.order < initialLesson.order).map((l) => l.id);
 
+  const initialSubGroups = {};
+  (CURRENT_MODULE.subGroups || []).forEach((sg) => {
+    initialSubGroups[sg.id] = sg.defaultOpen !== false;
+  });
+
   const state = {
     activeLessonId: initialLesson.id,
     completedLessonIds: [...new Set(initialCompleted)],
     notesByLessonId: { ...store.notesByLessonId },
+    taskChecksByLessonId: { ...(store.taskChecksByLessonId || {}) },
     sidebarModuleOpen: true,
+    openSubGroups: initialSubGroups,
     mobileMenuOpen: false,
   };
+
+  function getLessonTaskChecks(lesson) {
+    if (Array.isArray(state.taskChecksByLessonId[lesson.id])) {
+      return state.taskChecksByLessonId[lesson.id];
+    }
+    const defaults = [];
+    (lesson.tasks || []).forEach((t) => {
+      (t.checks || []).forEach((c) => {
+        if (c.defaultPassed) defaults.push(c.id);
+      });
+    });
+    return defaults;
+  }
+
+  function getLessonTaskScoreSummary(lesson) {
+    const tasks = lesson.tasks || [];
+    const passedIds = getLessonTaskChecks(lesson);
+    let totalChecks = 0;
+    let passedChecks = 0;
+    tasks.forEach((t) => {
+      (t.checks || []).forEach((c) => {
+        totalChecks += 1;
+        if (passedIds.includes(c.id)) passedChecks += 1;
+      });
+    });
+    const pct = totalChecks > 0 ? (passedChecks / totalChecks) * 100 : 0;
+    return { totalChecks, passedChecks, pct };
+  }
 
   function persist() {
     const active = LESSONS.find((l) => l.id === state.activeLessonId) || LESSONS[0];
     store.completedLessonsByModule[MODULE_ID] = [...new Set(state.completedLessonIds)];
     store.lastVisitedByModule[MODULE_ID] = active.anchor;
     store.notesByLessonId = { ...store.notesByLessonId, ...state.notesByLessonId };
+    store.taskChecksByLessonId = { ...(store.taskChecksByLessonId || {}), ...state.taskChecksByLessonId };
     saveCourseStore(store);
   }
 
@@ -565,27 +763,158 @@ function initCourseApp() {
   }
 
   function renderBanner(lesson) {
-    const variant = lesson.banner.variant || "dark-geometric";
-    const geoSvg =
-      variant === "dark-geometric"
-        ? `<svg class="lms-banner-geo" viewBox="0 0 260 220" aria-hidden="true">
-             <circle cx="210" cy="40" r="88" fill="none" stroke="#14b8a6" stroke-width="1.5" />
-             <circle cx="210" cy="40" r="56" fill="none" stroke="#5eead4" stroke-width="1" />
-             <path d="M120 210 L250 80 M155 210 L250 115 M190 210 L250 150" stroke="#14b8a6" stroke-width="1.2" />
-           </svg>`
-        : "";
     return `
-      <header class="lms-banner" data-variant="${variant}">
-        ${geoSvg}
-        <div class="lms-banner-inner">
-          <div class="lms-banner-top">
-            <span class="lms-banner-eyebrow">${escapeHtml(lesson.banner.eyebrow)}</span>
-            <span class="lms-banner-meta lms-tabular">${lesson.estimatedMinutes} min · +${lesson.xpValue} XP</span>
-          </div>
-          <h1 class="lms-banner-title">${escapeHtml(lesson.banner.title)}</h1>
-          <p class="lms-banner-subtitle">${escapeHtml(lesson.banner.subtitle)}</p>
+      <header class="lms-editorial-header">
+        <div class="lms-editorial-kicker">
+          <span>${escapeHtml(lesson.banner.eyebrow)}</span>
+          <span class="lms-anchor-tag lms-tabular">${escapeHtml(lesson.anchor)} · ${lesson.estimatedMinutes} min</span>
         </div>
+        <h1 class="lms-editorial-h1">${escapeHtml(lesson.banner.title)}</h1>
       </header>
+      ${renderInstructionBanner({
+        eyebrow: `${lesson.code} · Interactive Study Guide`,
+        title: lesson.anchor === "#drill" ? "Module 01 Milestone Instructions" : `${lesson.code}: ${lesson.title}`,
+        subtitle: lesson.banner.subtitle,
+        avatarText: lesson.anchor === "#drill" ? "M1" : lesson.code.replace("Lesson ", ""),
+        actionLabel: lesson.anchor === "#drill" ? "Jump to requests ↓" : "Jump to field example ↓",
+        targetId: lesson.caseStudy.id,
+      })}
+    `;
+  }
+
+  function renderProjectMetaStack(lesson) {
+    const meta = lesson.projectMeta;
+    if (!meta) return "";
+    const winStatus = meta.windowStatus === "closed" ? "closed" : "open";
+    return `
+      <section class="lms-meta-stack" aria-label="Project metadata and QA review status">
+        <div class="lms-meta-strip" data-strip="weight">
+          <span class="lms-meta-icon" aria-hidden="true">⚖</span>
+          <span class="lms-meta-strip-text lms-tabular"><strong>${escapeHtml(meta.weight)}</strong></span>
+        </div>
+        <div class="lms-meta-strip" data-strip="window" data-status="${winStatus}">
+          <span class="lms-meta-icon" aria-hidden="true">${winStatus === "closed" ? "⏱" : "📅"}</span>
+          <span class="lms-meta-strip-text lms-tabular">${escapeHtml(meta.windowLabel)}</span>
+        </div>
+        <div class="lms-meta-strip" data-strip="qa">
+          <span class="lms-meta-icon" aria-hidden="true">✓</span>
+          <span class="lms-meta-strip-text lms-tabular">${escapeHtml(meta.qaReviewTimestamp)}</span>
+        </div>
+      </section>
+    `;
+  }
+
+  function renderNutshellCard(lesson) {
+    const ns = lesson.nutshell;
+    if (!ns) return "";
+    const summary = getLessonTaskScoreSummary(lesson);
+    const pctText = `${summary.pct.toFixed(1)}%`;
+    const checksText = `${summary.passedChecks}/${summary.totalChecks} checks (${pctText})`;
+
+    let commentState = ns.overallComment?.state || "pass";
+    if (summary.totalChecks > 0) {
+      commentState = summary.pct >= 80 ? "pass" : summary.pct >= 40 ? "warning" : "failed";
+    }
+    const commentPill =
+      commentState === "pass" ? "Passed" : commentState === "warning" ? "In Progress" : "Action Needed";
+    const commentBody =
+      commentState === "pass"
+        ? ns.overallComment?.passBody || ns.overallComment?.body || ""
+        : commentState === "warning"
+          ? ns.overallComment?.warningBody || ns.overallComment?.body || ""
+          : ns.overallComment?.failedBody || ns.overallComment?.body || "";
+
+    const metricsHtml = (ns.metrics || [])
+      .map((m) => {
+        let val = m.value;
+        if (val === "dynamic") {
+          val = /altogether/i.test(m.label) ? pctText : checksText;
+        }
+        return `
+          <li class="lms-nutshell-metric-row">
+            <span>${escapeHtml(m.label)}</span>
+            <span class="lms-nutshell-metric-val lms-tabular">${escapeHtml(val)}</span>
+          </li>`;
+      })
+      .join("");
+
+    return `
+      <section class="lms-nutshell-card" aria-labelledby="nutshell-${escapeHtml(lesson.id)}">
+        <div class="lms-nutshell-header">
+          <h2 class="lms-nutshell-title" id="nutshell-${escapeHtml(lesson.id)}">${escapeHtml(ns.title || "In a nutshell…")}</h2>
+          <span class="lms-task-score-pill lms-tabular" data-complete="${summary.pct === 100 ? "true" : "false"}">${pctText}</span>
+        </div>
+        <div class="lms-nutshell-body">
+          <ul class="lms-nutshell-metrics">${metricsHtml}</ul>
+          ${
+            ns.overallComment
+              ? `<div class="lms-overall-comment" data-state="${commentState}" role="status">
+                   <div class="lms-overall-comment-head">
+                     <span class="lms-overall-comment-label">Overall comment${ns.overallComment.author ? ` · ${escapeHtml(ns.overallComment.author)}` : ""}</span>
+                     <span class="lms-overall-comment-pill">${commentPill}</span>
+                   </div>
+                   <p class="lms-overall-comment-body">${escapeHtml(commentBody)}</p>
+                 </div>`
+              : ""
+          }
+        </div>
+      </section>
+    `;
+  }
+
+  function renderTasks(lesson) {
+    if (!lesson.tasks || !lesson.tasks.length) return "";
+    const passedIds = getLessonTaskChecks(lesson);
+
+    return `
+      <section class="lms-tasks-section" aria-label="Mandatory tasks and check scores">
+        <h2 class="lms-section-heading">Tasks</h2>
+        ${lesson.tasks
+          .map((task) => {
+            const total = task.checks.length;
+            const passed = task.checks.filter((c) => passedIds.includes(c.id)).length;
+            const pct = total > 0 ? (passed / total) * 100 : 0;
+            const pctStr = `${pct.toFixed(1)}%`;
+            const badge = task.badge || "mandatory";
+            return `
+              <article class="lms-task-card" id="${escapeHtml(task.id)}">
+                <header class="lms-task-header">
+                  <div class="lms-task-title-wrap">
+                    <h3 class="lms-task-title lms-tabular">${task.index}. ${escapeHtml(task.title)}</h3>
+                    <span class="lms-task-badge" data-badge="${escapeHtml(badge)}">${escapeHtml(badge)}</span>
+                  </div>
+                  <div class="lms-task-score-meta lms-tabular">
+                    <span class="lms-task-score-pill" data-complete="${pct === 100 ? "true" : "false"}">Score: ${pctStr}</span>
+                    <span class="lms-task-score-pill" data-complete="${pct === 100 ? "true" : "false"}">Checks completed: ${pctStr}</span>
+                  </div>
+                </header>
+                <div class="lms-task-body">
+                  <p class="lms-task-desc">${escapeHtml(task.description)}</p>
+                  <ul class="lms-task-checks">
+                    ${task.checks
+                      .map((chk) => {
+                        const isPassed = passedIds.includes(chk.id);
+                        return `
+                          <li>
+                            <button
+                              type="button"
+                              class="lms-task-check-btn"
+                              data-toggle-task-check="${escapeHtml(chk.id)}"
+                              data-task-lesson="${escapeHtml(lesson.id)}"
+                              aria-pressed="${isPassed ? "true" : "false"}"
+                            >
+                              <span class="lms-task-check-box" aria-hidden="true">${isPassed ? "✓" : ""}</span>
+                              <span>${escapeHtml(chk.label)}</span>
+                            </button>
+                          </li>`;
+                      })
+                      .join("")}
+                  </ul>
+                </div>
+              </article>`;
+          })
+          .join("")}
+      </section>
     `;
   }
 
@@ -695,13 +1024,37 @@ function initCourseApp() {
     `;
   }
 
-  function renderAside(aside) {
+  function renderAside(aside, lesson) {
     if (!aside) return "";
+    // Highlight critical analytical phrases cleanly inside the green left-accent Reminder card
+    const highlighted = aside.body
+      .replace(/(what happened|footfall-versus-revenue check|ten minutes of intake|protecting the relationship|missing metric|missing comparison point|missing decision)/gi, "[[$1]]");
+    return renderReminderCard(
+      `Remember! ${aside.eyebrow}:`,
+      highlighted,
+      `Anchor: ${lesson.anchor} · Estimated ${lesson.estimatedMinutes} min · Progress auto-syncs across Course 03`,
+    );
+  }
+
+  function renderStepDeliverables(lesson) {
+    if (lesson.anchor !== "#drill") return "";
     return `
-      <aside class="lms-aside-note">
-        <span class="lms-aside-note-eyebrow">${escapeHtml(aside.eyebrow)}</span>
-        <p>${escapeHtml(aside.body)}</p>
-      </aside>
+      <section class="lms-step-blocks" aria-label="Milestone deliverables">
+        <div class="lms-step-card">
+          <h3 class="lms-step-heading"><span class="lms-step-pill">Step 1</span> Classify Each Request</h3>
+          <ul class="lms-step-bullets">
+            <li>Label each of Chidi's 5 messages as <strong>What happened</strong>, <strong>Why</strong>, <strong>What next</strong>, or <strong>What if</strong>.</li>
+            <li>Flag any request that silently jumps to <em>Why</em> before verifying <em>What happened</em>.</li>
+          </ul>
+        </div>
+        <div class="lms-step-card">
+          <h3 class="lms-step-heading"><span class="lms-step-pill">Step 2</span> Write the Scoped Question & Confirmation Line</h3>
+          <ul class="lms-step-bullets">
+            <li>Specify the exact metric (units vs. revenue, stockout rate, net margin), branch scope, and time comparison.</li>
+            <li>Draft one reply line stating what is included, what is explicitly excluded, and when it lands.</li>
+          </ul>
+        </div>
+      </section>
     `;
   }
 
@@ -789,7 +1142,7 @@ function initCourseApp() {
       <nav class="lms-pager" aria-label="Lesson navigation">
         ${previewHtml}
         <div class="lms-pager-controls">
-          <button type="button" class="lms-btn" data-pager-action="prev" ${lesson.prevLesson ? "" : "disabled"}>← Back</button>
+          <button type="button" class="lms-btn" data-pager-action="prev" ${lesson.prevLesson ? "" : "disabled"}>« Back</button>
           ${
             isLastLesson
               ? `<button type="button" class="lms-btn lms-btn-complete" data-pager-action="complete-module" data-completed="${modCompleted ? "true" : "false"}">
@@ -801,10 +1154,10 @@ function initCourseApp() {
           }
           ${
             !isLastLesson
-              ? `<button type="button" class="lms-btn lms-btn-primary" data-pager-action="next">Next →</button>`
+              ? `<button type="button" class="lms-btn lms-btn-primary" data-pager-action="next">Next »</button>`
               : NEXT_MODULE
                 ? `<button type="button" class="lms-btn lms-btn-primary" data-pager-action="next-module" ${nextUnlocked ? "" : "disabled"}>
-                     ${nextUnlocked ? `${escapeHtml(NEXT_MODULE.code)} →` : `🔒 ${escapeHtml(NEXT_MODULE.code)}`}
+                     ${nextUnlocked ? `${escapeHtml(NEXT_MODULE.code)} »` : `🔒 ${escapeHtml(NEXT_MODULE.code)}`}
                    </button>`
                 : ""
           }
@@ -813,33 +1166,57 @@ function initCourseApp() {
     `;
   }
 
+  function renderLessonRow(l) {
+    const status = resolveStatus(l.id);
+    const icon = status === "completed" ? "✓" : "";
+    const statusLabel =
+      status === "completed" ? "Completed" : status === "active" ? "Active" : "Not started";
+    return `
+      <li>
+        <button
+          type="button"
+          class="lms-lesson-item"
+          data-status="${status}"
+          data-select-lesson="${l.id}"
+          data-select-anchor="${l.anchor}"
+          ${status === "active" ? 'aria-current="page"' : ""}
+        >
+          <span class="lms-lesson-item-text">
+            <span>${escapeHtml(l.title)}</span>
+            <span class="lms-lesson-item-meta lms-tabular">${escapeHtml(l.code)} · ${l.estimatedMinutes} min</span>
+          </span>
+          <span class="lms-lesson-state-icon" aria-label="${statusLabel}" title="${statusLabel}">${icon}</span>
+        </button>
+      </li>`;
+  }
+
   function renderSidebarModules() {
     const modCompleted = isModuleCompleted(store, MODULE_ID);
     const nextUnlocked = NEXT_MODULE ? modCompleted || isModuleUnlocked(store, NEXT_MODULE.id) : false;
 
-    const listItems = CURRENT_MODULE.lessons
-      .map((l) => {
-        const status = resolveStatus(l.id);
-        const icon = status === "completed" ? "✓" : status === "active" ? "•" : "";
-        return `
-          <li>
-            <button
-              type="button"
-              class="lms-lesson-item"
-              data-status="${status}"
-              data-select-lesson="${l.id}"
-              data-select-anchor="${l.anchor}"
-              ${status === "active" ? 'aria-current="page"' : ""}
-            >
-              <span class="lms-lesson-state-icon" aria-hidden="true">${icon}</span>
-              <span class="lms-lesson-item-text">
-                <span>${escapeHtml(l.title)}</span>
-                <span class="lms-lesson-item-meta lms-tabular">${escapeHtml(l.code)} · ${l.estimatedMinutes} min</span>
-              </span>
-            </button>
-          </li>`;
-      })
-      .join("");
+    const moduleBodyHtml =
+      Array.isArray(CURRENT_MODULE.subGroups) && CURRENT_MODULE.subGroups.length
+        ? `<div class="lms-subgroups-wrap">
+             ${CURRENT_MODULE.subGroups
+               .map((sg) => {
+                 const isOpen = state.openSubGroups[sg.id] !== false;
+                 return `
+                   <div class="lms-subgroup" data-open="${isOpen ? "true" : "false"}">
+                     <button
+                       type="button"
+                       class="lms-subgroup-trigger"
+                       data-toggle-subgroup="${escapeHtml(sg.id)}"
+                       aria-expanded="${isOpen ? "true" : "false"}"
+                     >
+                       <span>${escapeHtml(sg.title)}</span>
+                       <span class="lms-subgroup-chevron" aria-hidden="true">▾</span>
+                     </button>
+                     <ul class="lms-subgroup-list">${sg.lessons.map(renderLessonRow).join("")}</ul>
+                   </div>`;
+               })
+               .join("")}
+           </div>`
+        : `<ul class="lms-lesson-list">${CURRENT_MODULE.lessons.map(renderLessonRow).join("")}</ul>`;
 
     const nextCard = NEXT_MODULE
       ? nextUnlocked
@@ -865,7 +1242,7 @@ function initCourseApp() {
           </span>
           <span class="lms-module-chevron" aria-hidden="true">▾</span>
         </button>
-        <ul class="lms-lesson-list">${listItems}</ul>
+        ${moduleBodyHtml}
       </div>
       ${nextCard}
     `;
@@ -917,10 +1294,13 @@ function initCourseApp() {
           <div class="lms-topbar-right">
             <span class="lms-xp-badge lms-tabular">
               <span class="lms-xp-dot" aria-hidden="true"></span>
-              ${metrics.earnedCourseXp} XP
+              ${metrics.earnedCourseXp} pts
             </span>
             <a id="dd-nav" class="lms-auth-link" href="${window.DD && window.DD.user ? "/account" : "/login"}">
               ${window.DD && window.DD.user ? "My courses" : "Sign in"}
+            </a>
+            <a class="lms-avatar-pill" href="${window.DD && window.DD.user ? "/account" : "/login"}" title="Account">
+              ${escapeHtml(getAvatarInitials())}
             </a>
           </div>
         </div>
@@ -929,23 +1309,50 @@ function initCourseApp() {
       <div class="lms-backdrop" data-open="${state.mobileMenuOpen ? "true" : "false"}" data-close-mobile="true"></div>
 
       <div class="lms-shell">
+        ${renderAppIconRail(lesson.anchor === "#drill" ? "planning" : "courses")}
+
         <aside class="lms-sidebar" data-mobile-open="${state.mobileMenuOpen ? "true" : "false"}" aria-label="Module lessons">
           <div class="lms-sidebar-heading">
             <span>${escapeHtml(MOD_META.code)} Outline</span>
             <button type="button" class="lms-sidebar-close" data-close-mobile="true" aria-label="Close navigation">×</button>
           </div>
+          ${renderMobileRailLinks(lesson.anchor === "#drill" ? "planning" : "courses")}
           ${renderSidebarModules()}
         </aside>
 
         <main class="lms-main">
           ${anchorSentinels}
           <article class="lms-reading-column" data-active-lesson="${lesson.anchor}">
+            ${renderContextHeader({
+              modMeta: MOD_META,
+              modPercent: metrics.percent,
+              completedModulesCount: metrics.completedModulesCount,
+              totalModules: metrics.totalModules,
+              modCompleted: isModuleCompleted(store, MODULE_ID),
+            })}
             ${renderBanner(lesson)}
+            ${renderProjectMetaStack(lesson)}
+            ${renderNutshellCard(lesson)}
+            ${renderTasks(lesson)}
+            ${renderDeadlineCallout({
+              label: lesson.anchor === "#drill" ? "Milestone Submission & Unlock Rules" : "Lesson Pace & Completion Rules",
+              rules:
+                lesson.anchor === "#drill"
+                  ? [
+                      "**Self-paced milestone:** Complete all 5 scoped requests and click **Mark Module 01 Complete** to unlock **Module 02**.",
+                      "**Resubmissions allowed:** Edit your notes or drill submission anytime; changes sync automatically.",
+                    ]
+                  : [
+                      `**Anchor:** \`${lesson.anchor}\` · **Estimated time:** ${lesson.estimatedMinutes} minutes (**+${lesson.xpValue} pts**).`,
+                      "**Sequential unlock:** Finishing Module 01 unlocks **Module 02: Excel That Holds Up Under Pressure** across all Course 03 pages.",
+                    ],
+            })}
             ${renderHookIntro(lesson)}
             ${renderCaseStudy(lesson.caseStudy)}
+            ${renderStepDeliverables(lesson)}
             ${renderDrillRequests(lesson)}
             ${renderPillars(lesson.pillars)}
-            ${renderAside(lesson.asideNote)}
+            ${renderAside(lesson.asideNote, lesson)}
             ${renderOutcomes(lesson.outcomes)}
             ${renderReflection(lesson)}
             ${renderPager(lesson)}
@@ -985,25 +1392,63 @@ function initCourseApp() {
     }
   }
 
+  function restoreFocus(selector) {
+    if (!selector) return;
+    const target = root.querySelector(selector);
+    if (target && typeof target.focus === "function") {
+      target.focus();
+    }
+  }
+
   root.addEventListener("click", (event) => {
-    const el = event.target.closest("[data-select-lesson], [data-toggle-module], [data-mobile-toggle], [data-close-mobile], [data-pager-action]");
+    const el = event.target.closest(
+      "[data-select-lesson], [data-toggle-module], [data-toggle-subgroup], [data-toggle-task-check], [data-mobile-toggle], [data-close-mobile], [data-pager-action]",
+    );
     if (!el) return;
 
     if (el.hasAttribute("data-mobile-toggle")) {
       state.mobileMenuOpen = !state.mobileMenuOpen;
       render();
+      restoreFocus(state.mobileMenuOpen ? "[data-close-mobile]" : "[data-mobile-toggle]");
       return;
     }
 
     if (el.hasAttribute("data-close-mobile")) {
       state.mobileMenuOpen = false;
       render();
+      restoreFocus("[data-mobile-toggle]");
       return;
     }
 
     if (el.hasAttribute("data-toggle-module")) {
+      const modId = el.getAttribute("data-toggle-module");
       state.sidebarModuleOpen = !state.sidebarModuleOpen;
       render();
+      restoreFocus(`[data-toggle-module="${modId}"]`);
+      return;
+    }
+
+    if (el.hasAttribute("data-toggle-subgroup")) {
+      const sgId = el.getAttribute("data-toggle-subgroup");
+      state.openSubGroups[sgId] = state.openSubGroups[sgId] === false;
+      render();
+      restoreFocus(`[data-toggle-subgroup="${sgId}"]`);
+      return;
+    }
+
+    if (el.hasAttribute("data-toggle-task-check")) {
+      const checkId = el.getAttribute("data-toggle-task-check");
+      const lessonId = el.getAttribute("data-task-lesson");
+      const lesson = LESSONS.find((l) => l.id === lessonId);
+      if (!lesson) return;
+      const currentChecks = getLessonTaskChecks(lesson);
+      const nextChecks = currentChecks.includes(checkId)
+        ? currentChecks.filter((id) => id !== checkId)
+        : [...currentChecks, checkId];
+      state.taskChecksByLessonId[lessonId] = nextChecks;
+      persist();
+      render();
+      restoreFocus(`[data-toggle-task-check="${checkId}"]`);
       return;
     }
 
@@ -1011,6 +1456,7 @@ function initCourseApp() {
       const lessonId = el.getAttribute("data-select-lesson");
       const anchor = el.getAttribute("data-select-anchor");
       navigateToLesson(lessonId, anchor, true);
+      restoreFocus(`[data-select-lesson="${lessonId}"]`);
       return;
     }
 

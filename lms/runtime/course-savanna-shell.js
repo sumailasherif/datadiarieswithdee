@@ -9,12 +9,18 @@ import {
   COURSE_03_TRACK,
   escapeHtml,
   getAdjacentModules,
+  getAvatarInitials,
   getCourseSummary,
   getModuleMeta,
   isModuleCompleted,
   isModuleUnlocked,
   loadCourseStore,
   markModuleCompletedAndUnlockNext,
+  renderAppIconRail,
+  renderContextHeader,
+  renderDeadlineCallout,
+  renderInstructionBanner,
+  renderMobileRailLinks,
   saveCourseStore,
 } from "./course-sync.js";
 
@@ -194,25 +200,40 @@ function initGenericSavannaModule() {
       : `
         ${anchorSentinels}
         <article class="lms-reading-column" data-active-lesson="${escapeHtml(lesson.anchor)}">
-          <header class="lms-banner" data-variant="${lesson.isDrill ? "teal-accent" : "dark-geometric"}">
-            ${
-              !lesson.isDrill
-                ? `<svg class="lms-banner-geo" viewBox="0 0 260 220" aria-hidden="true">
-                     <circle cx="210" cy="40" r="88" fill="none" stroke="#14b8a6" stroke-width="1.5" />
-                     <circle cx="210" cy="40" r="56" fill="none" stroke="#5eead4" stroke-width="1" />
-                     <path d="M120 210 L250 80 M155 210 L250 115 M190 210 L250 150" stroke="#14b8a6" stroke-width="1.2" />
-                   </svg>`
-                : ""
-            }
-            <div class="lms-banner-inner">
-              <div class="lms-banner-top">
-                <span class="lms-banner-eyebrow">COURSE 03 · ${escapeHtml(modMeta.code.toUpperCase())} · ${escapeHtml(lesson.code.toUpperCase())}</span>
-                <span class="lms-banner-meta lms-tabular">${escapeHtml(lesson.duration)}</span>
-              </div>
-              <h1 class="lms-banner-title">${escapeHtml(lesson.title)}</h1>
-              ${standfirst && lesson.order === 1 ? `<p class="lms-banner-subtitle">${escapeHtml(standfirst)}</p>` : ""}
+          ${renderContextHeader({
+            modMeta,
+            modPercent: metrics.modPercent,
+            completedModulesCount: metrics.completedModulesCount,
+            totalModules: metrics.totalModules,
+            modCompleted,
+          })}
+
+          <header class="lms-editorial-header">
+            <div class="lms-editorial-kicker">
+              <span>COURSE 03 · ${escapeHtml(modMeta.code.toUpperCase())} · ${escapeHtml(lesson.code.toUpperCase())}</span>
+              <span class="lms-anchor-tag lms-tabular">${escapeHtml(lesson.anchor)} · ${escapeHtml(lesson.duration)}</span>
             </div>
+            <h1 class="lms-editorial-h1">${escapeHtml(lesson.title)}</h1>
           </header>
+
+          ${renderInstructionBanner({
+            eyebrow: `${modMeta.code} · ${lesson.code}`,
+            title: lesson.isDrill ? `${modMeta.code} Milestone Instructions` : `${lesson.code}: ${lesson.title}`,
+            subtitle: standfirst || `Complete this lesson and mark ${modMeta.code} complete to unlock the next module.`,
+            avatarText: modMeta.code === "Capstone" ? "CP" : modMeta.code.replace("Module ", "M"),
+            actionLabel: "Jump to notes ↓",
+            targetId: `reflection-${lesson.id}`,
+          })}
+
+          ${renderDeadlineCallout({
+            label: lesson.isDrill ? "Milestone & Unlock Rules" : "Lesson Progress & Sync",
+            rules: [
+              `**Anchor:** \`${lesson.anchor}\` · **Estimated:** ${lesson.duration}.`,
+              nextModule
+                ? `**Sequential unlock:** Click **Mark ${modMeta.code} Complete** at the end of this module to unlock **${nextModule.code}: ${nextModule.title}**.`
+                : "**Course finale:** Completing this capstone finishes Course 03.",
+            ],
+          })}
 
           <section class="lms-editorial-body">
             ${lesson.contentHtml}
@@ -268,7 +289,7 @@ function initGenericSavannaModule() {
             }
 
             <div class="lms-pager-controls">
-              <button type="button" class="lms-btn" data-pager-action="prev" ${prevLesson ? "" : "disabled"}>← Back</button>
+              <button type="button" class="lms-btn" data-pager-action="prev" ${prevLesson ? "" : "disabled"}>« Back</button>
 
               ${
                 !nextLesson
@@ -282,12 +303,12 @@ function initGenericSavannaModule() {
 
               ${
                 nextLesson
-                  ? `<button type="button" class="lms-btn lms-btn-primary" data-pager-action="next">Next →</button>`
+                  ? `<button type="button" class="lms-btn lms-btn-primary" data-pager-action="next">Next »</button>`
                   : nextModule
                     ? `<button type="button" class="lms-btn lms-btn-primary" data-pager-action="next-module" ${nextUnlocked ? "" : "disabled"}>
-                         ${nextUnlocked ? `${escapeHtml(nextModule.code)} →` : `🔒 ${escapeHtml(nextModule.code)}`}
+                         ${nextUnlocked ? `${escapeHtml(nextModule.code)} »` : `🔒 ${escapeHtml(nextModule.code)}`}
                        </button>`
-                    : `<a class="lms-btn lms-btn-primary" href="${COURSE_03_TRACK.portalHref}">Portal →</a>`
+                    : `<a class="lms-btn lms-btn-primary" href="${COURSE_03_TRACK.portalHref}">Portal »</a>`
               }
             </div>
           </nav>
@@ -331,10 +352,13 @@ function initGenericSavannaModule() {
           <div class="lms-topbar-right">
             <span class="lms-xp-badge lms-tabular">
               <span class="lms-xp-dot" aria-hidden="true"></span>
-              ${metrics.earnedCourseXp} XP
+              ${metrics.earnedCourseXp} pts
             </span>
             <a id="dd-nav" class="lms-auth-link" href="${window.DD && window.DD.user ? "/account" : "/login"}">
               ${window.DD && window.DD.user ? "My courses" : "Sign in"}
+            </a>
+            <a class="lms-avatar-pill" href="${window.DD && window.DD.user ? "/account" : "/login"}" title="Account">
+              ${escapeHtml(getAvatarInitials())}
             </a>
           </div>
         </div>
@@ -343,11 +367,14 @@ function initGenericSavannaModule() {
       <div class="lms-backdrop" data-open="${state.mobileMenuOpen ? "true" : "false"}" data-close-mobile="true"></div>
 
       <div class="lms-shell">
+        ${renderAppIconRail(moduleId === "course-03-capstone" ? "projects" : "courses")}
+
         <aside class="lms-sidebar" data-mobile-open="${state.mobileMenuOpen ? "true" : "false"}" aria-label="Module lessons">
           <div class="lms-sidebar-heading">
             <span>${escapeHtml(modMeta.code)} Outline</span>
             <button type="button" class="lms-sidebar-close" data-close-mobile="true" aria-label="Close navigation">×</button>
           </div>
+          ${renderMobileRailLinks(moduleId === "course-03-capstone" ? "projects" : "courses")}
 
           ${
             prevModule
@@ -367,7 +394,9 @@ function initGenericSavannaModule() {
               ${lessons
                 .map((l) => {
                   const status = resolveStatus(l.id);
-                  const icon = status === "completed" ? "✓" : status === "active" ? "•" : "";
+                  const icon = status === "completed" ? "✓" : "";
+                  const statusLabel =
+                    status === "completed" ? "Completed" : status === "active" ? "Active" : "Not started";
                   return `
                     <li>
                       <button
@@ -378,11 +407,11 @@ function initGenericSavannaModule() {
                         data-select-anchor="${escapeHtml(l.anchor)}"
                         ${status === "active" ? 'aria-current="page"' : ""}
                       >
-                        <span class="lms-lesson-state-icon" aria-hidden="true">${icon}</span>
                         <span class="lms-lesson-item-text">
                           <span>${escapeHtml(l.title)}</span>
                           <span class="lms-lesson-item-meta lms-tabular">${escapeHtml(l.code)} · ${escapeHtml(l.duration)}</span>
                         </span>
+                        <span class="lms-lesson-state-icon" aria-label="${statusLabel}" title="${statusLabel}">${icon}</span>
                       </button>
                     </li>`;
                 })
