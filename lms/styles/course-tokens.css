@@ -1765,25 +1765,25 @@ body.savanna-lms :focus-visible {
   flex-wrap: wrap;
 }
 
-.lms-btn-complete-crimson {
+.lms-btn.lms-btn-complete-crimson {
   background: var(--lms-crimson);
   border-color: var(--lms-crimson);
   color: #ffffff;
 }
 
-.lms-btn-complete-crimson:hover:not(:disabled) {
+.lms-btn.lms-btn-complete-crimson:hover:not(:disabled) {
   background: var(--lms-crimson-hover);
   border-color: var(--lms-crimson-hover);
   color: #ffffff;
 }
 
-.lms-btn-complete-crimson[data-completed="true"] {
+.lms-btn.lms-btn-complete-crimson[data-completed="true"] {
   background: var(--lms-green);
   border-color: var(--lms-green);
   color: #ffffff;
 }
 
-.lms-btn-complete-crimson[data-completed="true"]:hover:not(:disabled) {
+.lms-btn.lms-btn-complete-crimson[data-completed="true"]:hover:not(:disabled) {
   background: #166534;
   border-color: #166534;
   color: #ffffff;
