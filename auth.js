@@ -151,7 +151,7 @@
 
   // ---- unified sticky Lesson / Module Focus Bar on all course-*.html pages
   function mountCourseFocusNav() {
-    if (!isCoursePage || document.getElementById('dd-focus-nav')) return;
+    if (!isCoursePage || document.getElementById('dd-focus-nav') || document.body.dataset.customLms === 'true') return;
     var strip = document.body.firstElementChild;
     if (strip && strip.tagName === 'DIV' && /Emberlern/.test(strip.textContent) && strip.textContent.length < 140) {
       strip.style.display = 'none';
@@ -197,7 +197,7 @@
 
   // ---- step-by-step LMS lesson player (sidebar + Back/Next, no giant scroll)
   function mountLmsLessonPlayer() {
-    if (!page || !isCoursePage || document.getElementById('dd-lms-shell')) return;
+    if (!page || !isCoursePage || document.getElementById('dd-lms-shell') || document.body.dataset.customLms === 'true') return;
     var sections = Array.prototype.slice.call(document.querySelectorAll('section.lesson, section.drill-sec'));
     if (sections.length < 2) return;
 
