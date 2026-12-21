@@ -289,9 +289,41 @@
   .final{border-radius:var(--r-lg);background:var(--brand-night);color:#fff;padding:clamp(26px,4vw,44px);display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
   .final h2{color:#fff;font-size:clamp(1.3rem,2.4vw,1.7rem);font-weight:700;margin-bottom:8px}
   .final p{color:rgba(255,255,255,.82);max-width:62ch;font-size:.95rem}
-  footer{margin-top:auto;border-top:1px solid var(--line);background:var(--surface);padding:22px var(--pad);display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;font-size:.86rem;color:var(--muted)}
-  footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
-  footer a:hover{color:var(--brand)}
+  footer{
+    margin-top:auto;
+    background:
+      radial-gradient(58% 60% at 88% 12%, rgba(27,35,230,0.28) 0%, transparent 72%),
+      linear-gradient(155deg, #060a24 0%, #0c1646 58%, #13246b 100%);
+    color:rgba(255,255,255,0.82);
+    border-top:1px solid rgba(147,197,253,0.16);
+    padding:clamp(42px,5vw,64px) var(--pad) 26px;
+  }
+  .ft-inner{max-width:1180px;margin:0 auto}
+  .ft-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr 1fr;
+    gap:clamp(24px,4vw,44px);
+    padding-bottom:32px;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+  }
+  .ft-brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:800;font-size:1.05rem;letter-spacing:-0.02em;margin-bottom:12px}
+  .ft-brand img{width:30px;height:30px;border-radius:8px;display:block}
+  .ft-brand em{font-style:normal;color:#a5abff;font-weight:600}
+  .ft-badge{font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:rgba(165,171,255,0.16);color:#bfdbfe;border:1px solid rgba(165,171,255,0.28)}
+  .ft-about{font-size:.88rem;line-height:1.65;color:rgba(219,234,254,0.72);max-width:34ch}
+  .ft-col h4{font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#93c5fd;margin-bottom:12px}
+  .ft-col nav{display:flex;flex-direction:column;gap:8px}
+  .ft-col a{font-size:.88rem;color:rgba(255,255,255,0.78);text-decoration:none;transition:color .18s}
+  .ft-col a:hover{color:#fff}
+  .ft-bottom{
+    padding-top:20px;
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;
+    font-size:.82rem;color:rgba(219,234,254,0.62);
+  }
+  .ft-bottom a{color:#bfdbfe;text-decoration:none;font-weight:600}
+  .ft-bottom a:hover{color:#fff;text-decoration:underline}
+  @media (max-width:860px){.ft-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:540px){.ft-grid{grid-template-columns:1fr}}
 
   .scrim{display:none}
 
@@ -1306,14 +1338,54 @@
   </main>
 
   <footer>
-    <span>&copy; 2026 Emberlern by Data With Dee. Made for people who'd rather do it than watch it.</span>
-    <nav aria-label="Footer">
-      <a href="#courses">Courses</a>
-      <a href="#inside">Curriculum</a>
-      <a href="#faq">FAQ</a>
-      <a href="index.html#contact">Teams &amp; workshops</a>
-      <a href="index.html">Data With Dee</a>
-    </nav>
+    <div class="ft-inner">
+      <div class="ft-grid">
+        <div>
+          <a href="emberlern.html" class="ft-brand">
+            <img src="IMAGES/favicon/android-chrome-192x192.png" alt="" width="30" height="30">
+            <span>DataDiaries<em>with</em>Dee</span>
+            <span class="ft-badge">Emberlern</span>
+          </a>
+          <p class="ft-about">Practical, hands-on Data, AI, Cybersecurity, and Digital Operations tracks built around real workplace deliverables.</p>
+        </div>
+
+        <div class="ft-col">
+          <h4>Portal</h4>
+          <nav aria-label="Portal links">
+            <a href="#courses">Courses</a>
+            <a href="#inside">Curriculum</a>
+            <a href="#faq">FAQ</a>
+            <a href="account.html">My Courses</a>
+          </nav>
+        </div>
+
+        <div class="ft-col">
+          <h4>Tracks</h4>
+          <nav aria-label="Course tracks">
+            <a href="course-03-module-01.html">Data Analytics</a>
+            <a href="course-04.html">AI for Business Ops</a>
+            <a href="course-01.html">Virtual Assistance</a>
+            <a href="course-02.html">Customer Support Ops</a>
+            <a href="course-cyber.html">Cyber Security</a>
+          </nav>
+        </div>
+
+        <div class="ft-col">
+          <h4>Connect</h4>
+          <nav aria-label="Main site and contact">
+            <a href="courses.html">Academy Home</a>
+            <a href="index.html">Main Website</a>
+            <a href="index.html#contact">Teams &amp; Workshops</a>
+            <a href="mailto:datadiarieswithdee@gmail.com">datadiarieswithdee@gmail.com</a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="ft-bottom">
+        <span>&copy; 2026 Emberlern &middot; DataDiarieswithDee. All rights reserved.</span>
+        <span>Accra, Ghana &middot; Online across Africa</span>
+      </div>
+    </div>
   </footer>
 </div>
 
