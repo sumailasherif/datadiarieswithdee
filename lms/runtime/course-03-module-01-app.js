@@ -90,6 +90,32 @@ const LESSONS = [
       "Meet **Chidi Umeh**, Head of Operations at **Sahara Mart** — a nine-branch grocery chain across Lagos, Ibadan, and Abuja that grew from two branches to nine in four years.",
       "Chidi has hired you as his first dedicated analyst (three days a week to start) to make the numbers trustworthy enough that the **Monday morning WhatsApp argument** stops happening.",
     ],
+    video: {
+      id: "video-l1",
+      provider: "youtube",
+      videoId: "ywZXpfdqg1o",
+      eyebrow: "Guided Video · Industry Perspective · Alex The Analyst",
+      title: "What Does a Data Analyst Actually Do?",
+      channelTitle: "Alex The Analyst",
+      durationLabel: "Lesson 1.1 Media",
+      watchQuestionsLead: "Before you press play, keep these three watch questions in mind:",
+      watchQuestions: [
+        "How does the day-to-day work of a data analyst differ from simply making charts or running formulas?",
+        "Why is understanding the business decision more important than showing off complex tools?",
+        "Which responsibility mentioned in the video maps directly onto Chidi's Monday morning problem?",
+      ],
+      guidingQuestions: [
+        "How does the day-to-day work of a data analyst differ from simply making charts or running formulas?",
+        "Why is understanding the business decision more important than showing off complex tools?",
+        "Which responsibility mentioned in the video maps directly onto Chidi's Monday morning problem?",
+      ],
+      watchUrl: "https://www.youtube.com/watch?v=ywZXpfdqg1o",
+      embedUrl: "https://www.youtube-nocookie.com/embed/ywZXpfdqg1o?rel=0&modestbranding=1",
+      fallbackUrl: "https://www.youtube.com/watch?v=ywZXpfdqg1o",
+      fallbackLabel: "Watch on YouTube (low-bandwidth fallback) ↗",
+      caption:
+        "Video: What Does a Data Analyst Actually Do? by Alex The Analyst. Having trouble loading the embedded player?",
+    },
     pullQuote: "Nobody hires an analyst to produce numbers. They hire one to end an argument, or to catch a problem before it becomes a crisis.",
     caseStudy: {
       id: "case-study-l1",
@@ -1436,14 +1462,11 @@ function initCourseApp() {
       <div class="lms-backdrop" data-open="${state.mobileMenuOpen ? "true" : "false"}" data-close-mobile="true"></div>
 
       <div class="lms-shell">
-        ${renderAppIconRail(lesson.anchor === "#drill" ? "planning" : "courses")}
-
         <aside class="lms-sidebar" data-mobile-open="${state.mobileMenuOpen ? "true" : "false"}" aria-label="Module lessons">
           <div class="lms-sidebar-heading">
             <span>${escapeHtml(MOD_META.code)} Outline</span>
             <button type="button" class="lms-sidebar-close" data-close-mobile="true" aria-label="Close navigation">×</button>
           </div>
-          ${renderMobileRailLinks(lesson.anchor === "#drill" ? "planning" : "courses")}
           ${renderSidebarModules()}
         </aside>
 

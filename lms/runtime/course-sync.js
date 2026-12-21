@@ -546,105 +546,520 @@ export function formatFileSize(bytes) {
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
 
+function makeModuleVideo({
+  videoId,
+  title,
+  channelTitle,
+  eyebrow,
+  watchQuestions,
+  durationLabel = "Module Companion Video",
+}) {
+  return {
+    provider: "youtube",
+    videoId,
+    eyebrow,
+    title,
+    channelTitle,
+    durationLabel,
+    watchQuestionsLead: "Before you press play, keep these three watch questions in mind:",
+    watchQuestions,
+    watchUrl: `https://www.youtube.com/watch?v=${videoId}`,
+    embedUrl: `https://www.youtube-nocookie.com/embed/${videoId}?rel=0&modestbranding=1`,
+    fallbackUrl: `https://www.youtube.com/watch?v=${videoId}`,
+    fallbackLabel: "Watch on YouTube (low-bandwidth fallback) ↗",
+    guidingQuestions: watchQuestions,
+    caption: `Video: ${title} by ${channelTitle}. Having trouble loading the embedded player?`,
+  };
+}
+
 export const COURSE_VIDEO_CONFIG = {
   "course-01": {
-    defaultVideo: {
+    defaultVideo: makeModuleVideo({
+      videoId: "LA3uRIdasGE",
       eyebrow: "Guided Video · Executive Operations",
-      title: "Building Reliable Operating Systems · The Data Diaries With Dee",
-      durationLabel: "Track Companion Video",
-      watchQuestionsLead: "Before you press play, keep these three watch questions in mind:",
+      title: "Executive Assistant Training: 5 Things You Need to Do at a New EA Job",
+      channelTitle: "Mandy Emery",
       watchQuestions: [
         "What systems prevent recurring fires and inbox chaos before they reach the executive?",
         "How does separating routine triage from high-judgment decisions protect client trust?",
         "Which single habit from this session can you apply immediately to this module's workflow?",
       ],
-      embedUrl: "https://www.youtube-nocookie.com/embed/XnAmpBkjkg8?rel=0",
-      fallbackUrl: "https://www.youtube.com/watch?v=XnAmpBkjkg8",
-      fallbackLabel: "Watch on YouTube (low-bandwidth fallback) ↗",
-      caption:
-        "Video: Designing Resilient Systems — The Data Diaries With Dee. Having trouble loading the embedded player?",
+    }),
+    byModule: {
+      "course-01-module-01": makeModuleVideo({
+        videoId: "LA3uRIdasGE",
+        eyebrow: "Guided Video · Module 01 · Executive Operations",
+        title: "Executive Assistant Training: 5 Things You Need to Do at a New EA Job",
+        channelTitle: "Mandy Emery",
+        watchQuestions: [
+          "What makes an executive feel immediate relief in the first two weeks of working with an assistant?",
+          "Which proactive habits separate a strategic partner from a reactive task-taker?",
+          "What is one expectation you would clarify on day one with a new client?",
+        ],
+      }),
+      "course-01-module-02": makeModuleVideo({
+        videoId: "U8LKXbUxf-M",
+        eyebrow: "Guided Video · Module 02 · Inbox Triage",
+        title: "Achieve INBOX ZERO on Outlook (in 10 Minutes)",
+        channelTitle: "Jeff Su",
+        watchQuestions: [
+          "How does sorting emails into clear action buckets keep urgent messages from getting buried?",
+          "Which messages should be handled, delegated, or archived without interrupting the executive?",
+          "How would you adapt this triage workflow to a client receiving 150+ emails a day?",
+        ],
+      }),
+      "course-01-module-03": makeModuleVideo({
+        videoId: "_6yrybeVljk",
+        eyebrow: "Guided Video · Module 03 · Calendar Management",
+        title: "Calendar Management Secrets Every Executive Assistant Needs to Know",
+        channelTitle: "Mandy Emery",
+        watchQuestions: [
+          "How do buffer blocks and focus windows protect an executive's energy across a busy week?",
+          "What details should be confirmed before sending a calendar invite across time zones?",
+          "Where do double-bookings and scheduling friction usually creep into a shared diary?",
+        ],
+      }),
+      "course-01-module-04": makeModuleVideo({
+        videoId: "T6Mfl1OywM8",
+        eyebrow: "Guided Video · Module 04 · The Second Brain",
+        title: "Organize Your ENTIRE Digital Life in Seconds (The PARA Method)",
+        channelTitle: "Tiago Forte",
+        watchQuestions: [
+          "Why does organizing by active Projects and Areas beat organizing by broad topic folders?",
+          "What client preferences, SOPs, and recurring contacts belong in a searchable second brain?",
+          "How can you structure notes so any answer is retrievable in under 30 seconds?",
+        ],
+      }),
+      "course-01-module-05": makeModuleVideo({
+        videoId: "cST_Q5VpLRw",
+        eyebrow: "Guided Video · Module 05 · Meetings & Follow-Through",
+        title: "How to Write Meeting Minutes Like a Pro",
+        channelTitle: "Emelie Lindström - Productivity & Work Skills",
+        watchQuestions: [
+          "What separates decision-and-action minutes from a wall-of-text transcript nobody reads?",
+          "Why must every action item carry a single owner and a concrete due date?",
+          "How quickly should a post-meeting recap land so momentum does not fade?",
+        ],
+      }),
+      "course-01-module-06": makeModuleVideo({
+        videoId: "SE-wnHBtP1s",
+        eyebrow: "Guided Video · Module 06 · Research & Briefings",
+        title: "How to Write an Executive Summary (Step by Step)",
+        channelTitle: "HubSpot Marketing",
+        watchQuestions: [
+          "Why should the headline recommendation appear at the top of a brief instead of the bottom?",
+          "How do you verify sources and flag assumptions before handing research to a decision-maker?",
+          "What can you cut from a five-page draft to make a one-page executive brief stronger?",
+        ],
+      }),
+      "course-01-module-07": makeModuleVideo({
+        videoId: "3l1PdJlazio",
+        eyebrow: "Guided Video · Module 07 · AI Workflows",
+        title: "Using ChatGPT as an Executive Assistant for Research & Travel Itineraries",
+        channelTitle: "Boldly Premium Executive Assistants",
+        watchQuestions: [
+          "Which parts of research and itinerary drafting are safe to delegate to AI as a first pass?",
+          "What factual details must a human assistant always double-check before sending to a client?",
+          "How do you write prompts that match your executive's tone and constraints?",
+        ],
+      }),
+      "course-01-module-08": makeModuleVideo({
+        videoId: "QtQQx8a5ptw",
+        eyebrow: "Guided Video · Module 08 · Communication & Discretion",
+        title: "Clearer Executive Phrases That Sound Confident and Decisive",
+        channelTitle: "AURIX",
+        watchQuestions: [
+          "How does concise, direct phrasing build credibility when writing on an executive's behalf?",
+          "Where do hedging phrases create ambiguity or extra back-and-forth emails?",
+          "How do you protect confidentiality while still keeping stakeholders informed?",
+        ],
+      }),
+      "course-01-module-09": makeModuleVideo({
+        videoId: "oAw312XkaTE",
+        eyebrow: "Guided Video · Module 09 · Freelance Operations",
+        title: "Freelancers: Price It, Propose It, Launch It in 90 Days",
+        channelTitle: "DenaliNation",
+        watchQuestions: [
+          "Why does clear scope and retainer packaging beat ad-hoc hourly billing?",
+          "What onboarding checklist prevents scope creep before week one begins?",
+          "Which operational boundary protects both your calendar and your client's results?",
+        ],
+      }),
+      "course-01-module-10": makeModuleVideo({
+        videoId: "S0xn_hYeOxE",
+        eyebrow: "Guided Video · Module 10 · Client Acquisition",
+        title: "4 Secrets to Getting Your First Virtual Assistant Clients",
+        channelTitle: "Erin Booth | Your VA Coach",
+        watchQuestions: [
+          "How do you position specific operational outcomes instead of a generic list of admin tasks?",
+          "What proof artifacts (sample briefs, inbox SOPs, calendar audits) win trust fast?",
+          "Which outreach channel fits your first three target clients best?",
+        ],
+      }),
+      "course-01-capstone": makeModuleVideo({
+        videoId: "tLLyi50M5KM",
+        eyebrow: "Guided Video · Capstone · High-Pressure Triage",
+        title: "Beginner's Guide to the Eisenhower Matrix",
+        channelTitle: "Todoist",
+        watchQuestions: [
+          "How do you separate truly urgent-and-important crises from loud distractions during an unreasonable week?",
+          "Which tasks should be rescheduled, delegated, or pushed back with a crisp status update?",
+          "How will you document your trade-offs clearly in your Capstone submission?",
+        ],
+      }),
     },
-    byModule: {},
     byLesson: {},
   },
   "course-02": {
-    defaultVideo: {
+    defaultVideo: makeModuleVideo({
+      videoId: "oWtXMMQmPuk",
       eyebrow: "Guided Video · Customer Operations",
-      title: "Designing Resilient Support Workflows · The Data Diaries With Dee",
-      durationLabel: "Track Companion Video",
-      watchQuestionsLead: "Before you press play, keep these three watch questions in mind:",
+      title: "How to Prioritize & Triage Incident Tickets",
+      channelTitle: "Technophilia",
       watchQuestions: [
-        "How do resilient systems stop the same customer issue from coming back into the queue?",
+        "How do resilient triage rules stop critical customer issues from sitting behind low-impact tickets?",
         "What signal shows a team is patching symptoms instead of fixing the root cause?",
         "How can you turn one insight from this session into a clearer ticket or policy response?",
       ],
-      embedUrl: "https://www.youtube-nocookie.com/embed/XnAmpBkjkg8?rel=0",
-      fallbackUrl: "https://www.youtube.com/watch?v=XnAmpBkjkg8",
-      fallbackLabel: "Watch on YouTube (low-bandwidth fallback) ↗",
-      caption:
-        "Video: Designing Resilient Systems — The Data Diaries With Dee. Having trouble loading the embedded player?",
+    }),
+    byModule: {
+      "course-02-module-02": makeModuleVideo({
+        videoId: "oWtXMMQmPuk",
+        eyebrow: "Guided Video · Module 02 · The Ticket Queue",
+        title: "How to Prioritize & Triage Incident Tickets",
+        channelTitle: "Technophilia",
+        watchQuestions: [
+          "Why does impact-plus-urgency triage beat working a queue strictly first-in, first-out?",
+          "Which tags and priority signals keep handoffs clean between tier-1 and tier-2 support?",
+          "What single triage rule would speed up your own queue review?",
+        ],
+      }),
+      "course-02-module-03": makeModuleVideo({
+        videoId: "1e7OH-veEUY",
+        eyebrow: "Guided Video · Module 03 · De-escalation",
+        title: "57 Phrases to De-escalate Any Angry Customer",
+        channelTitle: "Myra Golden",
+        watchQuestions: [
+          "Which acknowledgment phrases lower emotional temperature before you offer a fix?",
+          "What common defensive phrases accidentally escalate a frustrated customer?",
+          "How do you pivot from empathy into a concrete next step with a clear timeline?",
+        ],
+      }),
+      "course-02-module-04": makeModuleVideo({
+        videoId: "OzfKEo7QPtg",
+        eyebrow: "Guided Video · Module 04 · Omnichannel Support",
+        title: "Omnichannel Customer Service: What It Is and Why You Need It",
+        channelTitle: "Text",
+        watchQuestions: [
+          "How does response tone and length change across live chat, email, phone, and social DMs?",
+          "Why do customers hate repeating their context when switching between channels?",
+          "What internal note makes cross-channel handoffs effortless?",
+        ],
+      }),
+      "course-02-module-05": makeModuleVideo({
+        videoId: "yVGkxd-tmAE",
+        eyebrow: "Guided Video · Module 05 · Refund & Policy Boundaries",
+        title: "8 Ways to Say No to Customers With Examples",
+        channelTitle: "Provide Support Live Chat",
+        watchQuestions: [
+          "How do you deliver a firm policy 'no' without sounding robotic or hiding behind 'company policy'?",
+          "What alternative option or goodwill gesture preserves the relationship after a declined refund?",
+          "Where should you state the boundary clearly so expectations stay realistic?",
+        ],
+      }),
+      "course-02-module-06": makeModuleVideo({
+        videoId: "JBH8g-Xexxs",
+        eyebrow: "Guided Video · Module 06 · Knowledge Base",
+        title: "What's the Best Way to Build a Knowledge Base for Customer Support",
+        channelTitle: "Etech",
+        watchQuestions: [
+          "Which repeat ticket themes deserve a self-serve help article first?",
+          "How do clear headings, step numbers, and screenshots cut ticket deflection time?",
+          "What review cadence keeps knowledge base articles from going stale?",
+        ],
+      }),
+      "course-02-module-07": makeModuleVideo({
+        videoId: "_3-ZOKKo7II",
+        eyebrow: "Guided Video · Module 07 · AI in Support",
+        title: "Putting AI to Work for Customer Service",
+        channelTitle: "IBM Technology",
+        watchQuestions: [
+          "Where does AI accelerate summarization and draft replies without hurting customer trust?",
+          "Which sensitive or high-stakes tickets must always stay human-led?",
+          "How do you QA an AI-drafted reply before clicking send?",
+        ],
+      }),
+      "course-02-module-08": makeModuleVideo({
+        videoId: "8oMGkZPbTxg",
+        eyebrow: "Guided Video · Module 08 · Support Metrics",
+        title: "First Response Time | Beginner's Guide to KPIs & Metrics",
+        channelTitle: "Gorgias",
+        watchQuestions: [
+          "Why can chasing a fast First Response Time alone mask a rising reopen rate?",
+          "How do CSAT, resolution time, and repeat-contact rate balance each other out?",
+          "Which metric would you inspect first if ticket volume suddenly spikes?",
+        ],
+      }),
+      "course-02-module-09": makeModuleVideo({
+        videoId: "sxcMbK3TxGk",
+        eyebrow: "Guided Video · Module 09 · Remote Support Operations",
+        title: "How to Get Started in Remote Customer Support",
+        channelTitle: "The Klaudster",
+        watchQuestions: [
+          "What daily habits and shift handoff notes make a remote support specialist dependable?",
+          "How do you document repeatable wins so clients see your operational value?",
+          "Which tool stack skills matter most when working independently across time zones?",
+        ],
+      }),
+      "course-02-module-10": makeModuleVideo({
+        videoId: "rT8T8_G-iZs",
+        eyebrow: "Guided Video · Module 10 · Landing Support Roles",
+        title: "Tips to Get Remote Customer Service Roles From Home",
+        channelTitle: "PaidFromSurveys",
+        watchQuestions: [
+          "How do sample ticket replies and a mini knowledge base set your application apart?",
+          "What operational questions should you ask a hiring manager about their ticket queue?",
+          "How can you showcase de-escalation and metric ownership in a short portfolio?",
+        ],
+      }),
+      "course-02-capstone": makeModuleVideo({
+        videoId: "R9VrOlWkJT8",
+        eyebrow: "Guided Video · Capstone · Root-Cause Backlog Ops",
+        title: "5 Whys vs. Fishbone Diagram: Complete Incident Investigation Method",
+        channelTitle: "EHS Vault",
+        watchQuestions: [
+          "How does grouping backlog tickets by root cause prevent the same surge next month?",
+          "When is a 5-Whys drill enough, and when do you need a broader fishbone breakdown?",
+          "What single upstream fix would eliminate the largest share of your Capstone backlog?",
+        ],
+      }),
     },
-    byModule: {},
     byLesson: {},
   },
   "course-03": {
-    defaultVideo: {
+    defaultVideo: makeModuleVideo({
+      videoId: "ywZXpfdqg1o",
       eyebrow: "Guided Video · Data Analytics",
-      title: "Designing Resilient Analytical Thinking · The Data Diaries With Dee",
-      durationLabel: "Track Companion Video",
-      watchQuestionsLead: "Before you press play, keep these three watch questions in mind:",
+      title: "What Does a Data Analyst Actually Do?",
+      channelTitle: "Alex The Analyst",
       watchQuestions: [
-        "Where does the speaker separate observing baseline reality from diagnosing root causes?",
-        "What signal tells you a team is jumping to a fix before verifying the underlying metric?",
-        "How would you translate one resilience principle from this session into your analysis for this module?",
+        "How does the day-to-day reality of an analyst differ from just building charts?",
+        "Where does framing the business question sit before touching Excel, SQL, or BI tools?",
+        "Which habit from this session maps directly onto Sahara Mart's weekly reporting?",
       ],
-      embedUrl: "https://www.youtube-nocookie.com/embed/XnAmpBkjkg8?rel=0",
-      fallbackUrl: "https://www.youtube.com/watch?v=XnAmpBkjkg8",
-      fallbackLabel: "Watch on YouTube (low-bandwidth fallback) ↗",
-      caption:
-        "Video: Designing Resilient Systems — March Webinar Edition by The Data Diaries With Dee. Having trouble loading the embedded player?",
+    }),
+    byModule: {
+      "course-03-module-01": makeModuleVideo({
+        videoId: "ywZXpfdqg1o",
+        eyebrow: "Guided Video · Module 01 · The Analyst's Role",
+        title: "What Does a Data Analyst Actually Do?",
+        channelTitle: "Alex The Analyst",
+        watchQuestions: [
+          "How does the day-to-day reality of an analyst differ from just writing queries?",
+          "Why is clarifying the business decision the highest-leverage step before opening a tool?",
+          "Which skill gap surprised you most between learning tools and solving business problems?",
+        ],
+      }),
+      "course-03-module-02": makeModuleVideo({
+        videoId: "dvbLrwD2SpA",
+        eyebrow: "Guided Video · Module 02 · Excel Under Pressure",
+        title: "Pivot Table Excel | Step-by-Step Tutorial",
+        channelTitle: "Kevin Stratvert",
+        watchQuestions: [
+          "Why do structured Excel Tables and Pivot Tables survive column changes better than fragile manual ranges?",
+          "How can you spot a broken sum or hidden filter before sending a workbook to operations?",
+          "Which Pivot Table slice would answer Chidi's branch comparison fastest?",
+        ],
+      }),
+      "course-03-module-03": makeModuleVideo({
+        videoId: "lXQzD09BOH0",
+        eyebrow: "Guided Video · Module 03 · SQL for Answering Questions",
+        title: "Joins in MySQL | Intermediate MySQL",
+        channelTitle: "Alex The Analyst",
+        watchQuestions: [
+          "How can an accidental INNER JOIN or fan-out join silently inflate or drop revenue totals?",
+          "When should you reach for a LEFT JOIN to catch missing branch or product records?",
+          "What row-count sanity check should you run before and after every join?",
+        ],
+      }),
+      "course-03-module-04": makeModuleVideo({
+        videoId: "_jmiEGZ6PIY",
+        eyebrow: "Guided Video · Module 04 · Cleaning & Trusting Data",
+        title: "Cleaning Data in Excel | Practical Walkthrough",
+        channelTitle: "Alex The Analyst",
+        watchQuestions: [
+          "Which silent data quality issues (duplicates, whitespace, inconsistent dates) skew totals most?",
+          "Why should you always preserve a raw, untouched copy of the source dataset before cleaning?",
+          "How do you document cleaning assumptions so finance can audit your numbers?",
+        ],
+      }),
+      "course-03-module-05": makeModuleVideo({
+        videoId: "K9teElePNkk",
+        eyebrow: "Guided Video · Module 05 · Practical Statistics",
+        title: "Statistics — A Full Lecture to Learn Data Science",
+        channelTitle: "numiqo",
+        watchQuestions: [
+          "When does a median tell a more honest business story than a mean?",
+          "How do variance, outliers, and sample size guard against overreacting to normal weekly noise?",
+          "Where in Sahara Mart's branch numbers could an average hide a real problem?",
+        ],
+      }),
+      "course-03-module-06": makeModuleVideo({
+        videoId: "VaOhNqNtGGE",
+        eyebrow: "Guided Video · Module 06 · Power BI Decision Surfaces",
+        title: "Power BI Tutorial for Beginners",
+        channelTitle: "Kevin Stratvert",
+        watchQuestions: [
+          "How do clean data models and relationships keep Power BI visuals accurate when sliced?",
+          "What distinguishes an executive decision surface from a cluttered wall of charts?",
+          "Which three KPIs deserve top-left placement on a branch operations dashboard?",
+        ],
+      }),
+      "course-03-module-07": makeModuleVideo({
+        videoId: "2uvysYbKdjM",
+        eyebrow: "Guided Video · Module 07 · Python & Pandas",
+        title: "Complete Python Pandas Data Science Tutorial",
+        channelTitle: "Keith Galli",
+        watchQuestions: [
+          "When does a repeatable Python/Pandas script clearly beat manual spreadsheet work?",
+          "How do vectorized transformations and groupby summaries keep analysis reproducible?",
+          "Which recurring Sahara Mart reporting task would benefit most from a clean script?",
+        ],
+      }),
+      "course-03-module-08": makeModuleVideo({
+        videoId: "FKLr3ft8ea0",
+        eyebrow: "Guided Video · Module 08 · AI for Data Analysts",
+        title: "Master Data Analysis with ChatGPT (in 12 Minutes)",
+        channelTitle: "Jeff Su",
+        watchQuestions: [
+          "Where does AI speed up formula writing, SQL debugging, and exploratory checks safely?",
+          "What verification steps keep hallucinated numbers out of an executive report?",
+          "How should you handle sensitive company data before prompting an external AI tool?",
+        ],
+      }),
+      "course-03-module-09": makeModuleVideo({
+        videoId: "8EMW7io4rSI",
+        eyebrow: "Guided Video · Module 09 · Communicating the Answer",
+        title: "Storytelling with Data | Cole Nussbaumer Knaflic",
+        channelTitle: "Talks at Google",
+        watchQuestions: [
+          "How does decluttering a chart and highlighting one focal series make the takeaway instant?",
+          "Why should your slide title state the insight instead of just naming the metric?",
+          "What single chart change would make a busy operations leader act faster?",
+        ],
+      }),
+      "course-03-module-10": makeModuleVideo({
+        videoId: "VZDg4_2JoAg",
+        eyebrow: "Guided Video · Module 10 · The Analyst's Operating System",
+        title: "Day in the Life of a Remote Data Analyst | Workflow",
+        channelTitle: "Agatha",
+        watchQuestions: [
+          "How do experienced analysts balance ad-hoc requests with deep, scheduled project work?",
+          "What lightweight documentation habit makes your queries reusable three months later?",
+          "Which daily review routine will you adopt as your own analyst operating system?",
+        ],
+      }),
+      "course-03-capstone": makeModuleVideo({
+        videoId: "V-s8c6jMRN0",
+        eyebrow: "Guided Video · Capstone · End-to-End Analytics Project",
+        title: "Power BI & SQL End-to-End Data Analyst Portfolio Project",
+        channelTitle: "Data Tutorials",
+        watchQuestions: [
+          "How do SQL validation, KPI design, and executive visuals connect into one cohesive story?",
+          "What checks confirm that dashboard totals match your underlying SQL queries exactly?",
+          "How will you structure your board-ready recommendation for the Six Days Capstone?",
+        ],
+      }),
     },
-    byModule: {},
-    byLesson: {},
+    byLesson: {
+      "course-03-module-01-l2": makeModuleVideo({
+        videoId: "XnAmpBkjkg8",
+        eyebrow: "Guided Video · Watch & Note · The Data Diaries With Dee",
+        title: "Designing Resilient Analytical Thinking · March Webinar Edition",
+        channelTitle: "The Data Diaries With Dee",
+        durationLabel: "Lesson 1.2 Media",
+        watchQuestions: [
+          "Where does the speaker separate observing what happened (baseline reality) from diagnosing why it broke?",
+          "What signal tells you a team is jumping to a forecast or fix before verifying the underlying metric?",
+          "How would you translate one resilience principle from this session into Chidi's Yaba branch check?",
+        ],
+      }),
+    },
   },
   "course-04": {
-    defaultVideo: {
+    defaultVideo: makeModuleVideo({
+      videoId: "fmhe6gnCq2w",
       eyebrow: "Guided Video · Customer Support Foundations",
-      title: "Keeping Customers Through Dependable Systems · The Data Diaries With Dee",
-      durationLabel: "Track Companion Video",
-      watchQuestionsLead: "Before you press play, keep these three watch questions in mind:",
+      title: "How to Empathize in Customer Service | Scripts & Mock Calls",
+      channelTitle: "Kwestyon",
       watchQuestions: [
-        "Why does fixing the underlying workflow matter more than simply closing tickets fast?",
+        "Why does genuine empathy plus ownership retain customers better than closing tickets fast?",
         "Where do handoffs break down when support teams rely on memory instead of clear checklists?",
-        "What one change from this session would most improve customer retention in your work?",
+        "What one phrasing shift from this session would improve your next customer reply?",
       ],
-      embedUrl: "https://www.youtube-nocookie.com/embed/XnAmpBkjkg8?rel=0",
-      fallbackUrl: "https://www.youtube.com/watch?v=XnAmpBkjkg8",
-      fallbackLabel: "Watch on YouTube (low-bandwidth fallback) ↗",
-      caption:
-        "Video: Designing Resilient Systems — The Data Diaries With Dee. Having trouble loading the embedded player?",
+    }),
+    byModule: {
+      "course-04-module-01": makeModuleVideo({
+        videoId: "fmhe6gnCq2w",
+        eyebrow: "Guided Video · Module 01 · Keeping Customers",
+        title: "How to Empathize in Customer Service | Scripts & Mock Calls",
+        channelTitle: "Kwestyon",
+        watchQuestions: [
+          "How do you validate a customer's frustration in one sentence before jumping to troubleshooting?",
+          "What separates scripted politeness from genuine ownership of the outcome?",
+          "Which closing check confirms the customer's issue is actually solved?",
+        ],
+      }),
+      "course-04-capstone": makeModuleVideo({
+        videoId: "5cmG0EZXFYs",
+        eyebrow: "Guided Video · Capstone · Clearing the Backlog",
+        title: "Ticket Management Under Pressure: Saving a Client Demo",
+        channelTitle: "Asc_global_ai",
+        watchQuestions: [
+          "How do you communicate transparently with multiple stakeholders while triaging an active backlog?",
+          "Which quick wins clear queue pressure fastest without sacrificing resolution quality?",
+          "What post-incident note stops the same ticket wave from returning next week?",
+        ],
+      }),
     },
-    byModule: {},
     byLesson: {},
   },
   "course-cyber": {
-    defaultVideo: {
-      eyebrow: "Guided Video · Cyber Security",
-      title: "Resilient Systems & Defensive Thinking · The Data Diaries With Dee",
-      durationLabel: "Track Companion Video",
-      watchQuestionsLead: "Before you press play, keep these three watch questions in mind:",
+    defaultVideo: makeModuleVideo({
+      videoId: "5xWnmUEi1Qw",
+      eyebrow: "Guided Video · Cyber Security Fundamentals",
+      title: "The Hacker's Roadmap — Cybersecurity Foundations",
+      channelTitle: "NetworkChuck",
       watchQuestions: [
-        "How does designing for resilience reduce blast radius when a component or control fails?",
-        "Which weak assumptions make systems predictable targets for attackers?",
-        "What defensive checkpoint would you add first based on this module's threat model?",
+        "How does understanding an attacker's incentives help you prioritize which assets to defend first?",
+        "Which everyday misconfigurations make organizations predictable targets?",
+        "What foundational security checkpoint would you verify first in your own environment?",
       ],
-      embedUrl: "https://www.youtube-nocookie.com/embed/XnAmpBkjkg8?rel=0",
-      fallbackUrl: "https://www.youtube.com/watch?v=XnAmpBkjkg8",
-      fallbackLabel: "Watch on YouTube (low-bandwidth fallback) ↗",
-      caption:
-        "Video: Designing Resilient Systems — The Data Diaries With Dee. Having trouble loading the embedded player?",
+    }),
+    byModule: {
+      "course-cyber-module-01": makeModuleVideo({
+        videoId: "5xWnmUEi1Qw",
+        eyebrow: "Guided Video · Module 01 · Why Attackers Want What You Have",
+        title: "The Hacker's Roadmap — Cybersecurity Foundations",
+        channelTitle: "NetworkChuck",
+        watchQuestions: [
+          "What assets (credentials, payment data, operational uptime) attract opportunistic vs. targeted attackers?",
+          "Why do foundational networking and access controls stop the majority of common intrusions?",
+          "What single security habit from this walkthrough applies immediately to your threat model?",
+        ],
+      }),
+      "course-cyber-capstone": makeModuleVideo({
+        videoId: "iAx4PgYoWD4",
+        eyebrow: "Guided Video · Capstone · Threat Detection & Incident Response",
+        title: "SOC Analyst Training: Threat Detection & Incident Response Masterclass",
+        channelTitle: "InfosecTrain",
+        watchQuestions: [
+          "How do detection, triage, containment, and recovery fit together during a live incident?",
+          "What log evidence separates a false positive from a real compromise?",
+          "How will you structure your containment and lessons-learned report for the Cyber Capstone?",
+        ],
+      }),
     },
-    byModule: {},
     byLesson: {},
   },
 };
