@@ -107,14 +107,31 @@ export interface DrillRequestItem {
   hint: string;
 }
 
+export interface CourseVideoEmbed {
+  provider: "youtube";
+  videoId: string;
+  title: string;
+  channelTitle: string;
+  watchUrl: string;
+  embedUrl: string;
+  guidingQuestions: string[];
+  durationMinutes?: number;
+}
+
 export interface VideoEmbedData {
   id: string;
   eyebrow?: string;
   title: string;
+  provider?: "youtube";
+  videoId?: string;
+  channelTitle?: string;
   durationLabel?: string;
+  durationMinutes?: number;
   watchQuestionsLead?: string;
   watchQuestions: string[];
+  guidingQuestions?: string[];
   embedUrl: string;
+  watchUrl?: string;
   fallbackUrl: string;
   fallbackLabel?: string;
   caption: string;

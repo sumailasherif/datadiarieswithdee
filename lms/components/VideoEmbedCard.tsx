@@ -1,32 +1,65 @@
-import type { VideoEmbedData } from "../types/course";
+import type { CourseVideoEmbed, VideoEmbedData } from "../types/course";
 
 export interface VideoEmbedCardProps {
-  video: VideoEmbedData;
+  video: VideoEmbedData | CourseVideoEmbed;
 }
 
 export function VideoEmbedCard({ video }: VideoEmbedCardProps) {
+  const cardId = "id" in video && video.id ? video.id : `video-${video.videoId || "lesson"}`;
+  const eyebrow =
+    "eyebrow" in video && video.eyebrow
+      ? video.eyebrow
+      : video.channelTitle
+        ? `Guided Video · ${video.channelTitle}`
+        : "Guided Video";
+  const durationLabel =
+    "durationLabel" in video && video.durationLabel
+      ? video.durationLabel
+      : typeof video.durationMinutes === "number"
+        ? `${video.durationMinutes} min`
+        : undefined;
+  const questions =
+    "guidingQuestions" in video && Array.isArray(video.guidingQuestions) && video.guidingQuestions.length
+      ? video.guidingQuestions
+      : "watchQuestions" in video && Array.isArray(video.watchQuestions)
+        ? video.watchQuestions
+        : [];
+  const watchQuestionsLead =
+    "watchQuestionsLead" in video && video.watchQuestionsLead
+      ? video.watchQuestionsLead
+      : "As you watch, keep these questions in mind:";
+  const watchUrl =
+    ("watchUrl" in video && video.watchUrl) ||
+    ("fallbackUrl" in video && video.fallbackUrl) ||
+    "";
+  const fallbackLabel =
+    ("fallbackLabel" in video && video.fallbackLabel) || "Watch on YouTube (low-bandwidth fallback) ↗";
+  const caption =
+    ("caption" in video && video.caption) ||
+    (video.channelTitle
+      ? `Video by ${video.channelTitle}. Having trouble loading the embedded player?`
+      : "Having trouble loading the embedded player?");
+
   return (
-    <section className="lms-video-card" id={video.id} aria-labelledby={`${video.id}-title`}>
+    <section className="lms-video-card" id={cardId} aria-labelledby={`${cardId}-title`}>
       <div className="lms-video-header">
         <div className="lms-video-header-meta">
-          {video.eyebrow && <span className="lms-video-eyebrow">{video.eyebrow}</span>}
-          <h2 className="lms-video-title" id={`${video.id}-title`}>
+          {eyebrow && <span className="lms-video-eyebrow">{eyebrow}</span>}
+          <h2 className="lms-video-title" id={`${cardId}-title`}>
             {video.title}
           </h2>
         </div>
-        {video.durationLabel && (
-          <span className="lms-video-duration lms-tabular">{video.durationLabel}</span>
+        {durationLabel && (
+          <span className="lms-video-duration lms-tabular">{durationLabel}</span>
         )}
       </div>
 
-      {video.watchQuestions.length > 0 && (
+      {questions.length > 0 && (
         <div className="lms-video-prompts">
-          <p className="lms-video-prompts-lead">
-            {video.watchQuestionsLead || "As you watch, keep these questions in mind:"}
-          </p>
+          <p className="lms-video-prompts-lead">{watchQuestionsLead}</p>
           <ul className="lms-video-prompts-list">
-            {video.watchQuestions.map((question, idx) => (
-              <li key={`${video.id}-q-${idx}`}>{question}</li>
+            {questions.map((question, idx) => (
+              <li key={`${cardId}-q-${idx}`}>{question}</li>
             ))}
           </ul>
         </div>
@@ -44,15 +77,17 @@ export function VideoEmbedCard({ video }: VideoEmbedCardProps) {
       </div>
 
       <div className="lms-video-caption">
-        <p className="lms-video-caption-text">{video.caption}</p>
-        <a
-          className="lms-video-fallback-link"
-          href={video.fallbackUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {video.fallbackLabel || "Open video in new tab ↗"}
-        </a>
+        <p className="lms-video-caption-text">{caption}</p>
+        {watchUrl && (
+          <a
+            className="lms-video-fallback-link"
+            href={watchUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {fallbackLabel}
+          </a>
+        )}
       </div>
     </section>
   );

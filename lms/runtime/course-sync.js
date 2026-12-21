@@ -649,6 +649,41 @@ export const COURSE_VIDEO_CONFIG = {
   },
 };
 
+export async function fetchCourseVideos(topicQuery, apiKey, maxResults = 4) {
+  const params = new URLSearchParams({
+    part: "snippet",
+    type: "video",
+    maxResults: String(maxResults),
+    videoEmbeddable: "true",
+    videoSyndicated: "true",
+    safeSearch: "strict",
+    q: topicQuery,
+    key: apiKey,
+  });
+
+  const res = await fetch(`https://www.googleapis.com/youtube/v3/search?${params}`);
+  if (!res.ok) {
+    throw new Error(`YouTube search failed: ${res.status}`);
+  }
+
+  const data = await res.json();
+  return (data.items || [])
+    .map((item) => {
+      const videoId = item && item.id && item.id.videoId;
+      if (!videoId) return null;
+      return {
+        provider: "youtube",
+        videoId,
+        title: (item.snippet && item.snippet.title) || "Untitled Lesson Video",
+        channelTitle: (item.snippet && item.snippet.channelTitle) || "Course Resource",
+        watchUrl: `https://www.youtube.com/watch?v=${videoId}`,
+        embedUrl: `https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1`,
+        guidingQuestions: [],
+      };
+    })
+    .filter(Boolean);
+}
+
 export function extractYouTubeVideoId(urlOrId) {
   const raw = String(urlOrId || "").trim();
   if (!raw) return "";
@@ -673,31 +708,55 @@ export function resolveLessonVideo({
 
   const customYtId = extractYouTubeVideoId(htmlVideoId);
   if (customYtId) {
+    const questions = Array.isArray(base.watchQuestions) ? base.watchQuestions : [];
     return {
       ...base,
       id: `video-${lessonId || moduleId || courseId}`,
+      provider: "youtube",
+      videoId: customYtId,
+      channelTitle: "The Data Diaries With Dee",
       title: htmlVideoTitle || `${lessonCode ? `${lessonCode}: ` : ""}${lessonTitle || base.title}`,
       durationLabel: lessonCode ? `${lessonCode} Media` : base.durationLabel,
-      embedUrl: `https://www.youtube-nocookie.com/embed/${customYtId}?rel=0`,
+      watchUrl: `https://www.youtube.com/watch?v=${customYtId}`,
+      embedUrl: `https://www.youtube.com/embed/${customYtId}?rel=0&modestbranding=1`,
       fallbackUrl: `https://www.youtube.com/watch?v=${customYtId}`,
+      guidingQuestions: questions,
     };
   }
 
   if (courseEntry.byLesson && courseEntry.byLesson[lessonId]) {
-    return {
+    const merged = {
       ...base,
       id: `video-${lessonId}`,
       ...courseEntry.byLesson[lessonId],
+    };
+    const ytId = merged.videoId || extractYouTubeVideoId(merged.embedUrl || merged.watchUrl || merged.fallbackUrl);
+    return {
+      provider: "youtube",
+      videoId: ytId,
+      channelTitle: merged.channelTitle || "The Data Diaries With Dee",
+      watchUrl: merged.watchUrl || merged.fallbackUrl || (ytId ? `https://www.youtube.com/watch?v=${ytId}` : ""),
+      guidingQuestions: merged.guidingQuestions || merged.watchQuestions || [],
+      ...merged,
     };
   }
 
   if (!isDrill && order === 1) {
     const modOverride = (courseEntry.byModule && courseEntry.byModule[moduleId]) || {};
-    return {
+    const merged = {
       ...base,
       ...modOverride,
       id: `video-${lessonId || moduleId || courseId}`,
       durationLabel: modOverride.durationLabel || (lessonCode ? `${lessonCode} Media` : base.durationLabel),
+    };
+    const ytId = merged.videoId || extractYouTubeVideoId(merged.embedUrl || merged.watchUrl || merged.fallbackUrl);
+    return {
+      provider: "youtube",
+      videoId: ytId,
+      channelTitle: merged.channelTitle || "The Data Diaries With Dee",
+      watchUrl: merged.watchUrl || merged.fallbackUrl || (ytId ? `https://www.youtube.com/watch?v=${ytId}` : ""),
+      guidingQuestions: merged.guidingQuestions || merged.watchQuestions || [],
+      ...merged,
     };
   }
 
@@ -711,25 +770,42 @@ export function renderVideoEmbedCard(video) {
       .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
       .replace(/\*([^*]+)\*/g, "<em>$1</em>");
 
-  const questionsHtml =
-    Array.isArray(video.watchQuestions) && video.watchQuestions.length
-      ? `<div class="lms-video-prompts">
-           <p class="lms-video-prompts-lead">${escapeHtml(video.watchQuestionsLead || "As you watch, keep these questions in mind:")}</p>
-           <ul class="lms-video-prompts-list">
-             ${video.watchQuestions.map((q) => `<li>${formatInline(q)}</li>`).join("")}
-           </ul>
-         </div>`
-      : "";
+  const questions =
+    Array.isArray(video.guidingQuestions) && video.guidingQuestions.length
+      ? video.guidingQuestions
+      : Array.isArray(video.watchQuestions)
+        ? video.watchQuestions
+        : [];
 
-  const videoId = video.id || "lms-lesson-video";
+  const questionsHtml = questions.length
+    ? `<div class="lms-video-prompts">
+         <p class="lms-video-prompts-lead">${escapeHtml(video.watchQuestionsLead || "As you watch, keep these questions in mind:")}</p>
+         <ul class="lms-video-prompts-list">
+           ${questions.map((q) => `<li>${formatInline(q)}</li>`).join("")}
+         </ul>
+       </div>`
+    : "";
+
+  const cardId = video.id || (video.videoId ? `video-${video.videoId}` : "lms-lesson-video");
+  const eyebrow =
+    video.eyebrow || (video.channelTitle ? `Guided Video · ${video.channelTitle}` : "Guided Video");
+  const durationLabel =
+    video.durationLabel || (typeof video.durationMinutes === "number" ? `${video.durationMinutes} min` : "");
+  const watchUrl = video.watchUrl || video.fallbackUrl || "";
+  const caption =
+    video.caption ||
+    (video.channelTitle
+      ? `Video by ${video.channelTitle}. Having trouble loading the embedded player?`
+      : "Having trouble loading the embedded player?");
+
   return `
-    <section class="lms-video-card" id="${escapeHtml(videoId)}" aria-labelledby="${escapeHtml(videoId)}-title">
+    <section class="lms-video-card" id="${escapeHtml(cardId)}" aria-labelledby="${escapeHtml(cardId)}-title">
       <div class="lms-video-header">
         <div class="lms-video-header-meta">
-          ${video.eyebrow ? `<span class="lms-video-eyebrow">${escapeHtml(video.eyebrow)}</span>` : ""}
-          <h2 class="lms-video-title" id="${escapeHtml(videoId)}-title">${escapeHtml(video.title)}</h2>
+          ${eyebrow ? `<span class="lms-video-eyebrow">${escapeHtml(eyebrow)}</span>` : ""}
+          <h2 class="lms-video-title" id="${escapeHtml(cardId)}-title">${escapeHtml(video.title)}</h2>
         </div>
-        ${video.durationLabel ? `<span class="lms-video-duration lms-tabular">${escapeHtml(video.durationLabel)}</span>` : ""}
+        ${durationLabel ? `<span class="lms-video-duration lms-tabular">${escapeHtml(durationLabel)}</span>` : ""}
       </div>
       ${questionsHtml}
       <div class="lms-video-frame aspect-video rounded-lg overflow-hidden">
@@ -743,12 +819,12 @@ export function renderVideoEmbedCard(video) {
         ></iframe>
       </div>
       <div class="lms-video-caption">
-        <p class="lms-video-caption-text">${escapeHtml(video.caption || "Having trouble loading the embedded player?")}</p>
+        <p class="lms-video-caption-text">${escapeHtml(caption)}</p>
         ${
-          video.fallbackUrl
+          watchUrl
             ? `<a
                  class="lms-video-fallback-link"
-                 href="${escapeHtml(video.fallbackUrl)}"
+                 href="${escapeHtml(watchUrl)}"
                  target="_blank"
                  rel="noopener noreferrer"
                >${escapeHtml(video.fallbackLabel || "Watch on YouTube (low-bandwidth fallback) ↗")}</a>`

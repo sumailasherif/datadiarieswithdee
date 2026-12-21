@@ -372,6 +372,7 @@ function initUniversalSavannaModule() {
                      </div>`
             }
 
+            <div class="lms-footer-ribbon" aria-hidden="true"></div>
             <div class="lms-pager-controls">
               <button type="button" class="lms-btn lms-btn-back" data-pager-action="prev" ${prevLesson ? "" : "disabled"}>« Back</button>
 
