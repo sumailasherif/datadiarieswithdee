@@ -1,0 +1,523 @@
+/* ==========================================================================
+   Data Diaries With Dee — Shared Savanna LMS Shell for Course 03 Modules 02–10 & Capstone
+   Transforms existing semantic <section class="lesson|drill-sec"> pages into the
+   unified Savanna LMS shell while keeping 100% of existing educational content,
+   syncing course-wide progress, and enforcing sequential module unlocking.
+   ========================================================================== */
+
+import {
+  COURSE_03_TRACK,
+  escapeHtml,
+  getAdjacentModules,
+  getCourseSummary,
+  getModuleMeta,
+  isModuleCompleted,
+  isModuleUnlocked,
+  loadCourseStore,
+  markModuleCompletedAndUnlockNext,
+  saveCourseStore,
+} from "./course-sync.js";
+
+function detectModuleId() {
+  const path = window.location.pathname.replace(/\.html$/, "").replace(/^\/+/, "");
+  return path || "course-03-module-02";
+}
+
+function initGenericSavannaModule() {
+  const moduleId = detectModuleId();
+  const modMeta = getModuleMeta(moduleId);
+  const { prevModule, nextModule } = getAdjacentModules(moduleId);
+
+  const rawSections = Array.from(document.querySelectorAll("section.lesson, section.drill-sec"));
+  if (!rawSections.length) return;
+
+  const headerEl = document.querySelector("header.head");
+  const standfirst = headerEl?.querySelector(".standfirst")?.textContent?.trim() || "";
+
+  // Extract structured lesson descriptors while keeping the original DOM nodes intact (100% content parity)
+  const lessons = rawSections.map((sec, idx) => {
+    const rawId = sec.id || `l${idx + 1}`;
+    const anchor = `#${rawId}`;
+    const h2 = sec.querySelector("h2");
+    const numEl = sec.querySelector(".lesson-num b");
+    const timeEl = sec.querySelector(".lesson-num .label");
+    const isDrill = sec.classList.contains("drill-sec") || rawId === "drill";
+    const title = h2 ? h2.textContent.trim() : numEl ? numEl.textContent.trim() : `Lesson ${idx + 1}`;
+    const code = numEl ? numEl.textContent.trim() : isDrill ? "Drill" : `Lesson ${idx + 1}`;
+    const duration = timeEl ? timeEl.textContent.trim() : "10 min";
+    const flowNode = sec.querySelector(".flow") || sec;
+
+    // Remove legacy header inside section so our LessonBanner serves as the crisp hero
+    const contentHtml = flowNode.innerHTML;
+
+    return {
+      id: `${moduleId}-${rawId}`,
+      anchor,
+      rawId,
+      order: idx + 1,
+      code,
+      title,
+      duration,
+      isDrill,
+      contentHtml,
+    };
+  });
+
+  // Hide legacy static chrome cleanly
+  const topStrip = document.body.firstElementChild;
+  if (topStrip && topStrip.tagName === "DIV" && /Emberlern/i.test(topStrip.textContent || "")) {
+    topStrip.style.display = "none";
+  }
+  if (headerEl) headerEl.style.display = "none";
+  rawSections.forEach((s) => {
+    s.style.display = "none";
+  });
+  const legacyFooter = document.querySelector("footer");
+  if (legacyFooter) legacyFooter.style.display = "none";
+
+  // Mount root container
+  const root = document.createElement("div");
+  root.id = "savanna-lms-root";
+  document.body.insertBefore(root, document.body.firstChild);
+
+  let store = loadCourseStore();
+  const lessonIds = lessons.map((l) => l.id);
+
+  function getCompletedLessonIds() {
+    return Array.isArray(store.completedLessonsByModule[moduleId])
+      ? store.completedLessonsByModule[moduleId]
+      : [];
+  }
+
+  function setCompletedLessonIds(ids) {
+    store.completedLessonsByModule[moduleId] = [...new Set(ids)];
+    saveCourseStore(store);
+  }
+
+  function findByAnchor(anchor) {
+    return lessons.find((l) => l.anchor === anchor) || null;
+  }
+
+  const initialLesson =
+    findByAnchor(window.location.hash) ||
+    findByAnchor(store.lastVisitedByModule[moduleId]) ||
+    lessons[0];
+
+  const state = {
+    activeLessonId: initialLesson.id,
+    sidebarModuleOpen: true,
+    mobileMenuOpen: false,
+  };
+
+  function getProgressMetrics() {
+    const doneIds = getCompletedLessonIds();
+    const doneCount = lessons.filter((l) => doneIds.includes(l.id)).length;
+    const modPercent = Math.round((doneCount / lessons.length) * 100);
+    const course = getCourseSummary(store);
+    return { doneCount, totalLessons: lessons.length, modPercent, ...course };
+  }
+
+  function resolveStatus(lessonId) {
+    if (lessonId === state.activeLessonId) return "active";
+    if (getCompletedLessonIds().includes(lessonId)) return "completed";
+    return "upcoming";
+  }
+
+  function renderNextModuleCard(modCompleted) {
+    if (!nextModule) {
+      return `
+        <div class="lms-next-module-card" data-unlocked="true">
+          <span class="lms-next-mod-eyebrow">Course Finale</span>
+          <strong class="lms-next-mod-title">You reached the Capstone!</strong>
+          <p class="lms-next-mod-copy">Mark this capstone complete to finish Course 03.</p>
+          <a class="lms-btn lms-btn-primary lms-btn-full" href="${COURSE_03_TRACK.portalHref}">Return to Portal →</a>
+        </div>
+      `;
+    }
+    const unlocked = modCompleted || isModuleUnlocked(store, nextModule.id);
+    if (unlocked) {
+      return `
+        <div class="lms-next-module-card" data-unlocked="true">
+          <span class="lms-next-mod-eyebrow">✓ Unlocked Next</span>
+          <strong class="lms-next-mod-title">${escapeHtml(nextModule.code)}: ${escapeHtml(nextModule.title)}</strong>
+          <a class="lms-btn lms-btn-primary lms-btn-full" href="${nextModule.href}">Continue to ${escapeHtml(nextModule.code)} →</a>
+        </div>
+      `;
+    }
+    return `
+      <div class="lms-next-module-card" data-unlocked="false">
+        <span class="lms-next-mod-eyebrow">🔒 Locked · Next Up</span>
+        <strong class="lms-next-mod-title">${escapeHtml(nextModule.code)}: ${escapeHtml(nextModule.title)}</strong>
+        <p class="lms-next-mod-copy">Complete ${escapeHtml(modMeta.code)} to unlock ${escapeHtml(nextModule.code)}.</p>
+      </div>
+    `;
+  }
+
+  function renderLockedGate() {
+    return `
+      <section class="lms-locked-gate" role="region" aria-label="Module locked">
+        <span class="lms-locked-icon" aria-hidden="true">🔒</span>
+        <h1>${escapeHtml(modMeta.code)}: ${escapeHtml(modMeta.title)} is locked</h1>
+        <p>
+          Complete <strong>${escapeHtml(prevModule ? `${prevModule.code}: ${prevModule.title}` : "the previous module")}</strong>
+          and click <strong>Mark Module Complete</strong> to unlock this module and keep your course progress in sync.
+        </p>
+        <div class="lms-locked-actions">
+          <a class="lms-btn lms-btn-primary" href="${prevModule ? prevModule.href : "/course-03-module-01"}">
+            ← Go to ${escapeHtml(prevModule ? prevModule.code : "Module 01")}
+          </a>
+          <a class="lms-btn" href="${COURSE_03_TRACK.portalHref}">Back to Portal</a>
+        </div>
+      </section>
+    `;
+  }
+
+  function render() {
+    store = loadCourseStore();
+    const unlocked = isModuleUnlocked(store, moduleId);
+    const modCompleted = isModuleCompleted(store, moduleId);
+    const lesson = lessons.find((l) => l.id === state.activeLessonId) || lessons[0];
+    const lessonIdx = lessons.findIndex((l) => l.id === lesson.id);
+    const prevLesson = lessonIdx > 0 ? lessons[lessonIdx - 1] : null;
+    const nextLesson = lessonIdx < lessons.length - 1 ? lessons[lessonIdx + 1] : null;
+    const metrics = getProgressMetrics();
+    const isLessonDone = getCompletedLessonIds().includes(lesson.id);
+    const noteValue = store.notesByLessonId[lesson.id] || "";
+    const nextUnlocked = nextModule ? modCompleted || isModuleUnlocked(store, nextModule.id) : false;
+
+    const anchorSentinels = lessons
+      .map((l) => `<span id="${escapeHtml(l.rawId)}" class="lms-anchor-sentinel" aria-hidden="true"></span>`)
+      .join("");
+
+    const mainContentHtml = !unlocked
+      ? renderLockedGate()
+      : `
+        ${anchorSentinels}
+        <article class="lms-reading-column" data-active-lesson="${escapeHtml(lesson.anchor)}">
+          <header class="lms-banner" data-variant="${lesson.isDrill ? "teal-accent" : "dark-geometric"}">
+            ${
+              !lesson.isDrill
+                ? `<svg class="lms-banner-geo" viewBox="0 0 260 220" aria-hidden="true">
+                     <circle cx="210" cy="40" r="88" fill="none" stroke="#14b8a6" stroke-width="1.5" />
+                     <circle cx="210" cy="40" r="56" fill="none" stroke="#5eead4" stroke-width="1" />
+                     <path d="M120 210 L250 80 M155 210 L250 115 M190 210 L250 150" stroke="#14b8a6" stroke-width="1.2" />
+                   </svg>`
+                : ""
+            }
+            <div class="lms-banner-inner">
+              <div class="lms-banner-top">
+                <span class="lms-banner-eyebrow">COURSE 03 · ${escapeHtml(modMeta.code.toUpperCase())} · ${escapeHtml(lesson.code.toUpperCase())}</span>
+                <span class="lms-banner-meta lms-tabular">${escapeHtml(lesson.duration)}</span>
+              </div>
+              <h1 class="lms-banner-title">${escapeHtml(lesson.title)}</h1>
+              ${standfirst && lesson.order === 1 ? `<p class="lms-banner-subtitle">${escapeHtml(standfirst)}</p>` : ""}
+            </div>
+          </header>
+
+          <section class="lms-editorial-body">
+            ${lesson.contentHtml}
+          </section>
+
+          <section class="lms-reflection" aria-labelledby="reflection-${escapeHtml(lesson.id)}">
+            <h2 class="lms-reflection-title" id="reflection-${escapeHtml(lesson.id)}">Ask Yourself · Lesson Notes</h2>
+            <div class="lms-note-box">
+              <label class="lms-note-label" for="note-${escapeHtml(lesson.id)}">
+                <span>Your Key Takeaway</span>
+                <span class="lms-note-saved" id="note-status-${escapeHtml(lesson.id)}">${noteValue ? "Saved locally" : "Auto-saves across sessions"}</span>
+              </label>
+              <textarea
+                id="note-${escapeHtml(lesson.id)}"
+                class="lms-note-textarea"
+                data-note-lesson="${escapeHtml(lesson.id)}"
+                placeholder="Write your takeaway, question, or draft answer for this lesson..."
+              >${escapeHtml(noteValue)}</textarea>
+            </div>
+          </section>
+
+          <nav class="lms-pager" aria-label="Lesson navigation">
+            ${
+              nextLesson
+                ? `<div class="lms-next-preview">
+                     <div class="lms-next-preview-meta">
+                       <span class="lms-next-preview-eyebrow">Up Next in ${escapeHtml(modMeta.code)}</span>
+                       <span class="lms-next-preview-title">${escapeHtml(nextLesson.title)}</span>
+                     </div>
+                     <button type="button" class="lms-btn lms-btn-primary" data-pager-action="next">Continue →</button>
+                   </div>`
+                : nextModule
+                  ? `<div class="lms-next-preview" data-module-unlock="${nextUnlocked ? "unlocked" : "locked"}">
+                       <div class="lms-next-preview-meta">
+                         <span class="lms-next-preview-eyebrow">${nextUnlocked ? "✓ Next Module Unlocked" : "🔒 Finish Module to Unlock Next"}</span>
+                         <span class="lms-next-preview-title">${escapeHtml(nextModule.code)}: ${escapeHtml(nextModule.title)}</span>
+                       </div>
+                       ${
+                         nextUnlocked
+                           ? `<a class="lms-btn lms-btn-primary" href="${nextModule.href}">Start ${escapeHtml(nextModule.code)} →</a>`
+                           : `<button type="button" class="lms-btn lms-btn-complete" data-pager-action="complete-module">✓ Complete ${escapeHtml(modMeta.code)} & Unlock ${escapeHtml(nextModule.code)}</button>`
+                       }
+                     </div>`
+                  : `<div class="lms-next-preview">
+                       <div class="lms-next-preview-meta">
+                         <span class="lms-next-preview-eyebrow">Course Finale</span>
+                         <span class="lms-next-preview-title">Mark Capstone Complete</span>
+                       </div>
+                       <button type="button" class="lms-btn lms-btn-complete" data-pager-action="complete-module" data-completed="${modCompleted ? "true" : "false"}">
+                         ${modCompleted ? "✓ Course Completed" : "✓ Complete Capstone"}
+                       </button>
+                     </div>`
+            }
+
+            <div class="lms-pager-controls">
+              <button type="button" class="lms-btn" data-pager-action="prev" ${prevLesson ? "" : "disabled"}>← Back</button>
+
+              ${
+                !nextLesson
+                  ? `<button type="button" class="lms-btn lms-btn-complete" data-pager-action="complete-module" data-completed="${modCompleted ? "true" : "false"}">
+                       ${modCompleted ? `✓ ${escapeHtml(modMeta.code)} Completed` : `Mark ${escapeHtml(modMeta.code)} Complete`}
+                     </button>`
+                  : `<button type="button" class="lms-btn lms-btn-complete" data-pager-action="toggle-complete" data-completed="${isLessonDone ? "true" : "false"}">
+                       ${isLessonDone ? "✓ Completed" : "Mark Lesson Complete"}
+                     </button>`
+              }
+
+              ${
+                nextLesson
+                  ? `<button type="button" class="lms-btn lms-btn-primary" data-pager-action="next">Next →</button>`
+                  : nextModule
+                    ? `<button type="button" class="lms-btn lms-btn-primary" data-pager-action="next-module" ${nextUnlocked ? "" : "disabled"}>
+                         ${nextUnlocked ? `${escapeHtml(nextModule.code)} →` : `🔒 ${escapeHtml(nextModule.code)}`}
+                       </button>`
+                    : `<a class="lms-btn lms-btn-primary" href="${COURSE_03_TRACK.portalHref}">Portal →</a>`
+              }
+            </div>
+          </nav>
+        </article>
+      `;
+
+    root.innerHTML = `
+      <header class="lms-topbar" role="banner">
+        <div class="lms-topbar-inner">
+          <div class="lms-topbar-left">
+            <button
+              type="button"
+              class="lms-mobile-toggle"
+              data-mobile-toggle="true"
+              aria-label="Toggle course navigation"
+              aria-expanded="${state.mobileMenuOpen ? "true" : "false"}"
+            >☰</button>
+            <div class="lms-brand-block">
+              <div class="lms-track-eyebrow">
+                <a href="${COURSE_03_TRACK.portalHref}">← Portal</a>
+                <span>·</span>
+                <span>${escapeHtml(modMeta.code)} of ${metrics.totalModules}</span>
+              </div>
+              <div class="lms-course-title-row">
+                <span class="lms-course-title">${escapeHtml(COURSE_03_TRACK.courseTitle)}</span>
+                <span class="lms-status-pill">${modCompleted ? "Completed" : escapeHtml(modMeta.code)}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lms-topbar-progress" aria-label="Course and module completion progress">
+            <div class="lms-progress-meta lms-tabular">
+              <span>${escapeHtml(modMeta.code)}: <strong>${metrics.modPercent}%</strong> (${metrics.doneCount}/${metrics.totalLessons})</span>
+              <span class="lms-progress-target">Course: ${metrics.completedModulesCount}/${metrics.totalModules}</span>
+            </div>
+            <div class="lms-progress-track" role="progressbar" aria-valuenow="${metrics.modPercent}" aria-valuemin="0" aria-valuemax="100">
+              <div class="lms-progress-fill" style="width:${metrics.modPercent}%"></div>
+            </div>
+          </div>
+
+          <div class="lms-topbar-right">
+            <span class="lms-xp-badge lms-tabular">
+              <span class="lms-xp-dot" aria-hidden="true"></span>
+              ${metrics.earnedCourseXp} XP
+            </span>
+            <a id="dd-nav" class="lms-auth-link" href="${window.DD && window.DD.user ? "/account" : "/login"}">
+              ${window.DD && window.DD.user ? "My courses" : "Sign in"}
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <div class="lms-backdrop" data-open="${state.mobileMenuOpen ? "true" : "false"}" data-close-mobile="true"></div>
+
+      <div class="lms-shell">
+        <aside class="lms-sidebar" data-mobile-open="${state.mobileMenuOpen ? "true" : "false"}" aria-label="Module lessons">
+          <div class="lms-sidebar-heading">
+            <span>${escapeHtml(modMeta.code)} Outline</span>
+            <button type="button" class="lms-sidebar-close" data-close-mobile="true" aria-label="Close navigation">×</button>
+          </div>
+
+          ${
+            prevModule
+              ? `<a class="lms-prev-module-link" href="${prevModule.href}">← ${escapeHtml(prevModule.code)}: ${escapeHtml(prevModule.title)}</a>`
+              : ""
+          }
+
+          <div class="lms-module-group" data-open="${state.sidebarModuleOpen ? "true" : "false"}">
+            <button type="button" class="lms-module-trigger" data-toggle-module="true" aria-expanded="${state.sidebarModuleOpen ? "true" : "false"}">
+              <span class="lms-module-trigger-meta">
+                <span class="lms-module-code">${escapeHtml(modMeta.code)}</span>
+                <span class="lms-module-name">${escapeHtml(modMeta.title)}</span>
+              </span>
+              <span class="lms-module-chevron" aria-hidden="true">▾</span>
+            </button>
+            <ul class="lms-lesson-list">
+              ${lessons
+                .map((l) => {
+                  const status = resolveStatus(l.id);
+                  const icon = status === "completed" ? "✓" : status === "active" ? "•" : "";
+                  return `
+                    <li>
+                      <button
+                        type="button"
+                        class="lms-lesson-item"
+                        data-status="${status}"
+                        data-select-lesson="${escapeHtml(l.id)}"
+                        data-select-anchor="${escapeHtml(l.anchor)}"
+                        ${status === "active" ? 'aria-current="page"' : ""}
+                      >
+                        <span class="lms-lesson-state-icon" aria-hidden="true">${icon}</span>
+                        <span class="lms-lesson-item-text">
+                          <span>${escapeHtml(l.title)}</span>
+                          <span class="lms-lesson-item-meta lms-tabular">${escapeHtml(l.code)} · ${escapeHtml(l.duration)}</span>
+                        </span>
+                      </button>
+                    </li>`;
+                })
+                .join("")}
+            </ul>
+          </div>
+
+          ${renderNextModuleCard(modCompleted)}
+        </aside>
+
+        <main class="lms-main">
+          ${mainContentHtml}
+        </main>
+      </div>
+    `;
+  }
+
+  function navigateToLesson(lessonId, anchor, scrollToTop = true) {
+    const target = lessons.find((l) => l.id === lessonId || l.anchor === anchor);
+    if (!target) return;
+    state.activeLessonId = target.id;
+    state.mobileMenuOpen = false;
+    store.lastVisitedByModule[moduleId] = target.anchor;
+    saveCourseStore(store);
+
+    if (window.location.hash !== target.anchor && window.history?.pushState) {
+      window.history.pushState(null, "", target.anchor);
+    }
+    render();
+    if (scrollToTop) window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  root.addEventListener("click", (event) => {
+    const el = event.target.closest(
+      "[data-select-lesson], [data-toggle-module], [data-mobile-toggle], [data-close-mobile], [data-pager-action]",
+    );
+    if (!el) return;
+
+    if (el.hasAttribute("data-mobile-toggle")) {
+      state.mobileMenuOpen = !state.mobileMenuOpen;
+      render();
+      return;
+    }
+    if (el.hasAttribute("data-close-mobile")) {
+      state.mobileMenuOpen = false;
+      render();
+      return;
+    }
+    if (el.hasAttribute("data-toggle-module")) {
+      state.sidebarModuleOpen = !state.sidebarModuleOpen;
+      render();
+      return;
+    }
+    if (el.hasAttribute("data-select-lesson")) {
+      navigateToLesson(el.getAttribute("data-select-lesson"), el.getAttribute("data-select-anchor"), true);
+      return;
+    }
+
+    if (el.hasAttribute("data-pager-action")) {
+      const action = el.getAttribute("data-pager-action");
+      const idx = lessons.findIndex((l) => l.id === state.activeLessonId);
+      const current = lessons[idx] || lessons[0];
+
+      if (action === "toggle-complete") {
+        const done = getCompletedLessonIds();
+        if (done.includes(current.id)) {
+          setCompletedLessonIds(done.filter((id) => id !== current.id));
+        } else {
+          setCompletedLessonIds([...done, current.id]);
+        }
+        render();
+        return;
+      }
+
+      if (action === "complete-module") {
+        markModuleCompletedAndUnlockNext(store, moduleId, lessonIds);
+        render();
+        return;
+      }
+
+      if (action === "next" && idx < lessons.length - 1) {
+        const done = getCompletedLessonIds();
+        if (!done.includes(current.id)) setCompletedLessonIds([...done, current.id]);
+        const nextL = lessons[idx + 1];
+        navigateToLesson(nextL.id, nextL.anchor, true);
+        return;
+      }
+
+      if (action === "prev" && idx > 0) {
+        const prevL = lessons[idx - 1];
+        navigateToLesson(prevL.id, prevL.anchor, true);
+        return;
+      }
+
+      if (action === "next-module" && nextModule) {
+        if (isModuleCompleted(store, moduleId) || isModuleUnlocked(store, nextModule.id)) {
+          window.location.href = nextModule.href;
+        }
+      }
+    }
+  });
+
+  root.addEventListener("input", (event) => {
+    const ta = event.target.closest("[data-note-lesson]");
+    if (!ta) return;
+    const lessonId = ta.getAttribute("data-note-lesson");
+    store.notesByLessonId[lessonId] = ta.value;
+    saveCourseStore(store);
+    const status = document.getElementById(`note-status-${lessonId}`);
+    if (status) status.textContent = "Saved locally";
+  });
+
+  window.addEventListener("storage", (e) => {
+    if (e.key === "ddd_lms_course_v2:course-03") render();
+  });
+
+  window.addEventListener("hashchange", () => {
+    const target = findByAnchor(window.location.hash);
+    if (target && target.id !== state.activeLessonId) {
+      state.activeLessonId = target.id;
+      store.lastVisitedByModule[moduleId] = target.anchor;
+      saveCourseStore(store);
+      render();
+    }
+  });
+
+  if (!window.location.hash && window.history?.replaceState) {
+    window.history.replaceState(null, "", initialLesson.anchor);
+  }
+
+  render();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initGenericSavannaModule);
+} else {
+  initGenericSavannaModule();
+}

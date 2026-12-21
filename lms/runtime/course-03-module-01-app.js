@@ -4,37 +4,37 @@
    and persistence adapter contract in lms/hooks/useCourseProgress.ts.
    ========================================================================== */
 
-const STORAGE_KEY = "ddd_lms_progress_v2:course-03:course-03-module-01";
+import {
+  COURSE_03_TRACK,
+  escapeHtml,
+  getAdjacentModules,
+  getCourseSummary,
+  getModuleMeta,
+  isModuleCompleted,
+  isModuleUnlocked,
+  loadCourseStore,
+  markModuleCompletedAndUnlockNext,
+  saveCourseStore,
+} from "./course-sync.js";
 
-const TRACK = {
-  courseId: "course-03",
-  trackEyebrow: "Course 03 · Data Analytics Track",
-  courseTitle: "How to Be a Top-Notch Data Analyst",
-  badgeLabel: "Free Preview",
-  portalHref: "/emberlern",
+const MODULE_ID = "course-03-module-01";
+const TRACK = COURSE_03_TRACK;
+const MOD_META = getModuleMeta(MODULE_ID);
+const { nextModule: NEXT_MODULE } = getAdjacentModules(MODULE_ID);
+
+const CURRENT_MODULE = {
+  id: MODULE_ID,
+  code: MOD_META.code,
+  title: MOD_META.title,
+  href: MOD_META.href,
+  lessons: [
+    { id: "course-03-module-01-l1", anchor: "#l1", code: "1.1", title: "What a company is paying an analyst to do", estimatedMinutes: 9 },
+    { id: "course-03-module-01-l2", anchor: "#l2", code: "1.2", title: "The four questions every analysis answers", estimatedMinutes: 9 },
+    { id: "course-03-module-01-l3", anchor: "#l3", code: "1.3", title: "The request behind the request", estimatedMinutes: 9 },
+    { id: "course-03-module-01-l4", anchor: "#l4", code: "1.4", title: "Scoping: what you will and won't answer, in writing", estimatedMinutes: 8 },
+    { id: "course-03-module-01-drill", anchor: "#drill", code: "Drill", title: "Five vague requests, five scoped questions", estimatedMinutes: 45 },
+  ],
 };
-
-const MODULES = [
-  {
-    id: "course-03-module-01",
-    code: "Module 01",
-    title: "What the Job Actually Is",
-    href: "/course-03-module-01",
-    isCurrentPage: true,
-    lessons: [
-      { id: "course-03-module-01-l1", anchor: "#l1", code: "1.1", title: "What a company is paying an analyst to do", estimatedMinutes: 9 },
-      { id: "course-03-module-01-l2", anchor: "#l2", code: "1.2", title: "The four questions every analysis answers", estimatedMinutes: 9 },
-      { id: "course-03-module-01-l3", anchor: "#l3", code: "1.3", title: "The request behind the request", estimatedMinutes: 9 },
-      { id: "course-03-module-01-l4", anchor: "#l4", code: "1.4", title: "Scoping: what you will and won't answer, in writing", estimatedMinutes: 8 },
-      { id: "course-03-module-01-drill", anchor: "#drill", code: "Drill", title: "Five vague requests, five scoped questions", estimatedMinutes: 45 },
-    ],
-  },
-  { id: "course-03-module-02", code: "Module 02", title: "Excel That Holds Up Under Pressure", href: "/course-03-module-02", lessons: [] },
-  { id: "course-03-module-03", code: "Module 03", title: "SQL for Answering Questions", href: "/course-03-module-03", lessons: [] },
-  { id: "course-03-module-04", code: "Module 04", title: "Cleaning Data, and Knowing When to Trust It", href: "/course-03-module-04", isLocked: true, lessons: [] },
-  { id: "course-03-module-05", code: "Module 05", title: "The Statistics You Actually Use", href: "/course-03-module-05", isLocked: true, lessons: [] },
-  { id: "course-03-module-06", code: "Module 06", title: "Power BI: From Dataset to Decision Surface", href: "/course-03-module-06", isLocked: true, lessons: [] },
-];
 
 const LESSONS = [
   {
@@ -504,42 +504,7 @@ const LESSONS = [
   },
 ];
 
-/* ---------- Persistence Adapter (LocalStorage, swappable for Supabase) ---------- */
-
-const progressAdapter = {
-  load() {
-    try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (!raw) return null;
-      const parsed = JSON.parse(raw);
-      return {
-        completedLessonIds: Array.isArray(parsed.completedLessonIds) ? parsed.completedLessonIds : [],
-        lastVisitedAnchor: typeof parsed.lastVisitedAnchor === "string" ? parsed.lastVisitedAnchor : "#l1",
-        notesByLessonId: parsed.notesByLessonId && typeof parsed.notesByLessonId === "object" ? parsed.notesByLessonId : {},
-      };
-    } catch {
-      return null;
-    }
-  },
-  save(snapshot) {
-    try {
-      window.localStorage.setItem(
-        STORAGE_KEY,
-        JSON.stringify({ ...snapshot, updatedAt: new Date().toISOString() }),
-      );
-    } catch {
-      // ignore storage failures
-    }
-  },
-};
-
-function escapeHtml(str) {
-  return String(str)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
+/* ---------- Shared Course-Wide Persistence Adapter ---------- */
 
 function formatRichText(str) {
   return escapeHtml(str)
@@ -555,46 +520,42 @@ function initCourseApp() {
   const root = document.getElementById("savanna-lms-root");
   if (!root) return;
 
-  const saved = progressAdapter.load();
+  let store = loadCourseStore();
+  const savedDone = Array.isArray(store.completedLessonsByModule[MODULE_ID])
+    ? store.completedLessonsByModule[MODULE_ID]
+    : null;
   const hashLesson = findLessonByAnchor(window.location.hash);
   const initialLesson =
     hashLesson ||
-    (saved && findLessonByAnchor(saved.lastVisitedAnchor)) ||
+    findLessonByAnchor(store.lastVisitedByModule[MODULE_ID]) ||
     LESSONS[0];
 
-  // If landing directly on a later anchor (e.g. #l2) on a fresh session, mark prior lessons completed
-  // so completed / active / upcoming states are immediately clear.
-  const initialCompleted = saved
-    ? saved.completedLessonIds
+  const initialCompleted = savedDone
+    ? savedDone
     : LESSONS.filter((l) => l.order < initialLesson.order).map((l) => l.id);
 
   const state = {
     activeLessonId: initialLesson.id,
     completedLessonIds: [...new Set(initialCompleted)],
-    notesByLessonId: saved ? { ...saved.notesByLessonId } : {},
-    openModuleIds: new Set(["course-03-module-01"]),
+    notesByLessonId: { ...store.notesByLessonId },
+    sidebarModuleOpen: true,
     mobileMenuOpen: false,
   };
 
   function persist() {
     const active = LESSONS.find((l) => l.id === state.activeLessonId) || LESSONS[0];
-    progressAdapter.save({
-      completedLessonIds: state.completedLessonIds,
-      lastVisitedAnchor: active.anchor,
-      notesByLessonId: state.notesByLessonId,
-    });
+    store.completedLessonsByModule[MODULE_ID] = [...new Set(state.completedLessonIds)];
+    store.lastVisitedByModule[MODULE_ID] = active.anchor;
+    store.notesByLessonId = { ...store.notesByLessonId, ...state.notesByLessonId };
+    saveCourseStore(store);
   }
 
   function getProgressMetrics() {
     const total = LESSONS.length;
     const done = LESSONS.filter((l) => state.completedLessonIds.includes(l.id)).length;
     const percent = Math.round((done / total) * 100);
-    const totalXp = LESSONS.reduce((sum, l) => sum + l.xpValue, 0);
-    const earnedXp = LESSONS.filter((l) => state.completedLessonIds.includes(l.id)).reduce(
-      (sum, l) => sum + l.xpValue,
-      0,
-    );
-    return { percent, earnedXp, totalXp, done, total };
+    const course = getCourseSummary(store);
+    return { percent, done, total, ...course };
   }
 
   function resolveStatus(lessonId) {
@@ -798,78 +759,116 @@ function initCourseApp() {
 
   function renderPager(lesson) {
     const isCompleted = state.completedLessonIds.includes(lesson.id);
-    const previewHtml = lesson.nextLesson
+    const modCompleted = isModuleCompleted(store, MODULE_ID);
+    const isLastLesson = !lesson.nextLesson || !!lesson.nextLesson.href;
+    const nextUnlocked = NEXT_MODULE ? modCompleted || isModuleUnlocked(store, NEXT_MODULE.id) : false;
+
+    const previewHtml = !isLastLesson
       ? `<div class="lms-next-preview">
            <div class="lms-next-preview-meta">
-             <span class="lms-next-preview-eyebrow">Up Next</span>
+             <span class="lms-next-preview-eyebrow">Up Next in ${escapeHtml(MOD_META.code)}</span>
              <span class="lms-next-preview-title">${escapeHtml(lesson.nextLesson.title)}</span>
            </div>
            <button type="button" class="lms-btn lms-btn-primary" data-pager-action="next">Continue →</button>
          </div>`
-      : "";
+      : NEXT_MODULE
+        ? `<div class="lms-next-preview" data-module-unlock="${nextUnlocked ? "unlocked" : "locked"}">
+             <div class="lms-next-preview-meta">
+               <span class="lms-next-preview-eyebrow">${nextUnlocked ? "✓ Next Module Unlocked" : "🔒 Finish Module 01 to Unlock Next"}</span>
+               <span class="lms-next-preview-title">${escapeHtml(NEXT_MODULE.code)}: ${escapeHtml(NEXT_MODULE.title)}</span>
+             </div>
+             ${
+               nextUnlocked
+                 ? `<a class="lms-btn lms-btn-primary" href="${NEXT_MODULE.href}">Start ${escapeHtml(NEXT_MODULE.code)} →</a>`
+                 : `<button type="button" class="lms-btn lms-btn-complete" data-pager-action="complete-module">✓ Complete Module 01 & Unlock Module 02</button>`
+             }
+           </div>`
+        : "";
 
     return `
       <nav class="lms-pager" aria-label="Lesson navigation">
         ${previewHtml}
         <div class="lms-pager-controls">
           <button type="button" class="lms-btn" data-pager-action="prev" ${lesson.prevLesson ? "" : "disabled"}>← Back</button>
-          <button type="button" class="lms-btn lms-btn-complete" data-pager-action="toggle-complete" data-completed="${isCompleted ? "true" : "false"}">
-            ${isCompleted ? "✓ Completed" : "Mark Lesson Complete"}
-          </button>
-          <button type="button" class="lms-btn lms-btn-primary" data-pager-action="next" ${lesson.nextLesson ? "" : "disabled"}>Next →</button>
+          ${
+            isLastLesson
+              ? `<button type="button" class="lms-btn lms-btn-complete" data-pager-action="complete-module" data-completed="${modCompleted ? "true" : "false"}">
+                   ${modCompleted ? "✓ Module 01 Completed" : "Mark Module 01 Complete"}
+                 </button>`
+              : `<button type="button" class="lms-btn lms-btn-complete" data-pager-action="toggle-complete" data-completed="${isCompleted ? "true" : "false"}">
+                   ${isCompleted ? "✓ Completed" : "Mark Lesson Complete"}
+                 </button>`
+          }
+          ${
+            !isLastLesson
+              ? `<button type="button" class="lms-btn lms-btn-primary" data-pager-action="next">Next →</button>`
+              : NEXT_MODULE
+                ? `<button type="button" class="lms-btn lms-btn-primary" data-pager-action="next-module" ${nextUnlocked ? "" : "disabled"}>
+                     ${nextUnlocked ? `${escapeHtml(NEXT_MODULE.code)} →` : `🔒 ${escapeHtml(NEXT_MODULE.code)}`}
+                   </button>`
+                : ""
+          }
         </div>
       </nav>
     `;
   }
 
   function renderSidebarModules() {
-    return MODULES.map((mod) => {
-      const isOpen = state.openModuleIds.has(mod.id);
-      const listItems =
-        mod.lessons.length > 0
-          ? mod.lessons
-              .map((l) => {
-                const status = resolveStatus(l.id);
-                const icon = status === "completed" ? "✓" : status === "active" ? "•" : "";
-                return `
-                  <li>
-                    <button
-                      type="button"
-                      class="lms-lesson-item"
-                      data-status="${status}"
-                      data-select-lesson="${l.id}"
-                      data-select-anchor="${l.anchor}"
-                      ${status === "active" ? 'aria-current="page"' : ""}
-                    >
-                      <span class="lms-lesson-state-icon" aria-hidden="true">${icon}</span>
-                      <span class="lms-lesson-item-text">
-                        <span>${escapeHtml(l.title)}</span>
-                        <span class="lms-lesson-item-meta lms-tabular">${escapeHtml(l.code)} · ${l.estimatedMinutes} min</span>
-                      </span>
-                    </button>
-                  </li>`;
-              })
-              .join("")
-          : `<li>
-               <a class="lms-module-ext-link" href="${mod.href}">
-                 <span>${mod.isLocked ? "Open module (Account)" : "Open module"}</span>
-                 <span>→</span>
-               </a>
-             </li>`;
+    const modCompleted = isModuleCompleted(store, MODULE_ID);
+    const nextUnlocked = NEXT_MODULE ? modCompleted || isModuleUnlocked(store, NEXT_MODULE.id) : false;
 
-      return `
-        <div class="lms-module-group" data-open="${isOpen ? "true" : "false"}">
-          <button type="button" class="lms-module-trigger" data-toggle-module="${mod.id}" aria-expanded="${isOpen ? "true" : "false"}">
-            <span class="lms-module-trigger-meta">
-              <span class="lms-module-code">${escapeHtml(mod.code)}</span>
-              <span class="lms-module-name">${escapeHtml(mod.title)}</span>
-            </span>
-            <span class="lms-module-chevron" aria-hidden="true">▾</span>
-          </button>
-          <ul class="lms-lesson-list">${listItems}</ul>
-        </div>
-      `;
-    }).join("");
+    const listItems = CURRENT_MODULE.lessons
+      .map((l) => {
+        const status = resolveStatus(l.id);
+        const icon = status === "completed" ? "✓" : status === "active" ? "•" : "";
+        return `
+          <li>
+            <button
+              type="button"
+              class="lms-lesson-item"
+              data-status="${status}"
+              data-select-lesson="${l.id}"
+              data-select-anchor="${l.anchor}"
+              ${status === "active" ? 'aria-current="page"' : ""}
+            >
+              <span class="lms-lesson-state-icon" aria-hidden="true">${icon}</span>
+              <span class="lms-lesson-item-text">
+                <span>${escapeHtml(l.title)}</span>
+                <span class="lms-lesson-item-meta lms-tabular">${escapeHtml(l.code)} · ${l.estimatedMinutes} min</span>
+              </span>
+            </button>
+          </li>`;
+      })
+      .join("");
+
+    const nextCard = NEXT_MODULE
+      ? nextUnlocked
+        ? `<div class="lms-next-module-card" data-unlocked="true">
+             <span class="lms-next-mod-eyebrow">✓ Unlocked Next</span>
+             <strong class="lms-next-mod-title">${escapeHtml(NEXT_MODULE.code)}: ${escapeHtml(NEXT_MODULE.title)}</strong>
+             <a class="lms-btn lms-btn-primary lms-btn-full" href="${NEXT_MODULE.href}">Continue to ${escapeHtml(NEXT_MODULE.code)} →</a>
+           </div>`
+        : `<div class="lms-next-module-card" data-unlocked="false">
+             <span class="lms-next-mod-eyebrow">🔒 Locked · Next Up</span>
+             <strong class="lms-next-mod-title">${escapeHtml(NEXT_MODULE.code)}: ${escapeHtml(NEXT_MODULE.title)}</strong>
+             <p class="lms-next-mod-copy">Complete Module 01 to unlock Module 02.</p>
+             <button type="button" class="lms-btn lms-btn-complete lms-btn-full" data-pager-action="complete-module">✓ Mark Module 01 Complete</button>
+           </div>`
+      : "";
+
+    return `
+      <div class="lms-module-group" data-open="${state.sidebarModuleOpen ? "true" : "false"}">
+        <button type="button" class="lms-module-trigger" data-toggle-module="${CURRENT_MODULE.id}" aria-expanded="${state.sidebarModuleOpen ? "true" : "false"}">
+          <span class="lms-module-trigger-meta">
+            <span class="lms-module-code">${escapeHtml(CURRENT_MODULE.code)}</span>
+            <span class="lms-module-name">${escapeHtml(CURRENT_MODULE.title)}</span>
+          </span>
+          <span class="lms-module-chevron" aria-hidden="true">▾</span>
+        </button>
+        <ul class="lms-lesson-list">${listItems}</ul>
+      </div>
+      ${nextCard}
+    `;
   }
 
   function render() {
@@ -907,8 +906,8 @@ function initCourseApp() {
 
           <div class="lms-topbar-progress" aria-label="Module completion progress">
             <div class="lms-progress-meta lms-tabular">
-              <span>Your Progress: <strong>${metrics.percent}%</strong> (${metrics.done}/${metrics.total})</span>
-              <span class="lms-progress-target">100%</span>
+              <span>${escapeHtml(MOD_META.code)}: <strong>${metrics.percent}%</strong> (${metrics.done}/${metrics.total})</span>
+              <span class="lms-progress-target">Course: ${metrics.completedModulesCount}/${metrics.totalModules}</span>
             </div>
             <div class="lms-progress-track" role="progressbar" aria-valuenow="${metrics.percent}" aria-valuemin="0" aria-valuemax="100">
               <div class="lms-progress-fill" style="width:${metrics.percent}%"></div>
@@ -918,7 +917,7 @@ function initCourseApp() {
           <div class="lms-topbar-right">
             <span class="lms-xp-badge lms-tabular">
               <span class="lms-xp-dot" aria-hidden="true"></span>
-              ${metrics.earnedXp} / ${metrics.totalXp} XP
+              ${metrics.earnedCourseXp} XP
             </span>
             <a id="dd-nav" class="lms-auth-link" href="${window.DD && window.DD.user ? "/account" : "/login"}">
               ${window.DD && window.DD.user ? "My courses" : "Sign in"}
@@ -930,9 +929,9 @@ function initCourseApp() {
       <div class="lms-backdrop" data-open="${state.mobileMenuOpen ? "true" : "false"}" data-close-mobile="true"></div>
 
       <div class="lms-shell">
-        <aside class="lms-sidebar" data-mobile-open="${state.mobileMenuOpen ? "true" : "false"}" aria-label="Course modules and lessons">
+        <aside class="lms-sidebar" data-mobile-open="${state.mobileMenuOpen ? "true" : "false"}" aria-label="Module lessons">
           <div class="lms-sidebar-heading">
-            <span>Course Curriculum</span>
+            <span>${escapeHtml(MOD_META.code)} Outline</span>
             <button type="button" class="lms-sidebar-close" data-close-mobile="true" aria-label="Close navigation">×</button>
           </div>
           ${renderSidebarModules()}
@@ -961,7 +960,7 @@ function initCourseApp() {
     if (!target) return;
 
     state.activeLessonId = target.id;
-    state.openModuleIds.add(target.moduleId);
+    state.sidebarModuleOpen = true;
     state.mobileMenuOpen = false;
     persist();
 
@@ -1003,9 +1002,7 @@ function initCourseApp() {
     }
 
     if (el.hasAttribute("data-toggle-module")) {
-      const modId = el.getAttribute("data-toggle-module");
-      if (state.openModuleIds.has(modId)) state.openModuleIds.delete(modId);
-      else state.openModuleIds.add(modId);
+      state.sidebarModuleOpen = !state.sidebarModuleOpen;
       render();
       return;
     }
@@ -1032,10 +1029,27 @@ function initCourseApp() {
         return;
       }
 
+      if (action === "complete-module") {
+        const allIds = LESSONS.map((l) => l.id);
+        state.completedLessonIds = [...new Set([...state.completedLessonIds, ...allIds])];
+        markModuleCompletedAndUnlockNext(store, MODULE_ID, allIds);
+        render();
+        return;
+      }
+
+      if (action === "next-module" && NEXT_MODULE) {
+        if (isModuleCompleted(store, MODULE_ID) || isModuleUnlocked(store, NEXT_MODULE.id)) {
+          window.location.href = NEXT_MODULE.href;
+        }
+        return;
+      }
+
       if (action === "next" && current.nextLesson) {
         markLessonDone(current.id);
         if (current.nextLesson.href) {
-          window.location.href = current.nextLesson.href;
+          if (isModuleCompleted(store, MODULE_ID) || isModuleUnlocked(store, NEXT_MODULE?.id)) {
+            window.location.href = current.nextLesson.href;
+          }
         } else {
           navigateToLesson(current.nextLesson.id, current.nextLesson.anchor, true);
         }
@@ -1065,11 +1079,21 @@ function initCourseApp() {
     }
   });
 
+  window.addEventListener("storage", (e) => {
+    if (e.key === "ddd_lms_course_v2:course-03") {
+      store = loadCourseStore();
+      state.completedLessonIds = Array.isArray(store.completedLessonsByModule[MODULE_ID])
+        ? [...store.completedLessonsByModule[MODULE_ID]]
+        : state.completedLessonIds;
+      render();
+    }
+  });
+
   window.addEventListener("hashchange", () => {
     const target = findLessonByAnchor(window.location.hash);
     if (target && target.id !== state.activeLessonId) {
       state.activeLessonId = target.id;
-      state.openModuleIds.add(target.moduleId);
+      state.sidebarModuleOpen = true;
       persist();
       render();
     }
