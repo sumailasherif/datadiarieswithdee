@@ -107,6 +107,34 @@ export interface DrillRequestItem {
   hint: string;
 }
 
+export interface VideoEmbedData {
+  id: string;
+  eyebrow?: string;
+  title: string;
+  durationLabel?: string;
+  watchQuestionsLead?: string;
+  watchQuestions: string[];
+  embedUrl: string;
+  fallbackUrl: string;
+  fallbackLabel?: string;
+  caption: string;
+}
+
+export interface ReferenceItem {
+  id: string;
+  title: string;
+  source: string;
+  url: string;
+  note?: string;
+}
+
+export interface ReferencesData {
+  id: string;
+  title?: string;
+  defaultOpen?: boolean;
+  items: ReferenceItem[];
+}
+
 export interface CourseLesson {
   id: string;
   anchor: LessonAnchor;
@@ -121,6 +149,7 @@ export interface CourseLesson {
   projectMeta?: ProjectMetadataStrip;
   nutshell?: NutshellSummaryData;
   tasks?: MandatoryTaskItem[];
+  video?: VideoEmbedData;
   hookIntro: string[];
   pullQuote?: string;
   caseStudy: CaseStudyBlockData;
@@ -136,6 +165,7 @@ export interface CourseLesson {
     eyebrow: string;
     body: string;
   };
+  references?: ReferencesData;
   prevLesson?: LessonPagerRef;
   nextLesson?: LessonPagerRef;
 }

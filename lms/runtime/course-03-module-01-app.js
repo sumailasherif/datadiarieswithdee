@@ -241,6 +241,23 @@ const LESSONS = [
       "Learning to sort a vague request into one of **four question types** is most of the battle, because each one calls for a completely different kind of answer.",
       "People ask **\"why\"** questions in **\"what happened\"** language constantly. When Chidi asks *\"how's Abuja doing\"*, use one follow-up to confirm whether he wants a number (**what happened**) or already suspects a problem and wants the cause (**why**).",
     ],
+    video: {
+      id: "video-l2",
+      eyebrow: "Guided Video · Watch & Note",
+      title: "Designing Resilient Analytical Thinking · The Data Diaries With Dee",
+      durationLabel: "Lesson 1.2 Media",
+      watchQuestionsLead: "Before you press play, keep these three watch questions in mind:",
+      watchQuestions: [
+        "Where does the speaker separate observing what happened (baseline reality) from diagnosing why it broke?",
+        "What signal tells you a team is jumping to a forecast or fix before verifying the underlying metric?",
+        "How would you translate one resilience principle from this session into Chidi's Yaba branch check?",
+      ],
+      embedUrl: "https://www.youtube-nocookie.com/embed/XnAmpBkjkg8?rel=0",
+      fallbackUrl: "https://www.youtube.com/watch?v=XnAmpBkjkg8",
+      fallbackLabel: "Watch on YouTube (low-bandwidth fallback) ↗",
+      caption:
+        "Video: Designing Resilient Systems — March Webinar Edition by The Data Diaries With Dee. Having trouble loading the embedded player?",
+    },
     caseStudy: {
       id: "case-study-l2",
       eyebrow: "Field Taxonomy · Sahara Mart Examples",
@@ -314,6 +331,34 @@ const LESSONS = [
       "Think of the last request you received at work or school — was it really **what happened**, **why**, **what next**, or **what if**?",
       "Where are you most likely to jump straight into **\"why\"** before checking the baseline number?",
     ],
+    references: {
+      id: "references-l2",
+      title: "References",
+      defaultOpen: false,
+      items: [
+        {
+          id: "ref-l2-dee-yt",
+          title: "Designing Resilient Systems — March Webinar Edition",
+          source: "The Data Diaries With Dee · YouTube",
+          url: "https://www.youtube.com/watch?v=XnAmpBkjkg8",
+          note: "Companion session on building dependable systems and separating baseline observation from root-cause diagnosis.",
+        },
+        {
+          id: "ref-l2-ibm",
+          title: "What Are the 4 Types of Data Analytics? (Descriptive, Diagnostic, Predictive, Prescriptive)",
+          source: "IBM Think · Analytics Foundations",
+          url: "https://www.ibm.com/think/topics/data-analytics",
+          note: "Industry taxonomy mapping directly to Lesson 1.2's four questions: What happened, Why, What next, and What if.",
+        },
+        {
+          id: "ref-l2-hbr",
+          title: "To Make Better Decisions, Ask Better Questions First",
+          source: "Harvard Business Review",
+          url: "https://hbr.org/2018/05/the-surprising-power-of-questions",
+          note: "Why clarifying stakeholder intent before running an analysis prevents wasted work and builds executive trust.",
+        },
+      ],
+    },
     prevLesson: { id: "course-03-module-01-l1", anchor: "#l1", title: "What a company is paying an analyst to do" },
     nextLesson: { id: "course-03-module-01-l3", anchor: "#l3", title: "The request behind the request" },
   },
@@ -706,6 +751,7 @@ function initCourseApp() {
     completedLessonIds: [...new Set(initialCompleted)],
     notesByLessonId: { ...store.notesByLessonId },
     taskChecksByLessonId: { ...(store.taskChecksByLessonId || {}) },
+    openReferencesByLessonId: {},
     sidebarModuleOpen: true,
     openSubGroups: initialSubGroups,
     mobileMenuOpen: false,
@@ -926,6 +972,109 @@ function initCourseApp() {
     return `<section class="lms-hook-intro" aria-label="Lesson introduction">${paras}${quote}</section>`;
   }
 
+  function renderVideoEmbed(lesson) {
+    const video = lesson.video;
+    if (!video) return "";
+    const questionsHtml =
+      Array.isArray(video.watchQuestions) && video.watchQuestions.length
+        ? `<div class="lms-video-prompts">
+             <p class="lms-video-prompts-lead">${escapeHtml(video.watchQuestionsLead || "As you watch, keep these questions in mind:")}</p>
+             <ul class="lms-video-prompts-list">
+               ${video.watchQuestions.map((q) => `<li>${formatRichText(q)}</li>`).join("")}
+             </ul>
+           </div>`
+        : "";
+    return `
+      <section class="lms-video-card" id="${escapeHtml(video.id)}" aria-labelledby="${escapeHtml(video.id)}-title">
+        <div class="lms-video-header">
+          <div class="lms-video-header-meta">
+            ${video.eyebrow ? `<span class="lms-video-eyebrow">${escapeHtml(video.eyebrow)}</span>` : ""}
+            <h2 class="lms-video-title" id="${escapeHtml(video.id)}-title">${escapeHtml(video.title)}</h2>
+          </div>
+          ${video.durationLabel ? `<span class="lms-video-duration lms-tabular">${escapeHtml(video.durationLabel)}</span>` : ""}
+        </div>
+        ${questionsHtml}
+        <div class="lms-video-frame aspect-video rounded-lg overflow-hidden">
+          <iframe
+            src="${escapeHtml(video.embedUrl)}"
+            title="${escapeHtml(video.title)}"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <div class="lms-video-caption">
+          <p class="lms-video-caption-text">${escapeHtml(video.caption)}</p>
+          <a
+            class="lms-video-fallback-link"
+            href="${escapeHtml(video.fallbackUrl)}"
+            target="_blank"
+            rel="noopener noreferrer"
+          >${escapeHtml(video.fallbackLabel || "Open video in new tab ↗")}</a>
+        </div>
+      </section>
+    `;
+  }
+
+  function renderReferencesAccordion(lesson) {
+    const refs = lesson.references;
+    if (!refs || !Array.isArray(refs.items) || !refs.items.length) return "";
+    const isOpen =
+      typeof state.openReferencesByLessonId[lesson.id] === "boolean"
+        ? state.openReferencesByLessonId[lesson.id]
+        : !!refs.defaultOpen;
+    const triggerId = `${refs.id}-trigger`;
+    const panelId = `${refs.id}-panel`;
+    const countLabel = `${refs.items.length} ${refs.items.length === 1 ? "source" : "sources"}`;
+
+    return `
+      <section class="lms-references-drawer" id="${escapeHtml(refs.id)}" data-open="${isOpen ? "true" : "false"}">
+        <button
+          type="button"
+          id="${escapeHtml(triggerId)}"
+          class="lms-references-trigger"
+          data-toggle-references="${escapeHtml(lesson.id)}"
+          aria-expanded="${isOpen ? "true" : "false"}"
+          aria-controls="${escapeHtml(panelId)}"
+        >
+          <span class="lms-references-trigger-left">
+            <span class="lms-references-title">${escapeHtml(refs.title || "References")}</span>
+            <span class="lms-references-count lms-tabular">${escapeHtml(countLabel)}</span>
+          </span>
+          <span class="lms-references-icon" aria-hidden="true">${isOpen ? "−" : "+"}</span>
+        </button>
+        <div
+          id="${escapeHtml(panelId)}"
+          class="lms-references-panel"
+          role="region"
+          aria-labelledby="${escapeHtml(triggerId)}"
+          ${isOpen ? "" : "hidden"}
+        >
+          <ol class="lms-references-list">
+            ${refs.items
+              .map(
+                (item) => `
+                  <li class="lms-reference-item">
+                    <div class="lms-reference-head">
+                      <a
+                        class="lms-reference-link"
+                        href="${escapeHtml(item.url)}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >${escapeHtml(item.title)} ↗</a>
+                      <span class="lms-reference-source">${escapeHtml(item.source)}</span>
+                    </div>
+                    ${item.note ? `<p class="lms-reference-note">${escapeHtml(item.note)}</p>` : ""}
+                  </li>`,
+              )
+              .join("")}
+          </ol>
+        </div>
+      </section>
+    `;
+  }
+
   function renderCaseStudy(cs) {
     const bulletsHtml =
       cs.bullets && cs.bullets.length
@@ -1141,26 +1290,29 @@ function initCourseApp() {
     return `
       <nav class="lms-pager" aria-label="Lesson navigation">
         ${previewHtml}
+        <div class="lms-footer-ribbon" aria-hidden="true"></div>
         <div class="lms-pager-controls">
-          <button type="button" class="lms-btn" data-pager-action="prev" ${lesson.prevLesson ? "" : "disabled"}>« Back</button>
-          ${
-            isLastLesson
-              ? `<button type="button" class="lms-btn lms-btn-complete" data-pager-action="complete-module" data-completed="${modCompleted ? "true" : "false"}">
-                   ${modCompleted ? "✓ Module 01 Completed" : "Mark Module 01 Complete"}
-                 </button>`
-              : `<button type="button" class="lms-btn lms-btn-complete" data-pager-action="toggle-complete" data-completed="${isCompleted ? "true" : "false"}">
-                   ${isCompleted ? "✓ Completed" : "Mark Lesson Complete"}
-                 </button>`
-          }
-          ${
-            !isLastLesson
-              ? `<button type="button" class="lms-btn lms-btn-primary" data-pager-action="next">Next »</button>`
-              : NEXT_MODULE
-                ? `<button type="button" class="lms-btn lms-btn-primary" data-pager-action="next-module" ${nextUnlocked ? "" : "disabled"}>
-                     ${nextUnlocked ? `${escapeHtml(NEXT_MODULE.code)} »` : `🔒 ${escapeHtml(NEXT_MODULE.code)}`}
+          <button type="button" class="lms-btn lms-btn-back" data-pager-action="prev" ${lesson.prevLesson ? "" : "disabled"}>« Back</button>
+          <div class="lms-pager-right-actions">
+            ${
+              isLastLesson
+                ? `<button type="button" class="lms-btn lms-btn-complete-crimson" data-pager-action="complete-module" data-completed="${modCompleted ? "true" : "false"}" aria-pressed="${modCompleted ? "true" : "false"}">
+                     ${modCompleted ? "✓ Module 01 Completed" : "✓ Mark as complete"}
                    </button>`
-                : ""
-          }
+                : `<button type="button" class="lms-btn lms-btn-complete-crimson" data-pager-action="toggle-complete" data-completed="${isCompleted ? "true" : "false"}" aria-pressed="${isCompleted ? "true" : "false"}">
+                     ${isCompleted ? "✓ Completed" : "✓ Mark as complete"}
+                   </button>`
+            }
+            ${
+              !isLastLesson
+                ? `<button type="button" class="lms-btn lms-btn-next" data-pager-action="next">Next »</button>`
+                : NEXT_MODULE
+                  ? `<button type="button" class="lms-btn lms-btn-next" data-pager-action="next-module" ${nextUnlocked ? "" : "disabled"}>
+                       ${nextUnlocked ? `${escapeHtml(NEXT_MODULE.code)} »` : `🔒 ${escapeHtml(NEXT_MODULE.code)}`}
+                     </button>`
+                  : ""
+            }
+          </div>
         </div>
       </nav>
     `;
@@ -1168,15 +1320,23 @@ function initCourseApp() {
 
   function renderLessonRow(l) {
     const status = resolveStatus(l.id);
-    const icon = status === "completed" ? "✓" : "";
+    const isCompleted = state.completedLessonIds.includes(l.id);
+    const icon = status === "completed" || isCompleted ? "✓" : "";
     const statusLabel =
-      status === "completed" ? "Completed" : status === "active" ? "Active" : "Not started";
+      status === "active" && isCompleted
+        ? "Active · Completed"
+        : status === "completed"
+          ? "Completed"
+          : status === "active"
+            ? "Active"
+            : "Not started";
     return `
       <li>
         <button
           type="button"
           class="lms-lesson-item"
           data-status="${status}"
+          data-completed="${isCompleted ? "true" : "false"}"
           data-select-lesson="${l.id}"
           data-select-anchor="${l.anchor}"
           ${status === "active" ? 'aria-current="page"' : ""}
@@ -1348,6 +1508,7 @@ function initCourseApp() {
                     ],
             })}
             ${renderHookIntro(lesson)}
+            ${renderVideoEmbed(lesson)}
             ${renderCaseStudy(lesson.caseStudy)}
             ${renderStepDeliverables(lesson)}
             ${renderDrillRequests(lesson)}
@@ -1355,6 +1516,7 @@ function initCourseApp() {
             ${renderAside(lesson.asideNote, lesson)}
             ${renderOutcomes(lesson.outcomes)}
             ${renderReflection(lesson)}
+            ${renderReferencesAccordion(lesson)}
             ${renderPager(lesson)}
           </article>
         </main>
@@ -1402,7 +1564,7 @@ function initCourseApp() {
 
   root.addEventListener("click", (event) => {
     const el = event.target.closest(
-      "[data-select-lesson], [data-toggle-module], [data-toggle-subgroup], [data-toggle-task-check], [data-mobile-toggle], [data-close-mobile], [data-pager-action]",
+      "[data-select-lesson], [data-toggle-module], [data-toggle-subgroup], [data-toggle-task-check], [data-toggle-references], [data-mobile-toggle], [data-close-mobile], [data-pager-action]",
     );
     if (!el) return;
 
@@ -1449,6 +1611,19 @@ function initCourseApp() {
       persist();
       render();
       restoreFocus(`[data-toggle-task-check="${checkId}"]`);
+      return;
+    }
+
+    if (el.hasAttribute("data-toggle-references")) {
+      const lessonId = el.getAttribute("data-toggle-references");
+      const lesson = LESSONS.find((l) => l.id === lessonId);
+      const currentOpen =
+        typeof state.openReferencesByLessonId[lessonId] === "boolean"
+          ? state.openReferencesByLessonId[lessonId]
+          : !!lesson?.references?.defaultOpen;
+      state.openReferencesByLessonId[lessonId] = !currentOpen;
+      render();
+      restoreFocus(`[data-toggle-references="${lessonId}"]`);
       return;
     }
 

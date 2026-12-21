@@ -33,33 +33,38 @@ export function LessonPager({
         </div>
       )}
 
+      <div className="lms-footer-ribbon" aria-hidden="true" />
+
       <div className="lms-pager-controls">
         <button
           type="button"
-          className="lms-btn"
+          className="lms-btn lms-btn-back"
           disabled={!prevLesson}
           onClick={() => prevLesson && onNavigate(prevLesson)}
         >
-          ← Back
+          « Back
         </button>
 
-        <button
-          type="button"
-          className="lms-btn lms-btn-complete"
-          data-completed={isCompleted ? "true" : "false"}
-          onClick={onToggleComplete}
-        >
-          {isCompleted ? "✓ Completed" : "Mark Lesson Complete"}
-        </button>
+        <div className="lms-pager-right-actions">
+          <button
+            type="button"
+            className="lms-btn lms-btn-complete-crimson"
+            data-completed={isCompleted ? "true" : "false"}
+            aria-pressed={isCompleted}
+            onClick={onToggleComplete}
+          >
+            {isCompleted ? "✓ Completed" : "✓ Mark as complete"}
+          </button>
 
-        <button
-          type="button"
-          className="lms-btn lms-btn-primary"
-          disabled={!nextLesson}
-          onClick={() => nextLesson && onNavigate(nextLesson)}
-        >
-          Next →
-        </button>
+          <button
+            type="button"
+            className="lms-btn lms-btn-next"
+            disabled={!nextLesson}
+            onClick={() => nextLesson && onNavigate(nextLesson)}
+          >
+            Next »
+          </button>
+        </div>
       </div>
     </nav>
   );

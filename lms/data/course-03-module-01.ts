@@ -225,6 +225,23 @@ export const MODULE_01_LESSONS: CourseLesson[] = [
       "Learning to sort a vague request into one of **four question types** is most of the battle, because each one calls for a completely different kind of answer.",
       "People ask **\"why\"** questions in **\"what happened\"** language constantly. When Chidi asks *\"how's Abuja doing\"*, use one follow-up to confirm whether he wants a number (**what happened**) or already suspects a problem and wants the cause (**why**).",
     ],
+    video: {
+      id: "video-l2",
+      eyebrow: "Guided Video · Watch & Note",
+      title: "Designing Resilient Analytical Thinking · The Data Diaries With Dee",
+      durationLabel: "Lesson 1.2 Media",
+      watchQuestionsLead: "Before you press play, keep these three watch questions in mind:",
+      watchQuestions: [
+        "Where does the speaker separate observing what happened (baseline reality) from diagnosing why it broke?",
+        "What signal tells you a team is jumping to a forecast or fix before verifying the underlying metric?",
+        "How would you translate one resilience principle from this session into Chidi's Yaba branch check?",
+      ],
+      embedUrl: "https://www.youtube-nocookie.com/embed/XnAmpBkjkg8?rel=0",
+      fallbackUrl: "https://www.youtube.com/watch?v=XnAmpBkjkg8",
+      fallbackLabel: "Watch on YouTube (low-bandwidth fallback) ↗",
+      caption:
+        "Video: Designing Resilient Systems — March Webinar Edition by The Data Diaries With Dee. Having trouble loading the embedded player?",
+    },
     caseStudy: {
       id: "case-study-l2",
       eyebrow: "Field Taxonomy · Sahara Mart Examples",
@@ -305,6 +322,34 @@ export const MODULE_01_LESSONS: CourseLesson[] = [
       "Think of the last request you received at work or school — was it really **what happened**, **why**, **what next**, or **what if**?",
       "Where are you most likely to jump straight into **\"why\"** before checking the baseline number?",
     ],
+    references: {
+      id: "references-l2",
+      title: "References",
+      defaultOpen: false,
+      items: [
+        {
+          id: "ref-l2-dee-yt",
+          title: "Designing Resilient Systems — March Webinar Edition",
+          source: "The Data Diaries With Dee · YouTube",
+          url: "https://www.youtube.com/watch?v=XnAmpBkjkg8",
+          note: "Companion session on building dependable systems and separating baseline observation from root-cause diagnosis.",
+        },
+        {
+          id: "ref-l2-ibm",
+          title: "What Are the 4 Types of Data Analytics? (Descriptive, Diagnostic, Predictive, Prescriptive)",
+          source: "IBM Think · Analytics Foundations",
+          url: "https://www.ibm.com/think/topics/data-analytics",
+          note: "Industry taxonomy mapping directly to Lesson 1.2's four questions: What happened, Why, What next, and What if.",
+        },
+        {
+          id: "ref-l2-hbr",
+          title: "To Make Better Decisions, Ask Better Questions First",
+          source: "Harvard Business Review",
+          url: "https://hbr.org/2018/05/the-surprising-power-of-questions",
+          note: "Why clarifying stakeholder intent before running an analysis prevents wasted work and builds executive trust.",
+        },
+      ],
+    },
     prevLesson: {
       id: "course-03-module-01-l1",
       anchor: "#l1",
