@@ -5,12 +5,14 @@
    ========================================================================== */
 
 import {
+  applyCourseTheme,
   COURSE_03_TRACK,
   escapeHtml,
   getAdjacentModules,
   getAvatarInitials,
   getCourseSummary,
   getModuleMeta,
+  handleMilestoneEvent,
   isModuleCompleted,
   isModuleUnlocked,
   loadCourseStore,
@@ -20,6 +22,7 @@ import {
   renderDeadlineCallout,
   renderInstructionBanner,
   renderMobileRailLinks,
+  renderProjectMilestonePanel,
   renderReminderCard,
   saveCourseStore,
 } from "./course-sync.js";
@@ -726,6 +729,7 @@ function findLessonByAnchor(anchor) {
 function initCourseApp() {
   const root = document.getElementById("savanna-lms-root");
   if (!root) return;
+  applyCourseTheme("course-03");
 
   let store = loadCourseStore();
   const savedDone = Array.isArray(store.completedLessonsByModule[MODULE_ID])
@@ -755,6 +759,7 @@ function initCourseApp() {
     sidebarModuleOpen: true,
     openSubGroups: initialSubGroups,
     mobileMenuOpen: false,
+    milestoneFeedback: null,
   };
 
   function getLessonTaskChecks(lesson) {
@@ -1491,8 +1496,19 @@ function initCourseApp() {
               modCompleted: isModuleCompleted(store, MODULE_ID),
             })}
             ${renderBanner(lesson)}
-            ${renderProjectMetaStack(lesson)}
-            ${renderNutshellCard(lesson)}
+            ${
+              lesson.anchor === "#drill"
+                ? renderProjectMilestonePanel({
+                    moduleId: MODULE_ID,
+                    modMeta: MOD_META,
+                    title: lesson.title,
+                    weight: 230,
+                    modCompleted: isModuleCompleted(store, MODULE_ID),
+                    submission: (store.submissionsByModule && store.submissionsByModule[MODULE_ID]) || null,
+                    feedback: state.milestoneFeedback,
+                  })
+                : `${renderProjectMetaStack(lesson)}${renderNutshellCard(lesson)}`
+            }
             ${renderTasks(lesson)}
             ${renderDeadlineCallout({
               label: lesson.anchor === "#drill" ? "Milestone Submission & Unlock Rules" : "Lesson Pace & Completion Rules",
@@ -1562,7 +1578,41 @@ function initCourseApp() {
     }
   }
 
+  root.addEventListener("change", (event) => {
+    const current = LESSONS.find((l) => l.id === state.activeLessonId) || LESSONS[0];
+    handleMilestoneEvent({
+      event,
+      store,
+      courseId: "course-03",
+      moduleId: MODULE_ID,
+      lessonId: current.id,
+      modCompleted: isModuleCompleted(store, MODULE_ID),
+      onFeedback: (fb) => {
+        state.milestoneFeedback = fb;
+      },
+      onMutated: () => render(),
+    });
+  });
+
   root.addEventListener("click", (event) => {
+    const currentLesson = LESSONS.find((l) => l.id === state.activeLessonId) || LESSONS[0];
+    if (
+      handleMilestoneEvent({
+        event,
+        store,
+        courseId: "course-03",
+        moduleId: MODULE_ID,
+        lessonId: currentLesson.id,
+        modCompleted: isModuleCompleted(store, MODULE_ID),
+        onFeedback: (fb) => {
+          state.milestoneFeedback = fb;
+        },
+        onMutated: () => render(),
+      })
+    ) {
+      return;
+    }
+
     const el = event.target.closest(
       "[data-select-lesson], [data-toggle-module], [data-toggle-subgroup], [data-toggle-task-check], [data-toggle-references], [data-mobile-toggle], [data-close-mobile], [data-pager-action]",
     );

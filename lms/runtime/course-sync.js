@@ -15,6 +15,21 @@ export const COURSES_CATALOG = {
     badgeLabel: "Free Preview",
     portalHref: "/emberlern",
     capstoneHref: "/course-01-capstone",
+    themeLabel: "Warm Amber",
+    references: [
+      {
+        title: "Emberlern Executive Operations Playbook · Course 01 Overview",
+        source: "The Data Diaries With Dee",
+        url: "/course-01",
+        note: "Full syllabus, deliverables, and week-by-week operating rhythm for Executive Operations.",
+      },
+      {
+        title: "Getting Things Done & Executive Inbox Triage Principles",
+        source: "Operations Reference",
+        url: "https://hbr.org/topic/subject/time-management",
+        note: "Practical frameworks for protecting executive attention, calendar blocks, and clear decision handoffs.",
+      },
+    ],
     modules: [
       { id: "course-01-module-01", code: "Module 01", title: "What A Client Is Actually Buying", href: "/course-01-module-01", xp: 550 },
       { id: "course-01-module-02", code: "Module 02", title: "Running Someone Else's Inbox", href: "/course-01-module-02", xp: 600 },
@@ -37,6 +52,21 @@ export const COURSES_CATALOG = {
     badgeLabel: "Free Preview",
     portalHref: "/emberlern",
     capstoneHref: "/course-02-capstone",
+    themeLabel: "Royal Cobalt",
+    references: [
+      {
+        title: "Customer Operations Track · Course 02 Overview",
+        source: "The Data Diaries With Dee",
+        url: "/course-02",
+        note: "Complete module map for queue triage, de-escalation, refund policies, and knowledge-base systems.",
+      },
+      {
+        title: "Help Scout Customer Service & De-Escalation Guides",
+        source: "Customer Operations Reference",
+        url: "https://www.helpscout.com/helpu/",
+        note: "Industry playbooks for first-contact resolution, empathetic written tone, and self-service documentation.",
+      },
+    ],
     modules: [
       { id: "course-02-module-02", code: "Module 02", title: "The Ticket Queue", href: "/course-02-module-02", xp: 600 },
       { id: "course-02-module-03", code: "Module 03", title: "The Angry Customer", href: "/course-02-module-03", xp: 600 },
@@ -58,6 +88,21 @@ export const COURSES_CATALOG = {
     badgeLabel: "Free Preview",
     portalHref: "/emberlern",
     capstoneHref: "/course-03-capstone",
+    themeLabel: "Savanna Crimson",
+    references: [
+      {
+        title: "Designing Resilient Systems — March Webinar Edition",
+        source: "The Data Diaries With Dee · YouTube",
+        url: "https://www.youtube.com/watch?v=XnAmpBkjkg8",
+        note: "Companion session on building dependable analytical systems and separating observation from diagnosis.",
+      },
+      {
+        title: "What Are the 4 Types of Data Analytics?",
+        source: "IBM Think · Analytics Foundations",
+        url: "https://www.ibm.com/think/topics/data-analytics",
+        note: "Descriptive, diagnostic, predictive, and prescriptive analytics mapped to real stakeholder questions.",
+      },
+    ],
     modules: [
       { id: "course-03-module-01", code: "Module 01", title: "What the Job Actually Is", href: "/course-03-module-01", xp: 550 },
       { id: "course-03-module-02", code: "Module 02", title: "Excel That Holds Up Under Pressure", href: "/course-03-module-02", xp: 600 },
@@ -80,6 +125,21 @@ export const COURSES_CATALOG = {
     badgeLabel: "Free Preview",
     portalHref: "/emberlern",
     capstoneHref: "/course-04-capstone",
+    themeLabel: "Forest Teal",
+    references: [
+      {
+        title: "Customer Support Foundations · Course 04 Overview",
+        source: "The Data Diaries With Dee",
+        url: "/course-04",
+        note: "Core customer retention principles, ticket ownership, and capstone backlog review.",
+      },
+      {
+        title: "Customer Support Metrics That Matter",
+        source: "Support Foundations Reference",
+        url: "https://www.helpscout.com/blog/customer-service-metrics/",
+        note: "How to balance speed (FRT) with durability (reopen rate and customer retention).",
+      },
+    ],
     modules: [
       { id: "course-04-module-01", code: "Module 01", title: "Nobody hires a rep to close tickets. They hire one to keep customers.", href: "/course-04-module-01", xp: 550 },
       { id: "course-04-capstone", code: "Capstone", title: "The Backlog", href: "/course-04-capstone", xp: 800 },
@@ -93,6 +153,21 @@ export const COURSES_CATALOG = {
     badgeLabel: "Free Preview",
     portalHref: "/emberlern",
     capstoneHref: "/course-cyber-capstone",
+    themeLabel: "Electric Violet",
+    references: [
+      {
+        title: "Cyber Security Fundamentals · Track Overview",
+        source: "The Data Diaries With Dee",
+        url: "/course-cyber",
+        note: "Threat modeling, attacker incentives, defensive controls, and capstone incident readiness.",
+      },
+      {
+        title: "NIST Cybersecurity Framework (CSF) 2.0",
+        source: "NIST · Security Standards",
+        url: "https://www.nist.gov/cyberframework",
+        note: "Foundational governance, identify, protect, detect, respond, and recover functions for modern teams.",
+      },
+    ],
     modules: [
       { id: "course-cyber-module-01", code: "Module 01", title: "Why attackers want what you have", href: "/course-cyber-module-01", xp: 550 },
       { id: "course-cyber-capstone", code: "Capstone", title: "Cyber Security Capstone", href: "/course-cyber-capstone", xp: 800 },
@@ -112,6 +187,13 @@ export function detectCourseIdFromModuleId(moduleId) {
 
 export function getCourseConfig(courseId = "course-03") {
   return COURSES_CATALOG[courseId] || COURSES_CATALOG["course-03"];
+}
+
+export function applyCourseTheme(courseId = "course-03") {
+  if (typeof document === "undefined" || !document.body) return;
+  const resolved = COURSES_CATALOG[courseId] ? courseId : "course-03";
+  document.body.classList.add("savanna-lms");
+  document.body.setAttribute("data-course", resolved);
 }
 
 export function getStorageKey(courseId = "course-03") {
@@ -146,6 +228,7 @@ function defaultStore(courseId = "course-03") {
     completedLessonsByModule: {},
     notesByLessonId: {},
     lastVisitedByModule: {},
+    submissionsByModule: {},
     updatedAt: new Date().toISOString(),
   };
 }
@@ -171,6 +254,10 @@ export function loadCourseStore(courseId = "course-03") {
         lastVisitedByModule:
           parsed.lastVisitedByModule && typeof parsed.lastVisitedByModule === "object"
             ? parsed.lastVisitedByModule
+            : {},
+        submissionsByModule:
+          parsed.submissionsByModule && typeof parsed.submissionsByModule === "object"
+            ? parsed.submissionsByModule
             : {},
         updatedAt: parsed.updatedAt || new Date().toISOString(),
       };
@@ -452,3 +539,289 @@ export function renderInstructionBanner({ eyebrow, title, subtitle, avatarText =
     </a>
   `;
 }
+
+export function formatFileSize(bytes) {
+  if (!Number.isFinite(bytes) || bytes < 1024) return `${bytes || 0} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+export function renderReferencesAccordion({
+  lessonId,
+  title = "References",
+  items = [],
+  isOpen = false,
+}) {
+  if (!Array.isArray(items) || !items.length) return "";
+  const panelId = `references-panel-${lessonId}`;
+  return `
+    <section class="lms-references-drawer" data-open="${isOpen ? "true" : "false"}" aria-label="${escapeHtml(title)}">
+      <button
+        type="button"
+        class="lms-references-trigger"
+        data-toggle-references="${escapeHtml(lessonId)}"
+        aria-expanded="${isOpen ? "true" : "false"}"
+        aria-controls="${escapeHtml(panelId)}"
+      >
+        <span class="lms-references-trigger-left">
+          <span class="lms-references-title">${escapeHtml(title)}</span>
+          <span class="lms-references-count lms-tabular">${items.length} ${items.length === 1 ? "source" : "sources"}</span>
+        </span>
+        <span class="lms-references-icon" aria-hidden="true">${isOpen ? "−" : "+"}</span>
+      </button>
+      <div id="${escapeHtml(panelId)}" class="lms-references-panel" ${isOpen ? "" : "hidden"}>
+        <ol class="lms-references-list">
+          ${items
+            .map((item) => {
+              const isExternal = /^https?:\/\//i.test(item.url || "");
+              return `
+                <li class="lms-reference-item">
+                  <div class="lms-reference-head">
+                    <a
+                      class="lms-reference-link"
+                      href="${escapeHtml(item.url || "#")}"
+                      ${isExternal ? 'target="_blank" rel="noopener noreferrer"' : ""}
+                    >${escapeHtml(item.title)} ${isExternal ? "↗" : "→"}</a>
+                    ${item.source ? `<span class="lms-reference-source">· ${escapeHtml(item.source)}</span>` : ""}
+                  </div>
+                  ${item.note ? `<p class="lms-reference-note">${escapeHtml(item.note)}</p>` : ""}
+                </li>
+              `;
+            })
+            .join("")}
+        </ol>
+      </div>
+    </section>
+  `;
+}
+
+export function renderProjectMilestonePanel({
+  moduleId,
+  modMeta,
+  title,
+  weight = 230,
+  modCompleted = false,
+  submission = null,
+  feedback = null,
+}) {
+  const attached = submission && submission.file ? submission.file : null;
+  const isClosed = !!(submission && submission.closed);
+  const mandatoryDone = modCompleted || !!attached ? 1 : 0;
+  const finalScore = modCompleted ? "100%" : attached ? "100%" : "Pending";
+  const windowLabel = isClosed
+    ? "Submission window ended · Locked for review"
+    : modCompleted
+      ? "Completed & validated · Resubmissions open"
+      : "Self-paced window · Open for submission";
+
+  return `
+    <section class="lms-milestone-stack" data-milestone-module="${escapeHtml(moduleId)}" aria-label="Project milestone summary and submission">
+      <div class="lms-project-meta-strip">
+        <span class="lms-weight-badge lms-tabular">Weight: ${weight}</span>
+        <span class="lms-window-status">
+          ${escapeHtml(windowLabel)}
+          ${isClosed ? '<span class="lms-closed-pill">Closed</span>' : ""}
+        </span>
+      </div>
+
+      <div class="lms-nutshell-card">
+        <div class="lms-nutshell-head">In a nutshell…</div>
+        <div class="lms-nutshell-grid lms-tabular">
+          <div class="lms-nutshell-metric">
+            <span class="lms-nutshell-label">Mandatory</span>
+            <strong class="lms-nutshell-value">${mandatoryDone}/1 mandatory</strong>
+          </div>
+          <div class="lms-nutshell-metric">
+            <span class="lms-nutshell-label">Final score</span>
+            <strong class="lms-nutshell-value lms-nutshell-score">${escapeHtml(finalScore)}</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="lms-milestone-banner">
+        <svg class="lms-milestone-banner-art" viewBox="0 0 220 180" aria-hidden="true">
+          <circle cx="170" cy="40" r="76" fill="none" stroke="#5eead4" stroke-width="1.5" />
+          <circle cx="170" cy="40" r="46" fill="none" stroke="#99f6e4" stroke-width="1.2" />
+          <path d="M90 175 L210 55 M125 175 L210 90 M160 175 L210 125" stroke="#5eead4" stroke-width="1.2" />
+        </svg>
+        <div class="lms-milestone-banner-inner">
+          <span class="lms-milestone-pill">Milestone</span>
+          <strong class="lms-milestone-banner-title">${escapeHtml(modMeta.code)}: ${escapeHtml(title)}</strong>
+          <span class="lms-milestone-banner-sub">Attach your deliverable, run a dry-run review, and inspect your final score.</span>
+        </div>
+      </div>
+
+      <div class="lms-submission-panel">
+        <div class="lms-submission-head">
+          <strong>Submit Your Deliverable</strong>
+          <span class="lms-submission-hint">PDF. Up to 5 MB</span>
+        </div>
+
+        ${
+          !isClosed
+            ? `<label class="lms-dropzone">
+                 <input
+                   type="file"
+                   class="lms-dropzone-input"
+                   data-milestone-file="${escapeHtml(moduleId)}"
+                   accept=".pdf,.xlsx,.csv,.sql,.ipynb,.zip,.doc,.docx"
+                 />
+                 <span class="lms-dropzone-title">Drop your file here or click to upload</span>
+                 <span class="lms-dropzone-sub">PDF, XLSX, CSV, or ZIP · Max 5 MB</span>
+               </label>`
+            : ""
+        }
+
+        ${
+          attached
+            ? `<div class="lms-file-row">
+                 <div class="lms-file-meta">
+                   <span class="lms-file-name">📄 ${escapeHtml(attached.name)}</span>
+                   <span class="lms-file-size lms-tabular">${escapeHtml(attached.sizeLabel)} · Attached ${escapeHtml(attached.uploadedAt)}</span>
+                 </div>
+                 ${
+                   !isClosed
+                     ? `<button type="button" class="lms-btn lms-btn-sm" data-milestone-action="remove-file">Remove</button>`
+                     : '<span class="lms-closed-pill">Locked</span>'
+                 }
+               </div>`
+            : ""
+        }
+
+        <div class="lms-closed-notice">
+          ${
+            isClosed
+              ? "Submission closed. Your attached deliverable is locked for grading — you can still run Dry-run review or View results."
+              : "Submission window is open. Attach your PDF (up to 5 MB) or finalize & lock your submission when ready."
+          }
+        </div>
+
+        <div class="lms-submission-actions">
+          <button type="button" class="lms-btn" data-milestone-action="dry-run">Dry-run review</button>
+          <button type="button" class="lms-btn" data-milestone-action="view-results">View results</button>
+          ${
+            attached && !isClosed
+              ? `<button type="button" class="lms-btn lms-btn-complete" data-milestone-action="finalize-submission">Finalize & Lock Submission</button>`
+              : isClosed
+                ? `<button type="button" class="lms-btn lms-btn-sm" data-milestone-action="reopen-submission">Reopen for resubmission</button>`
+                : ""
+          }
+        </div>
+
+        ${
+          feedback
+            ? `<div class="lms-review-output" data-mode="${escapeHtml(feedback.mode || "dry-run")}">
+                 <strong>${escapeHtml(feedback.heading)}</strong><br />
+                 ${escapeHtml(feedback.body)}
+               </div>`
+            : ""
+        }
+      </div>
+    </section>
+  `;
+}
+
+export function handleMilestoneEvent({
+  event,
+  store,
+  courseId,
+  moduleId,
+  lessonId,
+  modCompleted,
+  onFeedback,
+  onMutated,
+}) {
+  const fileInput = event.target.closest && event.target.closest("[data-milestone-file]");
+  if (fileInput && event.type === "change") {
+    const file = fileInput.files && fileInput.files[0];
+    if (!file) return true;
+    if (file.size > 5 * 1024 * 1024) {
+      onFeedback({
+        mode: "dry-run",
+        heading: "File exceeds 5 MB limit",
+        body: `"${file.name}" is ${formatFileSize(file.size)}. Please upload a file up to 5 MB.`,
+      });
+      return true;
+    }
+    const existing = store.submissionsByModule[moduleId] || {};
+    store.submissionsByModule[moduleId] = {
+      ...existing,
+      file: {
+        name: file.name,
+        sizeLabel: formatFileSize(file.size),
+        uploadedAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+      },
+    };
+    saveCourseStore(store, courseId);
+    onFeedback({
+      mode: "dry-run",
+      heading: "File attached",
+      body: `"${file.name}" (${formatFileSize(file.size)}) is ready. Run Dry-run review or Finalize & Lock Submission.`,
+    });
+    onMutated();
+    return true;
+  }
+
+  const btn = event.target.closest && event.target.closest("[data-milestone-action]");
+  if (!btn || event.type !== "click") return false;
+  const action = btn.getAttribute("data-milestone-action");
+  const sub = store.submissionsByModule[moduleId] || {};
+
+  if (action === "remove-file") {
+    store.submissionsByModule[moduleId] = { ...sub, file: null };
+    saveCourseStore(store, courseId);
+    onFeedback(null);
+    onMutated();
+    return true;
+  }
+
+  if (action === "finalize-submission") {
+    store.submissionsByModule[moduleId] = { ...sub, closed: true };
+    saveCourseStore(store, courseId);
+    onFeedback({
+      mode: "results",
+      heading: "Submission finalized",
+      body: "Your deliverable is locked for grading. Final score: 100% (1/1 mandatory).",
+    });
+    onMutated();
+    return true;
+  }
+
+  if (action === "reopen-submission") {
+    store.submissionsByModule[moduleId] = { ...sub, closed: false };
+    saveCourseStore(store, courseId);
+    onFeedback(null);
+    onMutated();
+    return true;
+  }
+
+  if (action === "dry-run") {
+    const hasFile = !!sub.file;
+    const hasNotes = !!(store.notesByLessonId && store.notesByLessonId[lessonId] && store.notesByLessonId[lessonId].trim().length > 10);
+    onFeedback({
+      mode: "dry-run",
+      heading: "Dry-run review summary",
+      body: hasFile
+        ? `✓ Deliverable attached (${sub.file.name}, ${sub.file.sizeLabel}). ${hasNotes ? "✓ Reflection notes recorded." : "Tip: Add a brief takeaway in Lesson Notes below before finalizing."}`
+        : `No file attached yet. Upload a PDF/XLSX/CSV/ZIP (up to 5 MB)${hasNotes ? " — your written notes are saved." : " or draft your answers in the Lesson Notes box."}`,
+    });
+    onMutated();
+    return true;
+  }
+
+  if (action === "view-results") {
+    const passed = modCompleted || !!sub.file;
+    onFeedback({
+      mode: "results",
+      heading: passed ? "Results · 100% (1/1 mandatory passed)" : "Results · Pending submission",
+      body: passed
+        ? `All mandatory milestone checks passed${sub.file ? ` (${sub.file.name})` : ""}. You can now unlock and continue to the next module.`
+        : "Attach your deliverable or click Mark Module Complete to record your 1/1 mandatory score.",
+    });
+    onMutated();
+    return true;
+  }
+
+  return false;
+}
+

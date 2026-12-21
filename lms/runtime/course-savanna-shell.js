@@ -6,6 +6,7 @@
    ========================================================================== */
 
 import {
+  applyCourseTheme,
   detectCourseIdFromModuleId,
   escapeHtml,
   getAdjacentModules,
@@ -14,6 +15,7 @@ import {
   getCourseSummary,
   getModuleMeta,
   getStorageKey,
+  handleMilestoneEvent,
   isModuleCompleted,
   isModuleUnlocked,
   loadCourseStore,
@@ -23,6 +25,8 @@ import {
   renderDeadlineCallout,
   renderInstructionBanner,
   renderMobileRailLinks,
+  renderProjectMilestonePanel,
+  renderReferencesAccordion,
   saveCourseStore,
 } from "./course-sync.js";
 
@@ -34,6 +38,7 @@ function detectModuleId() {
 function initUniversalSavannaModule() {
   const moduleId = detectModuleId();
   const courseId = detectCourseIdFromModuleId(moduleId);
+  applyCourseTheme(courseId);
   const courseConfig = getCourseConfig(courseId);
   const storageKey = getStorageKey(courseId);
   const modMeta = getModuleMeta(moduleId, courseId);
@@ -56,6 +61,14 @@ function initUniversalSavannaModule() {
     const code = numEl ? numEl.textContent.trim() : isDrill ? "Drill" : `Lesson ${idx + 1}`;
     const duration = timeEl ? timeEl.textContent.trim() : "10 min";
     const flowNode = sec.querySelector(".flow") || sec;
+    const inlineRefs = Array.from(flowNode.querySelectorAll('a[href^="http"]'))
+      .slice(0, 4)
+      .map((a) => ({
+        title: (a.textContent || "").trim() || a.getAttribute("href"),
+        source: "Lesson Link",
+        url: a.getAttribute("href"),
+        note: "",
+      }));
 
     return {
       id: `${moduleId}-${rawId}`,
@@ -66,6 +79,7 @@ function initUniversalSavannaModule() {
       title,
       duration,
       isDrill,
+      inlineRefs,
       contentHtml: flowNode.innerHTML,
     };
   });
@@ -109,10 +123,33 @@ function initUniversalSavannaModule() {
     findByAnchor(store.lastVisitedByModule[moduleId]) ||
     lessons[0];
 
+  const coreLessons = lessons.filter((l) => !l.isDrill);
+  const milestoneLessons = lessons.filter((l) => l.isDrill);
+  const subGroups =
+    milestoneLessons.length && coreLessons.length
+      ? [
+          {
+            id: `${moduleId}-core`,
+            title: "Core Lessons",
+            lessons: coreLessons,
+          },
+          {
+            id: `${moduleId}-milestone`,
+            title: `${modMeta.code} Test and Milestone`,
+            lessons: milestoneLessons,
+          },
+        ]
+      : null;
+
   const state = {
     activeLessonId: initialLesson.id,
     sidebarModuleOpen: true,
+    openSubGroups: subGroups
+      ? Object.fromEntries(subGroups.map((g) => [g.id, true]))
+      : {},
+    openReferencesByLessonId: {},
     mobileMenuOpen: false,
+    milestoneFeedback: null,
   };
 
   function getProgressMetrics() {
@@ -230,6 +267,20 @@ function initUniversalSavannaModule() {
             targetId: `reflection-${lesson.id}`,
           })}
 
+          ${
+            lesson.isDrill || moduleId.endsWith("-capstone")
+              ? renderProjectMilestonePanel({
+                  moduleId,
+                  modMeta,
+                  title: lesson.title,
+                  weight: moduleId.endsWith("-capstone") ? 230 : 150,
+                  modCompleted,
+                  submission: store.submissionsByModule[moduleId] || null,
+                  feedback: state.milestoneFeedback,
+                })
+              : ""
+          }
+
           ${renderDeadlineCallout({
             label: lesson.isDrill ? "Milestone & Unlock Rules" : "Lesson Progress & Sync",
             rules: [
@@ -259,6 +310,16 @@ function initUniversalSavannaModule() {
               >${escapeHtml(noteValue)}</textarea>
             </div>
           </section>
+
+          ${renderReferencesAccordion({
+            lessonId: lesson.id,
+            title: "References",
+            items: [
+              ...(lesson.inlineRefs || []),
+              ...(Array.isArray(courseConfig.references) ? courseConfig.references : []),
+            ],
+            isOpen: !!state.openReferencesByLessonId[lesson.id],
+          })}
 
           <nav class="lms-pager" aria-label="Lesson navigation">
             ${
@@ -294,27 +355,29 @@ function initUniversalSavannaModule() {
             }
 
             <div class="lms-pager-controls">
-              <button type="button" class="lms-btn" data-pager-action="prev" ${prevLesson ? "" : "disabled"}>« Back</button>
+              <button type="button" class="lms-btn lms-btn-back" data-pager-action="prev" ${prevLesson ? "" : "disabled"}>« Back</button>
 
-              ${
-                !nextLesson
-                  ? `<button type="button" class="lms-btn lms-btn-complete" data-pager-action="complete-module" data-completed="${modCompleted ? "true" : "false"}">
-                       ${modCompleted ? `✓ ${escapeHtml(modMeta.code)} Completed` : `Mark ${escapeHtml(modMeta.code)} Complete`}
-                     </button>`
-                  : `<button type="button" class="lms-btn lms-btn-complete" data-pager-action="toggle-complete" data-completed="${isLessonDone ? "true" : "false"}">
-                       ${isLessonDone ? "✓ Completed" : "Mark Lesson Complete"}
-                     </button>`
-              }
-
-              ${
-                nextLesson
-                  ? `<button type="button" class="lms-btn lms-btn-primary" data-pager-action="next">Next »</button>`
-                  : nextModule
-                    ? `<button type="button" class="lms-btn lms-btn-primary" data-pager-action="next-module" ${nextUnlocked ? "" : "disabled"}>
-                         ${nextUnlocked ? `${escapeHtml(nextModule.code)} »` : `🔒 ${escapeHtml(nextModule.code)}`}
+              <div class="lms-pager-right-actions">
+                ${
+                  !nextLesson
+                    ? `<button type="button" class="lms-btn lms-btn-complete-crimson" data-pager-action="complete-module" data-completed="${modCompleted ? "true" : "false"}" aria-pressed="${modCompleted ? "true" : "false"}">
+                         ${modCompleted ? `✓ ${escapeHtml(modMeta.code)} Completed` : "✓ Mark as complete"}
                        </button>`
-                    : `<a class="lms-btn lms-btn-primary" href="${courseConfig.portalHref}">Portal »</a>`
-              }
+                    : `<button type="button" class="lms-btn lms-btn-complete-crimson" data-pager-action="toggle-complete" data-completed="${isLessonDone ? "true" : "false"}" aria-pressed="${isLessonDone ? "true" : "false"}">
+                         ${isLessonDone ? "✓ Completed" : "✓ Mark as complete"}
+                       </button>`
+                }
+
+                ${
+                  nextLesson
+                    ? `<button type="button" class="lms-btn lms-btn-next" data-pager-action="next">Next »</button>`
+                    : nextModule
+                      ? `<button type="button" class="lms-btn lms-btn-next" data-pager-action="next-module" ${nextUnlocked ? "" : "disabled"}>
+                           ${nextUnlocked ? `${escapeHtml(nextModule.code)} »` : `🔒 ${escapeHtml(nextModule.code)}`}
+                         </button>`
+                      : `<a class="lms-btn lms-btn-next" href="${courseConfig.portalHref}">Portal »</a>`
+                }
+              </div>
             </div>
           </nav>
         </article>
@@ -395,31 +458,78 @@ function initUniversalSavannaModule() {
               </span>
               <span class="lms-module-chevron" aria-hidden="true">▾</span>
             </button>
-            <ul class="lms-lesson-list">
-              ${lessons
-                .map((l) => {
-                  const status = resolveStatus(l.id);
-                  const icon = status === "completed" ? "✓" : status === "active" ? "•" : "";
-                  return `
-                    <li>
-                      <button
-                        type="button"
-                        class="lms-lesson-item"
-                        data-status="${status}"
-                        data-select-lesson="${escapeHtml(l.id)}"
-                        data-select-anchor="${escapeHtml(l.anchor)}"
-                        ${status === "active" ? 'aria-current="page"' : ""}
-                      >
-                        <span class="lms-lesson-state-icon" aria-hidden="true">${icon}</span>
-                        <span class="lms-lesson-item-text">
-                          <span>${escapeHtml(l.title)}</span>
-                          <span class="lms-lesson-item-meta lms-tabular">${escapeHtml(l.code)} · ${escapeHtml(l.duration)}</span>
-                        </span>
-                      </button>
-                    </li>`;
-                })
-                .join("")}
-            </ul>
+            ${
+              subGroups
+                ? `<div class="lms-subgroups-wrap">
+                    ${subGroups
+                      .map((g) => {
+                        const isOpen = state.openSubGroups[g.id] !== false;
+                        return `
+                          <div class="lms-subgroup" data-open="${isOpen ? "true" : "false"}">
+                            <button type="button" class="lms-subgroup-trigger" data-toggle-subgroup="${escapeHtml(g.id)}" aria-expanded="${isOpen ? "true" : "false"}">
+                              <span>${escapeHtml(g.title)}</span>
+                              <span class="lms-subgroup-chevron" aria-hidden="true">▾</span>
+                            </button>
+                            <ul class="lms-subgroup-list">
+                              ${g.lessons
+                                .map((l) => {
+                                  const status = resolveStatus(l.id);
+                                  const isDone = getCompletedLessonIds().includes(l.id);
+                                  const icon = status === "completed" || isDone ? "✓" : "";
+                                  return `
+                                    <li>
+                                      <button
+                                        type="button"
+                                        class="lms-lesson-item"
+                                        data-status="${status}"
+                                        data-completed="${isDone ? "true" : "false"}"
+                                        data-select-lesson="${escapeHtml(l.id)}"
+                                        data-select-anchor="${escapeHtml(l.anchor)}"
+                                        ${status === "active" ? 'aria-current="page"' : ""}
+                                      >
+                                        <span class="lms-lesson-state-icon" aria-hidden="true">${icon}</span>
+                                        <span class="lms-lesson-item-text">
+                                          <span>${escapeHtml(l.title)}</span>
+                                          <span class="lms-lesson-item-meta lms-tabular">${escapeHtml(l.code)} · ${escapeHtml(l.duration)}</span>
+                                        </span>
+                                      </button>
+                                    </li>`;
+                                })
+                                .join("")}
+                            </ul>
+                          </div>
+                        `;
+                      })
+                      .join("")}
+                  </div>`
+                : `<ul class="lms-lesson-list">
+                    ${lessons
+                      .map((l) => {
+                        const status = resolveStatus(l.id);
+                        const isDone = getCompletedLessonIds().includes(l.id);
+                        const icon = status === "completed" || isDone ? "✓" : "";
+                        return `
+                          <li>
+                            <button
+                              type="button"
+                              class="lms-lesson-item"
+                              data-status="${status}"
+                              data-completed="${isDone ? "true" : "false"}"
+                              data-select-lesson="${escapeHtml(l.id)}"
+                              data-select-anchor="${escapeHtml(l.anchor)}"
+                              ${status === "active" ? 'aria-current="page"' : ""}
+                            >
+                              <span class="lms-lesson-state-icon" aria-hidden="true">${icon}</span>
+                              <span class="lms-lesson-item-text">
+                                <span>${escapeHtml(l.title)}</span>
+                                <span class="lms-lesson-item-meta lms-tabular">${escapeHtml(l.code)} · ${escapeHtml(l.duration)}</span>
+                              </span>
+                            </button>
+                          </li>`;
+                      })
+                      .join("")}
+                  </ul>`
+            }
           </div>
 
           ${renderNextModuleCard(modCompleted)}
@@ -447,9 +557,43 @@ function initUniversalSavannaModule() {
     if (scrollToTop) window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  root.addEventListener("change", (event) => {
+    const current = lessons.find((l) => l.id === state.activeLessonId) || lessons[0];
+    handleMilestoneEvent({
+      event,
+      store,
+      courseId,
+      moduleId,
+      lessonId: current.id,
+      modCompleted: isModuleCompleted(store, moduleId),
+      onFeedback: (fb) => {
+        state.milestoneFeedback = fb;
+      },
+      onMutated: () => render(),
+    });
+  });
+
   root.addEventListener("click", (event) => {
+    const currentLesson = lessons.find((l) => l.id === state.activeLessonId) || lessons[0];
+    if (
+      handleMilestoneEvent({
+        event,
+        store,
+        courseId,
+        moduleId,
+        lessonId: currentLesson.id,
+        modCompleted: isModuleCompleted(store, moduleId),
+        onFeedback: (fb) => {
+          state.milestoneFeedback = fb;
+        },
+        onMutated: () => render(),
+      })
+    ) {
+      return;
+    }
+
     const el = event.target.closest(
-      "[data-select-lesson], [data-toggle-module], [data-mobile-toggle], [data-close-mobile], [data-pager-action]",
+      "[data-select-lesson], [data-toggle-module], [data-toggle-subgroup], [data-toggle-references], [data-mobile-toggle], [data-close-mobile], [data-pager-action]",
     );
     if (!el) return;
 
@@ -465,6 +609,18 @@ function initUniversalSavannaModule() {
     }
     if (el.hasAttribute("data-toggle-module")) {
       state.sidebarModuleOpen = !state.sidebarModuleOpen;
+      render();
+      return;
+    }
+    if (el.hasAttribute("data-toggle-subgroup")) {
+      const groupId = el.getAttribute("data-toggle-subgroup");
+      state.openSubGroups[groupId] = state.openSubGroups[groupId] === false;
+      render();
+      return;
+    }
+    if (el.hasAttribute("data-toggle-references")) {
+      const lessonId = el.getAttribute("data-toggle-references");
+      state.openReferencesByLessonId[lessonId] = !state.openReferencesByLessonId[lessonId];
       render();
       return;
     }

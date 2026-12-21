@@ -52,6 +52,80 @@
   --lms-radius-lg: 14px;
 }
 
+/* ---------- Per-Course Color Differentiation (Unified Savanna LMS Shell) ----------
+   Every course shares the exact same Savanna layout, components, and features;
+   only the accent palette changes per course via body.savanna-lms[data-course]. */
+
+body.savanna-lms[data-course="course-01"] {
+  --lms-crimson: #b45309;
+  --lms-crimson-hover: #92400e;
+  --lms-crimson-soft: #fffbeb;
+  --lms-crimson-active: #c2410c;
+  --lms-focus: rgba(180, 83, 9, 0.28);
+  --lms-banner-dark: #1c1917;
+  --lms-banner-navy: #292524;
+  --lms-pillar-head: #431407;
+  --lms-teal: #0f766e;
+  --lms-teal-bright: #14b8a6;
+  --lms-teal-soft: #ccfbf1;
+}
+
+body.savanna-lms[data-course="course-02"] {
+  --lms-crimson: #1d4ed8;
+  --lms-crimson-hover: #1e40af;
+  --lms-crimson-soft: #eff6ff;
+  --lms-crimson-active: #2563eb;
+  --lms-focus: rgba(29, 78, 216, 0.28);
+  --lms-banner-dark: #0f172a;
+  --lms-banner-navy: #172554;
+  --lms-pillar-head: #1e3a8a;
+  --lms-teal: #0369a1;
+  --lms-teal-bright: #0ea5e9;
+  --lms-teal-soft: #e0f2fe;
+}
+
+body.savanna-lms[data-course="course-03"] {
+  --lms-crimson: #c81e2b;
+  --lms-crimson-hover: #a61622;
+  --lms-crimson-soft: #fef2f2;
+  --lms-crimson-active: #d6333a;
+  --lms-focus: rgba(200, 30, 43, 0.28);
+  --lms-banner-dark: #0f172a;
+  --lms-banner-navy: #0a2540;
+  --lms-pillar-head: #062c56;
+  --lms-teal: #0f766e;
+  --lms-teal-bright: #14b8a6;
+  --lms-teal-soft: #ccfbf1;
+}
+
+body.savanna-lms[data-course="course-04"] {
+  --lms-crimson: #0f766e;
+  --lms-crimson-hover: #115e59;
+  --lms-crimson-soft: #f0fdfa;
+  --lms-crimson-active: #0d9488;
+  --lms-focus: rgba(15, 118, 110, 0.28);
+  --lms-banner-dark: #042f2e;
+  --lms-banner-navy: #134e4a;
+  --lms-pillar-head: #064e3b;
+  --lms-teal: #0369a1;
+  --lms-teal-bright: #0ea5e9;
+  --lms-teal-soft: #e0f2fe;
+}
+
+body.savanna-lms[data-course="course-cyber"] {
+  --lms-crimson: #6d28d9;
+  --lms-crimson-hover: #5b21b6;
+  --lms-crimson-soft: #f5f3ff;
+  --lms-crimson-active: #7c3aed;
+  --lms-focus: rgba(109, 40, 217, 0.28);
+  --lms-banner-dark: #1e1b4b;
+  --lms-banner-navy: #312e81;
+  --lms-pillar-head: #2e1065;
+  --lms-teal: #0891b2;
+  --lms-teal-bright: #06b6d4;
+  --lms-teal-soft: #cffafe;
+}
+
 *,
 *::before,
 *::after {
@@ -2230,7 +2304,7 @@ body.savanna-lms :focus-visible {
   align-items: center;
   padding: 2px 9px;
   border-radius: 999px;
-  background: rgba(200, 30, 43, 0.92);
+  background: var(--lms-crimson);
   border: 1px solid rgba(255, 255, 255, 0.28);
   color: #ffffff;
   font-family: var(--lms-font-mono);
