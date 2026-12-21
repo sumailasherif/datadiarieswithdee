@@ -1529,26 +1529,77 @@ export function handleMilestoneEvent({
   return false;
 }
 
+function buildCheckpointPatternSvg({ bgStart, bgEnd, accent, accentSoft }) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 220" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="${bgStart}"/>
+        <stop offset="100%" stop-color="${bgEnd}"/>
+      </linearGradient>
+    </defs>
+    <rect width="960" height="220" fill="url(#g)"/>
+    <g fill="none" stroke="${accent}" stroke-opacity="0.24" stroke-width="1.5">
+      <circle cx="810" cy="40" r="140"/>
+      <circle cx="810" cy="40" r="96"/>
+      <circle cx="810" cy="40" r="52"/>
+      <circle cx="140" cy="195" r="110"/>
+      <circle cx="140" cy="195" r="68"/>
+    </g>
+    <g stroke="${accentSoft}" stroke-opacity="0.18" stroke-width="1.2">
+      <path d="M520 220 L740 0 M580 220 L800 0 M640 220 L860 0 M700 220 L920 0"/>
+    </g>
+    <g fill="${accentSoft}" fill-opacity="0.22">
+      <circle cx="320" cy="64" r="3"/>
+      <circle cx="350" cy="64" r="3"/>
+      <circle cx="380" cy="64" r="3"/>
+      <circle cx="320" cy="94" r="3"/>
+      <circle cx="350" cy="94" r="3"/>
+      <circle cx="380" cy="94" r="3"/>
+    </g>
+  </svg>`;
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg.replace(/\s+/g, " ").trim())}`;
+}
+
 export const COURSE_CHECKPOINT_MEDIA = {
   "course-01": {
-    headerImageUrl: "/IMAGES/training-01.jpg",
-    footerImageUrl: "/IMAGES/training-02.jpg",
+    headerImageUrl: buildCheckpointPatternSvg({
+      bgStart: "#1c1917",
+      bgEnd: "#431407",
+      accent: "#f59e0b",
+      accentSoft: "#fde68a",
+    }),
   },
   "course-02": {
-    headerImageUrl: "/IMAGES/training-03.jpg",
-    footerImageUrl: "/IMAGES/training-04.jpg",
+    headerImageUrl: buildCheckpointPatternSvg({
+      bgStart: "#0f172a",
+      bgEnd: "#172554",
+      accent: "#38bdf8",
+      accentSoft: "#93c5fd",
+    }),
   },
   "course-03": {
-    headerImageUrl: "/IMAGES/training-05.jpg",
-    footerImageUrl: "/IMAGES/training-06.jpg",
+    headerImageUrl: buildCheckpointPatternSvg({
+      bgStart: "#0f172a",
+      bgEnd: "#0a2540",
+      accent: "#f43f5e",
+      accentSoft: "#5eead4",
+    }),
   },
   "course-04": {
-    headerImageUrl: "/IMAGES/training-07.jpg",
-    footerImageUrl: "/IMAGES/training-08.jpg",
+    headerImageUrl: buildCheckpointPatternSvg({
+      bgStart: "#042f2e",
+      bgEnd: "#134e4a",
+      accent: "#2dd4bf",
+      accentSoft: "#99f6e4",
+    }),
   },
   "course-cyber": {
-    headerImageUrl: "/IMAGES/training-09.jpg",
-    footerImageUrl: "/IMAGES/training-10.jpg",
+    headerImageUrl: buildCheckpointPatternSvg({
+      bgStart: "#1e1b4b",
+      bgEnd: "#2e1065",
+      accent: "#a78bfa",
+      accentSoft: "#22d3ee",
+    }),
   },
 };
 
@@ -1632,13 +1683,11 @@ export function renderModuleCheckpointCard(checkpoint) {
       aria-labelledby="${escapeHtml(checkpoint.id)}-title"
     >
       <div class="lms-checkpoint-header">
-        <img
-          class="lms-checkpoint-header-img"
-          src="${escapeHtml(checkpoint.headerImageUrl)}"
-          alt=""
-          loading="lazy"
-        />
-        <div class="lms-checkpoint-header-scrim" aria-hidden="true"></div>
+        <svg class="lms-checkpoint-geo" viewBox="0 0 260 120" aria-hidden="true">
+          <circle cx="220" cy="24" r="68" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.4" />
+          <circle cx="220" cy="24" r="42" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.1" />
+          <path d="M120 120 L235 5 M155 120 L255 20 M190 120 L260 50" stroke="rgba(255,255,255,0.14)" stroke-width="1.2" />
+        </svg>
         <div class="lms-checkpoint-header-content">
           <div class="lms-checkpoint-avatar" data-avatar-state="${escapeHtml(state)}" aria-hidden="true">
             <span class="lms-checkpoint-avatar-glyph">${icon}</span>
@@ -1658,19 +1707,6 @@ export function renderModuleCheckpointCard(checkpoint) {
             : `<a class="lms-btn lms-btn-primary lms-checkpoint-cta" href="${escapeHtml(checkpoint.nextHref)}">${escapeHtml(checkpoint.nextActionLabel)}</a>`
         }
       </div>
-
-      ${
-        checkpoint.footerImageUrl
-          ? `<div class="lms-checkpoint-footer-media">
-               <img
-                 class="lms-checkpoint-footer-img"
-                 src="${escapeHtml(checkpoint.footerImageUrl)}"
-                 alt=""
-                 loading="lazy"
-               />
-             </div>`
-          : ""
-      }
     </section>
   `;
 }

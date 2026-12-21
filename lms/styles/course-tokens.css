@@ -3451,11 +3451,11 @@ body.savanna-lms :focus-visible {
 
 .lms-checkpoint-header {
   position: relative;
-  min-height: 144px;
+  min-height: 108px;
   background: linear-gradient(135deg, var(--lms-banner-dark), var(--lms-banner-navy));
   overflow: hidden;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   padding: 18px 20px;
 }
 
@@ -3465,16 +3465,17 @@ body.savanna-lms :focus-visible {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.34;
+  opacity: 0.96;
 }
 
 .lms-checkpoint-header-scrim {
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    180deg,
-    rgba(15, 23, 42, 0.18) 0%,
-    rgba(15, 23, 42, 0.78) 100%
+    90deg,
+    rgba(15, 23, 42, 0.25) 0%,
+    rgba(15, 23, 42, 0.08) 55%,
+    rgba(15, 23, 42, 0.22) 100%
   );
 }
 
