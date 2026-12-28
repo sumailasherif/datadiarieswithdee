@@ -4,10 +4,13 @@
    - an opening paragraph, then the key points
    - longer explanations behind a plus button (native <details>, works by keyboard)
    - worked examples and notes behind the same button
+   - short lists of concepts as 3D flip cards, the name in front and the meaning behind
    Lesson wording is never dropped. It is only moved or folded.
    ========================================================================== */
 
 const FOLD_OVER_WORDS = 32;
+/* A concept list becomes flip cards only when every card stays short enough to read at a glance. */
+const FLIP = { minCards: 3, maxCards: 6, titleWords: 10, bodyWords: 45 };
 /* People and brands in the course stories. Add new ones here. */
 const PEOPLE_AND_BRANDS =
   "\\b(Adaeze|Chinelo(?: Okafor)?|Ngozi(?: Eze)?|Tunde|Bola|Kunle|MedSupply|Tolu(?: Bankole)?|Ada|Funmi|Kemi|Yaw|Zainab|Bumi Naturals|" +
@@ -96,6 +99,88 @@ function foldGroup(heading, paragraphs) {
   if (opening) return makeReveal("Read more:", [opening], paragraphs.flatMap(toPoints));
   if (paragraphs.length > 1) return makeReveal("Read more:", [...paragraphs[0].childNodes], paragraphs.slice(1).flatMap(toPoints));
   return null;
+}
+
+/* One card. The whole card is a button, so it flips by click, tap, Enter or Space.
+   Only the side that faces the reader is announced by screen readers. */
+function makeFlipCard(titleText, backParts) {
+  const hint = (text) => {
+    const el = make("span", "flip-hint", text);
+    el.setAttribute("aria-hidden", "true");
+    return el;
+  };
+  const front = make("span", "flip-face flip-face--front", make("strong", "flip-title", titleText), hint("Flip to read"));
+  const back = make(
+    "span",
+    "flip-face flip-face--back",
+    make("strong", "flip-title", titleText),
+    make("span", "flip-text", ...backParts),
+    hint("Flip back"),
+  );
+  back.setAttribute("aria-hidden", "true");
+  const card = make("button", "flip-card", front, back);
+  card.type = "button";
+  card.setAttribute("aria-pressed", "false");
+  return make("li", "", card);
+}
+
+export function setFlipped(card, flipped) {
+  card.classList.toggle("is-flipped", flipped);
+  card.setAttribute("aria-pressed", String(flipped));
+  card.querySelector(".flip-face--front").setAttribute("aria-hidden", String(flipped));
+  card.querySelector(".flip-face--back").setAttribute("aria-hidden", String(!flipped));
+}
+
+document.addEventListener("click", (event) => {
+  const card = event.target.closest?.(".flip-card");
+  if (card) setFlipped(card, !card.classList.contains("is-flipped"));
+});
+
+const makeCardGrid = (cards) => {
+  const grid = make("ul", "card-grid", ...cards);
+  grid.dataset.cards = cards.length;
+  return grid;
+};
+
+/* For concepts that are written as data: [{ title, html }]. Keep `html` to inline tags. */
+export function renderFlipCards(items) {
+  return makeCardGrid(
+    items.map(({ title, html }) => makeFlipCard(title, [document.createRange().createContextualFragment(html)])),
+  ).outerHTML;
+}
+
+/* A button may only hold inline text, so items with links, lists or paragraphs do not qualify. */
+function canFlip(items) {
+  return items.length >= FLIP.minCards && items.length <= FLIP.maxCards && items.every((li) => {
+    const title = li.firstElementChild;
+    if (title?.tagName !== "STRONG" || !li.textContent.trim().startsWith(title.textContent.trim())) return false;
+    const titleWords = words(title.textContent);
+    const bodyWords = words(li.textContent) - titleWords;
+    return titleWords <= FLIP.titleWords && bodyWords > 0 && bodyWords <= FLIP.bodyWords &&
+      !li.querySelector("a, button, br, p, ul, ol, div, table, pre, figure, svg");
+  });
+}
+
+function toFlipCard(li) {
+  const title = li.firstElementChild;
+  title.remove();
+  const first = li.firstChild;
+  if (first?.nodeType === Node.TEXT_NODE) {
+    first.data = first.data.replace(/^[\s—–:]+/, "").replace(/^[a-z]/, (c) => c.toUpperCase());
+  }
+  const name = title.textContent.trim().replace(/\s+[—–]\s+/g, ": ").replace(/[.:]$/, "");
+  return makeFlipCard(name, li.childNodes);
+}
+
+/* Lists marked data-steps are left alone, because their order has to stay in view. */
+function layoutFlipCards(flow) {
+  flow.querySelectorAll(':scope > .numlist:not([data-steps]), :scope > .lf-fig[data-fig="cards"] > ul').forEach((list) => {
+    const items = [...list.children];
+    if (!canFlip(items)) return;
+    const figure = list.closest(".lf-fig");
+    if (figure) figure.dataset.fig = "flip";
+    list.replaceWith(makeCardGrid(items.map(toFlipCard)));
+  });
 }
 
 /* Numbered lists whose items start with a bold title: one bar per item.
@@ -246,6 +331,7 @@ export function layoutLesson(source) {
   placeKeyPoints(flow, lead && flow.firstElementChild);
   foldNotes(flow);
   layoutCases(flow);
+  layoutFlipCards(flow);
   foldNumberedLists(flow);
   foldParagraphs(flow);
   numberParts(flow);

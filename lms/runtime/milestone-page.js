@@ -4,7 +4,7 @@
    ========================================================================== */
 
 import { escapeHtml } from "./course-sync.js";
-import { layoutLesson } from "./lesson-layout.js";
+import { layoutLesson, setFlipped } from "./lesson-layout.js";
 
 function make(tag, className, ...children) {
   const el = document.createElement(tag);
@@ -40,15 +40,18 @@ export function renderBar(label, title, bodyHtml) {
 }
 
 /* The page is redrawn after some clicks. Call before drawing, then call the result
-   after, so bars the learner opened stay open on the same lesson. */
+   after, so bars the learner opened and cards they flipped stay that way on the same lesson. */
 export function rememberOpenBars(root) {
   const bars = () => [...root.querySelectorAll(".lms-reading-column details")];
+  const cards = () => [...root.querySelectorAll(".lms-reading-column .flip-card")];
   const lesson = () => root.querySelector("[data-active-lesson]")?.dataset.activeLesson;
   const before = lesson();
   const open = bars().map((bar) => bar.open);
+  const flipped = cards().map((card) => card.classList.contains("is-flipped"));
   return () => {
     if (!before || lesson() !== before) return;
     bars().forEach((bar, i) => (bar.open = !!open[i]));
+    cards().forEach((card, i) => flipped[i] && setFlipped(card, true));
   };
 }
 
@@ -64,23 +67,12 @@ export function renderMilestonePage({
   weight = 150,
   nextModule = null,
   modCompleted = false,
-  submission = null,
-  feedback = null,
-  checksPercent = null,
+  checks = null,
   contentHtml = "",
   showSubmission = true,
 }) {
   const isCapstone = moduleId.endsWith("-capstone");
-  const attached = submission && submission.file ? submission.file : null;
-  const isClosed = !!(submission && submission.closed);
-  const isDone = modCompleted || !!attached;
-  const score = isDone ? 100 : 0;
-  const checks = checksPercent === null ? score : checksPercent;
-  const windowLabel = isClosed
-    ? "Submission locked. Reopen it below to make changes."
-    : modCompleted
-      ? "Completed. You can still resubmit."
-      : "Self-paced. Open for submission.";
+  const windowLabel = modCompleted ? "Completed. You can still submit or replace your work." : "Self-paced. Open for submission.";
   const unlockLabel = nextModule
     ? `Finish it to unlock <strong>${escapeHtml(nextModule.code)}: ${escapeHtml(nextModule.title)}</strong>`
     : "Finish it to complete the course";
@@ -104,8 +96,8 @@ export function renderMilestonePage({
     <section class="ms-card ms-nutshell" aria-labelledby="ms-nutshell-title">
       <h2 id="ms-nutshell-title">In a nutshell…</h2>
       <ul>
-        <li>${isDone ? 1 : 0}/1 mandatory</li>
-        <li><strong>Final score: ${score}%</strong></li>
+        <li><span data-submission-count>0</span>/1 mandatory</li>
+        <li><strong>Status: <span data-submission-status>Checking…</span></strong></li>
         ${duration ? `<li>Time: ${escapeHtml(duration)}</li>` : ""}
         <li>${unlockLabel}</li>
       </ul>
@@ -117,7 +109,9 @@ export function renderMilestonePage({
         <span class="ms-pill">Mandatory</span>
       </div>
       <div class="ms-task-body">
-        <p class="ms-score lms-tabular">Score: ${score}% <span>(Checks completed: ${Math.round(checks)}%)</span></p>
+        <p class="ms-score lms-tabular">Status: <strong data-submission-status>Checking…</strong>${
+          checks ? ` <span>(Checks completed: ${checks.passedChecks} of ${checks.totalChecks})</span>` : ""
+        }</p>
         <div class="ms-banner" aria-hidden="true">
           <svg viewBox="0 0 1200 120" preserveAspectRatio="xMaxYMid slice">
             <defs>
@@ -139,73 +133,13 @@ export function renderMilestonePage({
         </div>
         <h2 class="ms-guide-title" id="ms-guide-title">${escapeHtml(guideTitle)}</h2>
         <div class="lms-editorial-body ms-content">${contentHtml}</div>
-        ${showSubmission ? renderSubmission() : ""}
+        ${
+          showSubmission
+            ? `<div class="lms-submission-panel" data-submission-box></div>
+               <p class="ms-live" role="status" data-submission-live></p>`
+            : ""
+        }
       </div>
     </section>
   `;
-
-  function renderSubmission() {
-    return `
-      <div class="lms-submission-panel">
-        <h2 class="ms-submit-title">Submit your work</h2>
-
-        ${
-          !isClosed
-            ? `<label class="lms-dropzone">
-                 <input
-                   type="file"
-                   class="lms-dropzone-input"
-                   data-milestone-file="${escapeHtml(moduleId)}"
-                   accept=".pdf,.xlsx,.csv,.sql,.ipynb,.zip,.doc,.docx"
-                 />
-                 <span class="lms-dropzone-title">Drop your file here or click to upload</span>
-                 <span class="lms-dropzone-sub">PDF, XLSX, CSV, or ZIP · Max 5 MB</span>
-               </label>`
-            : ""
-        }
-
-        ${
-          attached
-            ? `<div class="lms-file-row">
-                 <div class="lms-file-meta">
-                   <span class="lms-file-name">📄 ${escapeHtml(attached.name)}</span>
-                   <span class="lms-file-size lms-tabular">${escapeHtml(attached.sizeLabel)} · Attached ${escapeHtml(attached.uploadedAt)}</span>
-                 </div>
-                 ${
-                   !isClosed
-                     ? `<button type="button" class="lms-btn lms-btn-sm" data-milestone-action="remove-file">Remove</button>`
-                     : '<span class="lms-closed-pill">Locked</span>'
-                 }
-               </div>`
-            : ""
-        }
-
-        <p class="ms-submit-note">
-          The file you attach here is only noted on this device, not uploaded. To save your work to your account, sign in and use the
-          “${isCapstone ? "Submit capstone" : "Submit drill answer"}” bar at the bottom of the page.
-        </p>
-
-        <div class="lms-submission-actions">
-          <button type="button" class="lms-btn" data-milestone-action="dry-run">Dry-run review</button>
-          <button type="button" class="lms-btn" data-milestone-action="view-results">View results</button>
-          ${
-            attached && !isClosed
-              ? `<button type="button" class="lms-btn lms-btn-complete" data-milestone-action="finalize-submission">Finalize & Lock Submission</button>`
-              : isClosed
-                ? `<button type="button" class="lms-btn lms-btn-sm" data-milestone-action="reopen-submission">Reopen for resubmission</button>`
-                : ""
-          }
-        </div>
-
-        ${
-          feedback
-            ? `<div class="lms-review-output" data-mode="${escapeHtml(feedback.mode || "dry-run")}">
-                 <strong>${escapeHtml(feedback.heading)}</strong><br />
-                 ${escapeHtml(feedback.body)}
-               </div>`
-            : ""
-        }
-      </div>
-    `;
-  }
 }

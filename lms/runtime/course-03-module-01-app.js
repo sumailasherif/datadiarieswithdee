@@ -14,7 +14,6 @@ import {
   getAvatarInitials,
   getCourseSummary,
   getModuleMeta,
-  handleMilestoneEvent,
   isModuleCompleted,
   isModuleUnlocked,
   loadCourseStore,
@@ -29,50 +28,36 @@ import {
   renderVideoEmbedCard,
   saveCourseStore,
 } from "./course-sync.js";
-import { layoutProse, withNames } from "./lesson-layout.js";
+import { layoutProse, renderFlipCards, withNames } from "./lesson-layout.js";
 import { layoutMilestone, rememberOpenBars, renderBar, renderMilestonePage } from "./milestone-page.js";
+import {
+  buildSubModules,
+  findGroupOf,
+  isCheckPassed,
+  listenForChecks,
+  renderKnowledgeCheck,
+  renderSubModules,
+} from "./sub-modules.js";
+import { getActivitiesLesson, renderActivitiesPage } from "./activities-page.js";
+import { createSubmission } from "./submission.js";
 
 const MODULE_ID = "course-03-module-01";
 const TRACK = COURSE_03_TRACK;
 const MOD_META = getModuleMeta(MODULE_ID);
 const { nextModule: NEXT_MODULE } = getAdjacentModules(MODULE_ID);
 
+const ACTIVITIES_LESSON = getActivitiesLesson(MODULE_ID);
+const ACTIVITIES_LINK = { id: ACTIVITIES_LESSON.id, anchor: ACTIVITIES_LESSON.anchor, title: ACTIVITIES_LESSON.title };
+
+
 const CURRENT_MODULE = {
   id: MODULE_ID,
   code: MOD_META.code,
   title: MOD_META.title,
   href: MOD_META.href,
-  lessons: [
-    { id: "course-03-module-01-l1", anchor: "#l1", code: "1.1", title: "What a company is paying an analyst to do", estimatedMinutes: 9 },
-    { id: "course-03-module-01-l2", anchor: "#l2", code: "1.2", title: "The four questions every analysis answers", estimatedMinutes: 9 },
-    { id: "course-03-module-01-l3", anchor: "#l3", code: "1.3", title: "The request behind the request", estimatedMinutes: 9 },
-    { id: "course-03-module-01-l4", anchor: "#l4", code: "1.4", title: "Scoping: what you will and won't answer, in writing", estimatedMinutes: 8 },
-    { id: "course-03-module-01-drill", anchor: "#drill", code: "Milestone", title: "Project: Module 01 Milestone", estimatedMinutes: 45 },
-  ],
-  subGroups: [
-    {
-      id: "m1-core-lessons",
-      title: "Foundations & Question Framing",
-      defaultOpen: true,
-      lessons: [
-        { id: "course-03-module-01-l1", anchor: "#l1", code: "1.1", title: "What a company is paying an analyst to do", estimatedMinutes: 9 },
-        { id: "course-03-module-01-l2", anchor: "#l2", code: "1.2", title: "The four questions every analysis answers", estimatedMinutes: 9 },
-        { id: "course-03-module-01-l3", anchor: "#l3", code: "1.3", title: "The request behind the request", estimatedMinutes: 9 },
-        { id: "course-03-module-01-l4", anchor: "#l4", code: "1.4", title: "Scoping: what you will and won't answer, in writing", estimatedMinutes: 8 },
-      ],
-    },
-    {
-      id: "m1-test-and-milestone",
-      title: "Module 01 Test and Milestone",
-      defaultOpen: true,
-      lessons: [
-        { id: "course-03-module-01-drill", anchor: "#drill", code: "Milestone", title: "Project: Module 01 Milestone", estimatedMinutes: 45 },
-      ],
-    },
-  ],
 };
 
-const LESSONS = [
+const BASE_LESSONS = [
   {
     id: "course-03-module-01-l1",
     anchor: "#l1",
@@ -557,13 +542,23 @@ const LESSONS = [
       "Draft a **one-sentence scope line** for your current highest-priority task using included / excluded / delivery time.",
     ],
     prevLesson: { id: "course-03-module-01-l3", anchor: "#l3", title: "The request behind the request" },
+    nextLesson: ACTIVITIES_LINK,
+  },
+  {
+    ...ACTIVITIES_LESSON,
+    moduleId: MODULE_ID,
+    order: 5,
+    estimatedMinutes: ACTIVITIES_LESSON.minutes,
+    xpValue: 50,
+    reflectionPrompts: [],
+    prevLesson: { id: "course-03-module-01-l4", anchor: "#l4", title: "Scoping: what you will and won't answer, in writing" },
     nextLesson: { id: "course-03-module-01-drill", anchor: "#drill", title: "Drill: Five vague requests, five scoped questions" },
   },
   {
     id: "course-03-module-01-drill",
     anchor: "#drill",
     moduleId: "course-03-module-01",
-    order: 5,
+    order: 6,
     code: "Module 1 Drill",
     title: "Five vague requests, five scoped questions",
     estimatedMinutes: 45,
@@ -740,12 +735,20 @@ const LESSONS = [
       eyebrow: "Before module 2",
       body: "Use the notes box below (or the Submit drill answer bar if signed in) to draft your five sorted requests, five scoped questions, and five one-line confirmations.",
     },
-    prevLesson: { id: "course-03-module-01-l4", anchor: "#l4", title: "Scoping: what you will and won't answer, in writing" },
+    prevLesson: ACTIVITIES_LINK,
     nextLesson: { id: "course-03-module-02", anchor: "#l1", title: "Module 02: Excel That Holds Up Under Pressure", href: "/course-03-module-02" },
   },
 ];
 
 /* ---------- Shared Course-Wide Persistence Adapter ---------- */
+
+/* Adds the Knowledge Checks, then links every lesson to the ones before and after it. */
+const { lessons: LESSONS, groups: SUB_GROUPS } = buildSubModules(MODULE_ID, BASE_LESSONS, `${MOD_META.code} Activities and Milestone`);
+LESSONS.forEach((lesson, i) => {
+  const link = (l) => ({ id: l.id, anchor: l.anchor, title: l.isCheck ? "Knowledge Check" : l.title });
+  if (LESSONS[i - 1]) lesson.prevLesson = link(LESSONS[i - 1]);
+  if (LESSONS[i + 1]) lesson.nextLesson = link(LESSONS[i + 1]);
+});
 
 function formatRichText(str) {
   return escapeHtml(str)
@@ -775,24 +778,22 @@ function initCourseApp() {
 
   const initialCompleted = savedDone
     ? savedDone
-    : LESSONS.filter((l) => l.order < initialLesson.order).map((l) => l.id);
-
-  const initialSubGroups = {};
-  (CURRENT_MODULE.subGroups || []).forEach((sg) => {
-    initialSubGroups[sg.id] = sg.defaultOpen !== false;
-  });
+    : LESSONS.filter((l) => !l.isCheck && l.order < initialLesson.order).map((l) => l.id);
 
   const state = {
     activeLessonId: initialLesson.id,
-    completedLessonIds: [...new Set(initialCompleted)],
+    // Anyone who finished the module before activities were added stays at 100%.
+    completedLessonIds: [...new Set([...initialCompleted, ...(isModuleCompleted(store, MODULE_ID) ? [ACTIVITIES_LESSON.id] : [])])],
     notesByLessonId: { ...store.notesByLessonId },
     taskChecksByLessonId: { ...(store.taskChecksByLessonId || {}) },
     openReferencesByLessonId: {},
     sidebarModuleOpen: true,
-    openSubGroups: initialSubGroups,
+    openSubGroupId: findGroupOf(SUB_GROUPS, initialLesson.id)?.id || null,
     mobileMenuOpen: false,
-    milestoneFeedback: null,
   };
+
+  const isDone = (lesson) =>
+    lesson.isCheck ? isCheckPassed(store, lesson.id) : state.completedLessonIds.includes(lesson.id);
 
   function getLessonTaskChecks(lesson) {
     if (Array.isArray(state.taskChecksByLessonId[lesson.id])) {
@@ -822,6 +823,8 @@ function initCourseApp() {
     return { totalChecks, passedChecks, pct };
   }
 
+  const submission = createSubmission({ root, onSignIn: () => persist() });
+
   function persist() {
     const active = LESSONS.find((l) => l.id === state.activeLessonId) || LESSONS[0];
     store.completedLessonsByModule[MODULE_ID] = [...new Set(state.completedLessonIds)];
@@ -833,16 +836,11 @@ function initCourseApp() {
 
   function getProgressMetrics() {
     const total = LESSONS.length;
-    const done = LESSONS.filter((l) => state.completedLessonIds.includes(l.id)).length;
+    // Modules finished before Knowledge Checks existed still count as 100%.
+    const done = isModuleCompleted(store, MODULE_ID) ? total : LESSONS.filter(isDone).length;
     const percent = Math.round((done / total) * 100);
     const course = getCourseSummary(store);
     return { percent, done, total, ...course };
-  }
-
-  function resolveStatus(lessonId) {
-    if (lessonId === state.activeLessonId) return "active";
-    if (state.completedLessonIds.includes(lessonId)) return "completed";
-    return "upcoming";
   }
 
   function renderReadingPage(lesson, metrics) {
@@ -996,8 +994,8 @@ function initCourseApp() {
                     <span class="lms-task-badge" data-badge="${escapeHtml(badge)}">${escapeHtml(badge)}</span>
                   </div>
                   <div class="lms-task-score-meta lms-tabular">
-                    <span class="lms-task-score-pill" data-complete="${pct === 100 ? "true" : "false"}">Score: ${pctStr}</span>
-                    <span class="lms-task-score-pill" data-complete="${pct === 100 ? "true" : "false"}">Checks completed: ${pctStr}</span>
+                    ${lesson.anchor === "#drill" ? "" : `<span class="lms-task-score-pill" data-complete="${pct === 100 ? "true" : "false"}">Score: ${pctStr}</span>`}
+                    <span class="lms-task-score-pill" data-complete="${pct === 100 ? "true" : "false"}">Checks completed: ${lesson.anchor === "#drill" ? `${passed} of ${total}` : pctStr}</span>
                   </div>
                 </header>
                 <div class="lms-task-body">
@@ -1176,21 +1174,12 @@ function initCourseApp() {
       <section class="lms-pillars-section" id="${pillars.id}" aria-labelledby="${pillars.id}-title">
         ${pillars.sectionTitle ? `<h2 class="lms-section-heading" id="${pillars.id}-title">${escapeHtml(pillars.sectionTitle)}</h2>` : ""}
         ${pillars.intro ? `<p class="lms-section-intro">${escapeHtml(pillars.intro)}</p>` : ""}
-        <div class="lms-pillars-grid">
-          ${pillars.items
-            .map(
-              (item) => `
-                <article class="lms-pillar-card">
-                  <div class="lms-pillar-head">${escapeHtml(item.heading)}</div>
-                  <p class="lms-pillar-body">${formatRichText(item.body)}</p>
-                  <div class="lms-pillar-question-wrap">
-                    <span class="lms-pillar-question-label">Question</span>
-                    <p class="lms-pillar-question">${escapeHtml(item.question)}</p>
-                  </div>
-                </article>`,
-            )
-            .join("")}
-        </div>
+        ${renderFlipCards(
+          pillars.items.map((item) => ({
+            title: item.heading,
+            html: `${formatRichText(item.body)} <strong class="flip-question">${escapeHtml(item.question)}</strong>`,
+          })),
+        )}
       </section>
     `;
   }
@@ -1277,15 +1266,15 @@ function initCourseApp() {
       : "";
     return `
       <section class="lms-reflection" aria-labelledby="reflection-${lesson.id}">
-        <h2 class="lms-reflection-title" id="reflection-${lesson.id}">Ask Yourself</h2>
-        <ul class="lms-reflection-list">
+        <h2 class="lms-reflection-title" id="reflection-${lesson.id}">${lesson.isActivities ? "Your notes" : "Ask Yourself"}</h2>
+        ${lesson.reflectionPrompts.length ? `<ul class="lms-reflection-list">
           ${lesson.reflectionPrompts.map((p) => `<li>${formatRichText(p)}</li>`).join("")}
-        </ul>
+        </ul>` : ""}
         ${actionHtml}
         <div class="lms-note-box">
           <label class="lms-note-label" for="note-${lesson.id}">
-            <span>Your Lesson Notes</span>
-            <span class="lms-note-saved" id="note-status-${lesson.id}">${noteValue ? "Saved locally" : "Auto-saves to browser"}</span>
+            <span>${lesson.isActivities ? "Your answers" : "Your Lesson Notes"}</span>
+            <span class="lms-note-saved" id="note-status-${lesson.id}">${lesson.isActivities ? "Kept on this device only" : noteValue ? "Saved locally" : "Auto-saves to browser"}</span>
           </label>
           <textarea
             id="note-${lesson.id}"
@@ -1299,7 +1288,7 @@ function initCourseApp() {
   }
 
   function renderPager(lesson) {
-    const isCompleted = state.completedLessonIds.includes(lesson.id);
+    const isCompleted = isDone(lesson);
     const modCompleted = isModuleCompleted(store, MODULE_ID);
     const isLastLesson = !lesson.nextLesson || !!lesson.nextLesson.href;
     const nextUnlocked = NEXT_MODULE ? modCompleted || isModuleUnlocked(store, NEXT_MODULE.id) : false;
@@ -1338,6 +1327,8 @@ function initCourseApp() {
                 ? `<button type="button" class="lms-btn lms-btn-complete-crimson" data-pager-action="complete-module" data-completed="${modCompleted ? "true" : "false"}" aria-pressed="${modCompleted ? "true" : "false"}">
                      ${modCompleted ? "✓ Module 01 Completed" : "✓ Mark as complete"}
                    </button>`
+                : lesson.isCheck
+                ? `<span class="kc-status">${isCompleted ? "✓ Passed" : "Pass this check to complete the sub-module"}</span>`
                 : `<button type="button" class="lms-btn lms-btn-complete-crimson" data-pager-action="toggle-complete" data-completed="${isCompleted ? "true" : "false"}" aria-pressed="${isCompleted ? "true" : "false"}">
                      ${isCompleted ? "✓ Completed" : "✓ Mark as complete"}
                    </button>`
@@ -1357,65 +1348,17 @@ function initCourseApp() {
     `;
   }
 
-  function renderLessonRow(l) {
-    const status = resolveStatus(l.id);
-    const isCompleted = state.completedLessonIds.includes(l.id);
-    const icon = status === "completed" || isCompleted ? "✓" : "";
-    const statusLabel =
-      status === "active" && isCompleted
-        ? "Active · Completed"
-        : status === "completed"
-          ? "Completed"
-          : status === "active"
-            ? "Active"
-            : "Not started";
-    return `
-      <li>
-        <button
-          type="button"
-          class="lms-lesson-item"
-          data-status="${status}"
-          data-completed="${isCompleted ? "true" : "false"}"
-          data-select-lesson="${l.id}"
-          data-select-anchor="${l.anchor}"
-          ${status === "active" ? 'aria-current="page"' : ""}
-        >
-          <span class="lms-lesson-item-text">
-            <span>${escapeHtml(l.title)}</span>
-            <span class="lms-lesson-item-meta lms-tabular">${escapeHtml(l.code)} · ${l.estimatedMinutes} min</span>
-          </span>
-          <span class="lms-lesson-state-icon" aria-label="${statusLabel}" title="${statusLabel}">${icon}</span>
-        </button>
-      </li>`;
-  }
-
   function renderSidebarModules() {
     const modCompleted = isModuleCompleted(store, MODULE_ID);
     const nextUnlocked = NEXT_MODULE ? modCompleted || isModuleUnlocked(store, NEXT_MODULE.id) : false;
 
-    const moduleBodyHtml =
-      Array.isArray(CURRENT_MODULE.subGroups) && CURRENT_MODULE.subGroups.length
-        ? `<div class="lms-subgroups-wrap">
-             ${CURRENT_MODULE.subGroups
-               .map((sg) => {
-                 const isOpen = state.openSubGroups[sg.id] !== false;
-                 return `
-                   <div class="lms-subgroup" data-open="${isOpen ? "true" : "false"}">
-                     <button
-                       type="button"
-                       class="lms-subgroup-trigger"
-                       data-toggle-subgroup="${escapeHtml(sg.id)}"
-                       aria-expanded="${isOpen ? "true" : "false"}"
-                     >
-                       <span>${escapeHtml(sg.title)}</span>
-                       <span class="lms-subgroup-chevron" aria-hidden="true">▾</span>
-                     </button>
-                     <ul class="lms-subgroup-list">${sg.lessons.map(renderLessonRow).join("")}</ul>
-                   </div>`;
-               })
-               .join("")}
-           </div>`
-        : `<ul class="lms-lesson-list">${CURRENT_MODULE.lessons.map(renderLessonRow).join("")}</ul>`;
+    const moduleBodyHtml = renderSubModules({
+      groups: SUB_GROUPS,
+      openId: state.openSubGroupId,
+      activeId: state.activeLessonId,
+      isDone,
+      store,
+    });
 
     const nextCard = NEXT_MODULE
       ? nextUnlocked
@@ -1533,14 +1476,16 @@ function initCourseApp() {
                     weight: 150,
                     nextModule: NEXT_MODULE,
                     modCompleted: isModuleCompleted(store, MODULE_ID),
-                    submission: (store.submissionsByModule && store.submissionsByModule[MODULE_ID]) || null,
-                    feedback: state.milestoneFeedback,
-                    checksPercent: getLessonTaskScoreSummary(lesson).pct,
+                    checks: getLessonTaskScoreSummary(lesson),
                     contentHtml: renderMilestoneContent(lesson),
                   })
-                : renderReadingPage(lesson, metrics)
+                : lesson.isActivities
+                  ? renderActivitiesPage({ moduleId: MODULE_ID, modMeta: MOD_META })
+                  : lesson.isCheck
+                    ? renderKnowledgeCheck(lesson, store)
+                    : renderReadingPage(lesson, metrics)
             }
-            ${renderReflection(lesson)}
+            ${lesson.isCheck ? "" : renderReflection(lesson)}
             ${renderReferencesAccordion(lesson)}
             ${
               isMilestone
@@ -1563,6 +1508,7 @@ function initCourseApp() {
       </div>
     `;
     restoreOpenBars();
+    submission.paint();
   }
 
   function navigateToLesson(lessonId, anchor, scrollToTop = true) {
@@ -1570,6 +1516,7 @@ function initCourseApp() {
     if (!target) return;
 
     state.activeLessonId = target.id;
+    state.openSubGroupId = findGroupOf(SUB_GROUPS, target.id)?.id || null;
     state.sidebarModuleOpen = true;
     state.mobileMenuOpen = false;
     persist();
@@ -1603,40 +1550,10 @@ function initCourseApp() {
     }
   }
 
-  root.addEventListener("change", (event) => {
-    const current = LESSONS.find((l) => l.id === state.activeLessonId) || LESSONS[0];
-    handleMilestoneEvent({
-      event,
-      store,
-      courseId: "course-03",
-      moduleId: MODULE_ID,
-      lessonId: current.id,
-      modCompleted: isModuleCompleted(store, MODULE_ID),
-      onFeedback: (fb) => {
-        state.milestoneFeedback = fb;
-      },
-      onMutated: () => render(),
-    });
-  });
+  root.addEventListener("change", (event) => submission.handle(event));
 
   root.addEventListener("click", (event) => {
-    const currentLesson = LESSONS.find((l) => l.id === state.activeLessonId) || LESSONS[0];
-    if (
-      handleMilestoneEvent({
-        event,
-        store,
-        courseId: "course-03",
-        moduleId: MODULE_ID,
-        lessonId: currentLesson.id,
-        modCompleted: isModuleCompleted(store, MODULE_ID),
-        onFeedback: (fb) => {
-          state.milestoneFeedback = fb;
-        },
-        onMutated: () => render(),
-      })
-    ) {
-      return;
-    }
+    if (submission.handle(event)) return;
 
     const el = event.target.closest(
       "[data-select-lesson], [data-toggle-module], [data-toggle-subgroup], [data-toggle-task-check], [data-toggle-references], [data-mobile-toggle], [data-close-mobile], [data-pager-action]",
@@ -1667,7 +1584,7 @@ function initCourseApp() {
 
     if (el.hasAttribute("data-toggle-subgroup")) {
       const sgId = el.getAttribute("data-toggle-subgroup");
-      state.openSubGroups[sgId] = state.openSubGroups[sgId] === false;
+      state.openSubGroupId = state.openSubGroupId === sgId ? null : sgId;
       render();
       restoreFocus(`[data-toggle-subgroup="${sgId}"]`);
       return;
@@ -1727,7 +1644,7 @@ function initCourseApp() {
       }
 
       if (action === "complete-module") {
-        const allIds = LESSONS.map((l) => l.id);
+        const allIds = LESSONS.filter((l) => !l.isCheck).map((l) => l.id);
         state.completedLessonIds = [...new Set([...state.completedLessonIds, ...allIds])];
         const firstTime = !isModuleCompleted(store, MODULE_ID);
         markModuleCompletedAndUnlockNext(store, MODULE_ID, allIds);
@@ -1744,7 +1661,7 @@ function initCourseApp() {
       }
 
       if (action === "next" && current.nextLesson) {
-        markLessonDone(current.id);
+        if (!current.isCheck) markLessonDone(current.id);
         if (current.nextLesson.href) {
           if (isModuleCompleted(store, MODULE_ID) || isModuleUnlocked(store, NEXT_MODULE?.id)) {
             window.location.href = current.nextLesson.href;
@@ -1759,6 +1676,14 @@ function initCourseApp() {
         navigateToLesson(current.prevLesson.id, current.prevLesson.anchor, true);
       }
     }
+  });
+
+  listenForChecks({
+    root,
+    courseId: "course-03",
+    getStore: () => store,
+    findCheck: (id) => LESSONS.find((l) => l.isCheck && l.id === id),
+    redraw: render,
   });
 
   root.addEventListener("input", (event) => {
@@ -1792,6 +1717,7 @@ function initCourseApp() {
     const target = findLessonByAnchor(window.location.hash);
     if (target && target.id !== state.activeLessonId) {
       state.activeLessonId = target.id;
+      state.openSubGroupId = findGroupOf(SUB_GROUPS, target.id)?.id || null;
       state.sidebarModuleOpen = true;
       persist();
       render();

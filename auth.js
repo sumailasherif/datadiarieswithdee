@@ -154,7 +154,57 @@
   };
   DD.safeNext = safeNext;
   DD.myProgress = function () { return DD.client.from('progress').select('course,unit,completed_at'); };
-  DD.mySubmissions = function () { return DD.client.from('submissions').select('course,unit,content,updated_at').order('updated_at', { ascending: false }); };
+  DD.mySubmissions = function () {
+    var list = function (fields) { return DD.client.from('submissions').select(fields).order('updated_at', { ascending: false }); };
+    var basic = 'course,unit,content,updated_at';
+    return list(basic + ',file_path,file_name,submitted_at').then(function (r) { return r.error && r.error.code === '42703' ? list(basic) : r; });
+  };
+
+  // ---- milestone file uploads (needs section 4 of supabase/schema.sql)
+  var BUCKET = 'milestone-files';
+  var FILE_FIELDS = 'content,file_path,file_name,file_size,submitted_at';
+  function findSubmission(fields) {
+    return DD.client.from('submissions').select(fields).eq('course', page.course).eq('unit', page.unit).maybeSingle();
+  }
+  function saveFileDetails(details) {
+    return DD.client.from('submissions')
+      .upsert(Object.assign({ user_id: DD.user.id, course: page.course, unit: page.unit, updated_at: new Date().toISOString() }, details), { onConflict: 'user_id,course,unit' })
+      .select(FILE_FIELDS).single();
+  }
+  DD.getSubmission = function () {
+    return findSubmission(FILE_FIELDS).then(function (r) {
+      // 42703: the file columns do not exist yet, because section 4 has not been run.
+      if (!r.error || r.error.code !== '42703') return r;
+      return findSubmission('content').then(function (t) { return { data: t.data, error: r.error, notSetUp: true }; });
+    });
+  };
+  // One file for each milestone. The old file goes only after the new one is saved.
+  DD.submitFile = function (file) {
+    var type = file.name.split('.').pop().toLowerCase();
+    var filePath = DD.user.id + '/' + page.course + '-' + page.unit + '/submission.' + type;
+    var oldPath = null;
+    return findSubmission(FILE_FIELDS).then(function (r) {
+      if (r.error) return r;
+      oldPath = r.data && r.data.file_path;
+      return DD.client.storage.from(BUCKET).upload(filePath, file, { upsert: true, cacheControl: '0' }).then(function (up) {
+        if (up.error) return { error: up.error };
+        return saveFileDetails({ file_path: filePath, file_name: file.name.slice(0, 200), file_size: file.size, submitted_at: new Date().toISOString() });
+      });
+    }).then(function (r) {
+      if (r.error || !oldPath || oldPath === filePath) return r;
+      return DD.client.storage.from(BUCKET).remove([oldPath]).then(function () { return r; }, function () { return r; });
+    });
+  };
+  DD.removeFile = function (record) {
+    return DD.client.storage.from(BUCKET).remove([record.file_path]).then(function (r) {
+      if (r.error) return { error: r.error };
+      return saveFileDetails({ file_path: null, file_name: null, file_size: null, submitted_at: null });
+    });
+  };
+  DD.downloadSubmission = function (record) {
+    return DD.client.storage.from(BUCKET).createSignedUrl(record.file_path, 60, { download: record.file_name || true })
+      .then(function (r) { return r.error ? { error: r.error } : { url: r.data.signedUrl }; });
+  };
 
   // ---- unified sticky Lesson / Module Focus Bar on all course-*.html pages
   function mountCourseFocusNav() {
@@ -471,7 +521,8 @@
       var text = ta.value.trim(); if (!text) { note.textContent = 'Write something first.'; return; }
       save.disabled = true; note.textContent = 'Saving...';
       DD.client.from('submissions').upsert({ user_id: DD.user.id, course: page.course, unit: page.unit, content: text, updated_at: new Date().toISOString() }, { onConflict: 'user_id,course,unit' })
-        .then(function (r) { save.disabled = false; note.textContent = r.error ? 'Could not save: ' + r.error.message : 'Saved.'; });
+        .then(function (r) { save.disabled = false; note.textContent = r.error ? 'Could not save: ' + r.error.message : 'Saved.';
+          if (!r.error) window.dispatchEvent(new Event('dd:submission-saved')); });
     };
   }
 

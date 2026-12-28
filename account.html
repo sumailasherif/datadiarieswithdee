@@ -128,13 +128,22 @@ document.addEventListener('DOMContentLoaded', function () {
         d.appendChild(E('div', 'small', done + ' of ' + total + ' steps complete (modules + capstone)'));
         var a = E('a', 'btn', done ? 'Continue' : 'Start'); a.href = c.url; a.style.marginTop = '12px'; d.appendChild(a); $('courses').appendChild(d);
       });
-      if (subs.length) {
+      if (subs.some(function (s) { return s.content || s.file_path; })) {
         $('sh').hidden = false;
         subs.forEach(function (s) {
+          if (!s.content && !s.file_path) return;
           var ck = A[s.course] || s.course;
           var d = E('div', 'course');
           d.appendChild(E('div', 'small', (C[ck] ? C[ck].title : ck) + ' · ' + s.unit + ' · ' + new Date(s.updated_at).toLocaleString()));
-          d.appendChild(E('pre', 'sub', s.content));
+          if (s.file_path) {
+            var row = E('p', '', 'File: ' + s.file_name + '. Submitted ' + new Date(s.submitted_at).toLocaleString() + ' ');
+            var get = E('button', 'alt', 'Download');
+            get.onclick = function () {
+              DD.downloadSubmission(s).then(function (r) { if (r.error) get.textContent = 'Could not download. Try again'; else location.assign(r.url); });
+            };
+            row.appendChild(get); d.appendChild(row);
+          }
+          if (s.content) d.appendChild(E('pre', 'sub', s.content));
           $('subs').appendChild(d);
         });
       }

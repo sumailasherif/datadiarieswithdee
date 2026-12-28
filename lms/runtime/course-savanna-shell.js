@@ -16,7 +16,6 @@ import {
   getCourseSummary,
   getModuleMeta,
   getStorageKey,
-  handleMilestoneEvent,
   isModuleCompleted,
   isModuleUnlocked,
   loadCourseStore,
@@ -35,6 +34,17 @@ import {
 } from "./course-sync.js";
 import { layoutLesson } from "./lesson-layout.js";
 import { layoutMilestone, rememberOpenBars, renderMilestonePage } from "./milestone-page.js";
+import {
+  buildSubModules,
+  findGroupOf,
+  isCheckPassed,
+  listenForChecks,
+  renderKnowledgeCheck,
+  renderRecapCards,
+  renderSubModules,
+} from "./sub-modules.js";
+import { getActivitiesLesson, renderActivitiesPage } from "./activities-page.js";
+import { createSubmission } from "./submission.js";
 
 function detectModuleId() {
   const path = window.location.pathname.replace(/\.html$/, "").replace(/^\/+/, "");
@@ -57,7 +67,7 @@ function initUniversalSavannaModule() {
   const headerEl = document.querySelector("header.head");
   const standfirst = headerEl?.querySelector(".standfirst")?.textContent?.trim() || "";
 
-  const lessons = rawSections.map((sec, idx) => {
+  const pageLessons = rawSections.map((sec, idx) => {
     const rawId = sec.id || `l${idx + 1}`;
     const anchor = `#${rawId}`;
     const h2 = sec.querySelector("h2");
@@ -101,9 +111,18 @@ function initUniversalSavannaModule() {
       isDrill,
       video,
       inlineRefs,
-      contentHtml: isDrill || isCapstone ? layoutMilestone(flowNode, { keepOpen: isDrill }) : layoutLesson(flowNode),
+      contentHtml: isDrill || isCapstone ? layoutMilestone(flowNode, { keepOpen: isDrill }) : layoutLesson(flowNode) + renderRecapCards(moduleId, rawId),
     };
   });
+
+  // The short activities page sits just before the milestone.
+  const activitiesLesson = getActivitiesLesson(moduleId);
+  if (activitiesLesson) {
+    const milestoneIdx = pageLessons.findIndex((l) => l.isDrill);
+    pageLessons.splice(milestoneIdx < 0 ? pageLessons.length : milestoneIdx, 0, activitiesLesson);
+    pageLessons.forEach((l, idx) => (l.order = idx + 1));
+  }
+  const { lessons, groups: subGroups } = buildSubModules(moduleId, pageLessons, `${modMeta.code} Activities and Milestone`);
 
   // Hide legacy static chrome cleanly
   const topStrip = document.body.firstElementChild;
@@ -122,13 +141,16 @@ function initUniversalSavannaModule() {
   document.body.insertBefore(root, document.body.firstChild);
 
   let store = loadCourseStore(courseId);
-  const lessonIds = lessons.map((l) => l.id);
+  const lessonIds = lessons.filter((l) => !l.isCheck).map((l) => l.id);
 
   function getCompletedLessonIds() {
-    return Array.isArray(store.completedLessonsByModule[moduleId])
-      ? store.completedLessonsByModule[moduleId]
-      : [];
+    const ids = Array.isArray(store.completedLessonsByModule[moduleId]) ? store.completedLessonsByModule[moduleId] : [];
+    // Anyone who finished the module before activities were added stays at 100%.
+    return activitiesLesson && isModuleCompleted(store, moduleId) ? [...new Set([...ids, activitiesLesson.id])] : ids;
   }
+
+  const isDone = (lesson) =>
+    lesson.isCheck ? isCheckPassed(store, lesson.id) : getCompletedLessonIds().includes(lesson.id);
 
   function setCompletedLessonIds(ids) {
     store.completedLessonsByModule[moduleId] = [...new Set(ids)];
@@ -144,38 +166,29 @@ function initUniversalSavannaModule() {
     findByAnchor(store.lastVisitedByModule[moduleId]) ||
     lessons[0];
 
-  const coreLessons = lessons.filter((l) => !l.isDrill);
-  const milestoneLessons = lessons.filter((l) => l.isDrill);
-  const subGroups =
-    milestoneLessons.length && coreLessons.length
-      ? [
-          {
-            id: `${moduleId}-core`,
-            title: "Core Lessons",
-            lessons: coreLessons,
-          },
-          {
-            id: `${moduleId}-milestone`,
-            title: `${modMeta.code} Test and Milestone`,
-            lessons: milestoneLessons,
-          },
-        ]
-      : null;
-
   const state = {
     activeLessonId: initialLesson.id,
     sidebarModuleOpen: true,
-    openSubGroups: subGroups
-      ? Object.fromEntries(subGroups.map((g) => [g.id, true]))
-      : {},
+    openSubGroupId: findGroupOf(subGroups, initialLesson.id)?.id || null,
     openReferencesByLessonId: {},
     mobileMenuOpen: false,
-    milestoneFeedback: null,
   };
 
+  const submission = lessons.some((l) => l.isDrill)
+    ? createSubmission({
+        root,
+        isCapstone,
+        onSignIn: () => {
+          // Come back to the milestone after signing in.
+          store.lastVisitedByModule[moduleId] = (lessons.find((l) => l.id === state.activeLessonId) || lessons[0]).anchor;
+          saveCourseStore(store, courseId);
+        },
+      })
+    : null;
+
   function getProgressMetrics() {
-    const doneIds = getCompletedLessonIds();
-    const doneCount = lessons.filter((l) => doneIds.includes(l.id)).length;
+    // Modules finished before Knowledge Checks existed still count as 100%.
+    const doneCount = isModuleCompleted(store, moduleId) ? lessons.length : lessons.filter(isDone).length;
     const modPercent = Math.round((doneCount / lessons.length) * 100);
     const course = getCourseSummary(store, courseId);
     return { doneCount, totalLessons: lessons.length, modPercent, ...course };
@@ -294,7 +307,7 @@ function initUniversalSavannaModule() {
     const prevLesson = lessonIdx > 0 ? lessons[lessonIdx - 1] : null;
     const nextLesson = lessonIdx < lessons.length - 1 ? lessons[lessonIdx + 1] : null;
     const metrics = getProgressMetrics();
-    const isLessonDone = getCompletedLessonIds().includes(lesson.id);
+    const isLessonDone = isDone(lesson);
     const noteValue = store.notesByLessonId[lesson.id] || "";
     const nextUnlocked = nextModule ? modCompleted || isModuleUnlocked(store, nextModule.id, courseId) : false;
 
@@ -324,31 +337,33 @@ function initUniversalSavannaModule() {
                   weight: isCapstone ? 230 : 150,
                   nextModule,
                   modCompleted,
-                  submission: store.submissionsByModule[moduleId] || null,
-                  feedback: state.milestoneFeedback,
                   contentHtml: `${lesson.video ? renderVideoEmbedCard(lesson.video) : ""}${lesson.contentHtml}`,
                   showSubmission: !nextLesson,
                 })
-              : renderReadingPage(lesson, modCompleted, metrics)
+              : lesson.isActivities
+                ? renderActivitiesPage({ moduleId, modMeta })
+                : lesson.isCheck
+                  ? renderKnowledgeCheck(lesson, store)
+                  : renderReadingPage(lesson, modCompleted, metrics)
           }
 
-          <section class="lms-reflection" aria-labelledby="reflection-${escapeHtml(lesson.id)}">
-            <h2 class="lms-reflection-title" id="reflection-${escapeHtml(lesson.id)}">Ask Yourself · Lesson Notes</h2>
+          ${lesson.isCheck ? "" : `<section class="lms-reflection" aria-labelledby="reflection-${escapeHtml(lesson.id)}">
+            <h2 class="lms-reflection-title" id="reflection-${escapeHtml(lesson.id)}">${lesson.isActivities ? "Your notes" : "Ask Yourself · Lesson Notes"}</h2>
             <div class="lms-note-box">
               <label class="lms-note-label" for="note-${escapeHtml(lesson.id)}">
-                <span>Your Key Takeaway</span>
-                <span class="lms-note-saved" id="note-status-${escapeHtml(lesson.id)}">${noteValue ? "Saved locally" : "Auto-saves across sessions"}</span>
+                <span>${lesson.isActivities ? "Your answers" : "Your Key Takeaway"}</span>
+                <span class="lms-note-saved" id="note-status-${escapeHtml(lesson.id)}">${lesson.isActivities ? "Kept on this device only" : noteValue ? "Saved locally" : "Auto-saves across sessions"}</span>
               </label>
               <textarea
                 id="note-${escapeHtml(lesson.id)}"
                 class="lms-note-textarea"
                 data-note-lesson="${escapeHtml(lesson.id)}"
-                placeholder="Write your takeaway, question, or draft answer for this lesson..."
+                placeholder="${lesson.isActivities ? "Write a few words for each activity..." : "Write your takeaway, question, or draft answer for this lesson..."}"
               >${escapeHtml(noteValue)}</textarea>
             </div>
-          </section>
+          </section>`}
 
-          ${renderReferencesAccordion({
+          ${lesson.isActivities || lesson.isCheck ? "" : renderReferencesAccordion({
             lessonId: lesson.id,
             title: "References",
             items: [
@@ -417,6 +432,8 @@ function initUniversalSavannaModule() {
                     ? `<button type="button" class="lms-btn lms-btn-complete-crimson" data-pager-action="complete-module" data-completed="${modCompleted ? "true" : "false"}" aria-pressed="${modCompleted ? "true" : "false"}">
                          ${modCompleted ? `✓ ${escapeHtml(modMeta.code)} Completed` : "✓ Mark as complete"}
                        </button>`
+                    : lesson.isCheck
+                    ? `<span class="kc-status">${isLessonDone ? "✓ Passed" : "Pass this check to complete the sub-module"}</span>`
                     : `<button type="button" class="lms-btn lms-btn-complete-crimson" data-pager-action="toggle-complete" data-completed="${isLessonDone ? "true" : "false"}" aria-pressed="${isLessonDone ? "true" : "false"}">
                          ${isLessonDone ? "✓ Completed" : "✓ Mark as complete"}
                        </button>`
@@ -511,48 +528,7 @@ function initUniversalSavannaModule() {
             </button>
             ${
               subGroups
-                ? `<div class="lms-subgroups-wrap">
-                    ${subGroups
-                      .map((g) => {
-                        const isOpen = state.openSubGroups[g.id] !== false;
-                        return `
-                          <div class="lms-subgroup" data-open="${isOpen ? "true" : "false"}">
-                            <button type="button" class="lms-subgroup-trigger" data-toggle-subgroup="${escapeHtml(g.id)}" aria-expanded="${isOpen ? "true" : "false"}">
-                              <span>${escapeHtml(g.title)}</span>
-                              <span class="lms-subgroup-chevron" aria-hidden="true">▾</span>
-                            </button>
-                            <ul class="lms-subgroup-list">
-                              ${g.lessons
-                                .map((l) => {
-                                  const status = resolveStatus(l.id);
-                                  const isDone = getCompletedLessonIds().includes(l.id);
-                                  const icon = status === "completed" || isDone ? "✓" : "";
-                                  return `
-                                    <li>
-                                      <button
-                                        type="button"
-                                        class="lms-lesson-item"
-                                        data-status="${status}"
-                                        data-completed="${isDone ? "true" : "false"}"
-                                        data-select-lesson="${escapeHtml(l.id)}"
-                                        data-select-anchor="${escapeHtml(l.anchor)}"
-                                        ${status === "active" ? 'aria-current="page"' : ""}
-                                      >
-                                        <span class="lms-lesson-state-icon" aria-hidden="true">${icon}</span>
-                                        <span class="lms-lesson-item-text">
-                                          <span>${escapeHtml(l.title)}</span>
-                                          <span class="lms-lesson-item-meta lms-tabular">${escapeHtml(l.code)} · ${escapeHtml(l.duration)}</span>
-                                        </span>
-                                      </button>
-                                    </li>`;
-                                })
-                                .join("")}
-                            </ul>
-                          </div>
-                        `;
-                      })
-                      .join("")}
-                  </div>`
+                ? renderSubModules({ groups: subGroups, openId: state.openSubGroupId, activeId: lesson.id, isDone, store })
                 : `<ul class="lms-lesson-list">
                     ${lessons
                       .map((l) => {
@@ -592,12 +568,14 @@ function initUniversalSavannaModule() {
       </div>
     `;
     restoreOpenBars();
+    submission?.paint();
   }
 
   function navigateToLesson(lessonId, anchor, scrollToTop = true) {
     const target = lessons.find((l) => l.id === lessonId || l.anchor === anchor);
     if (!target) return;
     state.activeLessonId = target.id;
+    state.openSubGroupId = findGroupOf(subGroups, target.id)?.id || null;
     state.mobileMenuOpen = false;
     store.lastVisitedByModule[moduleId] = target.anchor;
     saveCourseStore(store, courseId);
@@ -609,40 +587,10 @@ function initUniversalSavannaModule() {
     if (scrollToTop) window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  root.addEventListener("change", (event) => {
-    const current = lessons.find((l) => l.id === state.activeLessonId) || lessons[0];
-    handleMilestoneEvent({
-      event,
-      store,
-      courseId,
-      moduleId,
-      lessonId: current.id,
-      modCompleted: isModuleCompleted(store, moduleId),
-      onFeedback: (fb) => {
-        state.milestoneFeedback = fb;
-      },
-      onMutated: () => render(),
-    });
-  });
+  root.addEventListener("change", (event) => submission?.handle(event));
 
   root.addEventListener("click", (event) => {
-    const currentLesson = lessons.find((l) => l.id === state.activeLessonId) || lessons[0];
-    if (
-      handleMilestoneEvent({
-        event,
-        store,
-        courseId,
-        moduleId,
-        lessonId: currentLesson.id,
-        modCompleted: isModuleCompleted(store, moduleId),
-        onFeedback: (fb) => {
-          state.milestoneFeedback = fb;
-        },
-        onMutated: () => render(),
-      })
-    ) {
-      return;
-    }
+    if (submission?.handle(event)) return;
 
     const el = event.target.closest(
       "[data-select-lesson], [data-toggle-module], [data-toggle-subgroup], [data-toggle-references], [data-mobile-toggle], [data-close-mobile], [data-pager-action]",
@@ -666,8 +614,9 @@ function initUniversalSavannaModule() {
     }
     if (el.hasAttribute("data-toggle-subgroup")) {
       const groupId = el.getAttribute("data-toggle-subgroup");
-      state.openSubGroups[groupId] = state.openSubGroups[groupId] === false;
+      state.openSubGroupId = state.openSubGroupId === groupId ? null : groupId;
       render();
+      root.querySelector(`[data-toggle-subgroup="${groupId}"]`)?.focus({ preventScroll: true });
       return;
     }
     if (el.hasAttribute("data-toggle-references")) {
@@ -708,7 +657,7 @@ function initUniversalSavannaModule() {
 
       if (action === "next" && idx < lessons.length - 1) {
         const done = getCompletedLessonIds();
-        if (!done.includes(current.id)) setCompletedLessonIds([...done, current.id]);
+        if (!current.isCheck && !done.includes(current.id)) setCompletedLessonIds([...done, current.id]);
         const nextL = lessons[idx + 1];
         navigateToLesson(nextL.id, nextL.anchor, true);
         return;
@@ -726,6 +675,14 @@ function initUniversalSavannaModule() {
         }
       }
     }
+  });
+
+  listenForChecks({
+    root,
+    courseId,
+    getStore: () => store,
+    findCheck: (id) => lessons.find((l) => l.isCheck && l.id === id),
+    redraw: render,
   });
 
   root.addEventListener("input", (event) => {
@@ -746,6 +703,7 @@ function initUniversalSavannaModule() {
     const target = findByAnchor(window.location.hash);
     if (target && target.id !== state.activeLessonId) {
       state.activeLessonId = target.id;
+      state.openSubGroupId = findGroupOf(subGroups, target.id)?.id || null;
       store.lastVisitedByModule[moduleId] = target.anchor;
       saveCourseStore(store, courseId);
       render();

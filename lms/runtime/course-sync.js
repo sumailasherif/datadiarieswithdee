@@ -34,14 +34,14 @@ export const COURSES_CATALOG = {
       { id: "course-01-module-01", code: "Module 01", title: "What A Client Is Actually Buying", href: "/course-01-module-01", xp: 550 },
       { id: "course-01-module-02", code: "Module 02", title: "Running Someone Else's Inbox", href: "/course-01-module-02", xp: 600 },
       { id: "course-01-module-03", code: "Module 03", title: "Holding Someone Else's Diary", href: "/course-01-module-03", xp: 600 },
-      { id: "course-01-module-04", code: "Module 04", title: "The Client's Second Brain", href: "/course-01-module-04", xp: 600 },
+      { id: "course-01-module-04", code: "Module 04", title: "Files, Documents and Shared Knowledge", href: "/course-01-module-04", xp: 600 },
       { id: "course-01-module-05", code: "Module 05", title: "Meetings, and What Happens After Them", href: "/course-01-module-05", xp: 600 },
-      { id: "course-01-module-06", code: "Module 06", title: "Research and Data You Can Be Trusted With", href: "/course-01-module-06", xp: 600 },
-      { id: "course-01-module-07", code: "Module 07", title: "Working with AI as Your Junior", href: "/course-01-module-07", xp: 600 },
+      { id: "course-01-module-06", code: "Module 06", title: "Reliable Research and Data", href: "/course-01-module-06", xp: 600 },
+      { id: "course-01-module-07", code: "Module 07", title: "Working with AI Tools", href: "/course-01-module-07", xp: 600 },
       { id: "course-01-module-08", code: "Module 08", title: "Communication and Discretion", href: "/course-01-module-08", xp: 600 },
-      { id: "course-01-module-09", code: "Module 09", title: "Running Yourself as a Business", href: "/course-01-module-09", xp: 600 },
-      { id: "course-01-module-10", code: "Module 10", title: "Getting the First Three Clients", href: "/course-01-module-10", xp: 600 },
-      { id: "course-01-capstone", code: "Capstone", title: "The Unreasonable Week", href: "/course-01-capstone", xp: 800 },
+      { id: "course-01-module-09", code: "Module 09", title: "Running Your Own Business", href: "/course-01-module-09", xp: 600 },
+      { id: "course-01-module-10", code: "Module 10", title: "Finding Your First Three Clients", href: "/course-01-module-10", xp: 600 },
+      { id: "course-01-capstone", code: "Capstone", title: "One Busy Week with a New Client", href: "/course-01-capstone", xp: 800 },
     ],
   },
   "course-02": {
@@ -229,6 +229,7 @@ function defaultStore(courseId = "course-03") {
     notesByLessonId: {},
     lastVisitedByModule: {},
     submissionsByModule: {},
+    quizResults: {},
     updatedAt: new Date().toISOString(),
   };
 }
@@ -259,6 +260,7 @@ export function loadCourseStore(courseId = "course-03") {
           parsed.submissionsByModule && typeof parsed.submissionsByModule === "object"
             ? parsed.submissionsByModule
             : {},
+        quizResults: parsed.quizResults && typeof parsed.quizResults === "object" ? parsed.quizResults : {},
         updatedAt: parsed.updatedAt || new Date().toISOString(),
       };
     }
@@ -1307,110 +1309,6 @@ export function renderReferencesAccordion({
   `;
 }
 
-export function handleMilestoneEvent({
-  event,
-  store,
-  courseId,
-  moduleId,
-  lessonId,
-  modCompleted,
-  onFeedback,
-  onMutated,
-}) {
-  const fileInput = event.target.closest && event.target.closest("[data-milestone-file]");
-  if (fileInput && event.type === "change") {
-    const file = fileInput.files && fileInput.files[0];
-    if (!file) return true;
-    if (file.size > 5 * 1024 * 1024) {
-      onFeedback({
-        mode: "dry-run",
-        heading: "File exceeds 5 MB limit",
-        body: `"${file.name}" is ${formatFileSize(file.size)}. Please upload a file up to 5 MB.`,
-      });
-      return true;
-    }
-    const existing = store.submissionsByModule[moduleId] || {};
-    store.submissionsByModule[moduleId] = {
-      ...existing,
-      file: {
-        name: file.name,
-        sizeLabel: formatFileSize(file.size),
-        uploadedAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-      },
-    };
-    saveCourseStore(store, courseId);
-    onFeedback({
-      mode: "dry-run",
-      heading: "File attached",
-      body: `"${file.name}" (${formatFileSize(file.size)}) is ready. Run Dry-run review or Finalize & Lock Submission.`,
-    });
-    onMutated();
-    return true;
-  }
-
-  const btn = event.target.closest && event.target.closest("[data-milestone-action]");
-  if (!btn || event.type !== "click") return false;
-  const action = btn.getAttribute("data-milestone-action");
-  const sub = store.submissionsByModule[moduleId] || {};
-
-  if (action === "remove-file") {
-    store.submissionsByModule[moduleId] = { ...sub, file: null };
-    saveCourseStore(store, courseId);
-    onFeedback(null);
-    onMutated();
-    return true;
-  }
-
-  if (action === "finalize-submission") {
-    store.submissionsByModule[moduleId] = { ...sub, closed: true };
-    saveCourseStore(store, courseId);
-    onFeedback({
-      mode: "results",
-      heading: "Submission finalized",
-      body: "Your deliverable is locked for grading. Final score: 100% (1/1 mandatory).",
-    });
-    onMutated();
-    return true;
-  }
-
-  if (action === "reopen-submission") {
-    store.submissionsByModule[moduleId] = { ...sub, closed: false };
-    saveCourseStore(store, courseId);
-    onFeedback(null);
-    onMutated();
-    return true;
-  }
-
-  if (action === "dry-run") {
-    const hasFile = !!sub.file;
-    const hasNotes = !!(store.notesByLessonId && store.notesByLessonId[lessonId] && store.notesByLessonId[lessonId].trim().length > 10);
-    onFeedback({
-      mode: "dry-run",
-      heading: "Dry-run review summary",
-      body: hasFile
-        ? `✓ Deliverable attached (${sub.file.name}, ${sub.file.sizeLabel}). ${hasNotes ? "✓ Reflection notes recorded." : "Tip: Add a brief takeaway in Lesson Notes below before finalizing."}`
-        : `No file attached yet. Upload a PDF/XLSX/CSV/ZIP (up to 5 MB)${hasNotes ? " — your written notes are saved." : " or draft your answers in the Lesson Notes box."}`,
-    });
-    onMutated();
-    return true;
-  }
-
-  if (action === "view-results") {
-    const passed = modCompleted || !!sub.file;
-    onFeedback({
-      mode: "results",
-      heading: passed ? "Results · 100% (1/1 mandatory passed)" : "Results · Pending submission",
-      body: passed
-        ? `All mandatory milestone checks passed${sub.file ? ` (${sub.file.name})` : ""}. You can now unlock and continue to the next module.`
-        : "Attach your deliverable or click Mark Module Complete to record your 1/1 mandatory score.",
-    });
-    onMutated();
-    return true;
-  }
-
-  return false;
-}
-
 function buildCheckpointPatternSvg({ bgStart, bgEnd, accent, accentSoft }) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 220" preserveAspectRatio="xMidYMid slice">
     <defs>
@@ -1500,8 +1398,8 @@ export function buildModuleCheckpointData({
 
   const title = modCompleted
     ? nextModule
-      ? `${code} Cleared — ${nextModule.code} Unlocked!`
-      : `${code} Completed — Track Finale Achieved!`
+      ? `${code} cleared. ${nextModule.code} unlocked.`
+      : `${code} completed. You have finished the course.`
     : modPercent > 0
       ? `You're ${modPercent}% Through ${code}`
       : `${code} Checkpoint Ahead`;
