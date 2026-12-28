@@ -133,6 +133,21 @@ body > nav.scrolled ~ .mobile-menu {
   cursor: pointer;
 }
 
+@media (max-width: 380px) {
+  .sh {
+    padding: 0 8px 0 12px;
+  }
+
+  .sh-in,
+  .sh-brand {
+    gap: 8px;
+  }
+
+  .sh-brand {
+    font-size: 15px;
+  }
+}
+
 @media (max-width: 900px) {
   .sh-toggle {
     display: inline-flex;

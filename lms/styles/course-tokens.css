@@ -52,11 +52,16 @@
   --lms-font-mono: "JetBrains Mono", "Courier New", monospace;
 
   --lms-rail-w: 68px;
-  --lms-header-h: 64px;
-  --lms-sidebar-w: 296px;
+  --lms-header-h: 72px;
+  --lms-sidebar-w: 336px;
+  --lms-gutter: clamp(14px, 2.5vw, 28px); /* left edge of the header and sidebar text */
   --lms-radius-sm: 8px;
   --lms-radius-md: 12px;
-  --lms-radius-lg: 14px;
+  --lms-radius-lg: 12px;
+
+  /* Lesson column: every box shares one inner margin, and every block one gap */
+  --lms-pad: clamp(16px, 2.4vw, 24px);
+  --lms-gap: clamp(22px, 2.6vw, 30px);
 }
 
 /* ---------- Course identity ----------
@@ -111,7 +116,7 @@ body.savanna-lms :focus-visible {
   border-bottom: 1px solid var(--lms-border);
   display: flex;
   align-items: center;
-  padding: 10px clamp(14px, 2.5vw, 28px);
+  padding: 10px var(--lms-gutter);
 }
 
 .lms-topbar-inner {
@@ -299,7 +304,7 @@ body.savanna-lms :focus-visible {
 
 .lms-shell {
   width: 100%;
-  max-width: 1440px;
+  max-width: calc(1440px + 2 * var(--lms-gutter));
   margin: 0 auto;
   display: grid;
   grid-template-columns: var(--lms-sidebar-w) minmax(0, 1fr);
@@ -411,34 +416,33 @@ body.savanna-lms :focus-visible {
   background: var(--lms-crimson-soft);
 }
 
-/* ---------- Persistent Accordion Sidebar ---------- */
+/* ---------- Module sidebar ----------
+   One flat list. Every row uses the same left edge (in line with the header text),
+   and the same 20px column on the right for its arrow or status. */
 
 .lms-sidebar {
-  background: var(--lms-surface-subtle);
-  border-right: 1px solid var(--lms-border);
-  padding: 20px 14px 40px;
   position: sticky;
   top: var(--lms-header-h);
   height: calc(100vh - var(--lms-header-h));
   overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #b5ada1 transparent;
+  border-right: 1px solid var(--lms-border);
+  background: var(--lms-surface-subtle);
 }
 
 .lms-sidebar-heading {
-  display: flex;
+  display: none; /* phones and tablets only, see the 1024px rules */
   align-items: center;
   justify-content: space-between;
-  padding: 0 8px 12px;
+  padding: 12px 20px 12px var(--lms-gutter);
   border-bottom: 1px solid var(--lms-border);
-  margin-bottom: 12px;
 }
 
 .lms-sidebar-heading span {
-  font-family: var(--lms-font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--lms-muted);
+  color: var(--lms-ink);
+  font-size: 15px;
+  font-weight: 700;
 }
 
 .lms-sidebar-close {
@@ -446,268 +450,243 @@ body.savanna-lms :focus-visible {
   border: 1px solid var(--lms-border);
   background: var(--lms-canvas);
   color: var(--lms-ink);
-  border-radius: 6px;
-  width: 30px;
-  height: 30px;
+  border-radius: 8px;
+  width: 44px;
+  height: 44px;
+  margin-right: -12px;
   cursor: pointer;
-  font-size: 16px;
+  font-size: 20px;
 }
 
-.lms-module-group {
-  margin-bottom: 8px;
-  border: 1px solid var(--lms-border);
-  border-radius: var(--lms-radius-md);
-  background: var(--lms-canvas);
-  overflow: hidden;
-}
-
-.lms-module-trigger {
-  width: 100%;
+.lms-prev-module-link,
+.lms-module-trigger,
+.lms-subgroup-trigger,
+.lms-lesson-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 12px 12px;
-  background: var(--lms-canvas);
-  border: 0;
-  text-align: left;
-  cursor: pointer;
-  color: var(--lms-ink);
-}
-
-.lms-module-trigger:hover {
-  background: var(--lms-surface-subtle);
-}
-
-.lms-module-trigger-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.lms-module-code {
-  font-family: var(--lms-font-mono);
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--lms-teal);
-}
-
-.lms-module-name {
-  font-size: 13.5px;
-  font-weight: 700;
-  line-height: 1.3;
-  color: var(--lms-ink);
-}
-
-.lms-module-chevron {
-  flex-shrink: 0;
-  color: var(--lms-muted);
-  transition: transform 180ms ease;
-}
-
-.lms-module-group[data-open="true"] .lms-module-chevron {
-  transform: rotate(180deg);
-}
-
-.lms-lesson-list {
-  list-style: none;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
   margin: 0;
-  padding: 0;
-  border-top: 1px solid var(--lms-border);
-  background: var(--lms-canvas);
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-
-.lms-lesson-list > li {
-  border-bottom: 1px solid var(--lms-border);
-}
-
-.lms-lesson-list > li:last-child {
-  border-bottom: 0;
-}
-
-.lms-module-group[data-open="false"] .lms-lesson-list,
-.lms-module-group[data-open="false"] .lms-subgroups-wrap {
-  display: none;
-}
-
-.lms-subgroups-wrap {
-  border-top: 1px solid var(--lms-border);
-  background: var(--lms-surface-subtle);
-  padding: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.lms-subgroup {
-  border: 1px solid var(--lms-border);
-  border-radius: var(--lms-radius-sm);
-  background: var(--lms-canvas);
-  overflow: hidden;
-}
-
-.lms-subgroup-trigger {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 8px 10px;
+  padding: 12px 20px 12px var(--lms-gutter);
   border: 0;
+  border-bottom: 1px solid var(--lms-border);
+  border-radius: 0;
   background: var(--lms-surface-subtle);
   color: var(--lms-ink);
   font-family: var(--lms-font-sans);
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1.3;
+  font-size: 14px;
+  line-height: 1.4;
   text-align: left;
+  text-decoration: none;
   cursor: pointer;
+  transition: background 140ms ease;
 }
 
+.lms-prev-module-link:hover,
 .lms-subgroup-trigger:hover {
   background: var(--lms-surface-muted);
 }
 
-.lms-subgroup-chevron {
-  flex-shrink: 0;
+.lms-sidebar :is(a, button):focus-visible {
+  outline-offset: -3px;
+}
+
+.lms-prev-module-link {
+  justify-content: flex-start;
+  color: var(--lms-link);
+  font-weight: 600;
+}
+
+.lms-module-trigger {
+  padding-block: 18px;
+}
+
+.lms-module-trigger-meta,
+.lms-subgroup-text,
+.lms-lesson-item-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.lms-module-code,
+.lms-subgroup-meta,
+.lms-lesson-item-meta {
   color: var(--lms-muted);
-  font-size: 11px;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.lms-module-name {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.lms-subgroup-title {
+  font-weight: 700;
+}
+
+.lms-subgroup[data-complete="true"] .lms-subgroup-meta b {
+  color: var(--lms-green);
+  font-weight: 700;
+}
+
+.lms-module-chevron,
+.lms-subgroup-chevron,
+.lms-lesson-state-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+}
+
+/* An arrow drawn in CSS, so it has the same size in every browser */
+.lms-module-chevron::before,
+.lms-subgroup-chevron::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border: solid var(--lms-muted);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
   transition: transform 180ms ease;
 }
 
-.lms-subgroup[data-open="true"] .lms-subgroup-chevron {
-  transform: rotate(180deg);
+.lms-module-group[data-open="true"] .lms-module-chevron::before,
+.lms-subgroup[data-open="true"] .lms-subgroup-chevron::before {
+  transform: translateY(2px) rotate(-135deg);
 }
 
+.lms-lesson-list,
 .lms-subgroup-list {
-  list-style: none;
   margin: 0;
-  padding: 6px;
-  border-top: 1px solid var(--lms-border);
-  background: var(--lms-canvas);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  padding: 0;
+  list-style: none;
 }
 
-.lms-subgroup-list .lms-lesson-item:hover {
-  background: var(--lms-surface-subtle);
-}
-
+.lms-module-group[data-open="false"] :is(.lms-lesson-list, .lms-subgroups-wrap),
 .lms-subgroup[data-open="false"] .lms-subgroup-list {
   display: none;
 }
 
 .lms-lesson-item {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 12px 14px;
-  border-radius: 0;
-  border: 0;
   background: var(--lms-canvas);
-  color: var(--lms-ink);
-  font-family: var(--lms-font-sans);
-  font-size: 13.5px;
   font-weight: 500;
-  line-height: 1.4;
-  text-align: left;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background 140ms ease, color 140ms ease;
 }
 
 .lms-lesson-item:hover {
-  background: var(--lms-surface-subtle);
-  color: var(--lms-ink);
+  background: #faf8f4;
 }
 
 .lms-lesson-state-icon {
-  flex-shrink: 0;
-  width: 18px;
-  height: 18px;
+  order: 2;
+  border: 2px solid var(--lms-border-strong);
   border-radius: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  background: var(--lms-canvas);
+  color: #ffffff;
   font-size: 11px;
   font-weight: 800;
-  order: 2;
+  line-height: 1;
 }
 
-/* State 1: Not started / Upcoming (open ring) */
-.lms-lesson-item[data-status="upcoming"] .lms-lesson-state-icon {
-  border: 2px solid var(--lms-border-strong);
-  background: var(--lms-canvas);
-  color: transparent;
-}
-
-/* State 2: Completed (#15803D solid green checkmark) */
-.lms-lesson-item[data-status="completed"] .lms-lesson-state-icon {
+.lms-lesson-item[data-completed="true"] .lms-lesson-state-icon {
+  border-color: var(--lms-green);
   background: var(--lms-green);
-  border: 2px solid var(--lms-green);
-  color: #ffffff;
 }
 
-/* State 3: Active (Full-width crimson block #D6333A / #C81E2B with crisp white text) */
-.lms-lesson-item[data-status="active"] {
+.lms-lesson-item[data-status="active"],
+.lms-lesson-item[data-status="active"]:hover {
   background: var(--lms-crimson-active);
   color: #ffffff;
   font-weight: 700;
 }
 
-.lms-lesson-item[data-status="active"]:hover {
-  background: var(--lms-crimson);
+.lms-lesson-item[data-status="active"] .lms-lesson-item-meta {
   color: #ffffff;
 }
 
 .lms-lesson-item[data-status="active"] .lms-lesson-state-icon {
+  border-color: #ffffff;
   background: #ffffff;
-  border: 2px solid #ffffff;
-  color: transparent;
-  position: relative;
-}
-
-.lms-lesson-item[data-status="active"] .lms-lesson-state-icon::after {
-  content: "";
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--lms-crimson);
-  display: block;
-}
-
-.lms-lesson-item[data-status="active"][data-completed="true"] .lms-lesson-state-icon {
-  background: #ffffff;
-  border: 2px solid #ffffff;
   color: var(--lms-green);
 }
 
-.lms-lesson-item[data-status="active"][data-completed="true"] .lms-lesson-state-icon::after {
-  display: none;
+.lms-lesson-item[data-status="active"][data-completed="false"] .lms-lesson-state-icon::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--lms-crimson);
 }
 
-.lms-lesson-item-text {
+.lms-next-module-card {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-  flex: 1;
-  order: 1;
+  gap: 6px;
+  padding: 20px 20px 24px var(--lms-gutter);
+  border-bottom: 1px solid var(--lms-border);
 }
 
-.lms-lesson-item-meta {
-  font-family: var(--lms-font-mono);
-  font-size: 11px;
-  opacity: 0.78;
+.lms-next-module-card[data-unlocked="true"] {
+  background: #ecfdf5;
+}
+
+.lms-next-mod-eyebrow {
+  color: var(--lms-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.lms-next-module-card[data-unlocked="true"] .lms-next-mod-eyebrow {
+  color: var(--lms-green);
+}
+
+.lms-next-mod-title {
+  color: var(--lms-ink);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.lms-next-mod-copy {
+  margin: 0;
+  color: var(--lms-muted);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.lms-next-module-card .lms-btn-full {
+  width: 100%;
+  margin-top: 8px;
+  padding-inline: 12px;
+  font-size: 14px;
+}
+
+@media (min-width: 1025px) {
+  /* The column keeps its colour below the list */
+  .lms-shell {
+    background: linear-gradient(to right, var(--lms-surface-subtle) var(--lms-sidebar-w), transparent 0);
+  }
+
+  /* auth.js keeps 70px free for the "save your progress" bar, so the list stops above it */
+  body:has(#dd-bar) .lms-sidebar {
+    height: calc(100vh - var(--lms-header-h) - 70px);
+  }
+}
+
+/* The bar at the bottom lines up with the header and the sidebar */
+body.savanna-lms #dd-bar {
+  padding-inline: var(--lms-gutter);
+}
+
+body.savanna-lms #dd-bar .row {
+  max-width: 1440px;
 }
 
 .lms-module-ext-link {
@@ -741,64 +720,49 @@ body.savanna-lms :focus-visible {
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: clamp(26px, 3.2vw, 36px);
+  gap: var(--lms-gap);
 }
 
-/* ---------- Course Context Header (Above Content) ---------- */
-
-.lms-context-header {
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--lms-border);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+/* "Jump to" links stop below the sticky header, which is taller on phones */
+.lms-reading-column [id] {
+  scroll-margin-top: calc(var(--lms-header-h) + 24px);
 }
 
-.lms-context-program {
-  font-family: var(--lms-font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--lms-muted);
+@media (max-width: 760px) {
+  .lms-reading-column [id] {
+    scroll-margin-top: 180px;
+  }
 }
 
-.lms-context-title-row {
+/* ---------- Lesson header: place and jump link, title, intro ---------- */
+
+.lms-lesson-place {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
-}
-
-.lms-context-course {
-  font-size: 17px;
-  font-weight: 800;
-  color: var(--lms-ink);
-  letter-spacing: -0.01em;
-}
-
-.lms-context-metrics {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  font-size: 13px;
+  gap: 4px 16px;
+  color: var(--lms-muted);
+  font-size: 14px;
   font-weight: 600;
-  color: var(--lms-body);
 }
 
-.lms-validated-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: var(--lms-green-accent);
-  color: #ffffff;
-  font-size: 11.5px;
+.lms-lesson-jump {
+  color: var(--lms-link);
   font-weight: 700;
-  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.lms-lesson-jump:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.lms-lesson-intro {
+  margin: 0;
+  color: var(--lms-muted);
+  font-size: 17px;
+  line-height: 1.6;
 }
 
 /* ---------- Editorial Serif H1 ---------- */
@@ -806,7 +770,7 @@ body.savanna-lms :focus-visible {
 .lms-editorial-header {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
 }
 
 .lms-editorial-kicker {
@@ -832,13 +796,15 @@ body.savanna-lms :focus-visible {
 }
 
 .lms-editorial-h1 {
-  margin: 0 0 8px;
+  max-width: none;
+  margin: 0;
   font-family: var(--lms-font-serif);
   font-size: clamp(1.85rem, 3.8vw, 2.55rem);
   font-weight: 800;
   line-height: 1.16;
   letter-spacing: -0.025em;
   color: var(--lms-ink);
+  text-wrap: pretty;
 }
 
 /* ---------- Rule / Reminder Callout Card (4px solid #16A34A left accent) ---------- */
@@ -853,7 +819,7 @@ body.savanna-lms :focus-visible {
   background: var(--lms-surface-subtle);
   border: 1px solid var(--lms-border);
   border-radius: var(--lms-radius-md);
-  padding: 15px 18px;
+  padding: var(--lms-pad);
   font-size: 15.5px;
   line-height: 1.65;
   color: var(--lms-ink);
@@ -878,14 +844,6 @@ body.savanna-lms :focus-visible {
   font-weight: 700;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
-}
-
-.lms-reminder-meta {
-  margin: 0;
-  padding-left: 4px;
-  font-family: var(--lms-font-mono);
-  font-size: 12px;
-  color: var(--lms-muted);
 }
 
 /* ---------- Deadline & Submission Callout Box (#E8F4F8 sky/ice fill) ---------- */
@@ -1183,7 +1141,7 @@ body.savanna-lms :focus-visible {
 
 .lms-pull-quote {
   margin: 4px 0 0;
-  padding: 14px 18px;
+  padding: var(--lms-pad);
   background: var(--lms-surface-subtle);
   border-radius: var(--lms-radius-md);
   font-size: 17.5px;
@@ -1196,7 +1154,7 @@ body.savanna-lms :focus-visible {
 
 .lms-section-heading {
   margin: 0 0 8px;
-  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  font-size: clamp(1.25rem, 2vw, 1.45rem);
   font-weight: 800;
   line-height: 1.25;
   letter-spacing: -0.015em;
@@ -1273,17 +1231,15 @@ body.savanna-lms :focus-visible {
 .lms-comparison-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 20px var(--lms-pad);
 }
 
 .lms-comparison-card {
-  background: var(--lms-canvas);
-  border: 1px solid var(--lms-border);
-  border-radius: var(--lms-radius-sm);
-  padding: 14px 16px;
+  padding: 14px 0 0;
   display: flex;
   flex-direction: column;
   gap: 8px;
+  border-top: 1px solid #b5ada1;
 }
 
 .lms-comparison-label {
@@ -1312,17 +1268,15 @@ body.savanna-lms :focus-visible {
 .lms-matrix-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: 20px var(--lms-pad);
 }
 
 .lms-matrix-row {
-  background: var(--lms-canvas);
-  border: 1px solid var(--lms-border);
-  border-radius: var(--lms-radius-sm);
-  padding: 13px 14px;
+  padding: 14px 0 0;
   display: flex;
   flex-direction: column;
   gap: 4px;
+  border-top: 1px solid #b5ada1;
 }
 
 .lms-matrix-term {
@@ -1552,9 +1506,9 @@ body.savanna-lms :focus-visible {
 
 .lms-reflection {
   background: var(--lms-indigo-soft);
-  border: 1px solid var(--lms-indigo-border);
+  border: 1px solid var(--lms-border);
   border-radius: var(--lms-radius-md);
-  padding: clamp(18px, 3vw, 24px);
+  padding: var(--lms-pad);
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -1564,7 +1518,7 @@ body.savanna-lms :focus-visible {
   margin: 0;
   font-size: 17px;
   font-weight: 800;
-  color: var(--lms-indigo);
+  color: var(--lms-ink);
 }
 
 .lms-reflection-list {
@@ -1579,13 +1533,11 @@ body.savanna-lms :focus-visible {
 }
 
 .lms-action-strip {
-  padding: 12px 14px;
-  background: var(--lms-canvas);
-  border: 1px solid var(--lms-indigo-border);
-  border-radius: var(--lms-radius-sm);
+  padding: 14px 0 0;
   font-size: 15px;
   line-height: 1.6;
   color: var(--lms-body);
+  border-top: 1px solid #b5ada1;
 }
 
 .lms-action-strip-label {
@@ -1644,8 +1596,8 @@ body.savanna-lms :focus-visible {
 /* ---------- 7. LessonPager ---------- */
 
 .lms-pager {
-  margin-top: 16px;
-  padding-top: 24px;
+  margin-top: 0;
+  padding-top: 0;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -1704,7 +1656,7 @@ body.savanna-lms :focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  padding: 14px 16px;
+  padding: var(--lms-pad);
   border-radius: var(--lms-radius-md);
   background: var(--lms-surface-subtle);
   border: 1px solid var(--lms-border);
@@ -1822,6 +1774,7 @@ body.savanna-lms :focus-visible {
     width: min(320px, 88vw);
     height: 100vh;
     z-index: 90;
+    padding-bottom: 72px; /* clears the "save your progress" bar */
     transform: translateX(-100%);
     transition: transform 200ms ease;
     border-right: 1px solid var(--lms-border);
@@ -1829,6 +1782,10 @@ body.savanna-lms :focus-visible {
 
   .lms-sidebar[data-mobile-open="true"] {
     transform: translateX(0);
+  }
+
+  .lms-sidebar-heading {
+    display: flex;
   }
 
   .lms-sidebar-close {
@@ -1928,79 +1885,14 @@ body.savanna-lms :focus-visible {
 /* Visually hidden fallback anchors so direct hash links always exist */
 .lms-anchor-sentinel {
   position: relative;
+  scroll-margin-top: 220px; /* the sticky header, taller on phones, must not cover the title */
   top: -80px;
   display: block;
   height: 0;
   overflow: hidden;
 }
 
-/* ---------- Sequential Module Unlock Sidebar Card & Locked Gate ---------- */
-
-.lms-prev-module-link {
-  display: block;
-  margin-bottom: 10px;
-  padding: 9px 11px;
-  border-radius: var(--lms-radius-sm);
-  border: 1px solid var(--lms-border);
-  background: var(--lms-canvas);
-  color: var(--lms-muted);
-  font-size: 12.5px;
-  font-weight: 600;
-  text-decoration: none;
-  line-height: 1.35;
-}
-
-.lms-prev-module-link:hover {
-  color: var(--lms-ink);
-  border-color: var(--lms-border-strong);
-}
-
-.lms-next-module-card {
-  margin-top: 14px;
-  padding: 14px;
-  border-radius: var(--lms-radius-md);
-  border: 1px solid var(--lms-border);
-  background: var(--lms-canvas);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.lms-next-module-card[data-unlocked="true"] {
-  border-color: #047857;
-  background: #ecfdf5;
-}
-
-.lms-next-module-card[data-unlocked="false"] {
-  background: var(--lms-surface-muted);
-}
-
-.lms-next-mod-eyebrow {
-  font-family: var(--lms-font-mono);
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--lms-muted);
-}
-
-.lms-next-module-card[data-unlocked="true"] .lms-next-mod-eyebrow {
-  color: var(--lms-green);
-}
-
-.lms-next-mod-title {
-  font-size: 13.5px;
-  font-weight: 700;
-  line-height: 1.35;
-  color: var(--lms-ink);
-}
-
-.lms-next-mod-copy {
-  margin: 0;
-  font-size: 12.5px;
-  line-height: 1.45;
-  color: var(--lms-muted);
-}
+/* ---------- Locked module page ---------- */
 
 .lms-btn-full {
   width: 100%;
@@ -2060,7 +1952,7 @@ body.savanna-lms :focus-visible {
 .lms-editorial-body {
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: var(--lms-gap);
   color: var(--lms-body);
   font-size: 16.5px;
   line-height: 1.78;
@@ -2078,9 +1970,9 @@ body.savanna-lms :focus-visible {
 }
 
 .lms-editorial-body h3 {
-  margin: 20px 0 0;
+  margin: 0;
   font-family: var(--lms-font-sans);
-  font-size: 19.5px;
+  font-size: clamp(1.25rem, 2vw, 1.45rem);
   font-weight: 800;
   color: var(--lms-ink);
   line-height: 1.32;
@@ -2089,21 +1981,22 @@ body.savanna-lms :focus-visible {
 .lms-editorial-body .ex .split {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 12px;
+  gap: 20px var(--lms-pad);
   padding: 0;
   background: transparent;
 }
 
 .lms-editorial-body .ex .split > div {
-  background: var(--lms-canvas);
-  border: 1px solid var(--lms-border);
-  border-radius: var(--lms-radius-sm);
-  padding: 14px;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 14px 0 0;
+  border-top: 1px solid #b5ada1;
 }
 
 .lms-editorial-body .pull {
-  margin: 4px 0;
-  padding: 14px 18px;
+  margin: 0;
+  padding: var(--lms-pad);
   background: var(--lms-surface-subtle);
   border-radius: var(--lms-radius-md);
   font-family: var(--lms-font-sans);
@@ -2741,8 +2634,8 @@ body.savanna-lms :focus-visible {
   border: 1px solid var(--lms-border);
   border-radius: var(--lms-radius-md);
   background: var(--lms-canvas);
-  padding: clamp(18px, 3vw, 26px);
-  margin: 4px 0;
+  padding: var(--lms-pad);
+  margin: 0;
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -2781,6 +2674,7 @@ body.savanna-lms :focus-visible {
   line-height: 1.3;
   color: var(--lms-ink);
   overflow-wrap: anywhere;
+  text-wrap: pretty;
 }
 
 .lms-video-duration {
@@ -2799,10 +2693,6 @@ body.savanna-lms :focus-visible {
 }
 
 .lms-video-prompts {
-  background: var(--lms-surface-subtle);
-  border: 1px solid var(--lms-border);
-  border-radius: var(--lms-radius-sm);
-  padding: 12px 14px;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -2883,7 +2773,7 @@ body.savanna-lms :focus-visible {
 
 .lms-references-drawer {
   border: 1px solid var(--lms-border);
-  border-radius: var(--lms-radius-sm);
+  border-radius: var(--lms-radius-md);
   background: var(--lms-canvas);
   overflow: hidden;
 }
@@ -2894,13 +2784,13 @@ body.savanna-lms :focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 13px 16px;
+  padding: 18px var(--lms-pad);
   border: 0;
   background: var(--lms-surface-subtle);
   color: var(--lms-ink);
   font-family: var(--lms-font-sans);
-  font-size: 15px;
-  font-weight: 800;
+  font-size: 17px;
+  font-weight: 700;
   text-align: left;
   cursor: pointer;
   transition: background 140ms ease;
@@ -2935,32 +2825,19 @@ body.savanna-lms :focus-visible {
   color: var(--lms-muted);
 }
 
+/* The same plus as the lesson bars, drawn below with .lf-plus. The "+" character is hidden. */
 .lms-references-icon {
-  flex-shrink: 0;
-  width: 26px;
-  height: 26px;
-  border-radius: 6px;
-  border: 1px solid var(--lms-border-strong);
-  background: var(--lms-canvas);
-  color: var(--lms-ink);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--lms-font-mono);
-  font-size: 17px;
-  font-weight: 700;
-  line-height: 1;
+  color: var(--lms-link);
+  font-size: 0;
 }
 
 .lms-references-drawer[data-open="true"] .lms-references-icon {
-  border-color: var(--lms-crimson);
-  color: var(--lms-link);
-  background: var(--lms-crimson-soft);
+  transform: rotate(45deg);
 }
 
 .lms-references-panel {
   border-top: 1px solid var(--lms-border);
-  padding: 14px 16px 16px;
+  padding: var(--lms-pad);
   background: var(--lms-canvas);
 }
 
@@ -3018,18 +2895,6 @@ body.savanna-lms :focus-visible {
 }
 
 @media (max-width: 480px) {
-  .lms-video-card {
-    padding: 14px 12px;
-  }
-
-  .lms-references-trigger {
-    padding: 12px;
-  }
-
-  .lms-references-panel {
-    padding: 12px;
-  }
-
   .lms-video-fallback-link {
     white-space: normal;
   }
@@ -3433,8 +3298,8 @@ body.savanna-lms :focus-visible {
 .lms-editorial-body .keep {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 22px 24px;
+  gap: 12px;
+  padding: var(--lms-pad);
 }
 
 .lms-editorial-body .doit,
@@ -3503,7 +3368,7 @@ body.savanna-lms :focus-visible {
 }
 
 .lms-editorial-body .lf-more + .lf-more {
-  margin-top: -14px;
+  margin-top: calc(8px - var(--lms-gap)); /* bars in a row sit 8px apart */
 }
 
 .lf-stack {
@@ -3520,8 +3385,8 @@ body.savanna-lms :focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 18px 20px;
-  border-radius: var(--lms-radius-sm);
+  padding: 16px var(--lms-pad);
+  border-radius: var(--lms-radius-md);
   background: var(--lms-ink);
   color: #d9a58d;
   cursor: pointer;
@@ -3544,7 +3409,7 @@ body.savanna-lms :focus-visible {
   line-height: 1.6;
 }
 
-.lms-editorial-body .lf-title :is(h3, strong, em, a, code) {
+.savanna-lms .lf-title :is(h3, strong, em, a, code) {
   display: inline;
   margin: 0;
   color: inherit;
@@ -3562,7 +3427,8 @@ body.savanna-lms :focus-visible {
   white-space: nowrap;
 }
 
-.lf-plus {
+.lf-plus,
+.lms-references-icon {
   position: relative;
   flex: none;
   width: 20px;
@@ -3570,7 +3436,9 @@ body.savanna-lms :focus-visible {
 }
 
 .lf-plus::before,
-.lf-plus::after {
+.lf-plus::after,
+.lms-references-icon::before,
+.lms-references-icon::after {
   content: "";
   position: absolute;
   top: 8px;
@@ -3580,7 +3448,8 @@ body.savanna-lms :focus-visible {
   background: currentColor;
 }
 
-.lf-plus::after {
+.lf-plus::after,
+.lms-references-icon::after {
   transform: rotate(90deg);
 }
 
@@ -3596,7 +3465,7 @@ body.savanna-lms :focus-visible {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding: 18px 20px 24px;
+  padding: 18px var(--lms-pad) 8px;
   font-size: 16px;
   line-height: 1.7;
 }
@@ -3626,7 +3495,7 @@ body.savanna-lms :focus-visible {
 
 /* High-impact words: a Clay marker behind bold text */
 .savanna-lms mark {
-  padding: 1px 6px;
+  padding: 1px 2px;
   background: #d9a58d;
   color: var(--lms-ink);
   font-weight: 700;
@@ -3644,30 +3513,33 @@ body.savanna-lms :focus-visible {
 .lms-editorial-body .ex {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
   border: 0;
   border-radius: 0;
   background: none;
   overflow: visible;
 }
 
-.lms-editorial-body .lf-case-title,
-.lms-case-title {
-  margin: 8px 0 0;
+/* Titles of examples and diagrams are one size, a step below the lesson headings. */
+.lms-editorial-body .lf-case-title {
   color: var(--lms-ink);
-  font-size: clamp(22px, 2.4vw, 27px);
+  font-size: 18px;
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.4;
+}
+
+.lms-case-title {
+  font-size: clamp(1.25rem, 2vw, 1.45rem);
 }
 
 .lf-case {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  padding: 22px 24px;
+  padding: var(--lms-pad);
   overflow-x: auto;
-  border: 2px solid #b5ada1;
-  border-radius: var(--lms-radius-sm);
+  border: 1px solid var(--lms-border);
+  border-radius: var(--lms-radius-md);
   background: var(--lms-surface-subtle);
   font-size: 16px;
   line-height: 1.7;
@@ -3707,15 +3579,44 @@ body.savanna-lms :focus-visible {
   font-weight: 700;
 }
 
+/* Nothing above the columns to separate them from */
+.lms-editorial-body .ex .lf-case > .split:only-child > div {
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* Long lines in a file or folder listing scroll instead of being cut off */
+.lms-editorial-body .t-b {
+  overflow-x: auto;
+}
+
+/* Table text lines up with the box edges */
+.lf-case :is(td, th):first-child {
+  padding-left: 0;
+}
+
+.lf-case :is(td, th):last-child {
+  padding-right: 0;
+}
+
+.lf-case tr:first-child :is(td, th) {
+  padding-top: 0;
+}
+
+.lf-case tr:last-child td {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
 /* Diagrams */
 .lf-fig {
-  margin: 6px 0;
+  margin: 0;
 }
 
 .lf-fig figcaption {
   margin-bottom: 14px;
   color: var(--lms-ink);
-  font-size: 17.5px;
+  font-size: 18px;
   font-weight: 700;
   line-height: 1.4;
 }
@@ -3734,7 +3635,7 @@ body.savanna-lms :focus-visible {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 18px 20px;
+  padding: var(--lms-pad);
   border: 1px solid var(--lms-border);
   border-radius: var(--lms-radius-lg);
   background: var(--lms-surface-subtle);
@@ -3925,7 +3826,7 @@ body.savanna-lms :focus-visible {
   flex-direction: column;
   gap: 10px;
   min-width: 0;
-  padding: 20px;
+  padding: var(--lms-pad);
   border: 1px solid var(--lms-ink);
   border-radius: inherit;
   -webkit-backface-visibility: hidden;
@@ -4007,7 +3908,7 @@ body.savanna-lms :focus-visible {
 .lms-editorial-body > .kv tr {
   display: grid;
   gap: 4px;
-  padding: 18px 20px;
+  padding: var(--lms-pad);
   border: 1px solid var(--lms-border);
   border-radius: var(--lms-radius-lg);
   background: var(--lms-surface-subtle);
@@ -4020,67 +3921,8 @@ body.savanna-lms :focus-visible {
   line-height: 1.6;
 }
 
-@media (max-width: 480px) {
-  .lf-more summary,
-  .lms-editorial-body .doit,
-  .lms-editorial-body .keep,
-  .lf-case {
-    padding: 18px;
-  }
-
-  .lf-body {
-    padding: 18px;
-  }
-}
-
 /* ---------- Sub-modules and Knowledge Checks ----------
    Drawn by lms/runtime/sub-modules.js for every course. */
-.lms-subgroup .lms-subgroup-trigger {
-  justify-content: flex-start;
-  gap: 10px;
-  padding: 12px;
-}
-
-.sm-heading {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.sm-eyebrow,
-.sm-count {
-  color: var(--lms-muted);
-  font-size: 12px;
-  font-weight: 500;
-}
-
-.sm-title {
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.35;
-}
-
-.sm-badge {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  border: 2px solid var(--lms-border-strong);
-  border-radius: 50%;
-  background: var(--lms-canvas);
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: 800;
-}
-
-.lms-subgroup[data-complete="true"] .sm-badge {
-  border-color: var(--lms-green);
-  background: var(--lms-green);
-}
-
 .sm-sr {
   position: absolute;
   width: 1px;
@@ -4088,10 +3930,6 @@ body.savanna-lms :focus-visible {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
-}
-
-.lms-lesson-item--check {
-  border-top: 1px solid var(--lms-border);
 }
 
 .lms-editorial-header .kc-intro {
@@ -4104,8 +3942,7 @@ body.savanna-lms :focus-visible {
 .kc-form {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  margin: 24px 0;
+  gap: var(--lms-gap);
 }
 
 .kc-form > .lms-btn {
@@ -4118,7 +3955,7 @@ body.savanna-lms :focus-visible {
   gap: 10px;
   min-width: 0;
   margin: 0;
-  padding: 22px 24px;
+  padding: var(--lms-pad);
   border: 1px solid var(--lms-border);
   border-radius: var(--lms-radius-lg);
   background: var(--lms-surface-subtle);
@@ -4227,7 +4064,7 @@ body.savanna-lms :focus-visible {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding: 18px 20px;
+  padding: var(--lms-pad);
   border: 2px solid #b42318;
   border-radius: var(--lms-radius-lg);
   background: #fef3f2;
@@ -4464,11 +4301,6 @@ body.savanna-lms :focus-visible {
 
 .ms-content .lms-task-title {
   margin: 0;
-}
-
-/* Links to #drill must not hide the title under the sticky header, which is taller on phones. */
-body:has([data-milestone], .act-list) .lms-anchor-sentinel {
-  scroll-margin-top: 220px;
 }
 
 /* The checkpoint card already offers the same "complete and unlock" button. */

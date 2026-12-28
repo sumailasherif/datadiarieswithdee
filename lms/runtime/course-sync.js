@@ -479,31 +479,21 @@ export function getAvatarInitials() {
   return "DD";
 }
 
-export function renderContextHeader({
-  courseConfig = COURSE_03_TRACK,
-  modMeta,
-  modPercent,
-  completedModulesCount,
-  totalModules,
-  modCompleted,
-}) {
+/* The top of every lesson: where you are and how long it takes, the title, then one short intro. */
+export function renderLessonHeader({ place, title, intro = "", jumpLabel, targetId }) {
   return `
-    <div class="lms-context-header">
-      <span class="lms-context-program">Data Diaries Pathways · ${escapeHtml(modMeta.code)}</span>
-      <div class="lms-context-title-row">
-        <span class="lms-context-course">${escapeHtml(courseConfig.codeLabel || "Course")}: ${escapeHtml(courseConfig.courseTitle)}</span>
-        <div class="lms-context-metrics lms-tabular">
-          <span>Average: <strong>${modPercent}%</strong></span>
-          <span>·</span>
-          <span>Modules: ${completedModulesCount}/${totalModules}</span>
-          <span class="lms-validated-badge">${modCompleted ? "✓ Validated" : "✓ Active Track"}</span>
-        </div>
+    <header class="lms-editorial-header">
+      <div class="lms-lesson-place">
+        <span>${place.filter(Boolean).map(escapeHtml).join(" · ")}</span>
+        <a class="lms-lesson-jump" href="#${escapeHtml(targetId)}">${escapeHtml(jumpLabel)} <span aria-hidden="true">↓</span></a>
       </div>
-    </div>
+      <h1 class="lms-editorial-h1">${escapeHtml(title)}</h1>
+      ${intro ? `<p class="lms-lesson-intro">${escapeHtml(intro)}</p>` : ""}
+    </header>
   `;
 }
 
-export function renderReminderCard(leadLabel, highlightedBody, metaStrip) {
+export function renderReminderCard(leadLabel, highlightedBody) {
   const formatted = escapeHtml(highlightedBody)
     .replace(/\[\[([^\]]+)\]\]/g, '<span class="lms-kw-chip">$1</span>')
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
@@ -512,51 +502,7 @@ export function renderReminderCard(leadLabel, highlightedBody, metaStrip) {
       <aside class="lms-reminder-card" role="note" aria-label="${escapeHtml(leadLabel)}">
         <p><strong class="lms-reminder-lead">${escapeHtml(leadLabel)} </strong>${formatted}</p>
       </aside>
-      ${metaStrip ? `<p class="lms-reminder-meta">${escapeHtml(metaStrip)}</p>` : ""}
     </div>
-  `;
-}
-
-export function renderDeadlineCallout({ label, rules, footnote }) {
-  return `
-    <aside class="lms-deadline-callout" aria-label="${escapeHtml(label)}">
-      <div class="lms-deadline-icon" aria-hidden="true">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <rect x="3" y="4" width="18" height="18" rx="2" />
-          <line x1="16" y1="2" x2="16" y2="6" />
-          <line x1="8" y1="2" x2="8" y2="6" />
-          <line x1="3" y1="10" x2="21" y2="10" />
-        </svg>
-      </div>
-      <div class="lms-deadline-content">
-        <div class="lms-deadline-label">${escapeHtml(label)}</div>
-        <ul class="lms-deadline-rules">
-          ${rules
-            .map(
-              (r) =>
-                `<li>${escapeHtml(r)
-                  .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-                  .replace(/`([^`]+)`/g, "<code>$1</code>")}</li>`,
-            )
-            .join("")}
-        </ul>
-        ${footnote ? `<p class="lms-deadline-footnote">${escapeHtml(footnote)}</p>` : ""}
-      </div>
-    </aside>
-  `;
-}
-
-export function renderInstructionBanner({ eyebrow, title, subtitle, avatarText = "DD", actionLabel = "Open guide →", targetId }) {
-  return `
-    <a class="lms-instruction-banner" href="#${escapeHtml(targetId)}">
-      <div class="lms-inst-avatar" aria-hidden="true">${escapeHtml(avatarText)}</div>
-      <div class="lms-inst-copy">
-        <span class="lms-inst-eyebrow">${escapeHtml(eyebrow)}</span>
-        <strong class="lms-inst-title">${escapeHtml(title)}</strong>
-        <span class="lms-inst-sub">${escapeHtml(subtitle)}</span>
-      </div>
-      <span class="lms-inst-cta" aria-hidden="true">${escapeHtml(actionLabel)}</span>
-    </a>
   `;
 }
 
@@ -1224,8 +1170,6 @@ export function renderVideoEmbedCard(video) {
   const cardId = video.id || (video.videoId ? `video-${video.videoId}` : "lms-lesson-video");
   const eyebrow =
     video.eyebrow || (video.channelTitle ? `Guided Video · ${video.channelTitle}` : "Guided Video");
-  const durationLabel =
-    video.durationLabel || (typeof video.durationMinutes === "number" ? `${video.durationMinutes} min` : "");
   const watchUrl = video.watchUrl || video.fallbackUrl || "";
   const caption =
     video.caption ||
@@ -1240,7 +1184,6 @@ export function renderVideoEmbedCard(video) {
           ${eyebrow ? `<span class="lms-video-eyebrow">${escapeHtml(eyebrow)}</span>` : ""}
           <h2 class="lms-video-title" id="${escapeHtml(cardId)}-title">${escapeHtml(video.title)}</h2>
         </div>
-        ${durationLabel ? `<span class="lms-video-duration lms-tabular">${escapeHtml(durationLabel)}</span>` : ""}
       </div>
       ${questionsHtml}
       <div class="lms-video-frame aspect-video rounded-lg overflow-hidden">

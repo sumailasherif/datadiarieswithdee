@@ -106,7 +106,7 @@ export function renderSubModules({ groups, openId, activeId, isDone, store }) {
     const meta = [l.isCheck ? "Quiz" : l.code, l.duration || (l.estimatedMinutes ? `${l.estimatedMinutes} min` : "")];
     return `
       <li>
-        <button type="button" class="lms-lesson-item${l.isCheck ? " lms-lesson-item--check" : ""}"
+        <button type="button" class="lms-lesson-item"
           data-status="${active ? "active" : done ? "completed" : "upcoming"}" data-completed="${done}"
           data-select-lesson="${escapeHtml(l.id)}" data-select-anchor="${escapeHtml(l.anchor)}" ${active ? 'aria-current="page"' : ""}>
           <span class="lms-lesson-state-icon" aria-hidden="true">${done ? "✓" : ""}</span>
@@ -127,13 +127,11 @@ export function renderSubModules({ groups, openId, activeId, isDone, store }) {
       return `
         <div class="lms-subgroup" data-open="${open}" data-complete="${complete}">
           <button type="button" class="lms-subgroup-trigger" data-toggle-subgroup="${escapeHtml(g.id)}" aria-expanded="${open}" aria-controls="${escapeHtml(listId)}">
-            <span class="sm-badge" aria-hidden="true">${complete ? "✓" : ""}</span>
-            <span class="sm-heading">
-              <span class="sm-eyebrow">${escapeHtml(g.eyebrow)}</span>
-              <span class="sm-title">${escapeHtml(g.title)}</span>
-              <span class="sm-count lms-tabular">${complete ? "Complete" : `${doneCount} of ${g.lessons.length} done`}</span>
+            <span class="lms-subgroup-text">
+              <span class="lms-subgroup-title">${escapeHtml(g.title)}</span>
+              <span class="lms-subgroup-meta lms-tabular">${escapeHtml(g.eyebrow)} · ${complete ? "<b>✓ Complete</b>" : `${doneCount} of ${g.lessons.length} done`}</span>
             </span>
-            <span class="lms-subgroup-chevron" aria-hidden="true">▾</span>
+            <span class="lms-subgroup-chevron" aria-hidden="true"></span>
           </button>
           <ul class="lms-subgroup-list" id="${escapeHtml(listId)}">${g.lessons.map(row).join("")}</ul>
         </div>`;

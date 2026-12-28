@@ -20,9 +20,7 @@ import {
   loadCourseStore,
   markModuleCompletedAndUnlockNext,
   renderAppIconRail,
-  renderContextHeader,
-  renderDeadlineCallout,
-  renderInstructionBanner,
+  renderLessonHeader,
   renderMobileRailLinks,
   renderModuleCheckpointCard,
   renderReminderCard,
@@ -847,53 +845,29 @@ function initCourseApp() {
     return { percent, done, total, ...course };
   }
 
-  function renderReadingPage(lesson, metrics) {
+  function renderReadingPage(lesson) {
     return `
-      ${renderContextHeader({
-        modMeta: MOD_META,
-        modPercent: metrics.percent,
-        completedModulesCount: metrics.completedModulesCount,
-        totalModules: metrics.totalModules,
-        modCompleted: isModuleCompleted(store, MODULE_ID),
-      })}
       ${renderBanner(lesson)}
       ${renderProjectMetaStack(lesson)}
       ${renderNutshellCard(lesson)}
       ${renderTasks(lesson)}
-      ${renderDeadlineCallout({
-        label: "Lesson Pace & Completion Rules",
-        rules: [
-          `**Anchor:** \`${lesson.anchor}\` · **Estimated time:** ${lesson.estimatedMinutes} minutes (**+${lesson.xpValue} pts**).`,
-          "**Sequential unlock:** Finishing Module 01 unlocks **Module 02: Excel That Holds Up Under Pressure** across all Course 03 pages.",
-        ],
-      })}
       ${renderHookIntro(lesson)}
       ${renderVideoEmbed(lesson)}
       ${renderCaseStudy(lesson.caseStudy)}
       ${renderPillars(lesson.pillars)}
-      ${renderAside(lesson.asideNote, lesson)}
+      ${renderAside(lesson.asideNote)}
       ${renderOutcomes(lesson.outcomes)}
     `;
   }
 
   function renderBanner(lesson) {
-    return `
-      <header class="lms-editorial-header">
-        <div class="lms-editorial-kicker">
-          <span>${escapeHtml(lesson.banner.eyebrow)}</span>
-          <span class="lms-anchor-tag lms-tabular">${escapeHtml(lesson.anchor)} · ${lesson.estimatedMinutes} min</span>
-        </div>
-        <h1 class="lms-editorial-h1">${escapeHtml(lesson.banner.title)}</h1>
-      </header>
-      ${renderInstructionBanner({
-        eyebrow: `${lesson.code} · Interactive Study Guide`,
-        title: `${lesson.code}: ${lesson.title}`,
-        subtitle: lesson.banner.subtitle,
-        avatarText: lesson.code.replace("Lesson ", ""),
-        actionLabel: "Jump to field example ↓",
-        targetId: lesson.caseStudy.id,
-      })}
-    `;
+    return renderLessonHeader({
+      place: [MOD_META.code, lesson.code, `${lesson.estimatedMinutes} minutes`],
+      title: lesson.banner.title,
+      intro: lesson.banner.subtitle,
+      jumpLabel: "Jump to field example",
+      targetId: lesson.caseStudy.id,
+    });
   }
 
   function renderProjectMetaStack(lesson) {
@@ -1188,16 +1162,12 @@ function initCourseApp() {
     `;
   }
 
-  function renderAside(aside, lesson) {
+  function renderAside(aside) {
     if (!aside) return "";
     // Highlight critical analytical phrases cleanly inside the green left-accent Reminder card
     const highlighted = aside.body
       .replace(/(what happened|footfall-versus-revenue check|ten minutes of intake|protecting the relationship|missing metric|missing comparison point|missing decision)/gi, "[[$1]]");
-    return renderReminderCard(
-      `Remember! ${aside.eyebrow}:`,
-      highlighted,
-      `Anchor: ${lesson.anchor} · Estimated ${lesson.estimatedMinutes} min · Progress auto-syncs across Course 03`,
-    );
+    return renderReminderCard(`Remember! ${aside.eyebrow}:`, highlighted);
   }
 
   function renderMilestoneContent(lesson) {
@@ -1322,7 +1292,6 @@ function initCourseApp() {
     return `
       <nav class="lms-pager" aria-label="Lesson navigation">
         ${previewHtml}
-        <div class="lms-footer-ribbon" aria-hidden="true"></div>
         <div class="lms-pager-controls">
           <button type="button" class="lms-btn lms-btn-back" data-pager-action="prev" ${lesson.prevLesson ? "" : "disabled"}>« Back</button>
           <div class="lms-pager-right-actions">
@@ -1339,7 +1308,7 @@ function initCourseApp() {
             }
             ${
               !isLastLesson
-                ? `<button type="button" class="lms-btn lms-btn-next" data-pager-action="next">Next »</button>`
+                ? ""
                 : NEXT_MODULE
                   ? `<button type="button" class="lms-btn lms-btn-next" data-pager-action="next-module" ${nextUnlocked ? "" : "disabled"}>
                        ${nextUnlocked ? `${escapeHtml(NEXT_MODULE.code)} »` : `🔒 ${escapeHtml(NEXT_MODULE.code)}`}
@@ -1386,7 +1355,7 @@ function initCourseApp() {
             <span class="lms-module-code">${escapeHtml(CURRENT_MODULE.code)}</span>
             <span class="lms-module-name">${escapeHtml(CURRENT_MODULE.title)}</span>
           </span>
-          <span class="lms-module-chevron" aria-hidden="true">▾</span>
+          <span class="lms-module-chevron" aria-hidden="true"></span>
         </button>
         ${moduleBodyHtml}
       </div>
@@ -1487,7 +1456,7 @@ function initCourseApp() {
                   ? renderActivitiesPage({ moduleId: MODULE_ID, modMeta: MOD_META })
                   : lesson.isCheck
                     ? renderKnowledgeCheck(lesson, store)
-                    : renderReadingPage(lesson, metrics)
+                    : renderReadingPage(lesson)
             }
             ${lesson.isCheck ? "" : renderReflection(lesson)}
             ${renderReferencesAccordion(lesson)}

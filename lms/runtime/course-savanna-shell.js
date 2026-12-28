@@ -22,9 +22,7 @@ import {
   celebrateModuleComplete,
   markModuleCompletedAndUnlockNext,
   renderAppIconRail,
-  renderContextHeader,
-  renderDeadlineCallout,
-  renderInstructionBanner,
+  renderLessonHeader,
   renderMobileRailLinks,
   renderModuleCheckpointCard,
   renderReferencesAccordion,
@@ -254,42 +252,15 @@ function initUniversalSavannaModule() {
     `;
   }
 
-  function renderReadingPage(lesson, modCompleted, metrics) {
+  function renderReadingPage(lesson) {
     return `
-      ${renderContextHeader({
-        courseConfig,
-        modMeta,
-        modPercent: metrics.modPercent,
-        completedModulesCount: metrics.completedModulesCount,
-        totalModules: metrics.totalModules,
-        modCompleted,
-      })}
-
-      <header class="lms-editorial-header">
-        <div class="lms-editorial-kicker">
-          <span>${escapeHtml(courseConfig.codeLabel.toUpperCase())} · ${escapeHtml(modMeta.code.toUpperCase())} · ${escapeHtml(lesson.code.toUpperCase())}</span>
-          <span class="lms-anchor-tag lms-tabular">${escapeHtml(lesson.anchor)} · ${escapeHtml(lesson.duration)}</span>
-        </div>
-        <h1 class="lms-editorial-h1">${escapeHtml(lesson.title)}</h1>
-      </header>
-
-      ${renderInstructionBanner({
-        eyebrow: `${modMeta.code} · ${lesson.code}`,
-        title: `${lesson.code}: ${lesson.title}`,
-        subtitle: standfirst || `Complete this lesson and mark ${modMeta.code} complete to unlock the next module.`,
-        avatarText: modMeta.code.replace("Module ", "M"),
-        actionLabel: "Jump to notes ↓",
+      ${renderLessonHeader({
+        place: [modMeta.code, lesson.code, lesson.duration],
+        title: lesson.title,
+        // The page's opening text describes the whole module, so it belongs on the first lesson.
+        intro: lesson === lessons[0] ? standfirst : "",
+        jumpLabel: "Jump to notes",
         targetId: `reflection-${lesson.id}`,
-      })}
-
-      ${renderDeadlineCallout({
-        label: "Lesson Progress & Sync",
-        rules: [
-          `**Anchor:** \`${lesson.anchor}\` · **Estimated:** ${lesson.duration}.`,
-          nextModule
-            ? `**Sequential unlock:** Click **Mark ${modMeta.code} Complete** at the end of this module to unlock **${nextModule.code}: ${nextModule.title}**.`
-            : `**Course finale:** Completing this capstone finishes **${courseConfig.courseTitle}**.`,
-        ],
       })}
 
       ${lesson.video ? renderVideoEmbedCard(lesson.video) : ""}
@@ -347,7 +318,7 @@ function initUniversalSavannaModule() {
                 ? renderActivitiesPage({ moduleId, modMeta })
                 : lesson.isCheck
                   ? renderKnowledgeCheck(lesson, store)
-                  : renderReadingPage(lesson, modCompleted, metrics)
+                  : renderReadingPage(lesson)
           }
 
           ${lesson.isCheck ? "" : `<section class="lms-reflection" aria-labelledby="reflection-${escapeHtml(lesson.id)}">
@@ -425,7 +396,6 @@ function initUniversalSavannaModule() {
                      </div>`
             }
 
-            <div class="lms-footer-ribbon" aria-hidden="true"></div>
             <div class="lms-pager-controls">
               <button type="button" class="lms-btn lms-btn-back" data-pager-action="prev" ${prevLesson ? "" : "disabled"}>« Back</button>
 
@@ -444,7 +414,7 @@ function initUniversalSavannaModule() {
 
                 ${
                   nextLesson
-                    ? `<button type="button" class="lms-btn lms-btn-next" data-pager-action="next">Next »</button>`
+                    ? ""
                     : nextModule
                       ? `<button type="button" class="lms-btn lms-btn-next" data-pager-action="next-module" ${nextUnlocked ? "" : "disabled"}>
                            ${nextUnlocked ? `${escapeHtml(nextModule.code)} »` : `🔒 ${escapeHtml(nextModule.code)}`}
@@ -527,7 +497,7 @@ function initUniversalSavannaModule() {
                 <span class="lms-module-code">${escapeHtml(modMeta.code)}</span>
                 <span class="lms-module-name">${escapeHtml(modMeta.title)}</span>
               </span>
-              <span class="lms-module-chevron" aria-hidden="true">▾</span>
+              <span class="lms-module-chevron" aria-hidden="true"></span>
             </button>
             ${
               subGroups
