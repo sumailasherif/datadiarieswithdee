@@ -12,12 +12,21 @@
 ## Course Design & Multi-Course Rollout Policy (Mandatory)
 - **Every LMS UI, layout, component, or feature change MUST run across ALL courses** (`course-01`, `course-02`, `course-03`, `course-04`, and `course-cyber`). Never ship a course UI upgrade only to a single course or single module.
 - **Shared Runtime & Tokens:** Put shared LMS components, progress/unlock helpers, milestone panels, references accordions, and styling in `lms/runtime/course-sync.js`, `lms/runtime/course-savanna-shell.js`, and `lms/styles/course-tokens.css` so all 36 course/module/capstone pages stay in sync.
-- **Color-Only Differentiation:** Differentiate courses visually via per-course CSS custom property overrides on `body.savanna-lms[data-course="<courseId>"]` in `lms/styles/course-tokens.css` (applied via `applyCourseTheme(courseId)`), never by diverging layout or features:
-  - `course-01` (Executive Operations): Warm Terracotta / Amber (`#b45309`)
-  - `course-02` (Customer Operations): Royal Cobalt Blue (`#1d4ed8`)
-  - `course-03` (Data Analytics): Savanna Crimson (`#c81e2b`)
-  - `course-04` (Customer Support Foundations): Forest Teal (`#0f766e`)
-  - `course-cyber` (Cyber Security): Electric Violet (`#6d28d9`)
+- **One Emberlern Palette, Course Marker Only:** All courses share the Emberlern palette from the brand kit. A course's own hue appears only as a thin marker (the line under the header and the edge of the lesson banner) through `--course-accent`, set per `body[data-course="<courseId>"]` in both `lms/styles/course-tokens.css` and `theme.css`. Never use it for buttons, progress bars, links or backgrounds, and never diverge layout or features:
+  - `course-01` (Executive Operations): `#b45309`
+  - `course-02` (Customer Operations): `#1d4ed8`
+  - `course-03` (Data Analytics): `#c81e2b`
+  - `course-04` (Customer Support Foundations): `#0f766e`
+  - `course-cyber` (Cyber Security): `#6d28d9`
+
+## Brand Kit (Mandatory)
+- **Source of truth:** [Brand Guidelines v1.0](https://docs.google.com/document/d/1VqUmD88KNLf1D8-oSfCaMvxQh5WjbIcrjjY2ILigwkk/edit). Electric blue `#1b23e6` is retired. Do not use blue gradients or glows.
+- **Main site** (home, `courses.html`, about, FAQ, training pages): Deep Blue `#162f82`, Midnight `#060a3d`, white, Mist `#f4f5ff`, Periwinkle `#c9ccff`, Slate `#4b5085`, Line `#d9dcf2`.
+- **Emberlern** (portal, login, account, all course pages): Ink `#202943` for navigation and heroes, Paper `#f5f2ec` ground, Terracotta `#a96347` for buttons and progress, Dark Terracotta `#96523a` for links and small text, Clay `#d9a58d` accents on Ink, Stone Grey `#41495b`, Sand `#e5e1da` borders.
+- **Type:** Plus Jakarta Sans for everything, JetBrains Mono for short labels and code. Both are self-hosted in `brand/fonts/`.
+- **Name:** "The Data Diaries With Dee" on first use, then "Data Diaries With Dee". Never "DataDiarieswithDee" or "Data With Dee" outside web addresses and handles.
+- **Shared files:** brand tokens and motion CSS live in `brand/brand.css`, behaviour in `brand/motion.js`. The other stylesheets in `brand/` apply the kit over each page's inline styles, so change colours there.
+- **Motion:** reuse the shared motion layer instead of adding one-off animations, and keep it off for `prefers-reduced-motion`.
 
 ## Project & Deployment Info
 - **Live Vercel URL:** https://datadiarieswithdee.vercel.app
