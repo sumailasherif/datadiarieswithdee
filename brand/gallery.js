@@ -10,16 +10,17 @@
   var ctx = canvas.getContext && canvas.getContext('2d');
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var photos = Array.from(document.querySelectorAll('.gp-item')).map(function (button) {
+  // Session flyers first, then photos. The carousel's repeated copies are left out.
+  var photos = Array.from(document.querySelectorAll('.ig-item:not([aria-hidden]), .gp-item')).map(function (button) {
     var img = button.querySelector('img');
     return {
       button: button,
       src: img.getAttribute('src'),
       alt: img.alt,
       ratio: img.getAttribute('width') / img.getAttribute('height'),
-      tag: button.querySelector('.gp-tag').textContent,
-      title: button.querySelector('.gp-title').textContent,
-      meta: button.querySelector('.gp-meta').textContent
+      tag: button.querySelector('.gp-tag, .ig-tag').textContent,
+      title: button.querySelector('.gp-title, .ig-title').textContent,
+      meta: button.querySelector('.gp-meta, .ig-meta').textContent
     };
   });
 
@@ -34,7 +35,12 @@
     caption.replaceChildren(title, p.tag + '. ' + p.meta);
     if (!dialog.open) dialog.showModal();
   }
-  photos.forEach(function (p, i) { p.button.addEventListener('click', function () { show(i); }); });
+  document.querySelector('.gp').addEventListener('click', function (e) {
+    var button = e.target.closest('.gp-item, .ig-item');
+    if (!button) return;
+    var src = button.querySelector('img').getAttribute('src');
+    show(photos.findIndex(function (p) { return p.src === src; }));
+  });
   $('gp-prev').addEventListener('click', function () { show(shown - 1); });
   $('gp-next').addEventListener('click', function () { show(shown + 1); });
   $('gp-close').addEventListener('click', function () { dialog.close(); });
@@ -45,6 +51,16 @@
   });
 
   if (!ctx) { viewBtn.hidden = true; return; }
+
+  // Floating view: photos and flyers take turns, so flyers never bunch together.
+  var isFlyer = function (i) { return photos[i].button.matches('.ig-item'); };
+  var order = photos.map(function (_, i) { return i; });
+  var flyers = order.filter(isFlyer), others = order.filter(function (i) { return !isFlyer(i); });
+  order = [];
+  for (var n = 0; n < Math.max(flyers.length, others.length); n++) {
+    if (n < others.length) order.push(others[n]);
+    if (n < flyers.length) order.push(flyers[n]);
+  }
 
   /* ---------- Pictures, prepared once with rounded corners in two sizes ---------- */
   function rounded(img, ratio, longest) {
@@ -91,7 +107,7 @@
     // Steps chosen so that touching cubes never start on the same pictures.
     var first = x * 6 + y * 11 + z * 8;
     for (var i = 0; i < PER_CUBE; i++) {
-      var pick = ((first + i) % photos.length + photos.length) % photos.length;
+      var pick = order[((first + i) % order.length + order.length) % order.length];
       var size = 21 + noise(x, y, z, i * 7 + 4) * 9;
       var ratio = photos[pick].ratio;
       planes.push({
@@ -270,7 +286,17 @@
     if (on) { loadPictures(); resize(); }
     if (on && !running) { running = true; last = performance.now(); requestAnimationFrame(frame); }
     running = on;
+    if (!on) window.dispatchEvent(new Event('resize')); // the carousel measures itself once it is visible
   }
+  function openLive() {
+    if (running) setSpace(false);
+    $('live-sessions').scrollIntoView();
+  }
+  $('gp-live').addEventListener('click', function () {
+    if (location.hash === '#live-sessions') openLive();
+    else location.hash = 'live-sessions';
+  });
+  window.addEventListener('hashchange', function () { if (location.hash === '#live-sessions') openLive(); });
   viewBtn.addEventListener('click', function () { setSpace(!running); });
   pauseBtn.addEventListener('click', function () {
     paused = !paused;
@@ -280,7 +306,8 @@
   if (window.matchMedia('(pointer: coarse)').matches) $('gp-hint').textContent = 'Drag to look around. Pinch to move closer. Tap a picture to open it.';
   window.addEventListener('resize', function () { if (running) resize(); });
 
-  setSpace(!calm);
+  setSpace(!calm && location.hash !== '#live-sessions');
+  if (location.hash === '#live-sessions') openLive();
 
   // Used by the site checks.
   window.ddGallery = { at: at, goal: goal, cubes: cubes, visible: visible };

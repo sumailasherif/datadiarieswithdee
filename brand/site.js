@@ -73,7 +73,7 @@
       if (i < total) jump(track.scrollLeft + setWidth());
       else if (i >= total * 2) jump(track.scrollLeft - setWidth());
     }
-    function showCount() { counter.textContent = (current() % total) + 1 + ' of ' + total; }
+    function showCount() { if (track.clientWidth) counter.textContent = (current() % total) + 1 + ' of ' + total; }
     function go(step) {
       recentre();
       track.scrollTo({ left: offsetFor(current() + step), behavior: calm ? 'instant' : 'smooth' });
@@ -122,7 +122,7 @@
 
     jump(offsetFor(total));
     showCount();
-    window.addEventListener('resize', function () { jump(offsetFor(total + (current() % total))); });
+    window.addEventListener('resize', function () { if (track.clientWidth) jump(offsetFor(total + (current() % total))); });
   }
 
   function setUpImageCards() {
