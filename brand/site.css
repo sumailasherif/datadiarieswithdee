@@ -270,6 +270,11 @@ footer.sf {
 }
 
 /* ---------- Infinity gallery: loops forever, moves only when the visitor moves it ---------- */
+/* Full-width galleries are 100vw, which includes the scrollbar on desktop */
+section:has(> .ig) {
+  overflow-x: clip;
+}
+
 .ig {
   position: relative;
   width: 100vw;
@@ -465,28 +470,6 @@ footer.sf {
 .faq-photo:hover img,
 .course-card:hover .course-thumb img {
   transform: scale(1.03);
-}
-
-/* ---------- Home: hero photos, moved by the visitor ---------- */
-.hero-nav {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: #c9ccff;
-  font: 500 14px/1 "JetBrains Mono", "Courier New", monospace;
-}
-
-.hero-nav .ig-btn {
-  width: 44px;
-  height: 44px;
-  border-color: rgba(201, 204, 255, 0.5);
-  background: transparent;
-  color: #ffffff;
-}
-
-.hero-nav .ig-btn:hover {
-  background: #ffffff;
-  color: #162f82;
 }
 
 /* ---------- Home: testimonials, all readable at once ---------- */

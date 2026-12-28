@@ -12,12 +12,15 @@
 ## Course Design & Multi-Course Rollout Policy (Mandatory)
 - **Every LMS UI, layout, component, or feature change MUST run across ALL courses** (`course-01`, `course-02`, `course-03`, `course-04`, and `course-cyber`). Never ship a course UI upgrade only to a single course or single module.
 - **Shared Runtime & Tokens:** Put shared LMS components, progress/unlock helpers, milestone panels, references accordions, and styling in `lms/runtime/course-sync.js`, `lms/runtime/course-savanna-shell.js`, and `lms/styles/course-tokens.css` so all 36 course/module/capstone pages stay in sync.
-- **One Emberlern Palette, Course Marker Only:** All courses share the Emberlern palette from the brand kit. A course's own hue appears only as a thin marker (the line under the header and the edge of the lesson banner) through `--course-accent`, set per `body[data-course="<courseId>"]` in both `lms/styles/course-tokens.css` and `theme.css`. Never use it for buttons, progress bars, links or backgrounds, and never diverge layout or features:
+- **One Emberlern Palette, Course Marker Only:** All courses share the Emberlern palette from the brand kit. A course's own hue appears only as a thin marker (the line under the header) through `--course-accent`, set per `body[data-course="<courseId>"]` in both `lms/styles/course-tokens.css` and `theme.css`. Never use it for buttons, progress bars, links or backgrounds, and never diverge layout or features:
   - `course-01` (Executive Operations): `#b45309`
   - `course-02` (Customer Operations): `#1d4ed8`
   - `course-03` (Data Analytics): `#c81e2b`
   - `course-04` (Customer Support Foundations): `#0f766e`
   - `course-cyber` (Cyber Security): `#6d28d9`
+
+- **Milestone pages and uploads:** `lms/runtime/milestone-page.js` draws every milestone and capstone; `lms/runtime/submission.js` handles the file box and the Submitted status. Files go to the private Supabase bucket `milestone-files` (section 4 of `supabase/schema.sql`). Show "Submitted" only after the account confirms it, and never show a score, because nothing is graded.
+- **Module activities:** the words live in `lms/content/activities.js`, 2 or 3 per module, five minutes or less each. Every new module needs an entry.
 
 ## Brand Kit (Mandatory)
 - **Source of truth:** [Brand Guidelines v1.0](https://docs.google.com/document/d/1VqUmD88KNLf1D8-oSfCaMvxQh5WjbIcrjjY2ILigwkk/edit). Electric blue `#1b23e6` is retired. Do not use blue gradients or glows.
@@ -26,10 +29,11 @@
 - **Type:** Plus Jakarta Sans for everything, JetBrains Mono for short labels and code. Both are self-hosted in `brand/fonts/`.
 - **Name:** "The Data Diaries With Dee" on first use, then "Data Diaries With Dee". Never "DataDiarieswithDee" or "Data With Dee" outside web addresses and handles.
 - **Shared files:** brand tokens and motion CSS live in `brand/brand.css`, behaviour in `brand/motion.js`. The other stylesheets in `brand/` apply the kit over each page's inline styles, so change colours there.
-- **Main site shared parts:** the header and footer styles, and the infinity gallery (`.ig`), live in `brand/site.css` and `brand/site.js`. Use the gallery for sets of pictures. It moves only when the visitor moves it. Do not add auto-scrolling marquees. Inside these pages use `<div role="navigation">`, not a second `<nav>`, because page styles pin every `<nav>` to the top.
+- **Main site shared parts:** the header and footer styles, and the infinity gallery (`.ig`), live in `brand/site.css` and `brand/site.js`. Use the gallery for sets of pictures. It moves only when the visitor moves it. Do not add auto-scrolling marquees. The one exception is the home page hero photo, which changes every 5 seconds. Inside these pages use `<div role="navigation">`, not a second `<nav>`, because page styles pin every `<nav>` to the top.
 - **Smooth scroll:** `brand/motion.js` starts it (`setUpGlide`, library in `brand/lenis.min.js`) on every main and course page. Never load a second copy. Add `data-no-glide` to `<html>` on a page that must handle the wheel itself.
 - **Photo gallery page:** `gallery.html` holds the list of pictures; `brand/gallery.js` and `brand/gallery.css` show it as a floating space or a grid. To add a picture, add one `<li>` with its real `width` and `height`.
 - **Menu bar:** the floating rounded bar is styled once in `brand/site.css` for every main page. Emberlern and course pages keep their own headers.
+- **No coloured edges:** never put a thick coloured line down the left side of a card, quote or list. Use spacing, a plain border or a background instead.
 - **Motion:** reuse the shared motion layer instead of adding one-off animations, and keep it off for `prefers-reduced-motion`.
 
 ## Project & Deployment Info

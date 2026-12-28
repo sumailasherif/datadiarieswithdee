@@ -106,7 +106,7 @@ footer {
 .side .side-h { color: #d9a58d; }
 .side .side-link { color: #e5e1da; }
 .side .side-link:hover { background: rgba(255, 255, 255, 0.08); color: #ffffff; }
-.side .side-link.on { background: rgba(255, 255, 255, 0.12); color: #ffffff; box-shadow: inset 3px 0 0 #d9a58d; }
+.side .side-link.on { background: rgba(255, 255, 255, 0.12); color: #ffffff; }
 .side .side-card { background: rgba(255, 255, 255, 0.08); }
 
 .welcome { background: #202943; }

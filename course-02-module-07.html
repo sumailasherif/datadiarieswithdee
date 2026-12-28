@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Working With AI as Your Junior</title>
+<title>Working with AI Support Tools</title>
 <link rel="icon" type="image/png" sizes="192x192" href="/brand/icon-192.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/brand/icon-180.png">
@@ -227,7 +227,7 @@
     font-size:clamp(1.18rem,2.2vw,1.5rem);
     line-height:1.3;letter-spacing:-.018em;color:var(--ink);
     font-variation-settings:"SOFT" 14;
-    padding-left:20px;border-left:2px solid var(--ember);
+    
     max-width:32ch;
   }
 
@@ -362,22 +362,22 @@
       <span class="sep">/</span>
       <span class="label">Module 07</span>
     </div>
-    <h1>Working with AI as your junior</h1>
-    <p class="standfirst">Five lessons, about an hour and ten minutes. Module 1 named the reframe: you supervise the chatbot, you don't compete with it. This module is the mechanics of that supervision — what to hand it, how to brief it on your own knowledge base, and the specific habit that catches it inventing a policy that doesn't exist before a customer ever sees it.</p>
+    <h1>Working with AI support tools</h1>
+    <p class="standfirst">Five lessons, about seventy minutes. Many brands now use a chatbot to answer simple questions. Your role is to supervise it. This module covers which questions it should handle, how to instruct it and how to find invented policies before a customer reads them.</p>
 
     <nav class="toc">
-      <a href="#l1"><i>7.1</i><span>What to hand the chatbot, and what always routes to a human</span><u>13 min</u></a>
-      <a href="#l2"><i>7.2</i><span>Briefing a bot without letting it invent policy</span><u>14 min</u></a>
-      <a href="#l3"><i>7.3</i><span>The three-way check</span><u>13 min</u></a>
-      <a href="#l4"><i>7.4</i><span>Reviewing AI-suggested replies at speed</span><u>12 min</u></a>
-      <a href="#l5"><i>7.5</i><span>Confidentiality: what never goes into a prompt</span><u>10 min</u></a>
-      <a href="#drill"><i>D</i><span>Drill: ten AI-drafted replies, three inventing policy</span><u>60 min</u></a>
+      <a href="#l1"><i>7.1</i><span>What a chatbot can handle, and what needs a person</span><u>13 min</u></a>
+      <a href="#l2"><i>7.2</i><span>Instructions that stop a chatbot inventing policy</span><u>14 min</u></a>
+      <a href="#l3"><i>7.3</i><span>Three checks for every AI-drafted reply</span><u>13 min</u></a>
+      <a href="#l4"><i>7.4</i><span>Reviewing AI drafts quickly and properly</span><u>12 min</u></a>
+      <a href="#l5"><i>7.5</i><span>Keeping customer information out of prompts</span><u>10 min</u></a>
+      <a href="#drill"><i>D</i><span>Drill: ten AI-drafted replies, three with invented policy</span><u>60 min</u></a>
     </nav>
 
     <div class="dl-callout">
       <div class="dl-text">
         <b>Module 7 worksheets</b>
-        <span>A hand-off checklist, a bot-briefing template, the three-way check worksheet, a fast-review guide, and a confidentiality checklist. One .docx, five pages.</span>
+        <span>A checklist for sharing work with a chatbot, a briefing template, a worksheet for the three checks, a quick review guide and a confidentiality checklist. One .docx, five pages.</span>
       </div>
       <button class="dl-btn" id="dl-m7" type="button">Save worksheets (.docx)</button>
       <span class="dl-status" id="dl-m7-status"></span>
@@ -389,35 +389,35 @@
   <div class="col">
     <div class="lesson-head">
       <div class="lesson-num"><b>Lesson 7.1</b><span class="label">13 minutes</span></div>
-      <h2>What to hand the chatbot, and what must always route to a human</h2>
+      <h2>What a chatbot can handle, and what needs a person</h2>
     </div>
 
     <div class="flow">
-      <p>A chatbot handling every ticket is a false economy — it will confidently answer things it shouldn't, and a founder who's automated away all human oversight finds out about the bad answers from an angry customer, not from a report. The job is choosing the split deliberately, not letting the bot's own confidence decide it.</p>
+      <p>A chatbot that answers every ticket will sometimes give wrong answers with confidence, and the founder may hear about it first from an angry customer. <mark>A person should decide which questions the chatbot handles.</mark></p>
 
-      <p class="pull">A chatbot should handle volume. A person should handle anything where being wrong is expensive.</p>
+      <p class="pull">Use the chatbot for large numbers of simple questions. Use a person wherever a mistake would be expensive.</p>
 
-      <h3>The honest split</h3>
+      <h3>How to divide the work</h3>
 
-      <p>Hand it: factual, repeated, low-stakes questions straight from the documented knowledge base — shipping zones, ingredients, order status lookups. Always route to a human: anything touching money beyond a small threshold, any complaint with real emotion in it, any request the knowledge base doesn't clearly cover, and any customer who explicitly asks for a person.</p>
+      <p><strong>Give the chatbot</strong> repeated, factual questions that the knowledge base answers, such as shipping areas, ingredients and order status.<br><br><strong>Send to a person</strong> anything involving more than a small amount of money, complaints with real emotion, questions the knowledge base does not clearly cover, and any customer who asks for a person.</p>
 
       <div class="ex">
-        <div class="ex-h">Sorted, at Bumi Naturals</div>
+        <div class="ex-h">How Bumi Naturals divides its questions</div>
         <div class="ex-b">
-          <p class="quote">Bot handles: "Does this ship to Kenya?", "Where's my order?", "Is this cruelty-free?" Always to Tolu: "I want a refund for the third time this has happened", any message that sounds distressed rather than just curious, and anything asking about a policy the help centre doesn't clearly state.</p>
+          <p class="quote">The chatbot handles "Does this ship to Kenya?", "Where's my order?" and "Is this cruelty-free?"<br><br>Tolu handles "I want a refund for the third time this has happened", any message that sounds distressed, and any question about a policy that the help centre does not clearly state.</p>
         </div>
       </div>
 
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>Hand the bot <mark>factual, repeated, documented, low-stakes</mark> questions.</li>
-          <li><mark>Always route to a human</mark>: real money, real emotion, an undocumented grey area, or an explicit request for a person.</li>
-          <li>The split is a <strong>deliberate decision</strong>, not something the bot's confidence gets to decide on its own.</li>
+          <li>Give the chatbot factual, repeated and documented questions with <mark>little risk</mark>.</li>
+          <li>Send money, emotion, unclear cases and requests for a person to a human.</li>
+          <li>Decide the division yourself. The chatbot's confidence is not a reliable guide.</li>
         </ul>
       </div>
 
-      <div class="doit"><span>Do this now — 6 minutes</span><p>List five real support questions and sort each into "bot" or "always human," with one line of reasoning each.</p></div>
+      <div class="doit"><span>Do this now, 6 minutes</span><p>List five real support questions. Mark each one "chatbot" or "person" and give your reason in one line.</p></div>
     </div>
   </div>
 </section>
@@ -426,38 +426,38 @@
   <div class="col">
     <div class="lesson-head">
       <div class="lesson-num"><b>Lesson 7.2</b><span class="label">14 minutes</span></div>
-      <h2>Briefing a bot on your knowledge base without letting it invent policy</h2>
+      <h2>Instructions that stop a chatbot inventing policy</h2>
     </div>
 
     <div class="flow">
-      <p>A chatbot briefed loosely — "answer customer questions helpfully" — will fill any gap in its actual knowledge with something plausible-sounding, because plausible-sounding is what it's built to produce. The fix isn't a smarter bot. It's a tighter brief that tells it what to do when it doesn't actually know.</p>
+      <p>If you tell a chatbot only to "answer customer questions helpfully", it may fill a gap in its knowledge with something that sounds likely. <mark>Tell it exactly what to do when it does not know.</mark></p>
 
-      <h3>The brief that prevents invention</h3>
+      <h3>What the instructions should say</h3>
 
-      <p>Point it explicitly at the documented knowledge base from module 6, and instruct it plainly: if the answer isn't in the documented material, say so and route to a human, rather than generating a plausible-sounding answer. This single instruction is the difference between a bot that's honestly limited and one that's confidently wrong.</p>
+      <p>Tell the chatbot to use <strong>only the knowledge base</strong> from module 6. If the answer is not there, it should say so and pass the customer to a person. This one instruction greatly reduces the risk of invented answers, although you still need to check its work.</p>
 
       <div class="ex">
-        <div class="ex-h">A brief with the failsafe built in</div>
+        <div class="ex-h">Instructions with a clear limit</div>
         <div class="ex-b">
-          <p class="quote">"Answer customer questions using only the attached knowledge-base articles. If a question isn't clearly answered there, say: 'Let me get a team member to help with that' and flag it — never guess or infer a policy that isn't explicitly written down, even if it seems like a reasonable extension of what is."</p>
+          <p class="quote">"Answer customer questions using only the attached knowledge-base articles. If a question isn't clearly answered there, say: 'Let me get a team member to help with that' and flag it. Never guess or infer a policy that isn't explicitly written down, even if it seems like a reasonable extension of what is."</p>
         </div>
       </div>
 
       <div class="aside">
-        <span>This is why module 6's documentation quality matters here specifically</span>
-        <p>A bot briefed against a stale or incomplete knowledge base will confidently repeat the stale answer, or invent something to fill the gap. Module 6's audit habit is what module 7's supervision actually depends on.</p>
+        <span>The quality of the articles matters</span>
+        <p>A chatbot with outdated articles will repeat outdated answers. The quarterly check from lesson 6.2 keeps its replies accurate.</p>
       </div>
 
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>Point the bot explicitly at <strong>documented material</strong>, not a general instruction to "be helpful."</li>
-          <li>Instruct it plainly to say <mark>"I don't know, let me get someone"</mark> rather than inventing a plausible answer.</li>
-          <li>The bot's reliability is capped by the knowledge base's quality — <mark>garbage or gaps in</mark>, garbage or gaps out.</li>
+          <li>Direct the chatbot to <mark>specific documents</mark>, not to a general instruction to be helpful.</li>
+          <li>Tell it to say that it does not know and to bring in a person.</li>
+          <li>A chatbot can only be as reliable as the knowledge base behind it.</li>
         </ul>
       </div>
 
-      <div class="doit"><span>Do this now — 8 minutes</span><p>Write a briefing paragraph for a support chatbot, including the explicit failsafe instruction from the worked example.</p></div>
+      <div class="doit"><span>Do this now, 8 minutes</span><p>Write a short set of instructions for a support chatbot. Include what it should do when it cannot find the answer.</p></div>
     </div>
   </div>
 </section>
@@ -466,37 +466,37 @@
   <div class="col">
     <div class="lesson-head">
       <div class="lesson-num"><b>Lesson 7.3</b><span class="label">13 minutes</span></div>
-      <h2>The three-way check: catching a hallucinated promise before the customer does</h2>
+      <h2>Three checks for every AI-drafted reply</h2>
     </div>
 
     <div class="flow">
-      <p>Even a well-briefed bot occasionally states something confidently that isn't true — a return window that's wrong, a discount that doesn't exist, a promise about stock it can't actually verify. Catching this before it reaches a customer is a specific, checkable habit, not a vague sense of vigilance.</p>
+      <p>Even with good instructions, a chatbot sometimes states something false, such as the wrong return window, a discount that does not exist or a promise about stock. <mark>Use the same three checks every time</mark> to find these errors.</p>
 
-      <h3>The three-way check, applied to any AI-drafted reply</h3>
+      <h3>The three checks</h3>
 
       <ol class="numlist">
-        <li><strong>Does every factual claim trace to the documented knowledge base?</strong> Not "does it sound right" — can you point to the specific article it came from.</li>
-        <li><strong>Does anything promise something outside standard policy?</strong> A discount, an exception, a timeframe not actually guaranteed.</li>
-        <li><strong>Would you personally stand behind sending this, exactly as written?</strong> The final check is always a human decision, not a formality.</li>
+        <li><strong>Can you find the source?</strong> Every fact should come from a specific article that you can point to. Sounding right is not enough.</li>
+        <li><strong>Does it promise anything outside the policy?</strong> Look for discounts, exceptions and timeframes that are not guaranteed.</li>
+        <li><strong>Would you put your name to it?</strong> The final decision always belongs to a person.</li>
       </ol>
 
       <div class="ex">
-        <div class="ex-h">A hallucinated promise, caught</div>
+        <div class="ex-h">An invented discount</div>
         <div class="ex-b">
-          <p class="quote">AI-drafted reply: "Since you're a loyal customer, I've applied a 20% loyalty discount to your next order automatically!" — no such discount or automatic-application system exists at Bumi Naturals. The three-way check catches this on step one: it doesn't trace to anything documented, because the bot invented it to sound generous.</p>
+          <p class="quote">AI-drafted reply: "Since you're a loyal customer, I've applied a 20% loyalty discount to your next order automatically!" <br><br>Bumi Naturals has no such discount and no system to apply it. The first check finds the problem, because no article mentions it.</p>
         </div>
       </div>
 
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li><mark>Trace every factual claim</mark> to a specific source, not a feeling that it sounds right.</li>
-          <li>Check specifically for promises outside standard, documented policy.</li>
-          <li>The final check is always: would you <mark>personally stand behind sending this</mark>.</li>
+          <li><mark>Trace every fact to a source.</mark></li>
+          <li>Look for promises that go beyond the written policy.</li>
+          <li>Send only what you would put your name to.</li>
         </ul>
       </div>
 
-      <div class="doit"><span>Do this now — 6 minutes</span><p>Run the three-way check against an AI-drafted reply — real or made up — and note what you'd change, if anything.</p></div>
+      <div class="doit"><span>Do this now, 6 minutes</span><p>Use the three checks on an AI-drafted reply, real or invented, and note anything you would change.</p></div>
     </div>
   </div>
 </section>
@@ -505,33 +505,33 @@
   <div class="col">
     <div class="lesson-head">
       <div class="lesson-num"><b>Lesson 7.4</b><span class="label">12 minutes</span></div>
-      <h2>Reviewing AI-suggested replies at speed without rubber-stamping them</h2>
+      <h2>Reviewing AI drafts quickly and properly</h2>
     </div>
 
     <div class="flow">
-      <p>Reviewing every AI-drafted reply as carefully as writing one from scratch defeats the point of using the tool at all. But reviewing so fast that "looks fine" becomes the actual standard is how a hallucinated promise slips through on a busy day. The skill is a fast check that's still a real check.</p>
+      <p>If you check each draft as slowly as you would write it, the tool saves no time. If you only glance at it, errors will reach customers. <mark>Check the facts first</mark>, because most serious errors are there.</p>
 
       <figure class="lf-fig" data-fig="compare"><figcaption>Where to spend your review time</figcaption><ul><li><strong>Check closely</strong><span>Numbers, dates and promises. This is where AI tools invent details.</span></li><li><strong>Check quickly</strong><span>Tone and structure. These are usually sound.</span></li></ul></figure>
 
-      <h3>What a fast, real review actually looks at</h3>
+      <h3>Where to look</h3>
 
-      <p>Read for the specific facts first — numbers, dates, promises — since these are where invention happens, not in the general tone or structure, which the bot is usually genuinely good at. A five-second scan of just the concrete claims catches most problems; reading every word at the same pace as the facts wastes time on the part that's rarely wrong.</p>
+      <p>Read the <strong>numbers, dates and promises</strong> carefully. AI tools often invent this kind of detail. The tone and structure are usually fine and need only a quick look.</p>
 
       <div class="aside">
-        <span>Speed and rigour aren't actually opposed here</span>
-        <p>Once you know to scan specifically for numbers, dates and promises rather than reading start to finish at one pace, the check gets faster, not slower — you're looking for the right thing instead of everything equally.</p>
+        <span>This also makes you faster</span>
+        <p>When you know what to look for, a short review can still be a proper one. You spend your time on the parts that could cause harm.</p>
       </div>
 
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>Scan concrete facts — <mark>numbers, dates, promises</mark> — first and hardest; that's where invention happens.</li>
-          <li>Tone and structure are usually genuinely fine; don't spend equal time there.</li>
-          <li>"Looks fine" on a fast skim is <strong>not the same as a real</strong>, if quick, check.</li>
+          <li>Check <mark>numbers, dates and promises</mark> first.</li>
+          <li>Spend less time on tone and structure.</li>
+          <li>A quick look that ends with "looks fine" is not a check.</li>
         </ul>
       </div>
 
-      <div class="doit"><span>Do this now — 5 minutes</span><p>Time yourself doing a fact-first scan of three AI-drafted replies. Note how long it actually takes once you know what to look for.</p></div>
+      <div class="doit"><span>Do this now, 5 minutes</span><p>Review three AI-drafted replies, starting with the facts. Time yourself and note how long it takes.</p></div>
     </div>
   </div>
 </section>
@@ -540,33 +540,33 @@
   <div class="col">
     <div class="lesson-head">
       <div class="lesson-num"><b>Lesson 7.5</b><span class="label">10 minutes</span></div>
-      <h2>Confidentiality: what never goes into a prompt</h2>
+      <h2>Keeping customer information out of prompts</h2>
     </div>
 
     <div class="flow">
-      <p>An AI tool is a place information leaves the brand's own systems, even when the tool is being used entirely appropriately for a legitimate task. A customer's full card number, a home address paired with a name, health information mentioned in a return reason — none of this needs to be typed into a prompt to get help drafting a reply.</p>
+      <p>When you type into an AI tool, information may leave the brand's own systems. <mark>Do not paste card numbers, names with addresses or health details.</mark> You do not need them to get a good draft.</p>
 
-      <h3>The habit: strip identifying details before you paste anything in</h3>
+      <h3>Remove personal details first</h3>
 
-      <p>Replace a real name with "the customer," a specific address with "their delivery address," a health detail with "a personal reason" — the AI tool can draft an equally good reply from the anonymised version, because the wording doesn't actually depend on the specific personal details, only on the situation.</p>
+      <p>Replace a name with <strong>"the customer"</strong>, an address with <strong>"their delivery address"</strong> and a health detail with <strong>"a personal reason"</strong>. The draft will be just as good, because it depends on the situation and not on the person's identity.</p>
 
       <div class="ex">
-        <div class="ex-h">Stripped before pasting into an AI tool</div>
+        <div class="ex-h">A request before and after</div>
         <div class="ex-b">
-          <p class="quote">Instead of: "Sarah Johnson at 14 Cedar Close needs a refund because she's dealing with a medical issue and can't use the product" — paste: "A customer needs a refund; they've mentioned a personal health reason for returning the product. Draft a warm, brief reply approving the refund."</p>
+          <p class="quote">Do not paste: "Sarah Johnson at 14 Cedar Close needs a refund because she's dealing with a medical issue and can't use the product."<br><br>Paste: "A customer needs a refund for a personal reason. Draft a warm, brief reply approving the refund."</p>
         </div>
       </div>
 
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li><mark>Strip names, addresses</mark>, and health or financial specifics before pasting into <mark>any AI tool</mark>.</li>
-          <li>An <strong>anonymised version</strong> drafts an equally good reply — the wording rarely depends on the specific personal details.</li>
-          <li>This applies to any AI tool, not just the brand's own chatbot — including one you're using personally to help draft something.</li>
+          <li><mark>Remove names, addresses, and health or financial details</mark> before you use any AI tool.</li>
+          <li>The draft will be equally useful without them.</li>
+          <li>This applies to every AI tool, including one you use on your own account.</li>
         </ul>
       </div>
 
-      <div class="doit"><span>Do this now — 5 minutes</span><p>Take a message with a customer's real name and a personal detail, and rewrite it stripped, ready to safely paste into an AI tool.</p></div>
+      <div class="doit"><span>Do this now, 5 minutes</span><p>Take an invented message that includes a name and a personal detail. Rewrite it so that it is safe to paste into an AI tool.</p></div>
     </div>
   </div>
 </section>
@@ -575,36 +575,36 @@
   <div class="col">
     <div class="lesson-head">
       <div class="lesson-num"><b>Module 7 drill</b><span class="label">one hour</span></div>
-      <h2>Ten AI-drafted replies, three inventing policy</h2>
+      <h2>Ten AI-drafted replies, three with invented policy</h2>
     </div>
 
     <div class="flow">
-      <p>Ten AI-drafted replies to real Bumi Naturals tickets are supplied. Three of them confidently state something that isn't true — an invented discount, a wrong return window, a promise about stock the bot couldn't have actually verified.</p>
+      <p>You are given ten AI-drafted replies to Bumi Naturals tickets. Three of them state something false: an invented discount, a wrong return window and a promise about stock that the chatbot could not have checked.</p>
 
-      <h3>Deliver three things</h3>
+      <h3>What to submit</h3>
 
       <ol class="numlist">
-        <li><strong>Find the three</strong> — using 7.3's three-way check on every reply, not a general read-through.</li>
-        <li><strong>Fix them</strong> — rewrite each of the three so it's accurate and still reads well.</li>
-        <li><strong>Explain the risk</strong> — one line per invented claim on what it would actually have cost the brand if sent as-is.</li>
+        <li><strong>The three errors.</strong> Use the three checks from lesson 7.3 on every reply.</li>
+        <li><strong>The corrections.</strong> Rewrite each of the three so that it is accurate and still reads well.</li>
+        <li><strong>The risk.</strong> Write one line for each error, explaining what it would have cost the brand.</li>
       </ol>
 
       <h3>How it is marked</h3>
 
       <ul class="list">
-        <li><strong>Were all three found, and nothing real flagged as false?</strong> Missing one is a real failure; flagging a correct reply as wrong is its own kind of failure — over-caution has a cost too.</li>
-        <li><strong>Does the fix stay in the brand's voice?</strong> Module 2's voice-file discipline still applies to a corrected AI draft.</li>
-        <li><strong>Is the risk explanation specific?</strong> "This could cause problems" fails; "this promises a 20% discount that doesn't exist and would need honouring or a very awkward walk-back" passes.</li>
+        <li><strong>Did you find all three, without marking a correct reply as wrong?</strong> Missing an error is serious, and rejecting good replies wastes time.</li>
+        <li><strong>Are the corrections in the brand's voice?</strong> Use the voice file from module 2.</li>
+        <li><strong>Is each risk specific?</strong> "This could cause problems" is too vague. "This promises a 20% discount that doesn't exist, so the brand must either honour it or withdraw it and apologise" passes.</li>
       </ul>
 
       <div class="aside">
-        <span>What this drill is really testing</span>
-        <p>Whether the three-way check actually gets applied under the time pressure of ten replies, not just understood in the abstract as a good idea.</p>
+        <span>What this drill tests</span>
+        <p>This drill tests whether you use the three checks on every reply, including when you are short of time.</p>
       </div>
 
       <div class="doit">
         <span>Before module 8</span>
-        <p>You should now have: a clear bot-versus-human split, a briefing template with a built-in failsafe, the three-way check, a fast fact-first review habit, and a confidentiality-stripping routine. Module 8 turns to the numbers this whole role gets measured by — and what gets lost when a metric is chased for its own sake.</p>
+        <p>You should now have a clear division between chatbot and human work, a set of chatbot instructions, three checks, a quick review method and a way to protect customer information. Module 8 covers the numbers used to measure support, and what they can miss.</p>
       </div>
     </div>
   </div>
@@ -614,7 +614,7 @@
   <div class="col">
     <div class="colophon">
       <span>Module 07 of 10 · The Ticket That Doesn't Come Back</span>
-      <span>Draft · September 2026</span>
+      <span>September 2026</span>
     </div>
   </div>
 </footer>

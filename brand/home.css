@@ -511,7 +511,7 @@ nav.scrolled {
 }
 
 .skill-tab[aria-selected="true"] {
-  box-shadow: 0 14px 32px -16px rgba(6, 10, 61, 0.35), inset 4px 0 0 var(--brand);
+  box-shadow: 0 14px 32px -16px rgba(6, 10, 61, 0.35);
 }
 
 .skill-ico.is-excel {
