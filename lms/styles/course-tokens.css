@@ -852,8 +852,7 @@ body.savanna-lms :focus-visible {
 .lms-reminder-card {
   background: var(--lms-surface-subtle);
   border: 1px solid var(--lms-border);
-  border-left: 4px solid var(--lms-green-accent);
-  border-radius: 0 var(--lms-radius-sm) var(--lms-radius-sm) 0;
+  border-radius: var(--lms-radius-md);
   padding: 15px 18px;
   font-size: 15.5px;
   line-height: 1.65;
@@ -950,8 +949,8 @@ body.savanna-lms :focus-visible {
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 16px 20px;
+  gap: 24px;
+  padding: 28px 32px;
   border-radius: var(--lms-radius-lg);
   background: var(--lms-banner-dark);
   border: 1px solid #202943;
@@ -992,7 +991,7 @@ body.savanna-lms :focus-visible {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 10px;
 }
 
 .lms-inst-eyebrow {
@@ -1008,13 +1007,15 @@ body.savanna-lms :focus-visible {
   font-size: 16px;
   font-weight: 800;
   color: #ffffff;
-  line-height: 1.3;
+  line-height: 1.35;
+  text-wrap: balance;
 }
 
 .lms-inst-sub {
   font-size: 13.5px;
   color: #e5e1da;
-  line-height: 1.45;
+  line-height: 1.6;
+  text-wrap: pretty;
 }
 
 .lms-inst-cta {
@@ -1193,9 +1194,8 @@ body.savanna-lms :focus-visible {
 .lms-pull-quote {
   margin: 4px 0 0;
   padding: 14px 18px;
-  border-left: 4px solid var(--lms-crimson);
   background: var(--lms-surface-subtle);
-  border-radius: 0 var(--lms-radius-sm) var(--lms-radius-sm) 0;
+  border-radius: var(--lms-radius-md);
   font-size: 17.5px;
   font-weight: 700;
   line-height: 1.45;
@@ -1225,7 +1225,6 @@ body.savanna-lms :focus-visible {
 .lms-case-study {
   background: var(--lms-surface-subtle);
   border: 1px solid var(--lms-border);
-  border-left: 4px solid var(--lms-teal);
   border-radius: var(--lms-radius-md);
   padding: clamp(18px, 3vw, 24px);
   display: flex;
@@ -1583,7 +1582,6 @@ body.savanna-lms :focus-visible {
 .lms-reflection {
   background: var(--lms-indigo-soft);
   border: 1px solid var(--lms-indigo-border);
-  border-left: 4px solid var(--lms-indigo);
   border-radius: var(--lms-radius-md);
   padding: clamp(18px, 3vw, 24px);
   display: flex;
@@ -1905,6 +1903,11 @@ body.savanna-lms :focus-visible {
     flex-direction: column;
     align-items: flex-start;
   }
+
+  .lms-instruction-banner {
+    gap: 18px;
+    padding: 24px 22px;
+  }
 }
 
 @media (max-width: 420px) {
@@ -2115,7 +2118,6 @@ body.savanna-lms :focus-visible {
 .lms-editorial-body .ex {
   background: var(--lms-surface-subtle);
   border: 1px solid var(--lms-border);
-  border-left: 4px solid var(--lms-teal);
   border-radius: var(--lms-radius-md);
   overflow-x: auto;
 }
@@ -2155,9 +2157,8 @@ body.savanna-lms :focus-visible {
 .lms-editorial-body .pull {
   margin: 4px 0;
   padding: 14px 18px;
-  border-left: 4px solid var(--lms-crimson);
   background: var(--lms-surface-subtle);
-  border-radius: 0 var(--lms-radius-sm) var(--lms-radius-sm) 0;
+  border-radius: var(--lms-radius-md);
   font-family: var(--lms-font-sans);
   font-size: 17.5px;
   font-weight: 700;
@@ -2180,7 +2181,6 @@ body.savanna-lms :focus-visible {
 .lms-editorial-body .doit {
   background: var(--lms-indigo-soft);
   border: 1px solid var(--lms-indigo-border);
-  border-left: 4px solid var(--lms-indigo);
   border-radius: var(--lms-radius-md);
   padding: 16px 18px;
 }
@@ -2406,7 +2406,6 @@ body.savanna-lms :focus-visible {
 .lms-overall-comment {
   border-radius: var(--lms-radius-sm);
   border: 1px solid var(--lms-border);
-  border-left: 4px solid var(--lms-muted);
   padding: 12px 14px;
   display: flex;
   flex-direction: column;
@@ -2416,19 +2415,19 @@ body.savanna-lms :focus-visible {
 .lms-overall-comment[data-state="pass"] {
   background: #ecfdf5;
   border-color: #047857;
-  border-left-color: #047857;
+  border-color: #047857;
 }
 
 .lms-overall-comment[data-state="warning"] {
   background: #fffbeb;
   border-color: #fde68a;
-  border-left-color: #b45309;
+  border-color: #b45309;
 }
 
 .lms-overall-comment[data-state="failed"] {
   background: #fff1f2;
   border-color: #be123c;
-  border-left-color: #be123c;
+  border-color: #be123c;
 }
 
 .lms-overall-comment-head {
@@ -2966,14 +2965,13 @@ body.savanna-lms :focus-visible {
   border-radius: var(--lms-radius-sm);
   background: var(--lms-canvas);
   border: 1px solid var(--lms-border);
-  border-left: 4px solid var(--lms-teal);
   font-size: 14px;
   line-height: 1.55;
   color: var(--lms-ink);
 }
 
 .lms-review-output[data-mode="results"] {
-  border-left-color: var(--lms-green);
+  border-color: var(--lms-green);
 }
 
 @media (max-width: 520px) {
@@ -3057,7 +3055,6 @@ body.savanna-lms :focus-visible {
 .lms-video-prompts {
   background: var(--lms-surface-subtle);
   border: 1px solid var(--lms-border);
-  border-left: 4px solid var(--lms-teal);
   border-radius: var(--lms-radius-sm);
   padding: 12px 14px;
   display: flex;
@@ -3669,4 +3666,353 @@ body.savanna-lms :focus-visible {
 
 .lms-btn {
   border-radius: 999px;
+}
+
+/* ---------- Lesson layout: intro, key points, plus-button cards, diagrams ----------
+   Markup comes from lms/runtime/lesson-layout.js and the <figure class="lf-fig"> blocks in lessons. */
+
+.lf-intro {
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+.lf-more,
+.lms-editorial-body .doit,
+.lms-editorial-body .keep {
+  border: 1px solid var(--lms-border);
+  border-radius: var(--lms-radius-lg);
+  background: var(--lms-canvas);
+}
+
+.lms-editorial-body .doit,
+.lms-editorial-body .keep {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 24px;
+}
+
+.lms-editorial-body .doit,
+.lms-editorial-body .keep {
+  background: var(--lms-surface-subtle);
+}
+
+.lms-editorial-body .doit > span,
+.lms-editorial-body .keep .k-h {
+  color: var(--lms-ink);
+  font-family: var(--lms-font-sans);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+
+.lms-editorial-body .keep ul,
+.lms-editorial-body .list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0 0 0 22px;
+  list-style: disc;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.lms-editorial-body .keep li,
+.lms-editorial-body .list li {
+  padding-left: 4px;
+}
+
+.lms-editorial-body .keep li::before,
+.lms-editorial-body .list li::before {
+  content: none;
+}
+
+.lms-editorial-body .keep li::marker,
+.lms-editorial-body .list li::marker {
+  color: var(--lms-crimson);
+}
+
+.lf-more summary {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 24px;
+  border-radius: var(--lms-radius-lg);
+  cursor: pointer;
+  list-style: none;
+}
+
+.lf-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.lf-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.lf-summary h3,
+.lf-summary > strong {
+  margin: 0;
+  color: var(--lms-ink);
+  font-size: 17.5px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.lf-lead {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.lf-tag {
+  color: var(--lms-link);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.lf-plus {
+  position: relative;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--lms-crimson);
+  border-radius: 50%;
+}
+
+.lf-plus::before,
+.lf-plus::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 2px;
+  background: var(--lms-link);
+  transform: translate(-50%, -50%);
+}
+
+.lf-plus::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.lf-more[open] .lf-plus::after {
+  opacity: 0;
+}
+
+.lf-more summary:hover .lf-plus {
+  background: var(--lms-surface-muted);
+}
+
+.lf-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 0 24px 24px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.lf-body .ex-b {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Diagrams */
+.lf-fig {
+  margin: 6px 0;
+}
+
+.lf-fig figcaption {
+  margin-bottom: 14px;
+  color: var(--lms-ink);
+  font-size: 17.5px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.lf-fig :is(ul, ol) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: lf;
+}
+
+.lf-fig li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px;
+  border: 1px solid var(--lms-border);
+  border-radius: var(--lms-radius-lg);
+  background: var(--lms-surface-subtle);
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+
+.lf-fig li strong {
+  font-size: 16.5px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.lf-fig[data-fig="cards"] ul:has(> li:nth-child(4):last-child) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+
+.lf-fig[data-fig="compare"] ul {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+
+.lf-fig[data-fig="compare"] li:last-child {
+  border-color: var(--lms-ink);
+  background: var(--lms-ink);
+  color: #ffffff;
+}
+
+.lf-fig[data-fig="compare"] li:last-child strong {
+  color: #ffffff;
+}
+
+/* Steps: numbered points joined by a line. Also used for every numbered list in a lesson. */
+.lf-fig[data-fig="steps"] ol,
+.lms-editorial-body .numlist {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: lf;
+}
+
+.lf-fig[data-fig="steps"] li,
+.lms-editorial-body .numlist > li {
+  position: relative;
+  min-height: 60px;
+  padding: 5px 0 22px 58px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  counter-increment: lf;
+}
+
+.lf-fig[data-fig="steps"] li::before,
+.lms-editorial-body .numlist > li::before {
+  content: counter(lf);
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--lms-ink);
+  color: #ffffff;
+  font-family: var(--lms-font-sans);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.lf-fig[data-fig="steps"] li:not(:last-child)::after,
+.lms-editorial-body .numlist > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 38px;
+  bottom: 0;
+  left: 18px;
+  width: 2px;
+  background: var(--lms-border-strong);
+}
+
+.lf-fig[data-fig="steps"] li:last-child,
+.lms-editorial-body .numlist > li:last-child {
+  padding-bottom: 0;
+}
+
+/* Ladder: each stage stands higher than the one before it */
+.lf-fig[data-fig="ladder"] li {
+  counter-increment: lf;
+}
+
+.lf-fig[data-fig="ladder"] li::before {
+  content: "Stage " counter(lf);
+  color: var(--lms-link);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (min-width: 1200px) {
+  .lf-fig[data-fig="ladder"] ol {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    align-items: end;
+  }
+
+  .lf-fig[data-fig="ladder"] li { padding: 16px; }
+  .lf-fig[data-fig="ladder"] li:nth-child(1) { min-height: 200px; }
+  .lf-fig[data-fig="ladder"] li:nth-child(2) { min-height: 240px; }
+  .lf-fig[data-fig="ladder"] li:nth-child(3) { min-height: 280px; }
+  .lf-fig[data-fig="ladder"] li:nth-child(4) { min-height: 320px; }
+}
+
+.lf-fig[data-fig="matrix"] ul {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.lf-fig[data-fig="matrix"] li:first-child {
+  border-color: var(--lms-crimson-hover);
+  background: var(--lms-crimson-hover);
+  color: #ffffff;
+}
+
+.lf-fig[data-fig="matrix"] li:first-child strong {
+  color: #ffffff;
+}
+
+/* Two-column tables and labelled rows read as cards */
+.lms-editorial-body > .kv,
+.lms-editorial-body > .kv tbody {
+  display: grid;
+  gap: 14px;
+}
+
+.lms-editorial-body > .kv tr {
+  display: grid;
+  gap: 4px;
+  padding: 18px 20px;
+  border: 1px solid var(--lms-border);
+  border-radius: var(--lms-radius-lg);
+  background: var(--lms-surface-subtle);
+}
+
+.lms-editorial-body > .kv td {
+  padding: 0;
+  border: 0;
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+
+@media (max-width: 480px) {
+  .lf-more summary,
+  .lms-editorial-body .doit,
+  .lms-editorial-body .keep {
+    padding: 18px;
+  }
+
+  .lf-body {
+    padding: 0 18px 20px;
+  }
 }

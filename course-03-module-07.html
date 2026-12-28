@@ -447,6 +447,8 @@
     <div class="flow">
       <p>The starter kit's <span class="mono">load_and_clean()</span> function is deliberately separated from <span class="mono">weekly_summary()</span> — this is the single habit that makes a script reusable rather than a one-off notebook of commands run in whatever order you happened to type them.</p>
 
+      <figure class="lf-fig" data-fig="steps"><figcaption>A cleaning script you can reuse</figcaption><ol><li><strong>Input</strong><span>Change one line: the file path</span></li><li><strong>load_and_clean()</strong><span>Cleans the data the same way each time</span></li><li><strong>weekly_summary()</strong><span>Produces the summary from clean data</span></li></ol></figure>
+
       <p>A function with a clear name, a defined input, and a defined output can be rerun on next week's file by changing exactly one line — the file path — rather than re-deriving the whole sequence of steps from memory. This is Power Query's "record once, replay on refresh" idea, written as code instead of clicked as steps.</p>
 
       <div class="aside">
@@ -475,6 +477,8 @@
 
     <div class="flow">
       <p>A one-line <span class="mono">df.groupby('date')['revenue'].sum().plot()</span> is for you, right now, spotting a pattern while you're still exploring — not for Chidi. Module 9's lesson on charts that argue is about deliberate, polished presentation; this is the opposite instinct, deliberately rough and fast.</p>
+
+      <figure class="lf-fig" data-fig="compare"><figcaption>Two kinds of chart</figcaption><ul><li><strong>Exploring</strong><span>For you. Quick, rough and deleted afterwards.</span></li><li><strong>Presenting</strong><span>For your audience. Rebuilt with care in Power BI or as a designed chart.</span></li></ul></figure>
 
       <p>Don't spend ten minutes styling a chart you're going to look at once and delete. If a quick matplotlib plot reveals something worth showing Chidi, that finding gets rebuilt properly — in Power BI, or as a deliberately designed chart — using module 9's discipline, not shipped as-is from an exploratory script.</p>
 

@@ -30,6 +30,7 @@ import {
   renderVideoEmbedCard,
   saveCourseStore,
 } from "./course-sync.js";
+import { layoutProse } from "./lesson-layout.js";
 
 const MODULE_ID = "course-03-module-01";
 const TRACK = COURSE_03_TRACK;
@@ -1001,10 +1002,8 @@ function initCourseApp() {
 
   function renderHookIntro(lesson) {
     const paras = lesson.hookIntro.map((p) => `<p>${formatRichText(p)}</p>`).join("");
-    const quote = lesson.pullQuote
-      ? `<blockquote class="lms-pull-quote">${escapeHtml(lesson.pullQuote)}</blockquote>`
-      : "";
-    return `<section class="lms-hook-intro" aria-label="Lesson introduction">${paras}${quote}</section>`;
+    const quote = lesson.pullQuote ? `<p>${escapeHtml(lesson.pullQuote)}</p>` : "";
+    return `<section class="lms-hook-intro" aria-label="Lesson introduction">${layoutProse(paras + quote)}</section>`;
   }
 
   function renderVideoEmbed(lesson) {

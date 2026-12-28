@@ -515,6 +515,8 @@
     <div class="flow">
       <p>A dashboard that only updates when you personally open Power BI Desktop and hit refresh is a dashboard that will be stale the one week you're on leave. Publishing to the Power BI service and setting a scheduled refresh — daily, against the live source once one exists — is what turns a one-off report into a real operational tool.</p>
 
+      <figure class="lf-fig" data-fig="steps"><figcaption>From your desktop to the branch managers</figcaption><ol><li><strong>Publish</strong><span>Send the report to the Power BI service</span></li><li><strong>Schedule</strong><span>Set a daily refresh</span></li><li><strong>Restrict</strong><span>Use Row-Level Security so that each manager sees one branch</span></li></ol></figure>
+
       <h3>Row-level security, briefly</h3>
 
       <p>Sahara Mart's nine branch managers should each see their own branch's numbers, not all nine — that's Row-Level Security (RLS), a rule applied at the data level so the same published report shows different rows to different viewers automatically, rather than maintaining nine separate copies of the same dashboard.</p>

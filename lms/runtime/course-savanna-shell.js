@@ -34,6 +34,7 @@ import {
   resolveLessonVideo,
   saveCourseStore,
 } from "./course-sync.js";
+import { layoutLesson } from "./lesson-layout.js";
 
 function detectModuleId() {
   const path = window.location.pathname.replace(/\.html$/, "").replace(/^\/+/, "");
@@ -99,7 +100,7 @@ function initUniversalSavannaModule() {
       isDrill,
       video,
       inlineRefs,
-      contentHtml: flowNode.innerHTML,
+      contentHtml: layoutLesson(flowNode),
     };
   });
 

@@ -78,3 +78,9 @@ a[style*="#B0522F"] { color: #96523a !important; }
     transition: none !important;
   }
 }
+
+/* Course overview pages: no coloured edge beside text */
+body :is(.pullquote, .pull, .task, .dec) {
+  padding-left: 0;
+  border-left: 0;
+}
