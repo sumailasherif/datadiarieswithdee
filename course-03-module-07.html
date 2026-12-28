@@ -362,8 +362,8 @@
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>Reach for Python when a task repeats, scales beyond comfortable spreadsheet size, or needs logic too complex to trust in formulas.</li>
-          <li>Reach for Excel when the output needs to be opened and manipulated directly by someone non-technical.</li>
+          <li>Reach for Python <mark>when a task repeats</mark>, scales beyond comfortable spreadsheet size, or needs logic too complex to trust in formulas.</li>
+          <li>Reach for Excel when the output needs to be opened and manipulated directly by <strong>someone non-technical</strong>.</li>
         </ul>
       </div>
     </div>
@@ -396,8 +396,8 @@
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>Every core pandas operation has a direct equivalent you already know from Excel or SQL — map the syntax onto concepts you already have.</li>
-          <li>Check df.dtypes after loading, the same discipline as module 4's explicit type-checking.</li>
+          <li>Every core pandas operation has a direct equivalent you already know from Excel or SQL — map the syntax onto <mark>concepts you already have</mark>.</li>
+          <li>Check df.dtypes after loading, the same discipline as module 4's <strong>explicit type-checking</strong>.</li>
         </ul>
       </div>
     </div>
@@ -428,8 +428,8 @@
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>Check row counts before and after every merge — the fan-out trap from SQL applies identically here.</li>
-          <li>Choose how='left' deliberately when you need to keep every row from your main table, even ones with no match.</li>
+          <li><mark>Check row counts before and after every merge</mark> — the fan-out trap from SQL applies identically here.</li>
+          <li>Choose how='left' <mark>deliberately</mark> when you need to keep every row from your main table, even ones with no match.</li>
         </ul>
       </div>
     </div>
@@ -459,8 +459,8 @@
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>Separate cleaning logic into a named function with a clear input and output, not inline steps run top to bottom.</li>
-          <li>A reusable script survives being run by someone else, cold, on new data — that's the actual bar.</li>
+          <li>Separate cleaning logic into a named function with <mark>a clear input and output</mark>, not inline steps run top to bottom.</li>
+          <li>A reusable script survives being <mark>run by someone else</mark>, cold, on new data — that's the actual bar.</li>
         </ul>
       </div>
     </div>
@@ -485,8 +485,8 @@
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>Exploratory charts are for speed, not polish — don't over-invest in something meant to be looked at once.</li>
-          <li>A finding worth sharing gets rebuilt deliberately for its actual audience, not shipped straight from exploration.</li>
+          <li>Exploratory charts are for <mark>speed, not polish</mark> — don't over-invest in something meant to be looked at once.</li>
+          <li>A finding worth sharing <mark>gets rebuilt deliberately</mark> for its actual audience, not shipped straight from exploration.</li>
         </ul>
       </div>
     </div>
@@ -502,7 +502,7 @@
     </div>
 
     <div class="flow">
-      <p>Module 2's manual Monday-morning cleanup — nine branch CSVs, cleaned by hand every week — is exactly the kind of recurring task lesson 7.4's reusable function is built for. Once <span class="mono">load_and_clean()</span> and <span class="mono">weekly_summary()</span> exist as functions, wiring them into a fully automated report is mostly plumbing: a scheduled task that runs the script and emails or saves the output, with no manual step in between.</p>
+      <p>Module 2's manual Monday-morning cleanup — nine branch CSVs, cleaned by hand every week — is exactly the kind of recurring task lesson 7.4's reusable function is built for. Once <span class="mono">load_and_clean()</span> and <span class="mono">weekly_summary()</span> exist as functions, wiring them into a fully automated report is mostly plumbing: a scheduled task that runs the script and emails or saves the output, with <mark>no manual step</mark> in between.</p>
 
       <div class="ex">
         <div class="ex-h">What "end to end" actually means here</div>
@@ -516,7 +516,7 @@
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>"Automated" means no manual step anywhere in the chain, including a graceful, visible failure when something upstream breaks.</li>
+          <li>"Automated" means no manual step anywhere in the chain, including a graceful, <mark>visible failure</mark> when something upstream breaks.</li>
           <li>Build toward the output landing somewhere the recipient finds on their own, not toward you personally running and sending it.</li>
         </ul>
       </div>
@@ -544,8 +544,8 @@
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>Commit working states with messages that explain what and why, not just "updates."</li>
-          <li>Keep real data out of version control with a .gitignore — this is a habit worth building from your very first script.</li>
+          <li><mark>Commit working states</mark> with messages that explain <strong>what and why</strong>, not just "updates."</li>
+          <li><mark>Keep real data out of version control</mark> with a .gitignore — this is a habit worth building from your very first script.</li>
         </ul>
       </div>
 

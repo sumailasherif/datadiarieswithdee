@@ -90,7 +90,7 @@ const LESSONS = [
     },
     hookIntro: [
       "Meet **Chidi Umeh**, Head of Operations at **Sahara Mart** — a nine-branch grocery chain across Lagos, Ibadan, and Abuja that grew from two branches to nine in four years.",
-      "Chidi has hired you as his first dedicated analyst (three days a week to start) to make the numbers trustworthy enough that the **Monday morning WhatsApp argument** stops happening.",
+      "Chidi has hired you as his first dedicated analyst (three days a week to start) to make the numbers trustworthy enough that the ==Monday morning WhatsApp argument== stops happening.",
     ],
     video: {
       id: "video-l1",
@@ -272,7 +272,7 @@ const LESSONS = [
       },
     ],
     hookIntro: [
-      "Learning to sort a vague request into one of **four question types** is most of the battle, because each one calls for a completely different kind of answer.",
+      "Learning to sort a vague request into one of ==four question types== is most of the battle, because each one calls for a completely different kind of answer.",
       "People ask **\"why\"** questions in **\"what happened\"** language constantly. When Chidi asks *\"how's Abuja doing\"*, use one follow-up to confirm whether he wants a number (**what happened**) or already suspects a problem and wants the cause (**why**).",
     ],
     video: {
@@ -412,8 +412,8 @@ const LESSONS = [
       variant: "teal-accent",
     },
     hookIntro: [
-      "Chidi will rarely give you a clean, analysis-ready question. He is not being difficult — he is busy, translating a **business worry** into words on the fly.",
-      "Your job in the **first five minutes** of any request is to surface the hidden decisions buried inside his words before you write a single query.",
+      "Chidi will rarely give you a clean, analysis-ready question. He is not being difficult — he is busy, translating a ==business worry== into words on the fly.",
+      "Your job in the ==first five minutes== of any request is to surface the hidden decisions buried inside his words before you write a single query.",
     ],
     pullQuote: "The words in a request are rarely precise. Your job is to make them precise before you start, not while you're halfway through the query.",
     caseStudy: {
@@ -497,7 +497,7 @@ const LESSONS = [
     },
     hookIntro: [
       "Skipping scoping is the single most common reason analyst work overruns, because **\"just quickly check one more thing\"** is nearly always said with total sincerity and never actually takes five minutes.",
-      "Before opening a spreadsheet, send one short **scope line** confirming what is included, what is explicitly excluded, and when it will land.",
+      "Before opening a spreadsheet, send one short ==scope line== confirming what is included, what is explicitly excluded, and when it will land.",
     ],
     caseStudy: {
       id: "case-study-l4",
@@ -749,6 +749,7 @@ const LESSONS = [
 
 function formatRichText(str) {
   return escapeHtml(str)
+    .replace(/==([^=]+)==/g, "<mark>$1</mark>")
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
     .replace(/\*([^*]+)\*/g, "<em>$1</em>");
 }

@@ -367,8 +367,8 @@
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>A fact table holds the numbers and grows constantly; dimension tables describe things you group or filter by and stay small.</li>
-          <li>Keeping descriptive detail in dimension tables, not repeated on every fact row, is what makes the model maintainable as data grows.</li>
+          <li>A <mark>fact table</mark> holds the numbers and grows constantly; <mark>dimension tables</mark> describe things you group or filter by and stay small.</li>
+          <li>Keeping descriptive detail in dimension tables, not repeated on every fact row, is what makes the model <strong>maintainable as data grows</strong>.</li>
         </ul>
       </div>
     </div>
@@ -398,8 +398,8 @@
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>Build every relationship explicitly in Model view — don't assume Power BI inferred it correctly from column names alone.</li>
-          <li>A correctly built relationship is what makes one filter (branch, date, category) apply consistently across every visual on the page.</li>
+          <li><mark>Build every relationship explicitly</mark> in Model view — don't assume Power BI inferred it correctly from column names alone.</li>
+          <li>A correctly built relationship is what makes one filter (branch, date, category) <strong>apply consistently</strong> across every visual on the page.</li>
         </ul>
       </div>
     </div>
@@ -430,8 +430,8 @@
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>Default to a measure. Use a calculated column only for something genuinely fixed per row.</li>
-          <li>A measure recalculates live against whatever filter is applied — that's what makes a dashboard interactive rather than static.</li>
+          <li><mark>Default to a measure</mark>. Use a calculated column only for something <strong>genuinely fixed per row</strong>.</li>
+          <li>A measure <mark>recalculates live</mark> against whatever filter is applied — that's what makes a dashboard interactive rather than static.</li>
         </ul>
       </div>
     </div>
@@ -462,8 +462,8 @@
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>Time intelligence measures need a real Calendar table — build one rather than relying on raw dates in the fact table.</li>
-          <li>Use DIVIDE instead of the / operator in DAX — it avoids errors when the denominator is zero.</li>
+          <li>Time intelligence measures need <mark>a real Calendar table</mark> — build one rather than relying on raw dates in the fact table.</li>
+          <li><strong>Use DIVIDE</strong> instead of the / operator in DAX — it avoids errors when the denominator is zero.</li>
         </ul>
       </div>
     </div>
@@ -496,8 +496,8 @@
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>Design for a ten-second glance: a few KPI cards, one trend, one breakdown, filters visible — not comprehensive coverage.</li>
-          <li>Every additional visual has a real cost in attention, not just screen space.</li>
+          <li>Design for a <mark>ten-second glance</mark>: a few KPI cards, one trend, one breakdown, filters visible — not comprehensive coverage.</li>
+          <li>Every additional visual has a real <mark>cost in attention</mark>, not just screen space.</li>
         </ul>
       </div>
     </div>
@@ -524,8 +524,8 @@
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>Publish and schedule refresh — a dashboard that requires manual refresh will go stale the moment you're unavailable.</li>
-          <li>Row-Level Security lets one published report serve different audiences their own slice, instead of maintaining separate copies.</li>
+          <li>Publish and <mark>schedule refresh</mark> — a dashboard that requires manual refresh will go stale the moment you're unavailable.</li>
+          <li><mark>Row-Level Security</mark> lets one published report serve different audiences their own slice, instead of maintaining separate copies.</li>
         </ul>
       </div>
     </div>
@@ -561,8 +561,8 @@
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>Verify systematically — expected number, filter state, then trace back to raw data — rather than defending or capitulating immediately.</li>
-          <li>Always close the loop with a clear answer, whether the dashboard was right or a real bug was found.</li>
+          <li><mark>Verify systematically</mark> — expected number, filter state, then <strong>trace back to raw data</strong> — rather than defending or capitulating immediately.</li>
+          <li>Always <mark>close the loop</mark> with a clear answer, whether the dashboard was right or a real bug was found.</li>
         </ul>
       </div>
 

@@ -1296,14 +1296,6 @@ body.savanna-lms :focus-visible {
   gap: 8px;
 }
 
-.lms-comparison-card[data-tone="warning"] {
-  border-top: 3px solid var(--lms-crimson);
-}
-
-.lms-comparison-card[data-tone="positive"] {
-  border-top: 3px solid var(--lms-green);
-}
-
 .lms-comparison-label {
   font-family: var(--lms-font-mono);
   font-size: 11px;

@@ -365,8 +365,8 @@
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>Profile row counts, ranges, nulls and distinct values before writing a single formula against new data.</li>
-          <li>A category column with more distinct values than the real-world count it represents almost always means inconsistent spelling, not real new categories.</li>
+          <li>Profile row counts, ranges, nulls and distinct values <mark>before writing a single formula</mark> against new data.</li>
+          <li>A category column with more distinct values than the real-world count it represents almost always means <mark>inconsistent spelling</mark>, not real new categories.</li>
         </ul>
       </div>
     </div>
@@ -408,8 +408,8 @@
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>Two identical-looking rows are not automatically duplicates — read the row before deciding.</li>
-          <li>Two differently-formatted rows can still be the same real event — standardise text (branch names, casing) before deduplicating, not after.</li>
+          <li>Two identical-looking rows are <mark>not automatically duplicates</mark> — read the row before deciding.</li>
+          <li>Two differently-formatted rows can still be the same real event — standardise text (branch names, casing) <mark>before deduplicating</mark>, not after.</li>
         </ul>
       </div>
     </div>
@@ -439,7 +439,7 @@
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>A number stored as text is silently excluded from most aggregates — check column types explicitly after every import, don't trust auto-detection.</li>
+          <li>A number stored as text is <mark>silently excluded</mark> from most aggregates — <mark>check column types explicitly</mark> after every import, don't trust auto-detection.</li>
           <li>A date in a different text format from the rest of its column will sort and filter wrong the moment it's mixed with the rest.</li>
         </ul>
       </div>
@@ -469,8 +469,8 @@
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>Drop only what's truly redundant; fix only what has one unambiguous correct value; flag everything else for a human decision.</li>
-          <li>A confidently wrong guess is worse than a visibly flagged gap — never silently resolve genuine uncertainty.</li>
+          <li>Drop only what's truly redundant; fix only what has <strong>one unambiguous correct value</strong>; <mark>flag everything else</mark> for a human decision.</li>
+          <li>A confidently wrong guess is <mark>worse than a visibly flagged gap</mark> — never silently resolve genuine uncertainty.</li>
         </ul>
       </div>
     </div>
@@ -500,8 +500,8 @@
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>Log every real correction: what changed, why, and what the original value was — not just the final "clean" number.</li>
-          <li>A number without a defensible cleaning log behind it can't really be trusted, however correct it happens to be.</li>
+          <li><mark>Log every real correction</mark>: <strong>what changed, why</strong>, and what the original value was — not just the final "clean" number.</li>
+          <li>A number without a <mark>defensible cleaning log</mark> behind it can't really be trusted, however correct it happens to be.</li>
         </ul>
       </div>
 

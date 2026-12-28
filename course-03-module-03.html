@@ -375,8 +375,8 @@
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>Know what one row means in every table you touch, before writing a query against it.</li>
-          <li>A quick COUNT(*) vs COUNT(DISTINCT key) check surfaces duplicate rows before they corrupt a real analysis.</li>
+          <li>Know <mark>what one row means</mark> in every table you touch, before writing a query against it.</li>
+          <li>A quick COUNT(*) vs COUNT(DISTINCT key) check surfaces <mark>duplicate rows</mark> before they corrupt a real analysis.</li>
         </ul>
       </div>
     </div>
@@ -412,8 +412,8 @@
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>Every revenue query needs an explicit transaction_type filter — decide on purpose, don't default silently.</li>
-          <li>Date ranges: use &gt;= start AND &lt; end (exclusive end), not &lt;= end, to avoid off-by-one boundary errors.</li>
+          <li>Every revenue query needs an explicit transaction_type filter — <mark>decide on purpose</mark>, don't default silently.</li>
+          <li>Date ranges: use &gt;= start AND &lt; end (exclusive end), not &lt;= end, to avoid <strong>off-by-one boundary errors</strong>.</li>
         </ul>
       </div>
     </div>
@@ -453,9 +453,9 @@
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>A JOIN that matches multiple rows on either side silently multiplies every aggregate built on top of it — with no error, no warning.</li>
-          <li>Check row counts before and after any JOIN. A jump means fan-out, and every downstream SUM is now suspect.</li>
-          <li>When two legitimate rows genuinely both apply (like overlapping promotions), that's a business rule to surface, not a bug to silently resolve.</li>
+          <li>A JOIN that matches multiple rows on either side <mark>silently multiplies</mark> every aggregate built on top of it — with no error, no warning.</li>
+          <li><mark>Check row counts before and after any JOIN</mark>. A jump means <strong>fan-out</strong>, and every downstream SUM is now suspect.</li>
+          <li>When two legitimate rows genuinely both apply (like overlapping promotions), that's <strong>a business rule to surface</strong>, not a bug to silently resolve.</li>
         </ul>
       </div>
     </div>
@@ -488,8 +488,8 @@
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>Apply row-level filters (like excluding VOIDs) before grouping — always check WHERE is doing that job, not being skipped.</li>
-          <li>WHERE filters rows before aggregation; HAVING filters the aggregated groups afterward. They are not interchangeable.</li>
+          <li>Apply row-level filters (like excluding VOIDs) <mark>before grouping</mark> — always check WHERE is doing that job, not being skipped.</li>
+          <li><strong>WHERE filters rows</strong> before aggregation; HAVING filters the aggregated groups afterward. They are <mark>not interchangeable</mark>.</li>
         </ul>
       </div>
     </div>
@@ -528,8 +528,8 @@
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>Window functions add a calculated column without collapsing rows — use them whenever the answer needs "compared to what," not just "what."</li>
-          <li>PARTITION BY resets the calculation within each group — always check whether you need it before trusting a rank or running total.</li>
+          <li>Window functions add a calculated column <mark>without collapsing rows</mark> — use them whenever the answer needs <mark>"compared to what,"</mark> not just "what."</li>
+          <li>PARTITION BY <strong>resets the calculation</strong> within each group — always check whether you need it before trusting a rank or running total.</li>
         </ul>
       </div>
     </div>
@@ -560,8 +560,8 @@
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>Use CTEs to turn a query with multiple logical steps into a sequence of named, readable stages.</li>
-          <li>Name each CTE for what it produces, not how it's built — future-you reads the names first.</li>
+          <li>Use CTEs to turn a query with multiple logical steps into a sequence of <mark>named, readable stages</mark>.</li>
+          <li>Name each CTE for <mark>what it produces</mark>, not how it's built — future-you reads the names first.</li>
         </ul>
       </div>
     </div>
@@ -594,8 +594,8 @@
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>Filter early — before a JOIN, not after — so the database does less work matching rows it will discard anyway.</li>
-          <li>Select only the columns you need. SELECT * is a habit that gets expensive as tables grow.</li>
+          <li><mark>Filter early</mark> — before a JOIN, not after — so the database does less work matching rows it will discard anyway.</li>
+          <li>Select <mark>only the columns you need</mark>. SELECT * is a habit that gets expensive as tables grow.</li>
         </ul>
       </div>
     </div>
@@ -625,8 +625,8 @@
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>Narrate the decisions, not just the syntax — which filter, which join, what could go wrong, and how you'd check.</li>
-          <li>State your query's assumptions out loud before running it, so a wrong assumption gets caught by a listener, not discovered downstream.</li>
+          <li><mark>Narrate the decisions</mark>, not just the syntax — which filter, which join, what could go wrong, and how you'd check.</li>
+          <li>State your query's <mark>assumptions out loud</mark> before running it, so a wrong assumption gets caught by a listener, not discovered downstream.</li>
         </ul>
       </div>
 
