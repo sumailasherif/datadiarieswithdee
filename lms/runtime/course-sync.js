@@ -336,6 +336,14 @@ export function markModuleCompletedAndUnlockNext(
   return { store, unlockedNext: nextModule };
 }
 
+/* One celebration for every course: confetti plus a message saying what just unlocked. */
+export function celebrateModuleComplete(modMeta, nextModule) {
+  window.DDMotion?.celebrate();
+  window.DDMotion?.toast(
+    nextModule ? `${modMeta.code} complete. ${nextModule.code} is unlocked.` : `${modMeta.code} complete. You finished the course.`,
+  );
+}
+
 export function getCourseSummary(store, courseId = "course-03") {
   const cfg = getCourseConfig(courseId);
   const seq = cfg.modules;
@@ -1344,9 +1352,9 @@ export function renderProjectMilestonePanel({
 
       <div class="lms-milestone-banner">
         <svg class="lms-milestone-banner-art" viewBox="0 0 220 180" aria-hidden="true">
-          <circle cx="170" cy="40" r="76" fill="none" stroke="#5eead4" stroke-width="1.5" />
-          <circle cx="170" cy="40" r="46" fill="none" stroke="#99f6e4" stroke-width="1.2" />
-          <path d="M90 175 L210 55 M125 175 L210 90 M160 175 L210 125" stroke="#5eead4" stroke-width="1.2" />
+          <circle cx="170" cy="40" r="76" fill="none" stroke="#d9a58d" stroke-width="1.5" />
+          <circle cx="170" cy="40" r="46" fill="none" stroke="#e5e1da" stroke-width="1.2" />
+          <path d="M90 175 L210 55 M125 175 L210 90 M160 175 L210 125" stroke="#d9a58d" stroke-width="1.2" />
         </svg>
         <div class="lms-milestone-banner-inner">
           <span class="lms-milestone-pill">Milestone</span>
@@ -1563,42 +1571,42 @@ function buildCheckpointPatternSvg({ bgStart, bgEnd, accent, accentSoft }) {
 export const COURSE_CHECKPOINT_MEDIA = {
   "course-01": {
     headerImageUrl: buildCheckpointPatternSvg({
-      bgStart: "#1c1917",
-      bgEnd: "#431407",
-      accent: "#f59e0b",
-      accentSoft: "#fde68a",
+      bgStart: "#202943",
+      bgEnd: "#202943",
+      accent: "#d9a58d",
+      accentSoft: "#e5e1da",
     }),
   },
   "course-02": {
     headerImageUrl: buildCheckpointPatternSvg({
-      bgStart: "#0f172a",
-      bgEnd: "#172554",
-      accent: "#38bdf8",
-      accentSoft: "#93c5fd",
+      bgStart: "#202943",
+      bgEnd: "#202943",
+      accent: "#d9a58d",
+      accentSoft: "#e5e1da",
     }),
   },
   "course-03": {
     headerImageUrl: buildCheckpointPatternSvg({
-      bgStart: "#0f172a",
-      bgEnd: "#0a2540",
-      accent: "#f43f5e",
-      accentSoft: "#5eead4",
+      bgStart: "#202943",
+      bgEnd: "#202943",
+      accent: "#d9a58d",
+      accentSoft: "#e5e1da",
     }),
   },
   "course-04": {
     headerImageUrl: buildCheckpointPatternSvg({
-      bgStart: "#042f2e",
-      bgEnd: "#134e4a",
-      accent: "#2dd4bf",
-      accentSoft: "#99f6e4",
+      bgStart: "#202943",
+      bgEnd: "#202943",
+      accent: "#d9a58d",
+      accentSoft: "#e5e1da",
     }),
   },
   "course-cyber": {
     headerImageUrl: buildCheckpointPatternSvg({
-      bgStart: "#1e1b4b",
-      bgEnd: "#2e1065",
-      accent: "#a78bfa",
-      accentSoft: "#22d3ee",
+      bgStart: "#202943",
+      bgEnd: "#202943",
+      accent: "#d9a58d",
+      accentSoft: "#e5e1da",
     }),
   },
 };

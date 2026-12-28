@@ -1,0 +1,291 @@
+/* ==========================================================================
+   The Data Diaries With Dee + Emberlern: shared brand tokens and motion layer
+   Loaded by every page, after its own styles.
+   Main site: Deep Blue, Midnight, white. Courses: Ink, Paper, Terracotta.
+   Course pages are detected by their body; portal pages set <html data-brand="emberlern">.
+   Behaviour lives in /brand/motion.js. All motion is off for reduced-motion users.
+   ========================================================================== */
+
+/* Self-hosted brand type (SIL Open Font License) */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/brand/fonts/plus-jakarta-sans.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/brand/fonts/plus-jakarta-sans-italic.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/brand/fonts/jetbrains-mono.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Data Diaries */
+  --dd-deep-blue: #162f82;
+  --dd-midnight: #060a3d;
+  --dd-mist: #f4f5ff;
+  --dd-periwinkle: #c9ccff;
+  --dd-slate: #4b5085;
+  --dd-line: #d9dcf2;
+
+  /* Emberlern */
+  --em-paper: #f5f2ec;
+  --em-ink: #202943;
+  --em-terracotta: #a96347;
+  --em-terracotta-dark: #96523a;
+  --em-clay: #d9a58d;
+  --em-stone: #41495b;
+  --em-sand: #e5e1da;
+
+  /* Role tokens used by the motion layer and auth.js */
+  --brand-action: var(--dd-deep-blue);
+  --brand-action-hover: var(--dd-midnight);
+  --brand-ink: var(--dd-midnight);
+  --brand-soft-accent: var(--dd-periwinkle);
+  --brand-ground: var(--dd-mist);
+  --brand-rule: var(--dd-line);
+  --brand-quiet: var(--dd-slate);
+
+  /* Motion tokens */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1);
+  --dur-press: 120ms;
+  --dur-ui: 220ms;
+  --dur-enter: 480ms;
+}
+
+html[data-brand="emberlern"],
+:root:has(body[data-course]),
+:root:has(body.savanna-lms) {
+  --brand-action: var(--em-terracotta);
+  --brand-action-hover: var(--em-terracotta-dark);
+  --brand-ink: var(--em-ink);
+  --brand-soft-accent: var(--em-clay);
+  --brand-ground: var(--em-paper);
+  --brand-rule: var(--em-sand);
+  --brand-quiet: var(--em-stone);
+}
+
+/* ---------- Toast ---------- */
+
+.dd-toasts {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 10000;
+  display: grid;
+  gap: 10px;
+  max-width: min(360px, calc(100vw - 40px));
+  pointer-events: none;
+}
+
+.dd-toast {
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: var(--brand-ink);
+  color: #ffffff;
+  font: 600 15px/1.45 "Plus Jakarta Sans", Arial, sans-serif;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+}
+
+/* The LMS runtime redraws on every click. Content only animates in when the lesson changes. */
+body.dd-same-lesson .lms-reading-column > * {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ---------- Page transition (crossfade between pages) ---------- */
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root) {
+    animation: dd-page-out 140ms ease-in both;
+  }
+
+  ::view-transition-new(root) {
+    animation: dd-page-in 260ms var(--ease-out) both;
+  }
+
+  /* Shared element: the chosen course cover grows into the course header */
+  ::view-transition-group(dd-course) {
+    animation-duration: 420ms;
+    animation-timing-function: var(--ease-out);
+  }
+
+  /* ---------- Press feedback. `scale` composes with any hover transform. ---------- */
+  :where(button, summary, [role="tab"], .btn, .btn-primary, .btn-ghost, .nav-cta, .ember-btn, .dl-btn, .mod-open, .lms-btn, .dd-btn):not(:disabled) {
+    transition: transform var(--dur-ui) var(--ease-out), scale var(--dur-press) ease-out, background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+  }
+
+  :is(button, .btn, .btn-primary, .btn-ghost, .nav-cta, .ember-btn, .dl-btn, .mod-open, .lms-btn, .dd-btn):not(:disabled):active {
+    scale: 0.97;
+  }
+
+  /* Magnetic main buttons */
+  .dd-magnetic {
+    translate: var(--dd-x, 0) var(--dd-y, 0);
+    transition: translate 420ms var(--ease-spring), transform var(--dur-ui) var(--ease-out), scale var(--dur-press) ease-out, background-color 180ms ease, color 180ms ease;
+  }
+
+  .dd-magnetic.is-tracking {
+    transition-duration: 90ms, var(--dur-ui), var(--dur-press), 180ms, 180ms;
+  }
+
+  /* ---------- Entrances, one per kind of content. Only used below the fold. ---------- */
+  .dd-enter {
+    transition: opacity var(--dur-enter) var(--ease-out), translate var(--dur-enter) var(--ease-out), scale var(--dur-enter) var(--ease-out), clip-path 720ms var(--ease-out);
+    transition-delay: calc(var(--dd-i, 0) * 55ms);
+  }
+
+  .dd-enter[data-enter="rise"]:not(.is-in) {
+    opacity: 0;
+    translate: 0 18px;
+  }
+
+  .dd-enter[data-enter="slide"]:not(.is-in) {
+    opacity: 0;
+    translate: -20px 0;
+  }
+
+  .dd-enter[data-enter="settle"]:not(.is-in) {
+    opacity: 0;
+    scale: 0.96;
+  }
+
+  .dd-enter[data-enter="wipe"]:not(.is-in) {
+    clip-path: inset(0 0 100% 0 round 14px);
+  }
+
+  .dd-enter[data-enter="wipe"].is-in {
+    clip-path: inset(0 0 0 0 round 14px);
+  }
+
+  /* Headlines arrive word by word from behind a mask */
+  .dd-word {
+    display: inline-block;
+    overflow: clip;
+    overflow-clip-margin: 0.04em;
+    padding-block: 0.14em;
+    margin-block: -0.14em;
+    vertical-align: top;
+  }
+
+  .dd-word > span {
+    display: inline-block;
+    transition: translate 620ms var(--ease-out);
+    transition-delay: calc(var(--dd-w, 0) * 38ms);
+  }
+
+  .dd-split:not(.is-in) .dd-word > span {
+    translate: 0 125%;
+  }
+
+  /* ---------- Accordions open to their real height ---------- */
+  @supports (interpolate-size: allow-keywords) {
+    :root {
+      interpolate-size: allow-keywords;
+    }
+
+    details::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition: block-size 300ms var(--ease-out), content-visibility 300ms allow-discrete;
+    }
+
+    details[open]::details-content {
+      block-size: auto;
+    }
+  }
+
+  /* ---------- Form error ---------- */
+  .dd-shake {
+    animation: dd-shake 380ms ease-in-out;
+  }
+
+  /* ---------- Next step beacon in the courses platform ---------- */
+  .lms-next-module-card[data-unlocked="true"] .lms-btn:not(:disabled),
+  .lms-lesson-item[data-status="active"] .lms-lesson-state-icon {
+    animation: dd-beacon 2.2s ease-out 3;
+  }
+}
+
+/* ---------- Connected line, from the logo. Drawn once on course headers. ---------- */
+.dd-line-host {
+  position: relative;
+}
+
+.dd-line {
+  position: absolute;
+  right: clamp(20px, 5vw, 72px);
+  top: 30%;
+  width: min(30vw, 380px);
+  height: auto;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--em-clay);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.dd-line rect {
+  fill: var(--em-ink);
+}
+
+@media (max-width: 1080px) {
+  .dd-line {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dd-line path {
+    stroke-dasharray: 1;
+    animation: dd-draw 1.3s var(--ease-out) 200ms both;
+  }
+
+  .dd-line rect {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: dd-node 420ms var(--ease-spring) both;
+  }
+
+  .dd-line rect:last-child {
+    animation-delay: 1s;
+  }
+}
+
+@keyframes dd-page-out { to { opacity: 0; } }
+@keyframes dd-page-in { from { opacity: 0; } }
+@keyframes dd-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes dd-node { from { scale: 0; } to { scale: 1; } }
+@keyframes dd-beacon {
+  0% { box-shadow: 0 0 0 0 rgba(217, 165, 141, 0.75); }
+  70%, 100% { box-shadow: 0 0 0 10px rgba(217, 165, 141, 0); }
+}
+@keyframes dd-shake {
+  20%, 60% { translate: -6px 0; }
+  40%, 80% { translate: 6px 0; }
+}
+
+@media print {
+  .dd-enter,
+  .dd-word > span {
+    opacity: 1 !important;
+    translate: none !important;
+    scale: none !important;
+    clip-path: none !important;
+  }
+}

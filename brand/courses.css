@@ -1,0 +1,122 @@
+/* Main site: course catalogue
+   Brand kit v1.0 colours and type, applied over the styles inside courses.html. */
+
+:root {
+  --ink: #060a3d;
+  --ink-2: #060a3d;
+  --body: #4b5085;
+  --muted: #4b5085;
+  --navy: #060a3d;
+  --navy-mid: #060a3d;
+  --brand: #162f82;
+  --brand-hover: #060a3d;
+  --brand-soft: #f4f5ff;
+  --brand-tint: #c9ccff;
+  --sky: #162f82;
+  --surface: #f4f5ff;
+  --border: #d9dcf2;
+  --border-strong: #d9dcf2;
+  --shadow-xs: 0 1px 2px rgba(6, 10, 61,0.05);
+  --shadow-sm: 0 6px 24px rgba(6, 10, 61,0.06);
+  --shadow-md: 0 16px 40px rgba(22, 47, 130,0.10);
+}
+
+nav {
+  background: rgba(6, 10, 61,0.92);
+}
+
+.nav-brand-badge {
+  background: rgba(201, 204, 255,0.16);
+  color: #c9ccff;
+  border: 1px solid rgba(201, 204, 255,0.28);
+}
+
+.nav-back {
+  color: rgba(201, 204, 255,0.72);
+}
+
+.nav-cta {
+  box-shadow: 0 6px 20px rgba(6, 10, 61,0.4);
+}
+
+.mobile-menu {
+  background: rgba(6, 10, 61,0.98);
+}
+
+.btn-primary {
+  color: #060a3d;
+  box-shadow: 0 12px 32px rgba(6, 10, 61,0.3);
+}
+
+.btn-primary:hover {
+  background: #f4f5ff;
+}
+
+.btn-brand {
+  box-shadow: 0 8px 24px rgba(6, 10, 61,0.24);
+}
+
+.courses-hero {
+  background: #060a3d;
+}
+
+.courses-hero::before {
+  background: none;
+}
+
+.courses-hero h1 em {
+  color: #c9ccff;
+}
+
+.courses-hero p.lead {
+  color: rgba(201, 204, 255,0.82);
+}
+
+.hm-item span {
+  color: rgba(201, 204, 255,0.72);
+}
+
+.course-mode-badge {
+  background: rgba(6, 10, 61,0.82);
+}
+
+.btn-card-solid {
+  box-shadow: 0 6px 16px rgba(6, 10, 61,0.22);
+}
+
+.price-card.pro {
+  background: #060a3d;
+  border-color: rgba(201, 204, 255,0.24);
+}
+
+.price-card.pro .price-tier {
+  color: #c9ccff;
+}
+
+.price-card.pro .price-desc {
+  color: rgba(201, 204, 255,0.82);
+}
+
+.price-card.pro .price-list li::before {
+  color: #c9ccff;
+}
+
+.portal-band {
+  background: #060a3d;
+}
+
+.portal-band p {
+  color: rgba(201, 204, 255,0.8);
+}
+
+footer {
+  background: #060a3d;
+}
+
+footer a {
+  color: #c9ccff;
+}
+
+/* Buttons on dark are white with Deep Blue text */
+nav .nav-cta, .mobile-menu .nav-cta { background: #ffffff !important; color: #162f82 !important; box-shadow: none; }
+nav .nav-cta:hover, .mobile-menu .nav-cta:hover { background: #c9ccff !important; color: #060a3d !important; }

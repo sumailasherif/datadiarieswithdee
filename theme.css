@@ -1,110 +1,76 @@
-/* DataDiarieswithDee — Per-Course Brand Palette Overrides & Subtle Motion
-   Gives each course overview page its own distinct color identity matching the Savanna LMS shell. */
+@import url("/brand/brand.css");
+
+/* Emberlern course overview pages, brand kit v1.0.
+   One palette for all courses; each course keeps its own hue as a marker line only.
+   Motion comes from /brand/brand.css and /brand/motion.js. */
 
 :root,
 :root:not([data-theme="light"]) {
-  --paper: #f8fafc;
+  --paper: #f5f2ec;
   --surface: #ffffff;
-  --sunk: #f1f5f9;
-  --ink: #0f172a;
-  --body: #334155;
-  --muted: #5a6685;
-  --faint: #8492b4;
-  --ember: #c81e2b;
-  --ember-wash: rgba(200, 30, 43, 0.09);
-  --ember-edge: rgba(200, 30, 43, 0.28);
-  --dusk: #0f766e;
-  --dusk-wash: rgba(15, 118, 110, 0.10);
-  --line: rgba(15, 23, 42, 0.12);
-  --line-soft: rgba(15, 23, 42, 0.07);
+  --card: #ffffff;
+  --sunk: #e5e1da;
+  --ink: #202943;
+  --body: #202943;
+  --muted: #41495b;
+  --faint: #41495b;
+  --ember: #96523a;
+  --ember-wash: rgba(169, 99, 71, 0.08);
+  --ember-edge: rgba(169, 99, 71, 0.3);
+  --dusk: #202943;
+  --dusk-wash: rgba(32, 41, 67, 0.06);
+  --line: #e5e1da;
+  --line-soft: #e5e1da;
+  --display: "Plus Jakarta Sans", Arial, sans-serif;
+  --sans: "Plus Jakarta Sans", Arial, sans-serif;
+  --mono: "JetBrains Mono", "Courier New", monospace;
 }
 
-/* Course 01 — Executive Operations (Warm Terracotta / Amber) */
-body[data-course="course-01"] {
-  --paper: #faf8f5;
-  --sunk: #f5efe6;
-  --ember: #b45309;
-  --ember-wash: rgba(180, 83, 9, 0.10);
-  --ember-edge: rgba(180, 83, 9, 0.30);
-  --dusk: #92400e;
-  --dusk-wash: rgba(146, 64, 14, 0.10);
+body[data-course="course-01"] { --course-accent: #b45309; }
+body[data-course="course-02"] { --course-accent: #1d4ed8; }
+body[data-course="course-03"] { --course-accent: #c81e2b; }
+body[data-course="course-04"] { --course-accent: #0f766e; }
+body[data-course="course-cyber"] { --course-accent: #6d28d9; }
+
+/* Ink course hero */
+body[data-course] .masthead,
+body[data-course]:not(.savanna-lms) header.head {
+  background: #202943;
+  border-bottom: 4px solid var(--course-accent);
 }
 
-/* Course 02 — Customer Operations (Royal Cobalt Blue) */
-body[data-course="course-02"] {
-  --paper: #f4f7ff;
-  --sunk: #e8efff;
-  --ember: #1d4ed8;
-  --ember-wash: rgba(29, 78, 216, 0.10);
-  --ember-edge: rgba(29, 78, 216, 0.30);
-  --dusk: #0284c7;
-  --dusk-wash: rgba(2, 132, 199, 0.10);
+body[data-course]:not(.savanna-lms) :is(.masthead, header.head) :is(h1, .spec b) { color: #ffffff; }
+body[data-course]:not(.savanna-lms) :is(.masthead, header.head) :is(.label, h1 em) { color: #d9a58d; }
+body[data-course]:not(.savanna-lms) :is(.masthead, header.head) :is(.promise, .standfirst, .sep) { color: #e5e1da; }
+body[data-course]:not(.savanna-lms) :is(.masthead, header.head) .spec { border-top-color: rgba(255, 255, 255, 0.16); }
+
+body[data-course]:not(.savanna-lms) :is(h1, h2, h3) {
+  font-weight: 800;
+  letter-spacing: -0.03em;
 }
 
-/* Course 03 — Data Analytics (Savanna Crimson) */
-body[data-course="course-03"] {
-  --paper: #f8fafc;
-  --sunk: #fef2f2;
-  --ember: #c81e2b;
-  --ember-wash: rgba(200, 30, 43, 0.10);
-  --ember-edge: rgba(200, 30, 43, 0.30);
-  --dusk: #0f766e;
-  --dusk-wash: rgba(15, 118, 110, 0.10);
+body[data-course] h1 em { font-style: normal; }
+
+body .dl-btn {
+  background: #a96347;
+  border-color: #a96347;
+  color: #ffffff;
+  font-weight: 600;
 }
 
-/* Course 04 — Customer Support Foundations (Forest Teal) */
-body[data-course="course-04"] {
-  --paper: #f3faf8;
-  --sunk: #e6f6f2;
-  --ember: #0f766e;
-  --ember-wash: rgba(15, 118, 110, 0.10);
-  --ember-edge: rgba(15, 118, 110, 0.30);
-  --dusk: #059669;
-  --dusk-wash: rgba(5, 150, 105, 0.10);
+body .dl-btn:hover {
+  background: #96523a;
+  border-color: #96523a;
 }
 
-/* Cyber Security — Electric Violet / Cyber Cyan */
-body[data-course="course-cyber"] {
-  --paper: #f7f5ff;
-  --sunk: #ede9fe;
-  --ember: #6d28d9;
-  --ember-wash: rgba(109, 40, 217, 0.10);
-  --ember-edge: rgba(109, 40, 217, 0.30);
-  --dusk: #0891b2;
-  --dusk-wash: rgba(8, 145, 178, 0.10);
-}
+/* Legacy crumb bar and links with inline colours */
+body > div[style*="#12100E"] { background: #202943 !important; }
+body > div[style*="#12100E"] a { color: #d9a58d !important; }
+a[style*="#B0522F"] { color: #96523a !important; }
 
-.strip {
-  background: #0f172a !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-}
-.strip a { color: #e2e8f0 !important; }
-.strip a.r { color: rgba(255, 255, 255, 0.72) !important; }
-
-/* Tasteful Overview Motion */
-@keyframes dd-overview-rise {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-body[data-course] header,
-body[data-course] main,
-body[data-course] section {
-  animation: dd-overview-rise 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-body[data-course] a,
-body[data-course] .card,
-body[data-course] .mod,
-body[data-course] .btn {
-  transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease, color 160ms ease;
-}
+.strip { background: #202943 !important; }
+.strip a { color: #f5f2ec !important; }
+.strip a.r { color: #e5e1da !important; }
 
 @media (prefers-reduced-motion: reduce) {
   * {

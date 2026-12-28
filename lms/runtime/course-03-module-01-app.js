@@ -5,6 +5,7 @@
    ========================================================================== */
 
 import {
+  celebrateModuleComplete,
   applyCourseTheme,
   buildModuleCheckpointData,
   COURSE_03_TRACK,
@@ -1694,6 +1695,7 @@ function initCourseApp() {
           state.completedLessonIds = state.completedLessonIds.filter((id) => id !== current.id);
         } else {
           state.completedLessonIds.push(current.id);
+          window.DDMotion?.celebrate({ small: true, x: event.clientX || undefined, y: event.clientY || undefined });
         }
         persist();
         render();
@@ -1703,8 +1705,10 @@ function initCourseApp() {
       if (action === "complete-module") {
         const allIds = LESSONS.map((l) => l.id);
         state.completedLessonIds = [...new Set([...state.completedLessonIds, ...allIds])];
+        const firstTime = !isModuleCompleted(store, MODULE_ID);
         markModuleCompletedAndUnlockNext(store, MODULE_ID, allIds);
         render();
+        if (firstTime) celebrateModuleComplete(getModuleMeta(MODULE_ID), NEXT_MODULE);
         return;
       }
 

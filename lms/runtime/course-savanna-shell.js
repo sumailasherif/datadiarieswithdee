@@ -20,6 +20,7 @@ import {
   isModuleCompleted,
   isModuleUnlocked,
   loadCourseStore,
+  celebrateModuleComplete,
   markModuleCompletedAndUnlockNext,
   renderAppIconRail,
   renderContextHeader,
@@ -674,14 +675,17 @@ function initUniversalSavannaModule() {
           setCompletedLessonIds(done.filter((id) => id !== current.id));
         } else {
           setCompletedLessonIds([...done, current.id]);
+          window.DDMotion?.celebrate({ small: true, x: event.clientX || undefined, y: event.clientY || undefined });
         }
         render();
         return;
       }
 
       if (action === "complete-module") {
+        const firstTime = !isModuleCompleted(store, moduleId);
         markModuleCompletedAndUnlockNext(store, moduleId, lessonIds, courseId);
         render();
+        if (firstTime) celebrateModuleComplete(modMeta, nextModule);
         return;
       }
 

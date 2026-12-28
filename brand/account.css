@@ -1,0 +1,24 @@
+/* Emberlern: my courses
+   Brand kit v1.0 colours and type, applied over the styles inside account.html. */
+
+:root {
+  --bg: #f5f2ec;
+  --ink: #202943;
+  --body: #202943;
+  --muted: #41495b;
+  --border: #e5e1da;
+  --brand: #a96347;
+  --brand-soft: #f5f2ec;
+}
+
+.course {
+  box-shadow: 0 6px 20px -14px rgba(32, 41, 67, 0.14);
+}
+
+.btn, button.alt {
+  border: 1px solid rgba(169, 99, 71, 0.24);
+}
+
+.msg.err {
+  color: #be123c;
+}

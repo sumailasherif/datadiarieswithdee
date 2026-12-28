@@ -1,0 +1,69 @@
+/* Emberlern: sign in
+   Brand kit v1.0 colours and type, applied over the styles inside login.html. */
+
+:root {
+  --bg: #f5f2ec;
+  --ink: #202943;
+  --body: #202943;
+  --muted: #41495b;
+  --border: #e5e1da;
+  --brand: #a96347;
+  --brand-hover: #96523a;
+  --brand-soft: #f5f2ec;
+}
+
+.auth-aside {
+  background: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px), #202943;
+}
+
+.aside-brand em {
+  color: #d9a58d;
+}
+
+.aside-back {
+  color: #e5e1da;
+  border: 1px solid rgba(217, 165, 141, 0.25);
+}
+
+.aside-kicker {
+  color: #d9a58d;
+}
+
+.aside-main p {
+  color: rgba(229, 225, 218, 0.84);
+}
+
+.aside-photo {
+  box-shadow: 0 22px 48px -20px rgba(32, 41, 67, 0.7);
+}
+
+.aside-photo-cap {
+  background: linear-gradient(180deg, transparent 0%, rgba(32, 41, 67, 0.9) 100%);
+}
+
+.aside-stat span {
+  color: #e5e1da;
+}
+
+.auth-card {
+  box-shadow: 0 20px 50px -28px rgba(32, 41, 67, 0.22);
+}
+
+.tabs button.on {
+  box-shadow: 0 2px 8px rgba(32, 41, 67, 0.08);
+}
+
+input[type="email"]:focus, input[type="password"]:focus {
+  box-shadow: 0 0 0 3px rgba(32, 41, 67, 0.14);
+}
+
+.msg.err {
+  color: #be123c;
+}
+
+.msg.ok {
+  color: #047857;
+}
+
+/* Hand-set: small accent text needs the darker Terracotta */
+.msg.info { color: #96523a; }

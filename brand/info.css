@@ -1,0 +1,70 @@
+/* Main site: about, FAQ and training pages
+   Brand kit v1.0 colours and type, applied over the styles inside corporate-data-training-ghana.html. */
+
+:root {
+  --navy: #060a3d;
+  --navy-mid: #060a3d;
+  --navy-light: #162f82;
+  --blue: #162f82;
+  --accent: #162f82;
+  --sky: #162f82;
+  --sky-light: #d9dcf2;
+  --off-white: #f4f5ff;
+  --muted: #4b5085;
+  --border: rgba(22, 47, 130,0.15);
+}
+
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+h1, h2, h3 {
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+}
+
+.nav-brand {
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+}
+
+.section-kicker {
+  font-family: "JetBrains Mono", monospace;
+}
+
+.hero-page .section-kicker {
+  color: #c9ccff;
+}
+
+.hero-page .rule {
+  background: #c9ccff;
+}
+
+.card h3 {
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.card .tag {
+  font-family: "JetBrains Mono", monospace;
+}
+
+.delivery-section .section-kicker {
+  color: #c9ccff;
+}
+
+.delivery-section .rule {
+  background: #c9ccff;
+}
+
+.cta-section {
+  background: #060a3d;
+}
+
+/* Hand-set: these pages carry inline colours in the closing section */
+.cta-section .section-kicker { color: #c9ccff !important; }
+.cta-section .rule { background: #c9ccff !important; }
+.cta-section .btn-primary { background: #ffffff; color: #162f82; }
+h1, h2, h3 { font-weight: 800; letter-spacing: -0.03em; }
+.nav-cta, .btn-primary { border-radius: 999px; }
+.nav-cta:hover, .btn-primary:hover { background: #060a3d; }
+.cta-section .btn-primary:hover { background: #c9ccff; }
+.hero-page .btn-primary { background: #ffffff; color: #162f82; }
+.hero-page .btn-primary:hover { background: #c9ccff; }
