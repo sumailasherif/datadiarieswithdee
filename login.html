@@ -290,7 +290,7 @@
     color: var(--ink);
     margin: 14px 0 6px;
   }
-  input[type="email"], input[type="password"] {
+  input[type="email"], input[type="password"], input[type="text"] {
     width: 100%;
     padding: 12px 14px;
     border: 1px solid var(--border);
@@ -302,7 +302,7 @@
     outline: none;
     transition: border-color 0.18s ease, box-shadow 0.18s ease;
   }
-  input[type="email"]:focus, input[type="password"]:focus {
+  input[type="email"]:focus, input[type="password"]:focus, input[type="text"]:focus {
     border-color: var(--brand);
     box-shadow: 0 0 0 3px rgba(27, 35, 230, 0.14);
   }
@@ -441,6 +441,15 @@
           <button type="submit" class="submit-btn">Save new password</button>
         </form>
 
+        <form id="demo" style="display:none" novalidate>
+          <div class="divider">or try the demo</div>
+          <label for="demo-name">Your name, as it should appear on the certificate</label>
+          <input id="demo-name" type="text" autocomplete="name" maxlength="60" required>
+          <button type="submit" class="submit-btn">Start demo</button>
+          <p class="auth-sub" style="margin:10px 0 0">No account needed. Every module is open, and your demo progress stays in this browser.</p>
+          <div class="msg" id="demo-msg" role="status"></div>
+        </form>
+
         <div class="msg" id="msg" role="status"></div>
       </div>
     </div>
@@ -455,6 +464,19 @@ document.addEventListener('DOMContentLoaded', function () {
   var next = new URLSearchParams(location.search).get('next');
 
   function say(t, c) { msg.textContent = t; msg.className = 'msg ' + (c || ''); }
+
+  // When the accounts service can't be reached, say so plainly instead of "Failed to fetch".
+  var OFFLINE = 'We can\u2019t reach the sign-in service right now. Check your connection and try again in a few minutes. The free lessons still work without an account.';
+  function why(error) {
+    return error.name === 'AuthRetryableFetchError' || /failed to fetch|networkerror|load failed/i.test(error.message || '') ? OFFLINE : error.message;
+  }
+  // Google sign-in leaves this page, so check that the service answers first. Any reply counts.
+  function serviceAnswers() {
+    var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 8000);
+    return fetch(DD.config.SUPABASE_URL + '/auth/v1/health', { mode: 'no-cors', cache: 'no-store', signal: stop.signal })
+      .then(function () { return true; }, function () { return false; })
+      .then(function (ok) { clearTimeout(timer); return ok; });
+  }
 
   function setMode(m) {
     mode = m;
@@ -477,7 +499,11 @@ document.addEventListener('DOMContentLoaded', function () {
     if (window.DD && DD.configured && DD.client && DD.config.GOOGLE_LOGIN) {
       $('g').disabled = true;
       say('Redirecting to Google...', 'info');
-      DD.google(next).then(function (r) {
+      serviceAnswers().then(function (ok) {
+        if (ok) return DD.google(next);
+        $('g').disabled = false;
+        say(OFFLINE, 'err');
+      }).then(function (r) {
         if (r && r.error) {
           $('g').disabled = false;
           say('Google Sign-In is not enabled in Supabase yet (' + r.error.message + '). Please use email sign-in or enable Google in Supabase Auth Providers.', 'err');
@@ -494,6 +520,19 @@ document.addEventListener('DOMContentLoaded', function () {
   if (!window.DD || !DD.configured) {
     $('setup').style.display = 'block';
     return;
+  }
+
+  // Demo pass: shown at /login?demo, and always on a local preview.
+  if (DD.config.DEMO && (new URLSearchParams(location.search).has('demo') || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) {
+    $('demo').style.display = 'block';
+    $('demo').onsubmit = function (e) {
+      e.preventDefault();
+      var name = $('demo-name').value.trim().replace(/\s+/g, ' ');
+      var tell = function (t) { $('demo-msg').textContent = t; $('demo-msg').className = 'msg err'; };
+      if (!name) { tell('Type your name first.'); $('demo-name').focus(); return; }
+      try { DD.startDemo(name); } catch (x) { tell('This browser is blocking saved data, so the demo cannot start.'); return; }
+      location.replace(DD.safeNext(next));
+    };
   }
 
   DD.ready.then(function () {
@@ -524,7 +563,7 @@ document.addEventListener('DOMContentLoaded', function () {
       var p = mode === 'in' ? DD.signIn(em, pw) : DD.signUp(em, pw);
       p.then(function (r) {
         $('go').disabled = false;
-        if (r.error) { say(r.error.message, 'err'); return; }
+        if (r.error) { say(why(r.error), 'err'); return; }
         if (mode === 'up' && !r.data.session) {
           say('Check your inbox: we sent a confirmation link to ' + em + '. Click it, then sign in.', 'ok');
           return;
@@ -532,16 +571,16 @@ document.addEventListener('DOMContentLoaded', function () {
         location.replace(DD.safeNext(next));
       }).catch(function () {
         $('go').disabled = false;
-        say('Could not reach the authentication server right now. Please try again shortly.', 'err');
+        say(OFFLINE, 'err');
       });
     };
     $('forgot').onclick = function () {
       var em = $('email').value.trim();
       if (!em) { say('Type your email above first.', 'err'); return; }
       DD.reset(em).then(function (r) {
-        say(r.error ? r.error.message : 'If that email has an account, a reset link is on its way.', r.error ? 'err' : 'ok');
+        say(r.error ? why(r.error) : 'If that email has an account, a reset link is on its way.', r.error ? 'err' : 'ok');
       }).catch(function () {
-        say('Could not reach the authentication server right now.', 'err');
+        say(OFFLINE, 'err');
       });
     };
     $('f2').onsubmit = function (e) {
@@ -549,7 +588,7 @@ document.addEventListener('DOMContentLoaded', function () {
       var p = $('np').value;
       if (p.length < 8) { say('Use at least 8 characters.', 'err'); return; }
       DD.setPassword(p).then(function (r) {
-        if (r.error) { say(r.error.message, 'err'); }
+        if (r.error) { say(why(r.error), 'err'); }
         else {
           say('Password updated. Taking you to your courses...', 'ok');
           setTimeout(function () { location.replace('/account'); }, 1200);

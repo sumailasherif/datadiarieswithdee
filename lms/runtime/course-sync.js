@@ -196,8 +196,17 @@ export function applyCourseTheme(courseId = "course-03") {
   document.body.setAttribute("data-course", resolved);
 }
 
+/* The demo pass (auth.js) opens every module and keeps its own progress, apart from real progress. */
+export function isDemo() {
+  try {
+    return !!JSON.parse(window.localStorage.getItem("ddd_demo_pass"))?.name;
+  } catch {
+    return false;
+  }
+}
+
 export function getStorageKey(courseId = "course-03") {
-  return `ddd_lms_course_v2:${courseId}`;
+  return `ddd_lms_course_v2:${isDemo() ? "demo:" : ""}${courseId}`;
 }
 
 export function getModuleIndex(moduleId, courseId = detectCourseIdFromModuleId(moduleId)) {
@@ -265,7 +274,7 @@ export function loadCourseStore(courseId = "course-03") {
       };
     }
 
-    if (courseId === "course-03") {
+    if (courseId === "course-03" && !isDemo()) {
       const legacyRaw = window.localStorage.getItem(LEGACY_M1_KEY);
       if (legacyRaw) {
         const legacy = JSON.parse(legacyRaw);
@@ -304,6 +313,7 @@ export function saveCourseStore(store, courseId = "course-03") {
 }
 
 export function isModuleUnlocked(store, moduleId, courseId = detectCourseIdFromModuleId(moduleId)) {
+  if (isDemo()) return true;
   const cfg = getCourseConfig(courseId);
   if (cfg.modules[0] && cfg.modules[0].id === moduleId) return true;
   if (store.unlockedModules.includes(moduleId)) return true;

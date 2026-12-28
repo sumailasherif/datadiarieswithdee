@@ -36,9 +36,12 @@ import { layoutLesson } from "./lesson-layout.js";
 import { layoutMilestone, rememberOpenBars, renderMilestonePage } from "./milestone-page.js";
 import {
   buildSubModules,
+  explainCompletionLock,
   findGroupOf,
   isCheckPassed,
   listenForChecks,
+  markCompletionLock,
+  pendingChecks,
   renderKnowledgeCheck,
   renderRecapCards,
   renderSubModules,
@@ -239,7 +242,7 @@ function initUniversalSavannaModule() {
         <h1>${escapeHtml(modMeta.code)}: ${escapeHtml(modMeta.title)} is locked</h1>
         <p>
           Complete <strong>${escapeHtml(prevModule ? `${prevModule.code}: ${prevModule.title}` : "the previous module")}</strong>
-          and click <strong>Mark Module Complete</strong> to unlock this module and keep your course progress in sync.
+          to unlock this module. You need to pass all of its Knowledge Checks, then mark it complete.
         </p>
         <div class="lms-locked-actions">
           <a class="lms-btn lms-btn-primary" href="${prevModule ? prevModule.href : firstMod.href}">
@@ -569,6 +572,7 @@ function initUniversalSavannaModule() {
     `;
     restoreOpenBars();
     submission?.paint();
+    if (!modCompleted) markCompletionLock(root, pendingChecks(subGroups, store));
   }
 
   function navigateToLesson(lessonId, anchor, scrollToTop = true) {
@@ -649,6 +653,12 @@ function initUniversalSavannaModule() {
 
       if (action === "complete-module") {
         const firstTime = !isModuleCompleted(store, moduleId);
+        const pending = firstTime ? pendingChecks(subGroups, store) : [];
+        if (pending.length) {
+          navigateToLesson(pending[0].id, pending[0].anchor, true);
+          explainCompletionLock(pending);
+          return;
+        }
         markModuleCompletedAndUnlockNext(store, moduleId, lessonIds, courseId);
         render();
         if (firstTime) celebrateModuleComplete(modMeta, nextModule);

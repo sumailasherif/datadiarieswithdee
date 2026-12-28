@@ -117,6 +117,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var displayName = meta.full_name || meta.name || '';
     $('who').textContent = displayName ? ('Signed in as ' + displayName + ' (' + DD.user.email + ')') : ('Signed in as ' + DD.user.email);
     $('out').hidden = false;
+    if (DD.demo) $('out').textContent = 'End demo and clear its progress';
     $('out').onclick = function () { DD.signOut().then(function () { location.replace('/'); }); };
     Promise.all([DD.myProgress(), DD.mySubmissions()]).then(function (rs) {
       var prog = rs[0].data || [], subs = rs[1].data || [], C = DD.config.COURSES, A = DD.config.COURSE_ALIASES || {};
@@ -126,7 +127,10 @@ document.addEventListener('DOMContentLoaded', function () {
         var d = E('div', 'course'); d.appendChild(E('h2', '', c.title));
         var b = E('div', 'bar'); var i = E('i'); i.style.width = pct + '%'; b.appendChild(i); d.appendChild(b);
         d.appendChild(E('div', 'small', done + ' of ' + total + ' steps complete (modules + capstone)'));
-        var a = E('a', 'btn', done ? 'Continue' : 'Start'); a.href = c.url; a.style.marginTop = '12px'; d.appendChild(a); $('courses').appendChild(d);
+        var a = E('a', 'btn', done ? 'Continue' : 'Start'); a.href = c.url; a.style.marginTop = '12px'; d.appendChild(a);
+        if (DD.demo) {
+          var cert = E('a', 'btn', 'Sample certificate'); cert.href = '/certificate?course=' + k; cert.style.margin = '12px 0 0 10px'; d.appendChild(cert);
+        } $('courses').appendChild(d);
       });
       if (subs.some(function (s) { return s.content || s.file_path; })) {
         $('sh').hidden = false;

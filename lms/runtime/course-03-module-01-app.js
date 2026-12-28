@@ -14,6 +14,7 @@ import {
   getAvatarInitials,
   getCourseSummary,
   getModuleMeta,
+  getStorageKey,
   isModuleCompleted,
   isModuleUnlocked,
   loadCourseStore,
@@ -32,9 +33,12 @@ import { layoutProse, renderFlipCards, withNames } from "./lesson-layout.js";
 import { layoutMilestone, rememberOpenBars, renderBar, renderMilestonePage } from "./milestone-page.js";
 import {
   buildSubModules,
+  explainCompletionLock,
   findGroupOf,
   isCheckPassed,
   listenForChecks,
+  markCompletionLock,
+  pendingChecks,
   renderKnowledgeCheck,
   renderSubModules,
 } from "./sub-modules.js";
@@ -1509,6 +1513,7 @@ function initCourseApp() {
     `;
     restoreOpenBars();
     submission.paint();
+    if (!isModuleCompleted(store, MODULE_ID)) markCompletionLock(root, pendingChecks(SUB_GROUPS, store));
   }
 
   function navigateToLesson(lessonId, anchor, scrollToTop = true) {
@@ -1644,9 +1649,15 @@ function initCourseApp() {
       }
 
       if (action === "complete-module") {
+        const firstTime = !isModuleCompleted(store, MODULE_ID);
+        const pending = firstTime ? pendingChecks(SUB_GROUPS, store) : [];
+        if (pending.length) {
+          navigateToLesson(pending[0].id, pending[0].anchor, true);
+          explainCompletionLock(pending);
+          return;
+        }
         const allIds = LESSONS.filter((l) => !l.isCheck).map((l) => l.id);
         state.completedLessonIds = [...new Set([...state.completedLessonIds, ...allIds])];
-        const firstTime = !isModuleCompleted(store, MODULE_ID);
         markModuleCompletedAndUnlockNext(store, MODULE_ID, allIds);
         render();
         if (firstTime) celebrateModuleComplete(getModuleMeta(MODULE_ID), NEXT_MODULE);
@@ -1704,7 +1715,7 @@ function initCourseApp() {
   });
 
   window.addEventListener("storage", (e) => {
-    if (e.key === "ddd_lms_course_v2:course-03") {
+    if (e.key === getStorageKey("course-03")) {
       store = loadCourseStore();
       state.completedLessonIds = Array.isArray(store.completedLessonsByModule[MODULE_ID])
         ? [...store.completedLessonsByModule[MODULE_ID]]

@@ -79,6 +79,25 @@ export const isCheckPassed = (store, checkId) => !!store.quizResults?.[checkId]?
 
 export const findGroupOf = (groups, lessonId) => groups?.find((g) => g.lessons.some((l) => l.id === lessonId)) || null;
 
+/* A module can only be completed, and the next one unlocked, when every Knowledge Check is passed. */
+export const pendingChecks = (groups, store) =>
+  (groups || []).map((g) => g.check).filter((check) => check && !isCheckPassed(store, check.id));
+
+/* Call after drawing the page. The "complete module" buttons then say what is still needed.
+   They stay clickable, because a click takes the learner to the next check. */
+export function markCompletionLock(root, pending) {
+  if (!pending.length) return;
+  const label = pending.length === 1 ? "🔒 Pass 1 Knowledge Check first" : `🔒 Pass ${pending.length} Knowledge Checks first`;
+  root.querySelectorAll('[data-pager-action="complete-module"]:not([data-completed="true"])').forEach((button) => {
+    button.textContent = label;
+    button.dataset.checksPending = String(pending.length);
+  });
+}
+
+export function explainCompletionLock(pending) {
+  window.DDMotion?.toast(`Pass this Knowledge Check to finish the module: ${pending[0].subTitle}.`);
+}
+
 /* The collapsible list in the sidebar. Only the group in `openId` is open. */
 export function renderSubModules({ groups, openId, activeId, isDone, store }) {
   const row = (l) => {

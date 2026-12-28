@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your certificate | Data Diaries With Dee</title>
+<link rel="icon" href="/brand/icon-32.png">
+<link rel="stylesheet" href="/brand/brand.css">
+<style>
+  body{margin:0;background:#f5f2ec;color:#202943;font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif}
+  main{max-width:1000px;margin:0 auto;padding:clamp(20px,4vw,44px) 16px}
+  a{color:#96523a}
+  h1{font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.2;margin:18px 0 6px}
+  p{margin:0 0 18px;color:#41495b}
+  canvas{display:block;width:100%;height:auto;border:1px solid #e5e1da;border-radius:8px;background:#fff}
+  button{margin-top:20px;padding:13px 24px;border:0;border-radius:10px;background:#a96347;color:#fff;font:700 15px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}
+  button:hover{background:#96523a}
+  button:focus-visible,a:focus-visible{outline:3px solid #202943;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+  <a href="/account">&larr; My courses</a>
+  <h1>Your certificate</h1>
+  <p id="note" role="status">Preparing your certificate...</p>
+  <div id="result" hidden>
+    <canvas id="cert" width="2339" height="1654" role="img"></canvas>
+    <button type="button" id="save">Download PDF</button>
+  </div>
+</main>
+<script src="/auth.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var canvas = $('cert'), W = canvas.width, H = canvas.height;
+  var FONT = '"Plus Jakarta Sans", system-ui, sans-serif';
+
+  function draw(name, course, icon) {
+    var c = canvas.getContext('2d');
+    // Shrinks the words until they fit on one line.
+    function line(text, y, size, weight, colour) {
+      do { c.font = weight + ' ' + size + 'px ' + FONT; size -= 2; } while (c.measureText(text).width > W - 480 && size > 24);
+      c.fillStyle = colour;
+      c.fillText(text, W / 2, y);
+    }
+    c.textAlign = 'center';
+    c.fillStyle = '#f5f2ec'; c.fillRect(0, 0, W, H);
+    c.fillStyle = '#ffffff'; c.fillRect(80, 80, W - 160, H - 160);
+    c.strokeStyle = '#202943'; c.lineWidth = 6; c.strokeRect(80, 80, W - 160, H - 160);
+    c.strokeStyle = '#d9a58d'; c.lineWidth = 2; c.strokeRect(108, 108, W - 216, H - 216);
+    if (icon) c.drawImage(icon, W / 2 - 75, 180, 150, 150);
+    line('The Data Diaries With Dee', 405, 42, 700, '#202943');
+    line('Certificate of Completion', 575, 104, 800, '#202943');
+    line('This certifies that', 700, 38, 500, '#41495b');
+    line(name, 845, 110, 800, '#96523a');
+    c.fillStyle = '#d9a58d'; c.fillRect(W / 2 - 450, 890, 900, 3);
+    line('has completed the course', 980, 38, 500, '#41495b');
+    line(course.title, 1080, 64, 700, '#202943');
+    line(course.modules + ' modules and a capstone project', 1155, 36, 500, '#41495b');
+    line(new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }), 1290, 40, 600, '#202943');
+    line('SAMPLE. Made with the demo pass. Not a real award.', 1455, 36, 700, '#96523a');
+  }
+
+  // A one-page A4 landscape PDF that holds the picture of the certificate.
+  function makePdf(jpeg) {
+    var parts = [], size = 0, starts = [];
+    function add(x) { var b = typeof x === 'string' ? new TextEncoder().encode(x) : x; parts.push(b); size += b.length; }
+    function object(text) { starts.push(size); add(starts.length + ' 0 obj\n' + text); }
+    var page = 'q 841.89 0 0 595.28 0 0 cm /Im0 Do Q';
+    add('%PDF-1.4\n');
+    object('<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+    object('<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+    object('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 841.89 595.28] /Resources << /XObject << /Im0 5 0 R >> >> /Contents 4 0 R >>\nendobj\n');
+    object('<< /Length ' + page.length + ' >>\nstream\n' + page + '\nendstream\nendobj\n');
+    object('<< /Type /XObject /Subtype /Image /Width ' + W + ' /Height ' + H + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jpeg.length + ' >>\nstream\n');
+    add(jpeg); add('\nendstream\nendobj\n');
+    var table = size;
+    add('xref\n0 6\n0000000000 65535 f \n' + starts.map(function (s) { return ('000000000' + s).slice(-10) + ' 00000 n \n'; }).join(''));
+    add('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n' + table + '\n%%EOF\n');
+    return new Blob(parts, { type: 'application/pdf' });
+  }
+
+  function loadIcon() {
+    return new Promise(function (done) {
+      var i = new Image();
+      i.onload = function () { done(i); };
+      i.onerror = function () { done(null); };
+      i.src = '/brand/icon-192.png';
+    });
+  }
+
+  DD.ready.then(function () {
+    if (!DD.demo) { $('note').textContent = 'Certificates are not available yet.'; return; }
+    var id = new URLSearchParams(location.search).get('course');
+    id = DD.config.COURSE_ALIASES[id] || id;
+    var course = Object.prototype.hasOwnProperty.call(DD.config.COURSES, id) && DD.config.COURSES[id];
+    if (!course) { $('note').textContent = 'Choose a course from My courses to see its certificate.'; return; }
+    var name = DD.demo.name;
+    var fonts = Promise.all([500, 600, 700, 800].map(function (w) { return document.fonts.load(w + ' 40px "Plus Jakarta Sans"'); })).catch(function () {});
+    Promise.all([loadIcon(), fonts]).then(function (r) {
+      draw(name, course, r[0]);
+      canvas.setAttribute('aria-label', 'Sample certificate of completion for ' + name + ', ' + course.title);
+      $('note').textContent = 'This is a sample from the demo pass, so you can check the design and the download.';
+      $('result').hidden = false;
+      $('save').onclick = function () {
+        canvas.toBlob(function (blob) {
+          blob.arrayBuffer().then(function (buffer) {
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(makePdf(new Uint8Array(buffer)));
+            a.download = 'sample-certificate-course-' + id + '.pdf';
+            a.click();
+            setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
+          });
+        }, 'image/jpeg', 0.93);
+      };
+    });
+  });
+});
+</script>
+</body>
+</html>

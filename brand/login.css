@@ -53,7 +53,7 @@
   box-shadow: 0 2px 8px rgba(32, 41, 67, 0.08);
 }
 
-input[type="email"]:focus, input[type="password"]:focus {
+input[type="email"]:focus, input[type="password"]:focus, input[type="text"]:focus {
   box-shadow: 0 0 0 3px rgba(32, 41, 67, 0.14);
 }
 

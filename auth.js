@@ -17,6 +17,7 @@
     SUPABASE_URL: 'https://agudnmzrbvrqtpsxcugl.supabase.co',
     SUPABASE_ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFndWRubXpyYnZycXRwc3hjdWdsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTExMDY2MzgsImV4cCI6MjEwNjY4MjYzOH0.0yA7CRGl1jLYa6Yf-FNZQDsufuzvkP7Ii-IUtlF6MZU', // anon public key, NEVER the service_role key
     GOOGLE_LOGIN: true,    // Google OAuth enabled on frontend; configure Google Client ID/Secret in Supabase Dashboard (see supabase/schema.sql)
+    DEMO: true,            // demo pass at /login?demo: a name, no account, everything open. Set to false to switch it off
     FREE_MODULES: 3,       // modules 1..N stay open to everyone; later modules and capstones need an account
     // Course IDs match the file names and routes from the main site:
     //   03 -> How to Be a Top-Notch Data Analyst (/course-03-module-01 .. -10, /course-03-capstone)
@@ -123,12 +124,31 @@
   }
   function safeNext(n) { return (n && n.charAt(0) === '/' && n.charAt(1) !== '/') ? n : '/account'; }
 
-  var DD = { configured: configured, config: CONFIG, client: null, user: null, page: page };
+  // Demo pass: { name } while a demo is running, otherwise null. lms/runtime/course-sync.js reads the same key.
+  var DEMO_KEY = 'ddd_demo_pass', demo = null;
+  try {
+    if (!CONFIG.DEMO) localStorage.removeItem(DEMO_KEY);
+    demo = JSON.parse(localStorage.getItem(DEMO_KEY));
+    if (!demo || !demo.name) demo = null;
+  } catch (e) { demo = null; }
+
+  var DD = { configured: configured, config: CONFIG, client: null, user: null, page: page, demo: demo };
   window.DD = DD;
 
   DD.ready = new Promise(function (resolve) {
     if (!configured) { resolve(DD); return; }
     var s = document.createElement('script');
+    if (demo) {
+      s.src = '/demo-mode.js';
+      s.onload = function () {
+        DD.client = window.ddDemoClient;
+        DD.user = { id: 'demo', email: 'demo pass', user_metadata: { full_name: demo.name } };
+        resolve(DD);
+      };
+      s.onerror = function () { resolve(DD); };
+      document.head.appendChild(s);
+      return;
+    }
     s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
     s.onload = function () {
       DD.client = window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY,
@@ -140,6 +160,8 @@
     s.onerror = function () { resolve(DD); };
     document.head.appendChild(s);
   });
+
+  DD.startDemo = function (name) { localStorage.setItem(DEMO_KEY, JSON.stringify({ name: name })); };
 
   // ---- auth helpers used by login.html and account.html
   DD.signUp = function (email, pw) {
@@ -462,7 +484,7 @@
     if (document.getElementById('dd-nav')) return;
     if (ul) { var li = el('li'); var a = el('a', { id: 'dd-nav', href: DD.user ? '/account' : '/login' }, label); li.appendChild(a); ul.insertBefore(li, ul.lastElementChild); return; }
     if (nav) { nav.appendChild(el('a', { id: 'dd-nav', href: DD.user ? '/account' : '/login' }, label)); return; }
-    if (!/\/(login|account)$/.test(path)) document.body.appendChild(el('a', { id: 'dd-nav', class: 'dd-pill', href: DD.user ? '/account' : '/login' }, label));
+    if (!/\/(login|account|certificate)$/.test(path)) document.body.appendChild(el('a', { id: 'dd-nav', class: 'dd-pill', href: DD.user ? '/account' : '/login' }, label));
   }
 
   // ---- gate + progress bar on course pages
