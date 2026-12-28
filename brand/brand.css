@@ -214,6 +214,74 @@ html:has(dialog:modal) {
     translate: 0 125%;
   }
 
+  /* ---------- Stacking cards. motion.js adds .dd-stack only when every card fits the screen. ---------- */
+  .dd-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .dd-stack > * {
+    position: sticky;
+    top: var(--dd-top);
+    flex: none;
+    min-height: var(--dd-h, 0);
+    scale: var(--dd-scale, 1);
+    transform-origin: 50% 0;
+  }
+
+  /* ---------- Steps that light up in turn ---------- */
+  .dd-steps.is-pinned {
+    height: var(--dd-h);
+    margin-bottom: 72px;
+  }
+
+  .is-pinned > .dd-steps-stage {
+    position: sticky;
+    top: var(--dd-top);
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(40px, 6vw, 88px);
+    align-items: center;
+  }
+
+  /* ---------- Certificate shine: one sweep when it appears, then it follows the pointer ---------- */
+  .dd-shine {
+    position: relative;
+    overflow: hidden;
+    transform: perspective(1400px) rotateX(var(--dd-rx, 0deg)) rotateY(var(--dd-ry, 0deg));
+    transition: transform 600ms var(--ease-out);
+  }
+
+  .dd-shine.is-lit {
+    transition-duration: 140ms;
+  }
+
+  .dd-shine::before,
+  .dd-shine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+  }
+
+  .dd-shine::before {
+    background: linear-gradient(112deg, transparent 38%, rgba(217, 165, 141, 0.5) 46%, rgba(245, 242, 236, 0.2) 50%, rgba(169, 99, 71, 0.38) 54%, transparent 62%);
+    translate: -100% 0;
+    animation: dd-sweep 1500ms 350ms var(--ease-out) both;
+  }
+
+  .dd-shine::after {
+    background: linear-gradient(112deg, transparent 20%, rgba(217, 165, 141, 0.42) 40%, rgba(245, 242, 236, 0.1) 50%, rgba(169, 99, 71, 0.3) 60%, transparent 80%) var(--dd-light, 50%) 0 / 260% 100%;
+    opacity: 0;
+    transition: opacity 400ms linear;
+  }
+
+  .dd-shine.is-lit::after {
+    opacity: 1;
+  }
+
   /* ---------- Accordions open to their real height ---------- */
   @supports (interpolate-size: allow-keywords) {
     :root {
@@ -288,6 +356,7 @@ html:has(dialog:modal) {
   }
 }
 
+@keyframes dd-sweep { from { translate: -100% 0; } to { translate: 100% 0; } }
 @keyframes dd-page-out { to { opacity: 0; } }
 @keyframes dd-page-in { from { opacity: 0; } }
 @keyframes dd-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
@@ -302,6 +371,14 @@ html:has(dialog:modal) {
 }
 
 @media print {
+  .dd-stack > *,
+  .is-pinned > .dd-steps-stage {
+    position: static !important;
+    scale: none !important;
+  }
+  .dd-steps.is-pinned {
+    height: auto !important;
+  }
   .dd-enter,
   .dd-word > span {
     opacity: 1 !important;

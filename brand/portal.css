@@ -97,3 +97,31 @@ footer {
 .flag, .q > summary:hover, .btn:not(.btn-primary, .btn-white, .btn-ghost-w):hover {
   color: #96523a;
 }
+
+/* "How it works" cards while they stack */
+.dd-stack > .feat {
+  justify-content: center;
+  padding: clamp(24px, 4vw, 44px);
+  box-shadow: 0 -10px 30px rgba(32, 41, 67, 0.08);
+}
+
+.dd-stack > .feat h3 { font-size: clamp(1.15rem, 2.2vw, 1.5rem); }
+.dd-stack > .feat p { max-width: 62ch; font-size: 1rem; }
+
+@media (min-width: 761px) {
+  .dd-stack > .feat {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    align-content: center;
+    gap: 8px 28px;
+    min-height: max(var(--dd-h, 0px), 220px);
+  }
+
+  .dd-stack > .feat .fi {
+    grid-row: 1 / 3;
+    align-self: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 18px;
+  }
+}

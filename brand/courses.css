@@ -120,3 +120,35 @@ footer a {
 /* Buttons on dark are white with Deep Blue text */
 nav .nav-cta, .mobile-menu .nav-cta { background: #ffffff !important; color: #162f82 !important; box-shadow: none; }
 nav .nav-cta:hover, .mobile-menu .nav-cta:hover { background: #c9ccff !important; color: #060a3d !important; }
+
+/* Steps that light up in turn. Waiting steps stay fully readable. */
+.dd-steps .step-card {
+  position: relative;
+  transition: background-color 420ms, border-color 420ms;
+}
+
+.dd-steps .step-card > * { transition: color 420ms, background-color 420ms; }
+.dd-steps .step-card:not(.is-now, .is-done) { background: #ffffff; }
+.dd-steps .step-card:not(.is-now, .is-done) .step-num { background: #d9dcf2; color: #162f82; }
+.dd-steps .step-card.is-now { background: #162f82; border-color: #162f82; }
+.dd-steps .step-card.is-now h3 { color: #ffffff; }
+.dd-steps .step-card.is-now p { color: #d9dcf2; }
+.dd-steps .step-card.is-now .step-num { background: #ffffff; color: #162f82; }
+
+.is-pinned .steps-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-bottom: 0; }
+.is-pinned .sec-sub { margin-bottom: 0; }
+.is-pinned .step-card { display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 20px; padding: 22px 26px; }
+.is-pinned .step-num { grid-row: 1 / 3; margin-bottom: 0; }
+
+/* The line joining the steps fills as each one is reached */
+.is-pinned .step-card + .step-card::before {
+  content: "";
+  position: absolute;
+  left: 42px;
+  bottom: calc(100% + 1px);
+  width: 2px;
+  height: 24px;
+  background: linear-gradient(#162f82, #162f82) 0 0 / 100% 0 no-repeat #d9dcf2;
+  transition: background-size 420ms;
+}
+.is-pinned .step-card:is(.is-now, .is-done)::before { background-size: 100% 100%; }

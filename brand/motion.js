@@ -154,7 +154,7 @@
 
     Object.keys(ENTER).forEach(function (kind) {
       document.querySelectorAll(ENTER[kind]).forEach(function (el) {
-        if (!belowFold(el) || el.closest('.reveal') || getComputedStyle(el).animationName !== 'none') return;
+        if (!belowFold(el) || el.closest('.reveal') || el.parentElement.classList.contains('dd-stack') || getComputedStyle(el).animationName !== 'none') return;
         var siblings = Array.from(el.parentElement.children);
         el.dataset.enter = kind;
         el.style.setProperty('--dd-i', Math.min(siblings.indexOf(el), 5));
@@ -196,6 +196,130 @@
         btn.classList.remove('is-tracking');
         btn.style.removeProperty('--dd-x');
         btn.style.removeProperty('--dd-y');
+      });
+    });
+  }
+
+  /* ---------- Scroll: stacking cards and lit steps ---------- */
+
+  var BAR = 92; // room for the menu bar above anything that sticks
+  var clamp = function (n) { return Math.min(1, Math.max(0, n)); };
+
+  // Runs measure() now and whenever sizes change, and update() at most once per frame while scrolling.
+  function onScroll(measure, update) {
+    var waiting = false;
+    function request() {
+      if (waiting) return;
+      waiting = true;
+      requestAnimationFrame(function () { waiting = false; update(); });
+    }
+    function refresh() { measure(); update(); }
+    refresh();
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', refresh);
+    if (document.fonts) document.fonts.ready.then(refresh);
+  }
+
+  /* Each card slides over the one before it. If the tallest card does not fit the screen,
+     the cards keep their normal layout, so nothing is ever cut off. */
+  function setUpStacks() {
+    document.querySelectorAll('.services-grid, #how .how').forEach(function (stack) {
+      var cards = Array.from(stack.children);
+      var PEEK = 14, height = 0, on = false;
+      cards.forEach(function (card, i) { card.style.setProperty('--dd-top', BAR + i * PEEK + 'px'); });
+
+      onScroll(function () {
+        stack.classList.add('dd-stack');
+        stack.style.removeProperty('--dd-h');
+        height = Math.max.apply(null, cards.map(function (card) { return card.offsetHeight; }));
+        on = BAR + PEEK * (cards.length - 1) + height + 16 <= root.clientHeight;
+        stack.classList.toggle('dd-stack', on);
+        if (on) stack.style.setProperty('--dd-h', height + 'px');
+      }, function () {
+        if (!on) return;
+        var covered = 0;
+        var tops = cards.map(function (card) { return card.getBoundingClientRect().top; });
+        for (var i = cards.length - 1; i >= 0; i--) {
+          cards[i].style.setProperty('--dd-scale', (1 - covered * 0.025).toFixed(4));
+          covered += clamp(1 - (tops[i] - BAR - i * PEEK) / height);
+        }
+      });
+
+      // Tabbing to a link on a covered card brings that card back to the front.
+      stack.addEventListener('focusin', function (e) {
+        if (!on || !e.target.matches(':focus-visible')) return;
+        var i = cards.findIndex(function (card) { return card.contains(e.target); });
+        var gap = parseFloat(getComputedStyle(stack).rowGap) || 0;
+        var top = stack.getBoundingClientRect().top + scrollY + i * (height + gap) - BAR - i * PEEK;
+        window.scrollTo({ top: top, behavior: 'instant' });
+      });
+    });
+  }
+
+  /* Courses page: the heading holds still while the three steps light up in turn.
+     On phones and short screens nothing is held; steps light up as they are reached. */
+  function setUpSteps() {
+    var grid = document.querySelector('.formats-sec .steps-grid');
+    if (!grid) return;
+    var steps = Array.from(grid.children);
+    var wrap = document.createElement('div');
+    var stage = document.createElement('div');
+    var intro = document.createElement('div');
+    wrap.className = 'dd-steps';
+    stage.className = 'dd-steps-stage';
+    grid.before(wrap);
+    while (wrap.previousElementSibling) intro.prepend(wrap.previousElementSibling);
+    stage.append(intro, grid);
+    wrap.append(stage);
+
+    var wide = window.matchMedia('(min-width: 961px)');
+    var pinned = false, top = 0, travel = 0;
+    onScroll(function () {
+      wrap.classList.toggle('is-pinned', wide.matches);
+      var room = root.clientHeight;
+      pinned = wide.matches && BAR + stage.offsetHeight + 16 <= room;
+      wrap.classList.toggle('is-pinned', pinned);
+      if (!pinned) return;
+      top = Math.max(BAR, (room - stage.offsetHeight) / 2);
+      travel = room * 1.1;
+      wrap.style.setProperty('--dd-top', top + 'px');
+      wrap.style.setProperty('--dd-h', stage.offsetHeight + travel + 'px');
+    }, function () {
+      var now = 0, p;
+      if (pinned) {
+        p = clamp((top - wrap.getBoundingClientRect().top) / travel);
+        now = Math.min(steps.length - 1, Math.floor(p * steps.length));
+      } else if (steps[0].offsetTop === steps[steps.length - 1].offsetTop) {
+        // Side by side: light them left to right as the row moves up the screen.
+        p = clamp((innerHeight * 0.75 - grid.getBoundingClientRect().top) / (innerHeight * 0.5));
+        now = Math.min(steps.length - 1, Math.floor(p * steps.length));
+      } else {
+        steps.forEach(function (step, i) { if (step.getBoundingClientRect().top < innerHeight * 0.55) now = i; });
+      }
+      steps.forEach(function (step, i) {
+        step.classList.toggle('is-now', i === now);
+        step.classList.toggle('is-done', i < now);
+      });
+    });
+  }
+
+  /* ---------- Certificate: tilts and catches the light under the pointer ---------- */
+
+  function setUpShine() {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    document.querySelectorAll('.dd-shine').forEach(function (card) {
+      card.addEventListener('pointermove', function (e) {
+        var box = card.parentElement.getBoundingClientRect();
+        var x = clamp((e.clientX - box.left) / box.width), y = clamp((e.clientY - box.top) / box.height);
+        card.classList.add('is-lit');
+        card.style.setProperty('--dd-ry', ((x - 0.5) * 9).toFixed(2) + 'deg');
+        card.style.setProperty('--dd-rx', ((0.5 - y) * 7).toFixed(2) + 'deg');
+        card.style.setProperty('--dd-light', (x * 100).toFixed(1) + '%');
+      });
+      card.addEventListener('pointerleave', function () {
+        card.classList.remove('is-lit');
+        card.style.removeProperty('--dd-rx');
+        card.style.removeProperty('--dd-ry');
       });
     });
   }
@@ -325,6 +449,9 @@
     setUpGlide();
     setUpCourseTransition();
     setUpMagnetic();
+    setUpStacks();
+    setUpSteps();
+    setUpShine();
     if (!document.body.classList.contains('savanna-lms')) setUpEntrances();
   }
 

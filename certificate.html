@@ -7,6 +7,7 @@
 <title>Your certificate | Data Diaries With Dee</title>
 <link rel="icon" href="/brand/icon-32.png">
 <link rel="stylesheet" href="/brand/brand.css">
+<script src="/brand/motion.js" defer></script>
 <style>
   body{margin:0;background:#f5f2ec;color:#202943;font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif}
   main{max-width:1000px;margin:0 auto;padding:clamp(20px,4vw,44px) 16px}
@@ -14,6 +15,7 @@
   h1{font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.2;margin:18px 0 6px}
   p{margin:0 0 18px;color:#41495b}
   canvas{display:block;width:100%;height:auto;border:1px solid #e5e1da;border-radius:8px;background:#fff}
+  .dd-shine{border-radius:8px}
   button{margin-top:20px;padding:13px 24px;border:0;border-radius:10px;background:#a96347;color:#fff;font:700 15px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}
   button:hover{background:#96523a}
   button:focus-visible,a:focus-visible{outline:3px solid #202943;outline-offset:3px}
@@ -25,7 +27,7 @@
   <h1>Your certificate</h1>
   <p id="note" role="status">Preparing your certificate...</p>
   <div id="result" hidden>
-    <canvas id="cert" width="2339" height="1654" role="img"></canvas>
+    <div class="dd-shine"><canvas id="cert" width="2339" height="1654" role="img"></canvas></div>
     <button type="button" id="save">Download PDF</button>
   </div>
 </main>

@@ -454,6 +454,47 @@ nav.scrolled {
 
 .services {
   background: #060a3d;
+  overflow: clip; /* "hidden" would stop the stacked cards from sticking */
+}
+
+/* Stacked service cards: solid, so the card underneath does not show through */
+.dd-stack > .service-card:not(.featured) {
+  background: #111546;
+}
+
+@media (min-width: 761px) {
+  .dd-stack > .service-card {
+    flex-direction: row;
+    min-height: max(var(--dd-h, 0px), 380px);
+  }
+
+  .dd-stack .service-media {
+    flex: 0 0 46%;
+    position: relative;
+    width: auto;
+    aspect-ratio: auto;
+  }
+
+  /* The photo fills the card instead of deciding its height */
+  .dd-stack .service-media img {
+    position: absolute;
+    inset: 0;
+  }
+
+  .dd-stack .service-panel {
+    justify-content: center;
+    padding: 32px clamp(28px, 4vw, 52px);
+  }
+
+  .dd-stack .service-title {
+    font-size: clamp(24px, 2.6vw, 32px);
+  }
+
+  .dd-stack .service-desc {
+    flex: none;
+    max-width: 46ch;
+    font-size: 16px;
+  }
 }
 
 .services::before {
