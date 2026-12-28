@@ -167,7 +167,6 @@
     background: rgba(6,10,36,0.94);
     box-shadow: 0 12px 32px rgba(0,0,0,0.28);
   }
-  nav.nav-hidden { transform: translateY(-100%); }
   .nav-brand {
     display: inline-flex;
     align-items: center;
@@ -2433,8 +2432,6 @@
     padding: 28px 14px 12px; font-family: var(--font-mono); font-size: 10px;
     letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.9);
   }
-  .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.6s ease, transform 0.6s ease; }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
 
   /* ─── NATIVE <dialog> LIGHTBOX ─────────────────────────── */
   dialog.lightbox-dialog {
@@ -2844,8 +2841,6 @@
       }
       .bento-card,
       .team-card,
-      .course-card,
-      .service-card,
       .fmt-card,
       .outcome-item,
       .event-card,
@@ -3068,6 +3063,7 @@
       <ul class="nav-more-menu">
         <li><a href="#workshops">Live training</a></li>
         <li><a href="#speaking">Speaking and events</a></li>
+        <li><a href="/gallery">Photo gallery</a></li>
         <li><a href="#mentorship">Mentorship</a></li>
         <li><a href="#testimonials">Testimonials</a></li>
         <li><a href="#team">Team</a></li>
@@ -3079,7 +3075,6 @@
   <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
-  <div class="nav-progress" id="nav-progress" aria-hidden="true"></div>
 </nav>
 
 <!-- MOBILE MENU -->
@@ -3089,6 +3084,7 @@
   <a href="courses.html" class="mobile-link">Courses</a>
   <a href="#workshops" class="mobile-link">Live training</a>
   <a href="#speaking" class="mobile-link">Speaking and events</a>
+  <a href="/gallery" class="mobile-link">Photo gallery</a>
   <a href="#mentorship" class="mobile-link">Mentorship</a>
   <a href="#testimonials" class="mobile-link">Testimonials</a>
   <a href="#team" class="mobile-link">Team</a>
@@ -3641,6 +3637,7 @@ summary.<span class="fn">to_excel</span>(<span class="num">"exec_ready.xlsx"</sp
   <div class="moments-head">
     <h2>On stages and in classrooms</h2>
     <p>Talks, panels and training programmes across Ghana and online. Select any picture to see it full size.</p>
+    <a class="moments-link" href="/gallery">Open the full gallery &rarr;</a>
   </div>
   <div class="ig ig-dark" role="group" aria-label="Speaking, events and training photos">
     <div class="ig-track">
@@ -4279,6 +4276,7 @@ summary.<span class="fn">to_excel</span>(<span class="num">"exec_ready.xlsx"</sp
           <li><a href="/about-data-with-dee">About Dee</a></li>
           <li><a href="/#team">Team</a></li>
           <li><a href="/#partners">Partners</a></li>
+          <li><a href="/gallery">Photo gallery</a></li>
           <li><a href="/faq">FAQ</a></li>
         </ul>
       </div>
@@ -4331,31 +4329,6 @@ summary.<span class="fn">to_excel</span>(<span class="num">"exec_ready.xlsx"</sp
       hamburger.setAttribute('aria-expanded', 'false');
     });
   });
-
-  // Nav on scroll: compact + shadow, hide on scroll down / show on scroll up, progress bar
-  (function () {
-    const nav = document.querySelector('nav');
-    const progress = document.getElementById('nav-progress');
-    let lastY = window.scrollY;
-    let ticking = false;
-    function onScroll() {
-      const y = window.scrollY;
-      nav.classList.toggle('scrolled', y > 40);
-      const menuOpen = mobileMenu.classList.contains('open') || (navMore && navMore.classList.contains('open'));
-      if (y > lastY && y > 300 && !menuOpen) nav.classList.add('nav-hidden');
-      else if (y < lastY - 4 || y <= 300) nav.classList.remove('nav-hidden');
-      lastY = y;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      progress.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
-      ticking = false;
-    }
-    window.addEventListener('scroll', () => {
-      if (!ticking) { requestAnimationFrame(onScroll); ticking = true; }
-    }, { passive: true });
-    // Show the nav again if someone tabs into it while it is hidden
-    nav.addEventListener('focusin', () => nav.classList.remove('nav-hidden'));
-    onScroll();
-  })();
 
   // Highlight the nav link for the section currently on screen
   (function () {
@@ -4582,13 +4555,6 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
   });
 })();
 
-// Scroll reveal
-const revealEls = document.querySelectorAll('.reveal');
-const revealObs = new IntersectionObserver(entries => {
-  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold: 0.15 });
-revealEls.forEach(el => revealObs.observe(el));
-
 </script>
 <script>
 /* Full-bleed animated ASCII wave field in the Hero (pauses if prefers-reduced-motion) */
@@ -4765,7 +4731,7 @@ window.addEventListener('DOMContentLoaded', function () {
 
   // 4. IntersectionObserver fallback when native CSS view() timeline is unsupported
   if (noReduce && !CSS.supports('(animation-timeline: view()) and (animation-range: entry)')) {
-    var els = document.querySelectorAll('.bento-card, .team-card, .course-card, .service-card, .flyer-card, .fmt-card, .outcome-item, .event-card, .facilitated-card, .mentor-card, .testi-card, .testi-wall-card, .faq-item');
+    var els = document.querySelectorAll('.bento-card, .team-card, .fmt-card, .outcome-item, .event-card, .facilitated-card, .mentor-card, .testi-card, .testi-wall-card, .faq-item');
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {

@@ -5,16 +5,61 @@
    ========================================================================== */
 
 html {
-  scroll-padding-top: 88px;
+  scroll-padding-top: 100px;
 }
 
 /* ---------- Header for the information pages ---------- */
 .sh {
-  position: sticky;
-  top: 0;
-  z-index: 200;
-  background: #060a3d;
   color: #ffffff;
+}
+
+/* The floating bar, shared by every main page */
+body > nav,
+body > nav.scrolled,
+.sh {
+  position: fixed;
+  top: 12px;
+  left: 16px;
+  right: 16px;
+  z-index: 200;
+  max-width: 1180px;
+  height: 64px;
+  margin: 0 auto;
+  padding: 0 12px 0 20px;
+  border: 1px solid rgba(201, 204, 255, 0.24);
+  border-radius: 999px;
+  background: #060a3d;
+  box-shadow: 0 14px 36px rgba(6, 10, 61, 0.28);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  view-transition-name: site-bar;
+}
+
+.sh ~ .hero-page {
+  padding-top: 136px;
+}
+
+body > nav ~ .mobile-menu,
+body > nav.scrolled ~ .mobile-menu {
+  top: 86px;
+  left: 16px;
+  right: 16px;
+  max-height: calc(100dvh - 102px);
+  padding: 12px 22px 22px;
+  overflow-y: auto;
+  border: 1px solid rgba(201, 204, 255, 0.24);
+  border-radius: 24px;
+  background: #060a3d;
+  box-shadow: 0 14px 36px rgba(6, 10, 61, 0.28);
+}
+
+/* The bar holds still while the page under it changes */
+::view-transition-old(site-bar) {
+  display: none;
+}
+
+::view-transition-new(site-bar) {
+  animation: none;
 }
 
 .sh a {
@@ -23,10 +68,7 @@ html {
 }
 
 .sh-in {
-  max-width: 1240px;
-  margin: 0 auto;
-  min-height: 72px;
-  padding: 0 clamp(16px, 4vw, 40px);
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -99,13 +141,15 @@ html {
 
   .sh-links {
     position: absolute;
-    inset: 100% 0 auto;
+    inset: calc(100% + 10px) -1px auto;
     display: none;
     flex-direction: column;
     align-items: stretch;
-    padding: 8px 16px 20px;
+    padding: 12px 16px 18px;
+    border: 1px solid rgba(201, 204, 255, 0.24);
+    border-radius: 24px;
     background: #060a3d;
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 14px 36px rgba(6, 10, 61, 0.28);
   }
 
   .sh.is-open .sh-links {
@@ -402,6 +446,27 @@ footer.sf {
   font-size: 17px;
 }
 
+.moments-link {
+  display: inline-block;
+  margin-top: 16px;
+  color: #ffffff;
+  font-weight: 600;
+  text-underline-offset: 5px;
+}
+
+/* ---------- Photos: the same small zoom on hover everywhere ---------- */
+.service-media img,
+.faq-photo img,
+.course-thumb img {
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-card:hover .service-media img,
+.faq-photo:hover img,
+.course-card:hover .course-thumb img {
+  transform: scale(1.03);
+}
+
 /* ---------- Home: hero photos, moved by the visitor ---------- */
 .hero-nav {
   display: flex;
@@ -524,5 +589,26 @@ footer.sf {
 @media (max-width: 640px) {
   .hero-wave-canvas {
     display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-brand {
+    white-space: nowrap;
+  }
+
+  .nav-brand-badge {
+    display: none;
+  }
+}
+
+/* The Courses page has more in its bar, so it switches to the menu button sooner */
+@media (max-width: 1160px) {
+  body > nav:has(.nav-actions) :is(.nav-links, .nav-actions) {
+    display: none;
+  }
+
+  body > nav:has(.nav-actions) .hamburger {
+    display: flex;
   }
 }

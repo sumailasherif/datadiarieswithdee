@@ -105,6 +105,17 @@ body.dd-same-lesson .lms-reading-column > * {
   animation: none;
 }
 
+/* The glide sets the position itself, so native smoothing must not run on top of it. */
+html.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+/* The page stays put behind an open pop-up */
+html:has(dialog:modal) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   /* ---------- Page transition (crossfade between pages) ---------- */
   @view-transition {
@@ -146,7 +157,7 @@ body.dd-same-lesson .lms-reading-column > * {
 
   /* ---------- Entrances, one per kind of content. Only used below the fold. ---------- */
   .dd-enter {
-    transition: opacity var(--dur-enter) var(--ease-out), translate var(--dur-enter) var(--ease-out), scale var(--dur-enter) var(--ease-out), clip-path 720ms var(--ease-out);
+    transition: opacity var(--dur-enter) var(--ease-out), translate var(--dur-enter) var(--ease-out), scale var(--dur-enter) var(--ease-out), clip-path 620ms var(--ease-out);
     transition-delay: calc(var(--dd-i, 0) * 55ms);
   }
 
@@ -166,11 +177,20 @@ body.dd-same-lesson .lms-reading-column > * {
   }
 
   .dd-enter[data-enter="wipe"]:not(.is-in) {
-    clip-path: inset(0 0 100% 0 round 14px);
+    clip-path: inset(100% 0 0 0 round 14px);
   }
 
   .dd-enter[data-enter="wipe"].is-in {
     clip-path: inset(0 0 0 0 round 14px);
+  }
+
+  .dd-enter[data-enter="wipe"] > :is(img, svg) {
+    transition: scale 720ms var(--ease-out);
+    transition-delay: calc(var(--dd-i, 0) * 55ms);
+  }
+
+  .dd-enter[data-enter="wipe"]:not(.is-in) > :is(img, svg) {
+    scale: 1.075;
   }
 
   /* Headlines arrive word by word from behind a mask */
@@ -185,11 +205,12 @@ body.dd-same-lesson .lms-reading-column > * {
 
   .dd-word > span {
     display: inline-block;
-    transition: translate 620ms var(--ease-out);
-    transition-delay: calc(var(--dd-w, 0) * 38ms);
+    transition: translate 700ms var(--ease-out), opacity 300ms linear;
+    transition-delay: calc(var(--dd-w, 0) * 36ms);
   }
 
   .dd-split:not(.is-in) .dd-word > span {
+    opacity: 0;
     translate: 0 125%;
   }
 

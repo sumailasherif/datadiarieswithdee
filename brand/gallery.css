@@ -1,0 +1,331 @@
+/* Full-screen infinity gallery (/gallery). Behaviour: /brand/gallery.js
+   The grid is the default markup. The script adds .is-space to <html> for the floating view. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #060a3d;
+  color: #ffffff;
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+  line-height: 1.6;
+}
+
+.gp {
+  min-height: 100dvh;
+  padding: 128px clamp(16px, 4vw, 40px) 72px;
+}
+
+.gp-head {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.gp-head h1 {
+  margin: 0;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.gp-hint,
+.gp-canvas,
+.gp-label,
+#gp-pause {
+  display: none;
+}
+
+.gp-tools {
+  position: fixed;
+  right: clamp(16px, 4vw, 40px);
+  bottom: clamp(16px, 4vw, 32px);
+  z-index: 20;
+  display: flex;
+  gap: 10px;
+}
+
+.gp-tools button {
+  min-height: 46px;
+  padding: 0 20px;
+  border: 1px solid #c9ccff;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #162f82;
+  font: 600 15px/1 "Plus Jakarta Sans", Arial, sans-serif;
+  cursor: pointer;
+}
+
+.gp-tools button:hover {
+  background: #c9ccff;
+  color: #060a3d;
+}
+
+.gp :focus-visible,
+.gp-dialog :focus-visible {
+  outline: 3px solid #c9ccff;
+  outline-offset: 3px;
+}
+
+/* ---------- Grid ---------- */
+.gp-grid {
+  columns: 4 250px;
+  column-gap: 20px;
+  max-width: 1180px;
+  margin: 36px auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gp-grid li {
+  break-inside: avoid;
+  margin-bottom: 28px;
+}
+
+.gp-item {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.gp-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 12px;
+  border-radius: 14px;
+}
+
+.gp-item span {
+  display: block;
+}
+
+.gp-tag {
+  color: #c9ccff;
+  font: 500 13px/1.6 "JetBrains Mono", "Courier New", monospace;
+}
+
+.gp-title {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.gp-item:hover .gp-title {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.gp-meta {
+  color: #c9ccff;
+  font-size: 15px;
+}
+
+/* ---------- Floating view ---------- */
+.is-space body {
+  overflow: hidden;
+}
+
+.is-space .gp {
+  height: 100dvh;
+  padding: 0;
+}
+
+.is-space .gp-grid,
+.is-space .sf {
+  display: none;
+}
+
+.is-space .gp-canvas {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+.is-space .gp-canvas.is-dragging {
+  cursor: grabbing;
+}
+
+.is-space .gp-canvas.is-over {
+  cursor: pointer;
+}
+
+.is-space .gp-head {
+  position: fixed;
+  left: clamp(16px, 4vw, 40px);
+  bottom: clamp(16px, 4vw, 32px);
+  z-index: 10;
+  max-width: 340px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: #060a3d;
+  pointer-events: none;
+}
+
+.is-space .gp-head h1 {
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+
+.is-space .gp-hint {
+  display: block;
+  margin: 4px 0 0;
+  color: #c9ccff;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.is-space #gp-pause {
+  display: block;
+}
+
+.is-space .gp-label {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 15;
+  display: block;
+  max-width: 280px;
+  margin: 0;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #060a3d;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease;
+}
+
+.is-space .gp-label.is-on {
+  opacity: 1;
+}
+
+@media (max-width: 640px) {
+  .is-space .gp-head {
+    right: 16px;
+    bottom: 78px;
+    max-width: none;
+    padding: 12px 16px;
+  }
+
+  .gp-tools {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .gp-tools button {
+    flex: 1;
+  }
+
+  .gp-grid {
+    columns: 2;
+    column-gap: 14px;
+  }
+
+  .gp-title {
+    font-size: 15px;
+  }
+
+  .gp-meta {
+    font-size: 14px;
+  }
+}
+
+/* ---------- Large view ---------- */
+.gp-dialog {
+  width: fit-content;
+  max-width: min(1100px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #ffffff;
+  color: #060a3d;
+}
+
+.gp-dialog::backdrop {
+  background: rgba(6, 10, 61, 0.86);
+}
+
+.gp-dialog > img {
+  display: block;
+  max-width: 100%;
+  height: calc(100dvh - 150px);
+  max-height: 760px;
+  margin: 0 auto;
+  object-fit: contain;
+  background: #f4f5ff;
+}
+
+.gp-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+}
+
+.gp-bar p {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.gp-bar p strong {
+  display: block;
+  font-size: 17px;
+}
+
+.gp-bar .ig-btn {
+  flex: none;
+  width: 44px;
+  height: 44px;
+}
+
+@media (max-width: 640px) {
+  .gp-dialog > img {
+    height: auto;
+    max-height: calc(100dvh - 190px);
+  }
+
+  .gp-bar {
+    flex-wrap: wrap;
+  }
+
+  .gp-bar p {
+    flex-basis: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gp-dialog[open] {
+    animation: gp-open 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@keyframes gp-open {
+  from { opacity: 0; scale: 0.96; }
+}
+.is-space #gp-pause[hidden] { display: none; }

@@ -91,7 +91,7 @@
   /* ---------- Entrances and counters ---------- */
 
   var ENTER = {
-    wipe: '.story-photo-card, .course-thumb',
+    wipe: '.story-photo-card, .service-media, .faq-photo, .course-thumb, .card .cover',
     slide: '.mod, .q, .ex, .lesson-rail, .src-list a',
     settle: '.dl-card, .feat, .vision-tile, .track-stat',
     rise: '.qa-block, .dec, .bar-row'
@@ -234,6 +234,24 @@
 
   /* ---------- Courses platform: animate only what changed after a redraw ---------- */
 
+  // Animations only, no added elements: the runtime redraws this markup on every click.
+  function revealLesson() {
+    var title = document.querySelector('.lms-editorial-h1');
+    if (title) {
+      title.animate([
+        { clipPath: 'inset(-10% 0 110% 0)', translate: '0 45%' },
+        { clipPath: 'inset(-10% 0 -20% 0)', translate: '0 0' }
+      ], { duration: 700, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+    }
+    document.querySelectorAll('.lms-reading-column img').forEach(function (img) {
+      if (belowFold(img)) return;
+      img.animate([
+        { clipPath: 'inset(100% 0 0 0)' },
+        { clipPath: 'inset(0 0 0 0)' }
+      ], { duration: 620, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+    });
+  }
+
   function setUpLms() {
     if (!document.body.classList.contains('savanna-lms')) return;
     var lastLesson = null;
@@ -244,6 +262,7 @@
       var lesson = title && title.getAttribute('data-select-lesson');
       if (lesson) {
         document.body.classList.toggle('dd-same-lesson', lesson === lastLesson);
+        if (lesson !== lastLesson && !calm) revealLesson();
         lastLesson = lesson;
       }
       var bar = document.querySelector('.lms-topbar .lms-progress-fill');
@@ -260,6 +279,36 @@
     sync();
   }
 
+  /* ---------- Smooth wheel scrolling, one switch for every page ---------- */
+
+  function setUpGlide() {
+    // Touch screens and pages that handle the wheel themselves keep native scrolling.
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches || root.hasAttribute('data-no-glide')) return;
+    var script = document.createElement('script');
+    script.src = '/brand/lenis.min.js';
+    script.onload = function () {
+      var glide = new window.Lenis({
+        autoRaf: true,
+        duration: 1.05,
+        easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
+        // Sideways swipes belong to the galleries.
+        virtualScroll: function (e) { return Math.abs(e.deltaX) <= Math.abs(e.deltaY); },
+        // Side lists, menus, text boxes and pop-ups scroll themselves.
+        prevent: function (el) {
+          if (el === document.body) return false;
+          if (el.localName === 'dialog') return true;
+          return el.scrollHeight > el.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(el).overflowY);
+        }
+      });
+      // A click, key press or Back button may move the page itself, so end any glide first.
+      function settle() { if (glide.isScrolling === 'smooth') glide.reset(); }
+      window.addEventListener('pointerdown', settle, true);
+      window.addEventListener('keydown', settle, true);
+      window.addEventListener('popstate', settle);
+    };
+    document.head.appendChild(script);
+  }
+
   function setUpFormErrors() {
     var msg = document.getElementById('msg');
     if (!msg) return;
@@ -273,6 +322,7 @@
     setUpLms();
     setUpFormErrors();
     if (calm) return;
+    setUpGlide();
     setUpCourseTransition();
     setUpMagnetic();
     if (!document.body.classList.contains('savanna-lms')) setUpEntrances();

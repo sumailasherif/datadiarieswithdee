@@ -27,6 +27,9 @@
 - **Name:** "The Data Diaries With Dee" on first use, then "Data Diaries With Dee". Never "DataDiarieswithDee" or "Data With Dee" outside web addresses and handles.
 - **Shared files:** brand tokens and motion CSS live in `brand/brand.css`, behaviour in `brand/motion.js`. The other stylesheets in `brand/` apply the kit over each page's inline styles, so change colours there.
 - **Main site shared parts:** the header and footer styles, and the infinity gallery (`.ig`), live in `brand/site.css` and `brand/site.js`. Use the gallery for sets of pictures. It moves only when the visitor moves it. Do not add auto-scrolling marquees. Inside these pages use `<div role="navigation">`, not a second `<nav>`, because page styles pin every `<nav>` to the top.
+- **Smooth scroll:** `brand/motion.js` starts it (`setUpGlide`, library in `brand/lenis.min.js`) on every main and course page. Never load a second copy. Add `data-no-glide` to `<html>` on a page that must handle the wheel itself.
+- **Photo gallery page:** `gallery.html` holds the list of pictures; `brand/gallery.js` and `brand/gallery.css` show it as a floating space or a grid. To add a picture, add one `<li>` with its real `width` and `height`.
+- **Menu bar:** the floating rounded bar is styled once in `brand/site.css` for every main page. Emberlern and course pages keep their own headers.
 - **Motion:** reuse the shared motion layer instead of adding one-off animations, and keep it off for `prefers-reduced-motion`.
 
 ## Project & Deployment Info
