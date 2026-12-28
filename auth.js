@@ -27,7 +27,7 @@
       '03':    { title: 'How to Be a Top-Notch Data Analyst', modules: 10, url: '/course-03-module-01' },
       '01':    { title: "The Assistant They Can't Replace",   modules: 10, url: '/course-01' },
       '02':    { title: "The Ticket That Doesn't Come Back",  modules: 10, url: '/course-02' },
-      '04':    { title: 'AI for Business Operations',         modules: 8,  url: '/course-04' },
+      '04':    { title: "The Ticket That Doesn't Come Back",  modules: 10,  url: '/course-04' },
       'cyber': { title: 'Cyber Security Fundamentals',        modules: 8,  url: '/course-cyber' }
     },
     COURSE_ROUTES: {

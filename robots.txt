@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://thedatadiarieswithdee.com/sitemap.xml
+Sitemap: https://datadiarieswithdee.vercel.app/sitemap.xml

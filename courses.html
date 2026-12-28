@@ -10,10 +10,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#162f82">
 <meta name="description" content="Explore practical Data Analytics, AI for Business Operations, Virtual Assistance, Customer Support, and Cybersecurity courses from Data Diaries With Dee on Emberlern. First 3 modules free.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<script defer src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+<link rel="preload" href="/brand/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   :root {
     --ink:          #090e24;
@@ -45,8 +42,6 @@
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
   body { font-family: var(--font-sans); background: var(--white); color: var(--ink); line-height: 1.6; overflow-x: hidden; }
-  html.lenis, html.lenis body { height: auto; }
-  .lenis.lenis-smooth { scroll-behavior: auto !important; }
 
   /* ─── NAV ─────────────────────────────────────────────── */
   nav {
@@ -352,6 +347,14 @@
 <link rel="stylesheet" href="/brand/brand.css">
 <link rel="stylesheet" href="/brand/courses.css">
 <script src="/brand/motion.js" defer></script>
+<link rel="canonical" href="https://datadiarieswithdee.vercel.app/courses">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Courses | Data Diaries With Dee">
+<meta property="og:description" content="Practical courses in data analytics, virtual assistance, customer support and cyber security. Start free.">
+<meta property="og:url" content="https://datadiarieswithdee.vercel.app/courses">
+<meta property="og:image" content="https://datadiarieswithdee.vercel.app/brand/icon-512.png">
+<link rel="stylesheet" href="/brand/site.css">
+<script src="/brand/site.js" defer></script>
 </head>
 <body>
 
@@ -393,17 +396,17 @@
   <div class="wrap">
     <h1>Top courses, built around what young people are <em>actually stuck on</em></h1>
     <p class="lead">
-      Emberlern starts from the pain point, not the syllabus. Each track answers a real challenge we hear from learners every week — with hands-on drills and capstones, not videos you nod along to. First three modules free, no card needed.
+      Emberlern starts from the pain point, not the syllabus. Each track answers a real challenge we hear from learners every week — with hands-on drills and capstones, not videos you nod along to. The opening modules are free, no card needed.
     </p>
     <div class="cta-row">
       <a href="emberlern.html" class="btn-primary">Enter Learning Portal &rarr;</a>
       <a href="#catalog" class="btn-ghost">Browse All Courses</a>
     </div>
     <div class="hero-metrics">
-      <div class="hm-item"><strong>5 Tracks</strong><span>Data, AI, Cyber &amp; Ops</span></div>
-      <div class="hm-item"><strong>3 Free</strong><span>Modules per course</span></div>
+      <div class="hm-item"><strong>4 open courses</strong><span>Data, support, VA &amp; cyber</span></div>
+      <div class="hm-item"><strong>Free start</strong><span>Opening modules, no card</span></div>
       <div class="hm-item"><strong>Real Work</strong><span>Drills &amp; capstones</span></div>
-      <div class="hm-item"><strong>Zero Fluff</strong><span>Built from real roles</span></div>
+      <div class="hm-item"><strong>Practical</strong><span>Built from real roles</span></div>
     </div>
   </div>
 </section>
@@ -412,12 +415,12 @@
   <div class="wrap">
     <div class="sec-kicker">Course Catalog</div>
     <h2>Choose a track and start learning today</h2>
-    <p class="sec-sub">Start with the first three modules open to everyone, then create a free learner account inside the Emberlern portal to unlock the full track and save your capstone progress.</p>
+    <p class="sec-sub">Start with the open modules, then create a free learner account inside the Emberlern portal to unlock the full track and save your capstone progress.</p>
 
     <div class="course-grid">
       <article class="course-card">
         <div class="course-thumb">
-          <img src="IMAGES/faq/faq-3.webp" alt="How to Be a Top-Notch Data Analyst" loading="lazy">
+          <img src="/brand/covers/analyst.svg" alt="How to Be a Top-Notch Data Analyst" loading="lazy">
           <span class="course-mode-badge">Self-paced</span>
         </div>
         <div class="course-meta-row">
@@ -438,7 +441,7 @@
 
       <article class="course-card">
         <div class="course-thumb">
-          <img src="IMAGES/faq/faq-2.webp" alt="AI for Business Operations" loading="lazy">
+          <img src="/brand/covers/ai.svg" alt="AI for Business Operations" loading="lazy">
           <span class="course-mode-badge">Cohort</span>
         </div>
         <div class="course-meta-row">
@@ -448,18 +451,16 @@
         <h3 class="course-name">AI for Business Operations</h3>
         <p class="course-desc">Learn how to pick the right workflow, measure a baseline, place human review where risk lives, and prove real time &amp; cost savings.</p>
         <div class="course-access-row">
-          <span class="badge-free">Module 1 Free</span>
-          <span class="badge-lock">&#128274; Full Track + Capstone</span>
+          <span class="badge-free">Not open yet</span>
         </div>
         <div class="course-actions">
-          <a class="btn-card-outline" href="course-04.html">View Details</a>
-          <a class="btn-card-solid" href="course-04-module-01.html">Start Free</a>
+          <a class="btn-card-solid" href="index.html#contact">Ask about this course</a>
         </div>
       </article>
 
       <article class="course-card">
         <div class="course-thumb">
-          <img src="IMAGES/training-01.jpg" alt="The Assistant They Can't Replace" loading="lazy">
+          <img src="/brand/covers/va.svg" alt="The Assistant They Can't Replace" loading="lazy">
           <span class="course-mode-badge">Self-paced</span>
         </div>
         <div class="course-meta-row">
@@ -480,7 +481,7 @@
 
       <article class="course-card">
         <div class="course-thumb">
-          <img src="IMAGES/training-04.jpg" alt="The Ticket That Doesn't Come Back" loading="lazy">
+          <img src="/brand/covers/cs.svg" alt="The Ticket That Doesn't Come Back" loading="lazy">
           <span class="course-mode-badge">Self-paced</span>
         </div>
         <div class="course-meta-row">
@@ -495,13 +496,13 @@
         </div>
         <div class="course-actions">
           <a class="btn-card-outline" href="course-02.html">View Details</a>
-          <a class="btn-card-solid" href="course-02-module-02.html">Start Free</a>
+          <a class="btn-card-solid" href="course-04-module-01.html">Start Free</a>
         </div>
       </article>
 
       <article class="course-card">
         <div class="course-thumb">
-          <img src="IMAGES/faq/faq-1.jpg" alt="Cyber Security Fundamentals" loading="lazy">
+          <img src="/brand/covers/cyber.svg" alt="Cyber Security Fundamentals" loading="lazy">
           <span class="course-mode-badge">Self-paced</span>
         </div>
         <div class="course-meta-row">
@@ -642,8 +643,54 @@
   </div>
 </section>
 
-<footer>
-  &copy; 2026 Data Diaries With Dee &middot; Accra, Ghana &middot; <a href="index.html">Back to Home</a> &middot; <a href="emberlern.html">Emberlern Portal</a>
+<footer class="sf">
+  <div class="sf-in">
+    <div class="sf-cols">
+      <div class="sf-about">
+        <strong><img src="/brand/icon-192.png" alt="" width="32" height="32">Data Diaries With Dee</strong>
+        <p>Practical data and AI training, mentorship and analytics support from Accra, Ghana.</p>
+      </div>
+      <div>
+        <h3>Learn</h3>
+        <ul>
+          <li><a href="/courses">Courses</a></li>
+          <li><a href="/emberlern">Emberlern portal</a></li>
+          <li><a href="/#workshops">Live training</a></li>
+          <li><a href="/#mentorship">Mentorship</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Work with us</h3>
+        <ul>
+          <li><a href="/#services">Services</a></li>
+          <li><a href="/corporate-data-training-ghana">Corporate training</a></li>
+          <li><a href="/python-training-ghana">Python training</a></li>
+          <li><a href="/#speaking">Speaking and events</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>About</h3>
+        <ul>
+          <li><a href="/about-data-with-dee">About Dee</a></li>
+          <li><a href="/#team">Team</a></li>
+          <li><a href="/#partners">Partners</a></li>
+          <li><a href="/faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="/#contact">Send a message</a></li>
+          <li><a href="mailto:datadiarieswithdee@gmail.com">Email us</a></li>
+          <li><a href="tel:+233556272090">+233 55 627 2090</a></li>
+          <li><a href="https://www.linkedin.com/in/debbie-adeolu-boluwatife/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://youtube.com/@thedatadiarieswithdee" target="_blank" rel="noopener">YouTube</a></li>
+          <li><a href="https://www.instagram.com/adeolu_deborah" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="sf-base"><span>&copy; 2026 Data Diaries With Dee</span><span>Accra, Ghana, and online across Africa</span></div>
+  </div>
 </footer>
 
 <script>
@@ -655,13 +702,6 @@
       ham.setAttribute('aria-expanded', open);
     });
   }
-  window.addEventListener('DOMContentLoaded', () => {
-    if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches && typeof window.Lenis === 'function') {
-      const lenis = new window.Lenis({ duration: 1.1, smoothWheel: true });
-      function raf(t) { lenis.raf(t); requestAnimationFrame(raf); }
-      requestAnimationFrame(raf);
-    }
-  });
 </script>
 <script src="/auth.js" defer></script>
 </body>

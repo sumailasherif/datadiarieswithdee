@@ -10,8 +10,8 @@
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#162f82">
 <meta name="description" content="Answers on Excel, SQL, Python, and Power BI training, corporate data literacy, pricing, and booking with Data Diaries With Dee in Ghana.">
-<link rel="canonical" href="https://thedatadiarieswithdee.com/faq">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://datadiarieswithdee.vercel.app/faq">
+<link rel="preload" href="/brand/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -134,7 +134,7 @@
       "name": "How can I get in touch with Data Diaries With Dee?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The main way to get in touch is the contact form on the homepage, which includes fields for your name, email, company, the service you are interested in, and a short message. You can also reach out by email at deeodeola@gmail.com. Messages typically receive a response within 48 hours. Data Diaries With Dee is based in Accra, Ghana, and works with clients on-site and remotely across the country, so there is no need to be in Accra to enquire or to be trained."
+        "text": "The main way to get in touch is the contact form on the homepage, which includes fields for your name, email, company, the service you are interested in, and a short message. You can also reach out by email at datadiarieswithdee@gmail.com. Messages typically receive a response within 48 hours. Data Diaries With Dee is based in Accra, Ghana, and works with clients on-site and remotely across the country, so there is no need to be in Accra to enquire or to be trained."
       }
     }
   ]
@@ -202,20 +202,26 @@
 <link rel="stylesheet" href="/brand/brand.css">
 <link rel="stylesheet" href="/brand/info.css">
 <script src="/brand/motion.js" defer></script>
+<link rel="stylesheet" href="/brand/site.css">
+<script src="/brand/site.js" defer></script>
 </head>
 <body>
 
-<nav>
-  <a href="index.html" class="nav-brand">Data Diaries <em>With</em> Dee</a>
-  <ul class="nav-links">
-    <li><a href="index.html#about">About</a></li>
-    <li><a href="index.html#services">Services</a></li>
-    <li><a href="index.html#workshops">Training</a></li>
-    <li><a href="index.html#courses">Courses</a></li>
-    <li><a href="faq.html">FAQ</a></li>
-    <li><a href="index.html#contact" class="nav-cta">Book a Call</a></li>
-  </ul>
-</nav>
+<header class="sh">
+  <div class="sh-in">
+    <a class="sh-brand" href="/"><img src="/brand/icon-192.png" alt="" width="30" height="30">Data Diaries With Dee</a>
+    <button type="button" class="sh-toggle" aria-expanded="false" aria-controls="site-menu">Menu</button>
+    <div class="sh-links" id="site-menu" role="navigation" aria-label="Primary">
+      <a href="/about-data-with-dee">About</a>
+      <a href="/#services">Services</a>
+      <a href="/courses">Courses</a>
+      <a href="/#workshops">Live training</a>
+      <a href="/#speaking">Speaking</a>
+      <a href="/faq" aria-current="page">FAQ</a>
+      <a href="/#contact" class="sh-cta">Contact us</a>
+    </div>
+  </div>
+</header>
 
 <!-- HERO -->
 <section class="hero-page">
@@ -290,7 +296,7 @@
       </details>
       <details class="faq-item">
         <summary>How can I get in touch with Data Diaries With Dee?</summary>
-        <p>The main way to get in touch is the contact form on the homepage, which includes fields for your name, email, company, the service you are interested in, and a short message. You can also reach out by email at deeodeola@gmail.com. Messages typically receive a response within 48 hours. Data Diaries With Dee is based in Accra, Ghana, and works with clients on-site and remotely across the country, so there is no need to be in Accra to enquire or to be trained.</p>
+        <p>The main way to get in touch is the contact form on the homepage, which includes fields for your name, email, company, the service you are interested in, and a short message. You can also reach out by email at datadiarieswithdee@gmail.com. Messages typically receive a response within 48 hours. Data Diaries With Dee is based in Accra, Ghana, and works with clients on-site and remotely across the country, so there is no need to be in Accra to enquire or to be trained.</p>
       </details>
   </div>
 </section>
@@ -306,8 +312,54 @@
   </div>
 </section>
 
-<footer>
-  Data Diaries With Dee &middot; Accra, Ghana &middot; <a href="index.html">Back to homepage</a>
+<footer class="sf">
+  <div class="sf-in">
+    <div class="sf-cols">
+      <div class="sf-about">
+        <strong><img src="/brand/icon-192.png" alt="" width="32" height="32">Data Diaries With Dee</strong>
+        <p>Practical data and AI training, mentorship and analytics support from Accra, Ghana.</p>
+      </div>
+      <div>
+        <h3>Learn</h3>
+        <ul>
+          <li><a href="/courses">Courses</a></li>
+          <li><a href="/emberlern">Emberlern portal</a></li>
+          <li><a href="/#workshops">Live training</a></li>
+          <li><a href="/#mentorship">Mentorship</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Work with us</h3>
+        <ul>
+          <li><a href="/#services">Services</a></li>
+          <li><a href="/corporate-data-training-ghana">Corporate training</a></li>
+          <li><a href="/python-training-ghana">Python training</a></li>
+          <li><a href="/#speaking">Speaking and events</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>About</h3>
+        <ul>
+          <li><a href="/about-data-with-dee">About Dee</a></li>
+          <li><a href="/#team">Team</a></li>
+          <li><a href="/#partners">Partners</a></li>
+          <li><a href="/faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="/#contact">Send a message</a></li>
+          <li><a href="mailto:datadiarieswithdee@gmail.com">Email us</a></li>
+          <li><a href="tel:+233556272090">+233 55 627 2090</a></li>
+          <li><a href="https://www.linkedin.com/in/debbie-adeolu-boluwatife/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://youtube.com/@thedatadiarieswithdee" target="_blank" rel="noopener">YouTube</a></li>
+          <li><a href="https://www.instagram.com/adeolu_deborah" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="sf-base"><span>&copy; 2026 Data Diaries With Dee</span><span>Accra, Ghana, and online across Africa</span></div>
+  </div>
 </footer>
 
 </body>

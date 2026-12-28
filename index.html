@@ -10,11 +10,9 @@
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#162f82">
 <meta name="description" content="The Data Diaries With Dee is a data and AI learning community and training team in Accra, Ghana — offering Excel, SQL, Python, Power BI training, mentorship, and analytics support.">
-<link rel="canonical" href="https://thedatadiarieswithdee.com/">
+<link rel="canonical" href="https://datadiarieswithdee.vercel.app/">
 <meta name="msvalidate.01" content="AC636E3E0E80460A972C48AD6F8E666A" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/brand/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   :root {
     --ink:          #090e24;
@@ -3041,7 +3039,7 @@
   "@type": "ProfessionalService",
   "name": "Data Diaries With Dee",
   "description": "Practical data analytics training in Excel, SQL, Python, and Power BI for professionals, freelancers, and corporate teams in Ghana.",
-  "url": "https://thedatadiarieswithdee.com/",
+  "url": "https://datadiarieswithdee.vercel.app/",
   "areaServed": "Ghana",
   "address": {
     "@type": "PostalAddress",
@@ -3050,10 +3048,11 @@
   }
 }
 </script>
-<script defer src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
 <link rel="stylesheet" href="/brand/brand.css">
 <link rel="stylesheet" href="/brand/home.css">
 <script src="/brand/motion.js" defer></script>
+<link rel="stylesheet" href="/brand/site.css">
+<script src="/brand/site.js" defer></script>
 </head>
 <body>
 
@@ -3062,21 +3061,19 @@
   <a href="#" class="nav-brand"><img src="/brand/icon-192.png" alt="" width="30" height="30"><span>Data Diaries <em>With</em> Dee</span></a>
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
-    <li><a href="#team">Team</a></li>
-    <li><a href="courses.html">Courses</a></li>
     <li><a href="#services">Services</a></li>
+    <li><a href="courses.html">Courses</a></li>
     <li class="nav-more">
       <button type="button" class="nav-more-btn" aria-haspopup="true" aria-expanded="false">Community <span aria-hidden="true">&#9662;</span></button>
       <ul class="nav-more-menu">
-        <li><a href="#workshops">Live Training</a></li>
+        <li><a href="#workshops">Live training</a></li>
+        <li><a href="#speaking">Speaking and events</a></li>
         <li><a href="#mentorship">Mentorship</a></li>
-        <li><a href="#speaking">Speaking &amp; Events</a></li>
         <li><a href="#testimonials">Testimonials</a></li>
-        <li><a href="#outcomes">Outcomes</a></li>
-        <li><a href="#gallery">Gallery</a></li>
-        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="#team">Team</a></li>
       </ul>
     </li>
+    <li><a href="faq.html">FAQ</a></li>
     <li><a href="#contact" class="nav-cta">Join / Contact</a></li>
   </ul>
   <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
@@ -3088,15 +3085,13 @@
 <!-- MOBILE MENU -->
 <div class="mobile-menu" id="mobile-menu">
   <a href="#about" class="mobile-link">About</a>
-  <a href="#team" class="mobile-link">Team</a>
-  <a href="courses.html" class="mobile-link">Courses</a>
   <a href="#services" class="mobile-link">Services</a>
-  <a href="#workshops" class="mobile-link">Live Training</a>
+  <a href="courses.html" class="mobile-link">Courses</a>
+  <a href="#workshops" class="mobile-link">Live training</a>
+  <a href="#speaking" class="mobile-link">Speaking and events</a>
   <a href="#mentorship" class="mobile-link">Mentorship</a>
-  <a href="#speaking" class="mobile-link">Speaking &amp; Events</a>
   <a href="#testimonials" class="mobile-link">Testimonials</a>
-  <a href="#outcomes" class="mobile-link">Outcomes</a>
-  <a href="#gallery" class="mobile-link">Gallery</a>
+  <a href="#team" class="mobile-link">Team</a>
   <a href="faq.html" class="mobile-link">FAQ</a>
   <a href="#contact" class="nav-cta mobile-link">Join / Contact</a>
 </div>
@@ -3108,10 +3103,10 @@
     <canvas class="hero-wave-canvas" id="hero-wave" aria-hidden="true"></canvas>
     <div class="hero-inner">
       <div class="hero-left">
-        <div class="hero-copy-stage" id="hero-copy-stage" aria-live="polite">
-          <h1 id="hero-headline">Turning Raw Data<br>Into <em>Real Decisions</em></h1>
+        <div class="hero-copy-stage" id="hero-copy-stage">
+          <h1 id="hero-headline">Turning raw data<br>into <em>real decisions</em></h1>
           <p class="hero-desc" id="hero-desc">
-            A practical digital learning community and training team in Accra, Ghana — equipping professionals, students, and organisations across Africa with job-ready data, AI, and analytics skills.
+            We teach Excel, SQL, Python, Power BI and AI through live sessions, courses and mentorship. Based in Accra, Ghana, and online across Africa.
           </p>
         </div>
         <div class="cta-row">
@@ -3127,7 +3122,7 @@
             <figcaption><strong>STEMinist Cohort Graduation</strong><span>Training</span></figcaption>
           </figure>
           <figure class="hero-slide fit-contain" data-index="1">
-            <img src="/IMAGES/gallery-13.jpg" alt="Absa ReadytoWork panel on Digital Skills for Entrepreneurs" loading="lazy">
+            <img src="/IMAGES/gallery-13.webp" alt="Absa ReadytoWork panel on Digital Skills for Entrepreneurs" loading="lazy">
             <figcaption><strong>Absa ReadytoWork Panel</strong><span>Speaking</span></figcaption>
           </figure>
           <figure class="hero-slide" data-index="2">
@@ -3143,6 +3138,10 @@
             <figcaption><strong>Data Diaries Mentorship</strong><span>Mentorship &amp; Growth</span></figcaption>
           </figure>
         </div>
+        <div class="hero-nav">
+          <button type="button" class="ig-btn" id="hero-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" class="ig-btn" id="hero-next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          <span id="hero-slide-num" aria-live="polite">1 of 5</span>
       </div>
     </div>
   </section>
@@ -3162,7 +3161,7 @@
 
       <a href="#workshops" class="proof-card">
         <div class="proof-big-stat">50+ Trained</div>
-        <div class="proof-title">12 Months Unbroken</div>
+        <div class="proof-title">10 free live sessions since February 2025</div>
         <div class="proof-sub">15+ guest speakers across Finance, Healthcare, NGOs, Logistics &amp; FMCG.</div>
       </a>
     </div>
@@ -3175,12 +3174,12 @@
     <!-- Row 1: Editorial Story, Mission & Vision Bento -->
     <div class="vision-header">
       <div class="vision-header-left">
-        <h2>Empowering Africa&rsquo;s Data Future Together</h2>
+        <h2>Data skills for Africa, learned together</h2>
         <a href="#contact" class="vision-cta">Get Started</a>
       </div>
       <div class="vision-header-right">
         <p>
-          Based in Accra, Ghana and active online across Africa, we turn curiosity into practical workplace capability through free monthly live sessions, structured mentorship cohorts, self-paced courses, and tailored corporate training.
+          Based in Accra, Ghana and active online across Africa, we turn curiosity into practical workplace capability through free live sessions, structured mentorship cohorts, self-paced courses, and tailored corporate training.
         </p>
       </div>
     </div>
@@ -3223,9 +3222,9 @@
           <div class="track-stat-desc">Across finance, healthcare, NGOs, logistics &amp; FMCG</div>
         </div>
         <div class="track-stat">
-          <strong>12 mo</strong>
-          <div class="track-stat-label">Unbroken Live Sessions</div>
-          <div class="track-stat-desc">Free monthly LinkedIn Live training run in public</div>
+          <strong>10</strong>
+          <div class="track-stat-label">Free Live Sessions</div>
+          <div class="track-stat-desc">On LinkedIn Live since February 2025</div>
         </div>
         <div class="track-stat">
           <strong>15+</strong>
@@ -3233,9 +3232,9 @@
           <div class="track-stat-desc">Working practitioners across Data, AI &amp; Cyber</div>
         </div>
         <div class="track-stat">
-          <strong>100%</strong>
-          <div class="track-stat-label">Hands-On &amp; Practical</div>
-          <div class="track-stat-desc">Real business workflows you apply right away</div>
+          <strong>4</strong>
+          <div class="track-stat-label">Partner Organisations</div>
+          <div class="track-stat-desc">Kambria, She Informed, Public Value Academy, Grabbit Express</div>
         </div>
       </div>
     </div>
@@ -3247,8 +3246,8 @@
 <section class="courses-banner-sec" id="courses">
   <div class="courses-banner">
     <div>
-      <h2>Practical Data, AI &amp; Tech Courses — First 3 Modules Free</h2>
-      <p>Built around real workplace problems, not passive tutorials. Start with 3 free modules on our courses page, then continue inside the Emberlern learning portal.</p>
+      <h2>Practical courses, with the first modules free</h2>
+      <p>Each course is built around real workplace problems. Try the opening modules without an account, then continue in Emberlern, our learning portal.</p>
       <div class="courses-banner-pills">
         <span class="courses-banner-pill">Data Analytics</span>
         <span class="courses-banner-pill">AI for Business Operations</span>
@@ -3273,7 +3272,7 @@
           <span class="services-eyebrow-mark" aria-hidden="true"><i></i><i></i></span>
           <span>Our Services</span>
         </div>
-        <h2>Empower Your Team<br>with Our Expertise</h2>
+        <h2>How we can help<br>you and your team</h2>
       </div>
       <a href="#contact" class="services-cta-pill">Book a Discovery Call &rarr;</a>
     </div>
@@ -3288,7 +3287,7 @@
           <h3 class="service-title">Data Analysis &amp; Dashboards</h3>
           <p class="service-desc">Clean raw data, automate recurring reports, and ship Power BI dashboards that help leaders across Ghana make faster, clearer decisions.</p>
           <div class="service-actions">
-            <a href="#contact" class="service-link">Learn more &rarr;</a>
+            <a href="#contact" class="service-link">Discuss a project &rarr;</a>
           </div>
         </div>
       </article>
@@ -3330,173 +3329,57 @@
 <section class="workshops" id="workshops">
   <div class="section-kicker">The Data Diaries With Dee Community</div>
   <div class="rule"></div>
-  <h2>A year of training, run in public</h2>
-  <p class="section-sub">Free, live, monthly sessions for a community bridging data analytics, cybersecurity and AI. Every flyer below is a session that actually ran, with a named speaker and a registration link — not a plan, a track record.</p>
+  <h2>Free live sessions with working practitioners</h2>
+  <p class="section-sub">Sessions on data analytics, cybersecurity and AI, open to anyone. Swipe, drag or use the arrows, and select a flyer to see it full size.</p>
 
-  <div class="flyer-marquee-wrap">
-    <div class="flyer-grid" id="flyer-grid">
-      <div class="flyer-card" data-pillar="cyber" onclick="openLightbox('t1')">
-        <div class="flyer-shot"><img src="/IMAGES/training-01.jpg" alt="Securing Your Digital Love Life — The Data Diaries With Dee community session flyer" loading="lazy"></div>
-        <div class="flyer-body">
-          <div class="flyer-tag">Cybersecurity</div>
-          <div class="flyer-title">Securing Your Digital Love Life</div>
-          <div class="flyer-meta"><span class="flyer-date">08 Feb 2025</span><br>Deborah Boluwatife &amp; Joy Tari-Bagshaw</div>
-        </div>
-      </div>
-      <div class="flyer-card" data-pillar="data" onclick="openLightbox('t2')">
-        <div class="flyer-shot"><img src="/IMAGES/training-02.jpg" alt="How Data Analytics Transforms Business Decisions — The Data Diaries With Dee community session flyer" loading="lazy"></div>
-        <div class="flyer-body">
-          <div class="flyer-tag">Data Analytics</div>
-          <div class="flyer-title">How Data Analytics Transforms Business Decisions</div>
-          <div class="flyer-meta"><span class="flyer-date">08 Mar 2025</span><br>Angelica Adjei-Kwarteng, Data Analyst</div>
-        </div>
-      </div>
-      <div class="flyer-card" data-pillar="panel" onclick="openLightbox('t3')">
-        <div class="flyer-shot"><img src="/IMAGES/training-03.jpg" alt="Ethical Challenges in AI, Data Analytics &amp; Cybersecurity — The Data Diaries With Dee community session flyer" loading="lazy"></div>
-        <div class="flyer-body">
-          <div class="flyer-tag">Panel</div>
-          <div class="flyer-title">Ethical Challenges in AI, Data Analytics &amp; Cybersecurity</div>
-          <div class="flyer-meta"><span class="flyer-date">05 Apr 2025</span><br>Panel — Dumevi Bright, Nathaniel Nash Bobbie, Yakubu Ama Dorcas, Bright Asani</div>
-        </div>
-      </div>
-      <div class="flyer-card" data-pillar="data" onclick="openLightbox('t4')">
-        <div class="flyer-shot"><img src="/IMAGES/training-04.jpg" alt="Building Dashboards for Impact — The Data Diaries With Dee community session flyer" loading="lazy"></div>
-        <div class="flyer-body">
-          <div class="flyer-tag">Data Analytics</div>
-          <div class="flyer-title">Building Dashboards for Impact</div>
-          <div class="flyer-meta"><span class="flyer-date">17 May 2025</span><br>Francisca Mailiana Zonky, The Tech Circle</div>
-        </div>
-      </div>
-      <div class="flyer-card" data-pillar="data" onclick="openLightbox('t5')">
-        <div class="flyer-shot"><img src="/IMAGES/training-05.jpg" alt="The Role of Data in Content Creation &amp; Journalism — The Data Diaries With Dee community session flyer" loading="lazy"></div>
-        <div class="flyer-body">
-          <div class="flyer-tag">Data Storytelling</div>
-          <div class="flyer-title">The Role of Data in Content Creation &amp; Journalism</div>
-          <div class="flyer-meta"><span class="flyer-date">17 May 2025</span><br>Vanessa Naa Okialey Vanderpuye</div>
-        </div>
-      </div>
-      <div class="flyer-card" data-pillar="ai" onclick="openLightbox('t6')">
-        <div class="flyer-shot"><img src="/IMAGES/training-06.jpg" alt="Using AI Responsibly in Data Analysis — The Data Diaries With Dee community session flyer" loading="lazy"></div>
-        <div class="flyer-body">
-          <div class="flyer-tag">AI</div>
-          <div class="flyer-title">Using AI Responsibly in Data Analysis</div>
-          <div class="flyer-meta"><span class="flyer-date">16 Aug 2025</span><br>Kelvin Awuku-Boateng, Data Scientist</div>
-        </div>
-      </div>
-      <div class="flyer-card" data-pillar="cyber" onclick="openLightbox('t7')">
-        <div class="flyer-shot"><img src="/IMAGES/training-07.jpg" alt="Think Before You Click — The Data Diaries With Dee community session flyer" loading="lazy"></div>
-        <div class="flyer-body">
-          <div class="flyer-tag">Cybersecurity</div>
-          <div class="flyer-title">Think Before You Click</div>
-          <div class="flyer-meta"><span class="flyer-date">25 Oct 2025</span><br>Alex Agyei, Cybersecurity Analyst</div>
-        </div>
-      </div>
-      <div class="flyer-card" data-pillar="ai" onclick="openLightbox('t8')">
-        <div class="flyer-shot"><img src="/IMAGES/training-08.jpg" alt="AI Agents Applied to Cloud Infrastructure Management — The Data Diaries With Dee community session flyer" loading="lazy"></div>
-        <div class="flyer-body">
-          <div class="flyer-tag">AI</div>
-          <div class="flyer-title">AI Agents Applied to Cloud Infrastructure Management</div>
-          <div class="flyer-meta"><span class="flyer-date">28 Mar 2026</span><br>Tarak, Co-founder, Infracodebase</div>
-        </div>
-      </div>
-      <div class="flyer-card" data-pillar="data" onclick="openLightbox('t9')">
-        <div class="flyer-shot"><img src="/IMAGES/training-09.jpg" alt="Data Modeling in the Age of AI — The Data Diaries With Dee community session flyer" loading="lazy"></div>
-        <div class="flyer-body">
-          <div class="flyer-tag">Data Analytics</div>
-          <div class="flyer-title">Data Modeling in the Age of AI</div>
-          <div class="flyer-meta"><span class="flyer-date">25 Apr 2026</span><br>Bright Asani, KFC Ghana</div>
-        </div>
-      </div>
-      <div class="flyer-card" data-pillar="ai" onclick="openLightbox('t10')">
-        <div class="flyer-shot"><img src="/IMAGES/training-10.jpg" alt="Agentic AI &amp; What It Means for Data Teams — The Data Diaries With Dee community session flyer" loading="lazy"></div>
-        <div class="flyer-body">
-          <div class="flyer-tag">AI</div>
-          <div class="flyer-title">Agentic AI &amp; What It Means for Data Teams</div>
-          <div class="flyer-meta"><span class="flyer-date">13 Jun 2026</span><br>Isaac Kofi Maafo, CEO, DigiTransact Ltd</div>
-        </div>
-      </div>
-  <!-- Duplicate set for seamless infinity loop -->
-      <div class="flyer-card" data-pillar="cyber" onclick="openLightbox('t1')">
-        <div class="flyer-shot"><img src="/IMAGES/training-01.jpg" alt="Securing Your Digital Love Life — The Data Diaries With Dee community session flyer" loading="lazy"></div>
-        <div class="flyer-body">
-          <div class="flyer-tag">Cybersecurity</div>
-          <div class="flyer-title">Securing Your Digital Love Life</div>
-          <div class="flyer-meta"><span class="flyer-date">08 Feb 2025</span><br>Deborah Boluwatife &amp; Joy Tari-Bagshaw</div>
-        </div>
-      </div>
-      <div class="flyer-card" data-pillar="data" onclick="openLightbox('t2')">
-        <div class="flyer-shot"><img src="/IMAGES/training-02.jpg" alt="How Data Analytics Transforms Business Decisions — The Data Diaries With Dee community session flyer" loading="lazy"></div>
-        <div class="flyer-body">
-          <div class="flyer-tag">Data Analytics</div>
-          <div class="flyer-title">How Data Analytics Transforms Business Decisions</div>
-          <div class="flyer-meta"><span class="flyer-date">08 Mar 2025</span><br>Angelica Adjei-Kwarteng, Data Analyst</div>
-        </div>
-      </div>
-      <div class="flyer-card" data-pillar="panel" onclick="openLightbox('t3')">
-        <div class="flyer-shot"><img src="/IMAGES/training-03.jpg" alt="Ethical Challenges in AI, Data Analytics &amp; Cybersecurity — The Data Diaries With Dee community session flyer" loading="lazy"></div>
-        <div class="flyer-body">
-          <div class="flyer-tag">Panel</div>
-          <div class="flyer-title">Ethical Challenges in AI, Data Analytics &amp; Cybersecurity</div>
-          <div class="flyer-meta"><span class="flyer-date">05 Apr 2025</span><br>Panel — Dumevi Bright, Nathaniel Nash Bobbie, Yakubu Ama Dorcas, Bright Asani</div>
-        </div>
-      </div>
-      <div class="flyer-card" data-pillar="data" onclick="openLightbox('t4')">
-        <div class="flyer-shot"><img src="/IMAGES/training-04.jpg" alt="Building Dashboards for Impact — The Data Diaries With Dee community session flyer" loading="lazy"></div>
-        <div class="flyer-body">
-          <div class="flyer-tag">Data Analytics</div>
-          <div class="flyer-title">Building Dashboards for Impact</div>
-          <div class="flyer-meta"><span class="flyer-date">17 May 2025</span><br>Francisca Mailiana Zonky, The Tech Circle</div>
-        </div>
-      </div>
-      <div class="flyer-card" data-pillar="data" onclick="openLightbox('t5')">
-        <div class="flyer-shot"><img src="/IMAGES/training-05.jpg" alt="The Role of Data in Content Creation &amp; Journalism — The Data Diaries With Dee community session flyer" loading="lazy"></div>
-        <div class="flyer-body">
-          <div class="flyer-tag">Data Storytelling</div>
-          <div class="flyer-title">The Role of Data in Content Creation &amp; Journalism</div>
-          <div class="flyer-meta"><span class="flyer-date">17 May 2025</span><br>Vanessa Naa Okialey Vanderpuye</div>
-        </div>
-      </div>
-      <div class="flyer-card" data-pillar="ai" onclick="openLightbox('t6')">
-        <div class="flyer-shot"><img src="/IMAGES/training-06.jpg" alt="Using AI Responsibly in Data Analysis — The Data Diaries With Dee community session flyer" loading="lazy"></div>
-        <div class="flyer-body">
-          <div class="flyer-tag">AI</div>
-          <div class="flyer-title">Using AI Responsibly in Data Analysis</div>
-          <div class="flyer-meta"><span class="flyer-date">16 Aug 2025</span><br>Kelvin Awuku-Boateng, Data Scientist</div>
-        </div>
-      </div>
-      <div class="flyer-card" data-pillar="cyber" onclick="openLightbox('t7')">
-        <div class="flyer-shot"><img src="/IMAGES/training-07.jpg" alt="Think Before You Click — The Data Diaries With Dee community session flyer" loading="lazy"></div>
-        <div class="flyer-body">
-          <div class="flyer-tag">Cybersecurity</div>
-          <div class="flyer-title">Think Before You Click</div>
-          <div class="flyer-meta"><span class="flyer-date">25 Oct 2025</span><br>Alex Agyei, Cybersecurity Analyst</div>
-        </div>
-      </div>
-      <div class="flyer-card" data-pillar="ai" onclick="openLightbox('t8')">
-        <div class="flyer-shot"><img src="/IMAGES/training-08.jpg" alt="AI Agents Applied to Cloud Infrastructure Management — The Data Diaries With Dee community session flyer" loading="lazy"></div>
-        <div class="flyer-body">
-          <div class="flyer-tag">AI</div>
-          <div class="flyer-title">AI Agents Applied to Cloud Infrastructure Management</div>
-          <div class="flyer-meta"><span class="flyer-date">28 Mar 2026</span><br>Tarak, Co-founder, Infracodebase</div>
-        </div>
-      </div>
-      <div class="flyer-card" data-pillar="data" onclick="openLightbox('t9')">
-        <div class="flyer-shot"><img src="/IMAGES/training-09.jpg" alt="Data Modeling in the Age of AI — The Data Diaries With Dee community session flyer" loading="lazy"></div>
-        <div class="flyer-body">
-          <div class="flyer-tag">Data Analytics</div>
-          <div class="flyer-title">Data Modeling in the Age of AI</div>
-          <div class="flyer-meta"><span class="flyer-date">25 Apr 2026</span><br>Bright Asani, KFC Ghana</div>
-        </div>
-      </div>
-      <div class="flyer-card" data-pillar="ai" onclick="openLightbox('t10')">
-        <div class="flyer-shot"><img src="/IMAGES/training-10.jpg" alt="Agentic AI &amp; What It Means for Data Teams — The Data Diaries With Dee community session flyer" loading="lazy"></div>
-        <div class="flyer-body">
-          <div class="flyer-tag">AI</div>
-          <div class="flyer-title">Agentic AI &amp; What It Means for Data Teams</div>
-          <div class="flyer-meta"><span class="flyer-date">13 Jun 2026</span><br>Isaac Kofi Maafo, CEO, DigiTransact Ltd</div>
-        </div>
-      </div>
-      </div>
+  <div class="ig" role="group" aria-label="Live session flyers">
+    <div class="ig-track">
+      <button type="button" class="ig-item is-flyer" onclick="openLightbox('t10')">
+        <img src="/IMAGES/training-10.jpg" alt="Agentic AI &amp; What It Means for Data Teams — The Data Diaries With Dee community session flyer" loading="lazy">
+        <span class="ig-text"><span class="ig-tag">AI, 13 Jun 2026</span><span class="ig-title">Agentic AI &amp; What It Means for Data Teams</span><span class="ig-meta">Isaac Kofi Maafo, CEO, DigiTransact Ltd</span></span>
+      </button>
+      <button type="button" class="ig-item is-flyer" onclick="openLightbox('t9')">
+        <img src="/IMAGES/training-09.jpg" alt="Data Modeling in the Age of AI — The Data Diaries With Dee community session flyer" loading="lazy">
+        <span class="ig-text"><span class="ig-tag">Data Analytics, 25 Apr 2026</span><span class="ig-title">Data Modeling in the Age of AI</span><span class="ig-meta">Bright Asani, KFC Ghana</span></span>
+      </button>
+      <button type="button" class="ig-item is-flyer" onclick="openLightbox('t8')">
+        <img src="/IMAGES/training-08.jpg" alt="AI Agents Applied to Cloud Infrastructure Management — The Data Diaries With Dee community session flyer" loading="lazy">
+        <span class="ig-text"><span class="ig-tag">AI, 28 Mar 2026</span><span class="ig-title">AI Agents Applied to Cloud Infrastructure Management</span><span class="ig-meta">Tarak, Co-founder, Infracodebase</span></span>
+      </button>
+      <button type="button" class="ig-item is-flyer" onclick="openLightbox('t7')">
+        <img src="/IMAGES/training-07.jpg" alt="Think Before You Click — The Data Diaries With Dee community session flyer" loading="lazy">
+        <span class="ig-text"><span class="ig-tag">Cybersecurity, 25 Oct 2025</span><span class="ig-title">Think Before You Click</span><span class="ig-meta">Alex Agyei, Cybersecurity Analyst</span></span>
+      </button>
+      <button type="button" class="ig-item is-flyer" onclick="openLightbox('t6')">
+        <img src="/IMAGES/training-06.jpg" alt="Using AI Responsibly in Data Analysis — The Data Diaries With Dee community session flyer" loading="lazy">
+        <span class="ig-text"><span class="ig-tag">AI, 16 Aug 2025</span><span class="ig-title">Using AI Responsibly in Data Analysis</span><span class="ig-meta">Kelvin Awuku-Boateng, Data Scientist</span></span>
+      </button>
+      <button type="button" class="ig-item is-flyer" onclick="openLightbox('t5')">
+        <img src="/IMAGES/training-05.jpg" alt="The Role of Data in Content Creation &amp; Journalism — The Data Diaries With Dee community session flyer" loading="lazy">
+        <span class="ig-text"><span class="ig-tag">Data Storytelling, 17 May 2025</span><span class="ig-title">The Role of Data in Content Creation &amp; Journalism</span><span class="ig-meta">Vanessa Naa Okialey Vanderpuye</span></span>
+      </button>
+      <button type="button" class="ig-item is-flyer" onclick="openLightbox('t4')">
+        <img src="/IMAGES/training-04.jpg" alt="Building Dashboards for Impact — The Data Diaries With Dee community session flyer" loading="lazy">
+        <span class="ig-text"><span class="ig-tag">Data Analytics, 17 May 2025</span><span class="ig-title">Building Dashboards for Impact</span><span class="ig-meta">Francisca Mailiana Zonky, The Tech Circle</span></span>
+      </button>
+      <button type="button" class="ig-item is-flyer" onclick="openLightbox('t3')">
+        <img src="/IMAGES/training-03.jpg" alt="Ethical Challenges in AI, Data Analytics &amp; Cybersecurity — The Data Diaries With Dee community session flyer" loading="lazy">
+        <span class="ig-text"><span class="ig-tag">Panel, 05 Apr 2025</span><span class="ig-title">Ethical Challenges in AI, Data Analytics &amp; Cybersecurity</span><span class="ig-meta">Panel — Dumevi Bright, Nathaniel Nash Bobbie, Yakubu Ama Dorcas, Bright Asani</span></span>
+      </button>
+      <button type="button" class="ig-item is-flyer" onclick="openLightbox('t2')">
+        <img src="/IMAGES/training-02.jpg" alt="How Data Analytics Transforms Business Decisions — The Data Diaries With Dee community session flyer" loading="lazy">
+        <span class="ig-text"><span class="ig-tag">Data Analytics, 08 Mar 2025</span><span class="ig-title">How Data Analytics Transforms Business Decisions</span><span class="ig-meta">Angelica Adjei-Kwarteng, Data Analyst</span></span>
+      </button>
+      <button type="button" class="ig-item is-flyer" onclick="openLightbox('t1')">
+        <img src="/IMAGES/training-01.jpg" alt="Securing Your Digital Love Life — The Data Diaries With Dee community session flyer" loading="lazy">
+        <span class="ig-text"><span class="ig-tag">Cybersecurity, 08 Feb 2025</span><span class="ig-title">Securing Your Digital Love Life</span><span class="ig-meta">Deborah Boluwatife &amp; Joy Tari-Bagshaw</span></span>
+      </button>
+    </div>
+    <div class="ig-controls">
+      <button type="button" class="ig-btn" data-ig="prev" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <span></span>
+      <button type="button" class="ig-btn" data-ig="next" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
   </div>
 
   <p class="train-note">Every session is hosted on LinkedIn Live and open to anyone. Want a version of this programme run inside your organisation? <a href="#contact">Let's talk</a>.</p>
@@ -3514,7 +3397,7 @@
       <div class="outcomes-sectors">
         <div class="sectors-label">Sectors trained</div>
         <div class="sectors-inline">
-          Finance &amp; Banking<span>&middot;</span>Healthcare<span>&middot;</span>FMCG<span>&middot;</span>NGOs<span>&middot;</span>Education<span>&middot;</span>Logistics
+          Finance and banking, healthcare, FMCG, NGOs, education, logistics
         </div>
       </div>
     </div>
@@ -3752,134 +3635,71 @@ summary.<span class="fn">to_excel</span>(<span class="num">"exec_ready.xlsx"</sp
   </div>
 </section>
 
-<!-- SPEAKING & EVENTS -->
-<section class="speaking" id="speaking">
-  <div class="speaking-inner">
-    <div class="section-kicker">Speaking &amp; Events</div>
+<!-- SPEAKING, EVENTS AND PHOTOS -->
+<section class="moments" id="speaking">
+  <span id="gallery"></span>
+  <div class="moments-head">
     <h2>On stages and in classrooms</h2>
-    <p class="section-sub">Conference talks, panels, and hands-on training programmes across Ghana and beyond.</p>
-
-    <div class="tabs-wrap" data-tabs>
-      <div class="tablist" role="tablist" aria-label="Speaking and facilitated programmes">
-        <button type="button" class="tab-btn" role="tab" id="tab-speaker" aria-selected="true" tabindex="0">Speaker Appearances <span class="tab-count">6</span></button>
-        <button type="button" class="tab-btn" role="tab" id="tab-facilitated" aria-selected="false" tabindex="-1">Programmes Facilitated <span class="tab-count">4</span></button>
-      </div>
-
-      <div class="tab-panel" role="tabpanel" aria-labelledby="tab-speaker" tabindex="0">
-        <div class="tab-panel-inner">
-          <div class="events-grid">
-            <article class="event-card" onclick="openLightbox(10)">
-              <div class="event-shot"><img src="/IMAGES/gallery-10.jpg" alt="Global Azure 2025 Accra speaker" loading="lazy"></div>
-              <div class="event-body">
-                <span class="event-badge speaker">Speaker</span>
-                <h3 class="event-title">Global Azure 2025</h3>
-                <p class="event-desc">Big Data talk with Microsoft Accra.</p>
-                <div class="event-meta">2025 &middot; Accra</div>
-              </div>
-            </article>
-
-            <article class="event-card" onclick="openLightbox(9)">
-              <div class="event-shot"><img src="/IMAGES/gallery-9.jpg" alt="AI4Startups Datathon 2025" loading="lazy"></div>
-              <div class="event-body">
-                <span class="event-badge speaker">Speaker</span>
-                <h3 class="event-title">AI4Startups Datathon</h3>
-                <p class="event-desc">AI &amp; data governance ambassador.</p>
-                <div class="event-meta">Oct 2025 &middot; Academic City</div>
-              </div>
-            </article>
-
-            <article class="event-card" onclick="openLightbox(8)">
-              <div class="event-shot"><img src="/IMAGES/gallery-8.jpg" alt="Google Developer Event speaker" loading="lazy"></div>
-              <div class="event-body">
-                <span class="event-badge speaker">Speaker</span>
-                <h3 class="event-title">Google Developer Event</h3>
-                <p class="event-desc">Data &amp; tech career pathways.</p>
-                <div class="event-meta">2025 &middot; Accra</div>
-              </div>
-            </article>
-
-            <article class="event-card" onclick="openLightbox(2)">
-              <div class="event-shot"><img src="/IMAGES/gallery-2.jpg" alt="IoTWoman 2026 Live Webinar" loading="lazy"></div>
-              <div class="event-body">
-                <span class="event-badge speaker">Speaker</span>
-                <h3 class="event-title">IoTWoman 2026 Live</h3>
-                <p class="event-desc">Women in IoT &amp; emerging tech.</p>
-                <div class="event-meta">Apr 2026 &middot; Global</div>
-              </div>
-            </article>
-
-            <article class="event-card" onclick="openLightbox(6)">
-              <div class="event-shot"><img src="/IMAGES/gallery-6.jpg" alt="Mastercard Foundation Transitions Community" loading="lazy"></div>
-              <div class="event-body">
-                <span class="event-badge community">Community</span>
-                <h3 class="event-title">Mastercard Transitions</h3>
-                <p class="event-desc">Pan-African founder &amp; educator feature.</p>
-                <div class="event-meta">2025 &middot; Pan-African</div>
-              </div>
-            </article>
-
-            <article class="event-card" onclick="openLightbox(3)">
-              <div class="event-shot"><img src="/IMAGES/gallery-3.jpg" alt="AI Agents Applied to Cloud Infrastructure Management" loading="lazy"></div>
-              <div class="event-body">
-                <span class="event-badge facilitator">Host</span>
-                <h3 class="event-title">AI Agents &amp; Cloud Live</h3>
-                <p class="event-desc">LinkedIn Live with Infracodebase.</p>
-                <div class="event-meta">Mar 2026 &middot; LinkedIn Live</div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-
-      <div class="tab-panel" role="tabpanel" aria-labelledby="tab-facilitated" hidden="until-found">
-        <div class="tab-panel-inner">
-          <div class="facilitated-row">
-            <article class="facilitated-card" onclick="openLightbox(7)">
-              <div class="event-shot"><img src="/IMAGES/gallery-7.jpg" alt="MindShift 101 Masterclass" loading="lazy"></div>
-              <div class="event-body">
-                <span class="event-badge facilitator">Facilitator</span>
-                <h3 class="facilitated-title">MindShift 101 Masterclass</h3>
-                <p class="facilitated-desc">2-day tech &amp; innovation masterclass.</p>
-                <div class="facilitated-meta">Jan 2026 &middot; 2 Days</div>
-              </div>
-            </article>
-
-            <article class="facilitated-card" onclick="openLightbox(5)">
-              <div class="event-shot"><img src="/IMAGES/gallery-5.jpg" alt="AI in Data Analytics Women Techsters" loading="lazy"></div>
-              <div class="event-body">
-                <span class="event-badge facilitator">Facilitator</span>
-                <h3 class="facilitated-title">AI in Data Analytics</h3>
-                <p class="facilitated-desc">Women Techsters · Tech4Dev session.</p>
-                <div class="facilitated-meta">Feb 2026 &middot; 2 Days</div>
-              </div>
-            </article>
-
-            <article class="facilitated-card" onclick="openLightbox(4)">
-              <div class="event-shot"><img src="/IMAGES/gallery-4.jpg" alt="STEMinist Data Analytics Training" loading="lazy"></div>
-              <div class="event-body">
-                <span class="event-badge facilitator">Facilitator</span>
-                <h3 class="facilitated-title">STEMinist Analytics</h3>
-                <p class="facilitated-desc">Nova Impact Ghana 1-week intensive.</p>
-                <div class="facilitated-meta">Hybrid &middot; Women in STEM</div>
-              </div>
-            </article>
-
-            <article class="facilitated-card" onclick="openLightbox(1)">
-              <div class="event-shot"><img src="/IMAGES/gallery-1.jpg" alt="STEMinist Cohort Graduation" loading="lazy"></div>
-              <div class="event-body">
-                <span class="event-badge facilitator">Graduation</span>
-                <h3 class="facilitated-title">STEMinist Graduation</h3>
-                <p class="facilitated-desc">Full cohort certified job-ready.</p>
-                <div class="facilitated-meta">Nova Impact Ghana</div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
+    <p>Talks, panels and training programmes across Ghana and online. Select any picture to see it full size.</p>
+  </div>
+  <div class="ig ig-dark" role="group" aria-label="Speaking, events and training photos">
+    <div class="ig-track">
+      <button type="button" class="ig-item" onclick="openLightbox(1)">
+        <img src="/IMAGES/gallery-1.jpg" alt="STEMinist graduation: The cohort with their certificates, Nova Impact Ghana" loading="lazy">
+        <span class="ig-text"><span class="ig-tag">Training</span><span class="ig-title">STEMinist graduation</span><span class="ig-meta">The cohort with their certificates, Nova Impact Ghana</span></span>
+      </button>
+      <button type="button" class="ig-item" onclick="openLightbox(9)">
+        <img src="/IMAGES/gallery-9.jpg" alt="AI4Startups Datathon: AI and data governance ambassador, Academic City, Accra" loading="lazy">
+        <span class="ig-text"><span class="ig-tag">Speaking, Oct 2025</span><span class="ig-title">AI4Startups Datathon</span><span class="ig-meta">AI and data governance ambassador, Academic City, Accra</span></span>
+      </button>
+      <button type="button" class="ig-item" onclick="openLightbox(10)">
+        <img src="/IMAGES/gallery-10.jpg" alt="Global Azure 2025 Accra: Big Data talk with the Microsoft community" loading="lazy">
+        <span class="ig-text"><span class="ig-tag">Speaking, 2025</span><span class="ig-title">Global Azure 2025 Accra</span><span class="ig-meta">Big Data talk with the Microsoft community</span></span>
+      </button>
+      <button type="button" class="ig-item" onclick="openLightbox(11)">
+        <img src="/IMAGES/gallery-11.jpg" alt="Classroom teaching: A hands-on session with young learners" loading="lazy">
+        <span class="ig-text"><span class="ig-tag">Training</span><span class="ig-title">Classroom teaching</span><span class="ig-meta">A hands-on session with young learners</span></span>
+      </button>
+      <button type="button" class="ig-item" onclick="openLightbox(8)">
+        <img src="/IMAGES/gallery-8.jpg" alt="Google Developer Event: Data and tech career pathways, Accra" loading="lazy">
+        <span class="ig-text"><span class="ig-tag">Speaking, 2025</span><span class="ig-title">Google Developer Event</span><span class="ig-meta">Data and tech career pathways, Accra</span></span>
+      </button>
+      <button type="button" class="ig-item is-flyer" onclick="openLightbox(13)">
+        <img src="/IMAGES/gallery-13.webp" alt="Absa ReadytoWork: Digital skills for entrepreneurs" loading="lazy">
+        <span class="ig-text"><span class="ig-tag">Panel, May 2026</span><span class="ig-title">Absa ReadytoWork</span><span class="ig-meta">Digital skills for entrepreneurs</span></span>
+      </button>
+      <button type="button" class="ig-item is-flyer" onclick="openLightbox(5)">
+        <img src="/IMAGES/gallery-5.jpg" alt="AI in Data Analytics: Two-day Women Techsters masterclass with Tech4Dev" loading="lazy">
+        <span class="ig-text"><span class="ig-tag">Facilitator, Feb 2026</span><span class="ig-title">AI in Data Analytics</span><span class="ig-meta">Two-day Women Techsters masterclass with Tech4Dev</span></span>
+      </button>
+      <button type="button" class="ig-item is-flyer" onclick="openLightbox(7)">
+        <img src="/IMAGES/gallery-7.jpg" alt="MindShift 101 Masterclass: Two days on technology and innovation" loading="lazy">
+        <span class="ig-text"><span class="ig-tag">Facilitator, Jan 2026</span><span class="ig-title">MindShift 101 Masterclass</span><span class="ig-meta">Two days on technology and innovation</span></span>
+      </button>
+      <button type="button" class="ig-item is-flyer" onclick="openLightbox(2)">
+        <img src="/IMAGES/gallery-2.jpg" alt="IoTWoman 2026 Live: Women in IoT and emerging technology, online" loading="lazy">
+        <span class="ig-text"><span class="ig-tag">Speaking, Apr 2026</span><span class="ig-title">IoTWoman 2026 Live</span><span class="ig-meta">Women in IoT and emerging technology, online</span></span>
+      </button>
+      <button type="button" class="ig-item is-flyer" onclick="openLightbox(4)">
+        <img src="/IMAGES/gallery-4.jpg" alt="STEMinist Data Analytics Training: Week-long programme with Nova Impact Ghana" loading="lazy">
+        <span class="ig-text"><span class="ig-tag">Facilitator, Feb 2026</span><span class="ig-title">STEMinist Data Analytics Training</span><span class="ig-meta">Week-long programme with Nova Impact Ghana</span></span>
+      </button>
+      <button type="button" class="ig-item is-flyer" onclick="openLightbox(12)">
+        <img src="/IMAGES/gallery-12.webp" alt="Absa ReadytoWork panellist: Dee introduced as a panel speaker" loading="lazy">
+        <span class="ig-text"><span class="ig-tag">Panel, May 2026</span><span class="ig-title">Absa ReadytoWork panellist</span><span class="ig-meta">Dee introduced as a panel speaker</span></span>
+      </button>
+      <button type="button" class="ig-item is-flyer" onclick="openLightbox(6)">
+        <img src="/IMAGES/gallery-6.jpg" alt="Mastercard Foundation Transitions: Featured in the Transitions Community" loading="lazy">
+        <span class="ig-text"><span class="ig-tag">Community</span><span class="ig-title">Mastercard Foundation Transitions</span><span class="ig-meta">Featured in the Transitions Community</span></span>
+      </button>
+    </div>
+    <div class="ig-controls">
+      <button type="button" class="ig-btn" data-ig="prev" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <span></span>
+      <button type="button" class="ig-btn" data-ig="next" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
   </div>
 </section>
-
 
 <!-- MENTORSHIP -->
 <section class="mentorship" id="mentorship">
@@ -3997,134 +3817,6 @@ summary.<span class="fn">to_excel</span>(<span class="num">"exec_ready.xlsx"</sp
   </div>
 </section>
 
-<!-- PHOTO GALLERY -->
-<section class="gallery-section" id="gallery">
-  <div class="gallery-inner">
-    <div class="gallery-head-row">
-      <div>
-        <div class="section-kicker">In Action</div>
-        <h2>Speaking, teaching &amp; leading together</h2>
-        <p class="section-sub">A glimpse of our team and community in the field — from conference stages and corporate classrooms to mentorship cohorts and community programmes across Ghana and beyond.</p>
-      </div>
-      <button type="button" class="gallery-pause-btn" id="gallery-toggle">Pause gallery</button>
-    </div>
-  </div>
-
-  <div class="marquee-wrap">
-    <div class="marquee-track">
-<div class="gal-photo" onclick="openLightbox(1)" style="width:240px;height:300px">
-      <img src="/IMAGES/gallery-1.jpg" width="240" height="300" alt="Teaching session" loading="lazy" style="width:100%;height:100%">
-      <div class="gal-caption">Teaching session</div>
-    </div>
-<div class="gal-photo" onclick="openLightbox(4)" style="width:300px;height:240px">
-      <img src="/IMAGES/gallery-4.jpg" width="300" height="240" alt="Google Developer Event" loading="lazy" style="width:100%;height:100%">
-      <div class="gal-caption">Google Developer Event</div>
-    </div>
-<div class="gal-photo" onclick="openLightbox(11)" style="width:380px;height:240px">
-      <img src="/IMAGES/gallery-11.jpg" width="380" height="240" alt="STEMinist Graduation" loading="lazy" style="width:100%;height:100%">
-      <div class="gal-caption">STEMinist Graduation</div>
-    </div>
-<div class="gal-photo" onclick="openLightbox(3)" style="width:240px;height:300px">
-      <img src="/IMAGES/gallery-3.jpg" width="240" height="300" alt="AI4Startups Datathon" loading="lazy" style="width:100%;height:100%">
-      <div class="gal-caption">AI4Startups Datathon</div>
-    </div>
-<div class="gal-photo" onclick="openLightbox(13)" style="width:300px;height:300px">
-      <img src="/IMAGES/gallery-13.jpg" width="300" height="300" alt="Absa ReadytoWork — Panel" loading="lazy" style="width:100%;height:100%">
-      <div class="gal-caption">Absa ReadytoWork — Panel</div>
-    </div>
-<div class="gal-photo" onclick="openLightbox(1)" style="width:240px;height:300px">
-      <img src="/IMAGES/gallery-1.jpg" width="240" height="300" alt="Teaching session" loading="lazy" style="width:100%;height:100%">
-      <div class="gal-caption">Teaching session</div>
-    </div>
-<div class="gal-photo" onclick="openLightbox(4)" style="width:300px;height:240px">
-      <img src="/IMAGES/gallery-4.jpg" width="300" height="240" alt="Google Developer Event" loading="lazy" style="width:100%;height:100%">
-      <div class="gal-caption">Google Developer Event</div>
-    </div>
-<div class="gal-photo" onclick="openLightbox(11)" style="width:380px;height:240px">
-      <img src="/IMAGES/gallery-11.jpg" width="380" height="240" alt="STEMinist Graduation" loading="lazy" style="width:100%;height:100%">
-      <div class="gal-caption">STEMinist Graduation</div>
-    </div>
-<div class="gal-photo" onclick="openLightbox(3)" style="width:240px;height:300px">
-      <img src="/IMAGES/gallery-3.jpg" width="240" height="300" alt="AI4Startups Datathon" loading="lazy" style="width:100%;height:100%">
-      <div class="gal-caption">AI4Startups Datathon</div>
-    </div>
-<div class="gal-photo" onclick="openLightbox(13)" style="width:300px;height:300px">
-      <img src="/IMAGES/gallery-13.jpg" width="300" height="300" alt="Absa ReadytoWork — Panel" loading="lazy" style="width:100%;height:100%">
-      <div class="gal-caption">Absa ReadytoWork — Panel</div>
-    </div>
-    </div>
-  </div>
-  <div style="height:16px"></div>
-  <div class="marquee-wrap">
-    <div class="marquee-track is-reverse">
-<div class="gal-photo" onclick="openLightbox(2)" style="width:240px;height:300px">
-      <img src="/IMAGES/gallery-2.jpg" width="240" height="300" alt="Global Azure 2025" loading="lazy" style="width:100%;height:100%">
-      <div class="gal-caption">Global Azure 2025</div>
-    </div>
-<div class="gal-photo" onclick="openLightbox(5)" style="width:240px;height:300px">
-      <img src="/IMAGES/gallery-5.jpg" width="240" height="300" alt="MindShift 101" loading="lazy" style="width:100%;height:100%">
-      <div class="gal-caption">MindShift 101</div>
-    </div>
-<div class="gal-photo" onclick="openLightbox(6)" style="width:280px;height:280px">
-      <img src="/IMAGES/gallery-6.jpg" width="280" height="280" alt="Mastercard Foundation" loading="lazy" style="width:100%;height:100%">
-      <div class="gal-caption">Mastercard Foundation</div>
-    </div>
-<div class="gal-photo" onclick="openLightbox(7)" style="width:240px;height:300px">
-      <img src="/IMAGES/gallery-7.jpg" width="240" height="300" alt="Women Techsters" loading="lazy" style="width:100%;height:100%">
-      <div class="gal-caption">Women Techsters</div>
-    </div>
-<div class="gal-photo" onclick="openLightbox(8)" style="width:240px;height:300px">
-      <img src="/IMAGES/gallery-8.jpg" width="240" height="300" alt="STEMinist Training" loading="lazy" style="width:100%;height:100%">
-      <div class="gal-caption">STEMinist Training</div>
-    </div>
-<div class="gal-photo" onclick="openLightbox(9)" style="width:240px;height:300px">
-      <img src="/IMAGES/gallery-9.jpg" width="240" height="300" alt="AI Agents Live" loading="lazy" style="width:100%;height:100%">
-      <div class="gal-caption">AI Agents Live</div>
-    </div>
-<div class="gal-photo" onclick="openLightbox(10)" style="width:240px;height:300px">
-      <img src="/IMAGES/gallery-10.jpg" width="240" height="300" alt="IoTWoman 2026" loading="lazy" style="width:100%;height:100%">
-      <div class="gal-caption">IoTWoman 2026</div>
-    </div>
-<div class="gal-photo" onclick="openLightbox(12)" style="width:300px;height:300px">
-      <img src="/IMAGES/gallery-12.jpg" width="300" height="300" alt="Absa ReadytoWork — Panelist" loading="lazy" style="width:100%;height:100%">
-      <div class="gal-caption">Absa ReadytoWork — Panelist</div>
-    </div>
-<div class="gal-photo" onclick="openLightbox(2)" style="width:240px;height:300px">
-      <img src="/IMAGES/gallery-2.jpg" width="240" height="300" alt="Global Azure 2025" loading="lazy" style="width:100%;height:100%">
-      <div class="gal-caption">Global Azure 2025</div>
-    </div>
-<div class="gal-photo" onclick="openLightbox(5)" style="width:240px;height:300px">
-      <img src="/IMAGES/gallery-5.jpg" width="240" height="300" alt="MindShift 101" loading="lazy" style="width:100%;height:100%">
-      <div class="gal-caption">MindShift 101</div>
-    </div>
-<div class="gal-photo" onclick="openLightbox(6)" style="width:280px;height:280px">
-      <img src="/IMAGES/gallery-6.jpg" width="280" height="280" alt="Mastercard Foundation" loading="lazy" style="width:100%;height:100%">
-      <div class="gal-caption">Mastercard Foundation</div>
-    </div>
-<div class="gal-photo" onclick="openLightbox(7)" style="width:240px;height:300px">
-      <img src="/IMAGES/gallery-7.jpg" width="240" height="300" alt="Women Techsters" loading="lazy" style="width:100%;height:100%">
-      <div class="gal-caption">Women Techsters</div>
-    </div>
-<div class="gal-photo" onclick="openLightbox(8)" style="width:240px;height:300px">
-      <img src="/IMAGES/gallery-8.jpg" width="240" height="300" alt="STEMinist Training" loading="lazy" style="width:100%;height:100%">
-      <div class="gal-caption">STEMinist Training</div>
-    </div>
-<div class="gal-photo" onclick="openLightbox(9)" style="width:240px;height:300px">
-      <img src="/IMAGES/gallery-9.jpg" width="240" height="300" alt="AI Agents Live" loading="lazy" style="width:100%;height:100%">
-      <div class="gal-caption">AI Agents Live</div>
-    </div>
-<div class="gal-photo" onclick="openLightbox(10)" style="width:240px;height:300px">
-      <img src="/IMAGES/gallery-10.jpg" width="240" height="300" alt="IoTWoman 2026" loading="lazy" style="width:100%;height:100%">
-      <div class="gal-caption">IoTWoman 2026</div>
-    </div>
-<div class="gal-photo" onclick="openLightbox(12)" style="width:300px;height:300px">
-      <img src="/IMAGES/gallery-12.jpg" width="300" height="300" alt="Absa ReadytoWork — Panelist" loading="lazy" style="width:100%;height:100%">
-      <div class="gal-caption">Absa ReadytoWork — Panelist</div>
-    </div>
-    </div>
-  </div>
-</section>
-
 <!-- LIGHTBOX (Native modal dialog) -->
 <dialog class="lightbox-dialog" id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
   <div class="lightbox-frame">
@@ -4138,114 +3830,38 @@ summary.<span class="fn">to_excel</span>(<span class="num">"exec_ready.xlsx"</sp
   </div>
 </dialog>
 
-<!-- CONTACT -->
 <!-- TESTIMONIALS -->
 <section class="testimonials-sec" id="testimonials" aria-label="Testimonials">
   <div class="testimonials-inner">
     <div class="testimonials-head">
-      <h2 class="testimonials-watermark">Testimonials</h2>
+      <h2 class="testimonials-watermark">What our community says</h2>
     </div>
 
-    <div class="testi-marquee">
-      <div class="testi-track">
-        <!-- Set 1: 6 real testimonials -->
-        <article class="testi-card" style="--glow:#3b82f6;">
-          <div class="testi-orb" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
-          </div>
-          <p class="testi-quote">&ldquo;Our finance team was spending three hours every Monday on a report that now takes 20 minutes. The Excel training was worth every pesewa.&rdquo;</p>
-          <div class="testi-author">Finance Manager<span>Accra-based Organisation</span></div>
-        </article>
-
-        <article class="testi-card" style="--glow:#6366f1;">
-          <div class="testi-orb" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          </div>
-          <p class="testi-quote">&ldquo;You really inspire me. Thank you for the mentorship opportunity when I was at my lowest.&rdquo;</p>
-          <div class="testi-author">Community Mentee<span>The Data Diaries With Dee Cohort</span></div>
-        </article>
-
-        <article class="testi-card" style="--glow:#38bdf8;">
-          <div class="testi-orb" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-          </div>
-          <p class="testi-quote">&ldquo;I am an IT student with a passion for technology, data, and problem-solving. I am excited to be part of the Data Diaries with Dee community to learn new skills and grow.&rdquo;</p>
-          <div class="testi-author">IT Student<span>Data Diaries Community Member</span></div>
-        </article>
-
-        <article class="testi-card" style="--glow:#10b981;">
-          <div class="testi-orb" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-          </div>
-          <p class="testi-quote">&ldquo;Thank you. I never approached any problem in this way&mdash;it&rsquo;s really amazing advice. I am doing research for the first time this summer and I will surely apply this rule.&rdquo;</p>
-          <div class="testi-author">Data &amp; Research Learner<span>Summer Research Mentee</span></div>
-        </article>
-
-        <article class="testi-card" style="--glow:#4f6bff;">
-          <div class="testi-orb" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          </div>
-          <p class="testi-quote">&ldquo;I&rsquo;m glad&mdash;I just love your consistency. Keep going, Dee.&rdquo;</p>
-          <div class="testi-author">Community Member<span>WhatsApp &amp; LinkedIn Network</span></div>
-        </article>
-
-        <article class="testi-card" style="--glow:#06b6d4;">
-          <div class="testi-orb" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          </div>
-          <p class="testi-quote">&ldquo;I really appreciate your efforts so far. You have done so much for me.&rdquo;</p>
-          <div class="testi-author">Community Member<span>Accra, Ghana</span></div>
-        </article>
-
-        <!-- Set 2: Seamless loop duplicate (hidden from assistive tech) -->
-        <article class="testi-card" style="--glow:#3b82f6;" aria-hidden="true">
-          <div class="testi-orb">
-            <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
-          </div>
-          <p class="testi-quote">&ldquo;Our finance team was spending three hours every Monday on a report that now takes 20 minutes. The Excel training was worth every pesewa.&rdquo;</p>
-          <div class="testi-author">Finance Manager<span>Accra-based Organisation</span></div>
-        </article>
-
-        <article class="testi-card" style="--glow:#6366f1;" aria-hidden="true">
-          <div class="testi-orb">
-            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          </div>
-          <p class="testi-quote">&ldquo;You really inspire me. Thank you for the mentorship opportunity when I was at my lowest.&rdquo;</p>
-          <div class="testi-author">Community Mentee<span>The Data Diaries With Dee Cohort</span></div>
-        </article>
-
-        <article class="testi-card" style="--glow:#38bdf8;" aria-hidden="true">
-          <div class="testi-orb">
-            <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-          </div>
-          <p class="testi-quote">&ldquo;I am an IT student with a passion for technology, data, and problem-solving. I am excited to be part of the Data Diaries with Dee community to learn new skills and grow.&rdquo;</p>
-          <div class="testi-author">IT Student<span>Data Diaries Community Member</span></div>
-        </article>
-
-        <article class="testi-card" style="--glow:#10b981;" aria-hidden="true">
-          <div class="testi-orb">
-            <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-          </div>
-          <p class="testi-quote">&ldquo;Thank you. I never approached any problem in this way&mdash;it&rsquo;s really amazing advice. I am doing research for the first time this summer and I will surely apply this rule.&rdquo;</p>
-          <div class="testi-author">Data &amp; Research Learner<span>Summer Research Mentee</span></div>
-        </article>
-
-        <article class="testi-card" style="--glow:#4f6bff;" aria-hidden="true">
-          <div class="testi-orb">
-            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          </div>
-          <p class="testi-quote">&ldquo;I&rsquo;m glad&mdash;I just love your consistency. Keep going, Dee.&rdquo;</p>
-          <div class="testi-author">Community Member<span>WhatsApp &amp; LinkedIn Network</span></div>
-        </article>
-
-        <article class="testi-card" style="--glow:#06b6d4;" aria-hidden="true">
-          <div class="testi-orb">
-            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          </div>
-          <p class="testi-quote">&ldquo;I really appreciate your efforts so far. You have done so much for me.&rdquo;</p>
-          <div class="testi-author">Community Member<span>Accra, Ghana</span></div>
-        </article>
-      </div>
+    <div class="testi-grid">
+      <figure>
+        <blockquote>&ldquo;Our finance team was spending three hours every Monday on a report that now takes 20 minutes. The Excel training was worth every pesewa.&rdquo;</blockquote>
+        <figcaption><strong>Finance Manager</strong>Accra-based Organisation</figcaption>
+      </figure>
+      <figure>
+        <blockquote>&ldquo;You really inspire me. Thank you for the mentorship opportunity when I was at my lowest.&rdquo;</blockquote>
+        <figcaption><strong>Community Mentee</strong>The Data Diaries With Dee Cohort</figcaption>
+      </figure>
+      <figure>
+        <blockquote>&ldquo;I am an IT student with a passion for technology, data, and problem-solving. I am excited to be part of the Data Diaries with Dee community to learn new skills and grow.&rdquo;</blockquote>
+        <figcaption><strong>IT Student</strong>Data Diaries Community Member</figcaption>
+      </figure>
+      <figure>
+        <blockquote>&ldquo;Thank you. I never approached any problem in this way&mdash;it&rsquo;s really amazing advice. I am doing research for the first time this summer and I will surely apply this rule.&rdquo;</blockquote>
+        <figcaption><strong>Data &amp; Research Learner</strong>Summer Research Mentee</figcaption>
+      </figure>
+      <figure>
+        <blockquote>&ldquo;I&rsquo;m glad&mdash;I just love your consistency. Keep going, Dee.&rdquo;</blockquote>
+        <figcaption><strong>Community Member</strong>WhatsApp &amp; LinkedIn Network</figcaption>
+      </figure>
+      <figure>
+        <blockquote>&ldquo;I really appreciate your efforts so far. You have done so much for me.&rdquo;</blockquote>
+        <figcaption><strong>Community Member</strong>Accra, Ghana</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -4391,7 +4007,7 @@ summary.<span class="fn">to_excel</span>(<span class="num">"exec_ready.xlsx"</sp
   <!-- Editorial Consistency / Values Band -->
   <div class="team-values-band">
     <div class="team-inner">
-      <h2 class="team-values-heading">One Community.<br>Complete Team Consistency.</h2>
+      <h2 class="team-values-heading">One community,<br>one way of working</h2>
       <div class="team-values-rule" aria-hidden="true"></div>
       <div class="team-values-grid">
         <div class="team-value-item">
@@ -4399,7 +4015,7 @@ summary.<span class="fn">to_excel</span>(<span class="num">"exec_ready.xlsx"</sp
             <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           </div>
           <div class="team-value-title">Community First</div>
-          <p class="team-value-desc">Open monthly sessions, peer accountability, and shared growth.</p>
+          <p class="team-value-desc">Open live sessions, peer accountability, and shared growth.</p>
         </div>
 
         <div class="team-value-item">
@@ -4463,7 +4079,7 @@ summary.<span class="fn">to_excel</span>(<span class="num">"exec_ready.xlsx"</sp
 
       <article class="partner-card">
         <div class="partner-logo-box">
-          <img src="IMAGES/partners/public-value-partner.png" alt="Public Value Academy — Trust, Excellence, Public Value" loading="lazy">
+          <img src="IMAGES/partners/public-value-partner.webp" alt="Public Value Academy — Trust, Excellence, Public Value" loading="lazy">
         </div>
         <div class="partner-meta">
           <strong>Public Value Academy</strong>
@@ -4549,7 +4165,7 @@ summary.<span class="fn">to_excel</span>(<span class="num">"exec_ready.xlsx"</sp
             <span class="footer-brand-name">Data Diaries <em>With</em> Dee</span>
           </a>
         </div>
-        <h2>Let's Build Your<br>Data Future</h2>
+        <h2>Tell us what<br>you need</h2>
         <p>Join our community, volunteer with our team, book coaching, or request corporate training — reach out and we'll respond within 48 hours.</p>
         <div class="contact-info-list">
           <a href="tel:+233556272090" class="contact-info-item">
@@ -4638,20 +4254,35 @@ summary.<span class="fn">to_excel</span>(<span class="num">"exec_ready.xlsx"</sp
       </div>
     </div>
 
-    <div class="footer-nav-strip">
-      <a href="#about">About</a>
-      <a href="#partners">Partners</a>
-      <a href="#team">Team</a>
-      <a href="courses.html">Courses</a>
-      <a href="emberlern.html">Emberlern Portal</a>
-      <a href="#services">Services</a>
-      <a href="#workshops">Live Training</a>
-      <a href="#mentorship">Mentorship</a>
-      <a href="#testimonials">Testimonials</a>
-      <a href="faq.html">FAQ</a>
+    <div class="sf-cols" role="navigation" aria-label="Footer">
+      <div>
+        <h3>Learn</h3>
+        <ul>
+          <li><a href="/courses">Courses</a></li>
+          <li><a href="/emberlern">Emberlern portal</a></li>
+          <li><a href="/#workshops">Live training</a></li>
+          <li><a href="/#mentorship">Mentorship</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Work with us</h3>
+        <ul>
+          <li><a href="/#services">Services</a></li>
+          <li><a href="/corporate-data-training-ghana">Corporate training</a></li>
+          <li><a href="/python-training-ghana">Python training</a></li>
+          <li><a href="/#speaking">Speaking and events</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>About</h3>
+        <ul>
+          <li><a href="/about-data-with-dee">About Dee</a></li>
+          <li><a href="/#team">Team</a></li>
+          <li><a href="/#partners">Partners</a></li>
+          <li><a href="/faq">FAQ</a></li>
+        </ul>
+      </div>
     </div>
-
-    <div class="footer-watermark" aria-hidden="true">Data Diaries With Dee</div>
 
     <div class="footer-bottom">
       <span class="footer-copy">&copy; 2026 Data Diaries With Dee. All rights reserved. Accra, Ghana.</span>
@@ -4834,8 +4465,8 @@ const galleryImgs = {
   9: '/IMAGES/gallery-9.jpg',
   10: '/IMAGES/gallery-10.jpg',
   11: '/IMAGES/gallery-11.jpg',
-  12: '/IMAGES/gallery-12.jpg',
-  13: '/IMAGES/gallery-13.jpg'
+  12: '/IMAGES/gallery-12.webp',
+  13: '/IMAGES/gallery-13.webp'
 };
 const galleryCaptions = {
   't1': 'Securing Your Digital Love Life — 08 Feb 2025',
@@ -4858,7 +4489,19 @@ const galleryCaptions = {
   'e4': 'Precious Adzo Mawunya Gatsey — Mentee Growth Tracker',
   'e5': 'Samuel Yirenkyi Mensah — Mentee Growth Tracker',
   'e6': 'Florence Owusu Aduomi — Mentee Growth Tracker',
-  'v1': 'Community Voices — Messages from Members'
+  'v1': 'Community Voices — Messages from Members',
+  1: 'STEMinist graduation: The cohort with their certificates, Nova Impact Ghana',
+  2: 'IoTWoman 2026 Live: Women in IoT and emerging technology, online',
+  4: 'STEMinist Data Analytics Training: Week-long programme with Nova Impact Ghana',
+  5: 'AI in Data Analytics: Two-day Women Techsters masterclass with Tech4Dev',
+  6: 'Mastercard Foundation Transitions: Featured in the Transitions Community',
+  7: 'MindShift 101 Masterclass: Two days on technology and innovation',
+  8: 'Google Developer Event: Data and tech career pathways, Accra',
+  9: 'AI4Startups Datathon: AI and data governance ambassador, Academic City, Accra',
+  10: 'Global Azure 2025 Accra: Big Data talk with the Microsoft community',
+  11: 'Classroom teaching: A hands-on session with young learners',
+  12: 'Absa ReadytoWork panellist: Dee introduced as a panel speaker',
+  13: 'Absa ReadytoWork: Digital skills for entrepreneurs'
 };
 const lightboxDialog = document.getElementById('lightbox');
 const lightboxImg = document.getElementById('lightbox-img');
@@ -4888,23 +4531,6 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
     dialog.addEventListener('pointerup', (e) => { if (pressedOutside && outside(e, dialog)) dialog.close(); });
   });
 }
-
-// Community training pillar filter pills
-(function () {
-  const filterBtns = document.querySelectorAll('.filter-pill[data-filter]');
-  const cards = document.querySelectorAll('#flyer-grid .flyer-card');
-  if (!filterBtns.length || !cards.length) return;
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const target = btn.dataset.filter;
-      filterBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-      cards.forEach(card => {
-        const show = target === 'all' || card.dataset.pillar === target;
-        card.hidden = !show;
-      });
-    });
-  });
-})();
 
 // Accessible tabbed interfaces (Speaking & Events, Mentorship)
 (function () {
@@ -5045,176 +4671,57 @@ revealEls.forEach(el => revealObs.observe(el));
         ctx.fillText(ch, x, y);
       }
     }
-    if (!reduced) requestAnimationFrame(draw);
+    running = !reduced && visible;
+    if (running) requestAnimationFrame(draw);
   }
+  var visible = true, running = false;
   draw(0);
+  new IntersectionObserver(function (entries) {
+    visible = entries[0].isIntersecting;
+    if (visible && !running && !reduced) { running = true; requestAnimationFrame(draw); }
+  }).observe(canvas);
 })();
 
-/* Synced frameless 5-image Hero Swipe Carousel + matching copy */
+/* Hero photos: the visitor moves them; the last photo leads back to the first */
 (function(){
-  var stage = document.getElementById('hero-stage');
   var slides = [...document.querySelectorAll('#hero-viewport .hero-slide')];
-  var dots = [...document.querySelectorAll('.hero-dot')];
-  var copyStage = document.getElementById('hero-copy-stage');
-  var numEl = document.getElementById('hero-slide-num');
-  var kickerEl = document.getElementById('hero-slide-kicker');
-  var h1El = document.getElementById('hero-headline');
-  var descEl = document.getElementById('hero-desc');
-  var cta1 = document.getElementById('hero-cta-primary');
-  var cta2 = document.getElementById('hero-cta-secondary');
-  if (!stage || !slides.length) return;
-
-  var copyData = [
-    {
-      num: '01 / 05',
-      kicker: 'Training Cohorts',
-      headline: 'Turning Raw Data<br>Into <em>Real Decisions</em>',
-      desc: 'A practical digital learning community and training team in Accra, Ghana — equipping professionals, students, and organisations across Africa with job-ready data, AI, and analytics skills.',
-      cta1Text: 'Join the Community →', cta1Href: '#contact',
-      cta2Text: 'Explore Courses', cta2Href: 'courses.html'
-    },
-    {
-      num: '02 / 05',
-      kicker: 'Speaking &amp; Stages',
-      headline: 'Leading Conversations<br>In <em>Data &amp; Tech</em>',
-      desc: 'From Absa ReadytoWork panels and Google Developer stages to Microsoft Global Azure, our founder and team share real-world data and AI career pathways.',
-      cta1Text: 'Speaking &amp; Events →', cta1Href: '#speaking',
-      cta2Text: 'Invite Our Team', cta2Href: '#contact'
-    },
-    {
-      num: '03 / 05',
-      kicker: 'Hands-On Workshops',
-      headline: 'Practical Training,<br><em>Zero Fluff</em>',
-      desc: 'Every workshop, bootcamp, and corporate session uses real workplace datasets — building lasting fluency in Excel, SQL, Python, Power BI, and AI.',
-      cta1Text: 'See Live Training →', cta1Href: '#workshops',
-      cta2Text: 'Corporate Training', cta2Href: '#services'
-    },
-    {
-      num: '04 / 05',
-      kicker: 'AI &amp; Innovation',
-      headline: 'Building Africa&rsquo;s<br><em>AI &amp; Data Future</em>',
-      desc: 'Through datathons, 12 unbroken months of free live sessions, and Emberlern courses, we bridge Africa&rsquo;s data, AI, and cybersecurity skills gap in public.',
-      cta1Text: 'Explore Courses →', cta1Href: 'courses.html',
-      cta2Text: 'About the Community', cta2Href: '#about'
-    },
-    {
-      num: '05 / 05',
-      kicker: 'Mentorship &amp; Growth',
-      headline: 'Mentorship That<br><em>Tracks Real Growth</em>',
-      desc: 'We match aspiring analysts and entrepreneurs with working practitioners, put goals on paper, and build accountability across data, operations, and leadership.',
-      cta1Text: 'Meet Our Mentors →', cta1Href: '#mentorship',
-      cta2Text: 'Meet the Team', cta2Href: '#team'
-    }
-  ];
-
+  var count = document.getElementById('hero-slide-num');
   var current = 0;
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var timer = null;
-  var paused = false;
 
-  function goTo(nextIdx) {
-    nextIdx = (nextIdx + slides.length) % slides.length;
-    if (nextIdx === current) return;
-    var prevSlide = slides[current];
-    var nextSlide = slides[nextIdx];
-
-    // Prepare incoming slide on the right without transition, then swipe in
-    nextSlide.style.transition = 'none';
-    nextSlide.classList.remove('is-exiting', 'is-active');
-    nextSlide.style.transform = 'translateX(100%)';
-    nextSlide.style.opacity = '0';
-    void nextSlide.offsetWidth;
-    nextSlide.style.transition = '';
-    nextSlide.style.transform = '';
-    nextSlide.style.opacity = '';
-
-    prevSlide.classList.remove('is-active');
-    prevSlide.classList.add('is-exiting');
-    nextSlide.classList.add('is-active');
-    setTimeout(function(){ prevSlide.classList.remove('is-exiting'); }, 720);
-
-    // Update progress bars
-    dots.forEach(function(dot, i) {
-      dot.classList.remove('is-active', 'is-done');
-      if (i < nextIdx) dot.classList.add('is-done');
-      else if (i === nextIdx) {
-        void dot.offsetWidth;
-        dot.classList.add('is-active');
-      }
-    });
-
-    // Smoothly swap left hero copy to match the active photo
-    var d = copyData[nextIdx];
-    copyStage.classList.add('is-switching');
-    setTimeout(function(){
-      if (numEl) numEl.textContent = d.num;
-      if (kickerEl) kickerEl.innerHTML = d.kicker;
-      h1El.innerHTML = d.headline;
-      descEl.innerHTML = d.desc;
-      cta1.innerHTML = d.cta1Text;
-      cta1.setAttribute('href', d.cta1Href);
-      cta2.innerHTML = d.cta2Text;
-      cta2.setAttribute('href', d.cta2Href);
-      copyStage.classList.remove('is-switching');
-    }, 200);
-
-    current = nextIdx;
+  function goTo(next, dir) {
+    next = (next + slides.length) % slides.length;
+    var from = slides[current], to = slides[next];
+    to.style.transition = 'none';
+    to.classList.remove('is-exiting');
+    to.style.transform = 'translateX(' + dir * 100 + '%)';
+    void to.offsetWidth;
+    to.style.transition = '';
+    to.style.transform = '';
+    from.classList.remove('is-active');
+    from.style.transform = 'translateX(' + dir * -100 + '%)';
+    to.classList.add('is-active');
+    count.textContent = (next + 1) + ' of ' + slides.length;
+    current = next;
   }
 
-  function startTimer() {
-    if (reduced) return;
-    clearInterval(timer);
-    timer = setInterval(function(){ if (!paused) goTo(current + 1); }, 4800);
-  }
+  document.getElementById('hero-prev').addEventListener('click', function(){ goTo(current - 1, -1); });
+  document.getElementById('hero-next').addEventListener('click', function(){ goTo(current + 1, 1); });
 
-  var prevBtn = document.getElementById('hero-prev');
-  var nextBtn = document.getElementById('hero-next');
-  if (prevBtn) prevBtn.addEventListener('click', function(){ goTo(current - 1); startTimer(); });
-  if (nextBtn) nextBtn.addEventListener('click', function(){ goTo(current + 1); startTimer(); });
-  dots.forEach(function(dot, i) {
-    dot.addEventListener('click', function(){ goTo(i); startTimer(); });
-  });
-
-  stage.addEventListener('mouseenter', function(){ paused = true; stage.classList.add('is-paused'); });
-  stage.addEventListener('mouseleave', function(){ paused = false; stage.classList.remove('is-paused'); });
-
-  startTimer();
+  var view = document.getElementById('hero-viewport'), startX = null;
+  view.addEventListener('touchstart', function(e){ startX = e.touches[0].clientX; }, { passive: true });
+  view.addEventListener('touchend', function(e){
+    if (startX === null) return;
+    var moved = e.changedTouches[0].clientX - startX;
+    startX = null;
+    if (Math.abs(moved) > 40) goTo(current + (moved < 0 ? 1 : -1), moved < 0 ? 1 : -1);
+  }, { passive: true });
 })();
 </script>
 
 <script>
-/* Silky smooth scroll (Lenis), cursor spotlight, gallery pause control, and view() fallback */
+/* Cursor spotlight, skills tabs and view() fallback */
 window.addEventListener('DOMContentLoaded', function () {
   var noReduce = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
-
-  // 1. Lenis inertial smooth scrolling (only when user allows motion)
-  if (noReduce && typeof window.Lenis === 'function') {
-    var lenis = new window.Lenis({
-      duration: 1.15,
-      easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
-      smoothWheel: true,
-      wheelMultiplier: 0.95,
-      touchMultiplier: 1.5
-    });
-    function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-    requestAnimationFrame(raf);
-
-    // Smooth anchor navigation via Lenis
-    document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
-      anchor.addEventListener('click', function (e) {
-        var id = anchor.getAttribute('href');
-        if (!id || id === '#') return;
-        var target = document.querySelector(id);
-        if (target) {
-          e.preventDefault();
-          lenis.scrollTo(target, { offset: -64 });
-        }
-      });
-    });
-  }
 
   // 2. Cursor-following subtle spotlight glow on dark cards
   if (noReduce) {
@@ -5224,16 +4731,6 @@ window.addEventListener('DOMContentLoaded', function () {
         card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
         card.style.setProperty('--my', (e.clientY - r.top) + 'px');
       }, { passive: true });
-    });
-  }
-
-  // 3. Infinity Gallery accessible Pause / Play button (WCAG 2.2.2)
-  var galSec = document.getElementById('gallery');
-  var galBtn = document.getElementById('gallery-toggle');
-  if (galSec && galBtn) {
-    galBtn.addEventListener('click', function () {
-      var paused = galSec.classList.toggle('is-paused');
-      galBtn.textContent = paused ? 'Play gallery' : 'Pause gallery';
     });
   }
 
