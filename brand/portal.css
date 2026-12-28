@@ -31,26 +31,6 @@
   background: var(--brand);
 }
 
-.curric-note {
-  border: 1px solid #e5e1da;
-}
-
-.mod > summary:hover {
-  background: #f5f2ec;
-}
-
-.drill {
-  background: #f5f2ec;
-}
-
-.mod-open:hover {
-  background: #96523a;
-}
-
-.free {
-  color: #047857;
-}
-
 footer {
   background: #202943;
   border-top: 3px solid #a96347;
@@ -111,21 +91,9 @@ footer {
 
 .welcome { background: #202943; }
 .btn-white { background: #f5f2ec; border-color: #f5f2ec; color: #202943; }
-.btn, .mod-open { border-radius: 999px; }
+.btn { border-radius: 999px; }
 
-.sec-head .kicker, .cat, .tab.on, .tab.on i, .seg button.on, .mod .mnum, .lesson .ln, .drill b,
-.curric-note a, .flag, .q > summary:hover, .btn:not(.btn-primary, .btn-white, .btn-ghost-w):hover, .ctab:not(.on):hover {
+.sec-head .kicker, .cat, .tab.on, .tab.on i, .seg button.on,
+.flag, .q > summary:hover, .btn:not(.btn-primary, .btn-white, .btn-ghost-w):hover {
   color: #96523a;
 }
-.mod[open] .mnum, .mod.capstone .mnum { color: #ffffff; }
-
-/* Course covers: flat Ink with Terracotta and Clay */
-#cv-bg stop { stop-color: #202943; }
-[fill="#1b23e6"] { fill: #a96347; }
-[stroke="#1b23e6"] { stroke: #a96347; }
-[fill="#8f95ff"] { fill: #d9a58d; }
-[stroke="#8f95ff"] { stroke: #d9a58d; }
-[fill="#c9ccff"] { fill: #e5e1da; }
-[stroke="#c9ccff"] { stroke: #e5e1da; }
-[fill="#0b1066"], [fill="#060a3d"] { fill: #202943; }
-[stroke="#0b1066"] { stroke: #202943; }
