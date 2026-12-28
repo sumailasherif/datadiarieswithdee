@@ -8,12 +8,21 @@
    ========================================================================== */
 
 const FOLD_OVER_WORDS = 32;
-const SHORT_SECTION_WORDS = 45;
+/* People and brands in the course stories. Add new ones here. */
+const PEOPLE_AND_BRANDS =
+  "\\b(Adaeze|Chinelo(?: Okafor)?|Ngozi(?: Eze)?|Tunde|Bola|Kunle|MedSupply|Tolu(?: Bankole)?|Ada|Funmi|Kemi|Yaw|Zainab|Bumi Naturals|" +
+  "Ijeoma(?: Chukwu)?|Mira Home|Chidi(?: Umeh)?|Sahara Mart|Femi(?: Balogun)?|Ridewell|Ama|Kofi|Efua)\\b";
 const ABBREVIATION = /(?:\b(?:Dr|Mr|Mrs|Ms|vs|etc|No|St|e\.g|i\.e)|\b[A-Z])\.$/;
 
 const words = (text) => (text.trim().match(/\S+/g) || []).length;
 const isParagraph = (el) => !!el && el.tagName === "P";
 const introducesNext = (p) => /:\s*$/.test(p.textContent);
+
+/* True when a quotation or bracket is still open, so it is never cut in half. */
+function isInsideQuote(text) {
+  const count = (mark) => text.split(mark).length - 1;
+  return count('"') % 2 === 1 || count("“") > count("”") || count("(") > count(")");
+}
 
 /* Character offset where the sentence that passes `minWords` ends, or -1. */
 function sentenceEnd(text, minWords) {
@@ -22,16 +31,16 @@ function sentenceEnd(text, minWords) {
   while ((match = stop.exec(text))) {
     const end = match.index + match[0].length;
     const before = text.slice(0, match.index + 1);
-    if (!ABBREVIATION.test(before) && words(before) >= minWords) return end;
+    if (!ABBREVIATION.test(before) && !isInsideQuote(text.slice(0, end)) && words(before) >= minWords) return end;
   }
   return -1;
 }
 
 /* Splits a paragraph after a sentence and keeps links, bold and code intact.
    Returns the opening; `p` is left holding the rest. */
-function takeOpening(p, minWords = 5) {
+function takeOpening(p, minWords = 5, minRest = 6) {
   const end = sentenceEnd(p.textContent, minWords);
-  if (end < 0 || words(p.textContent.slice(end)) < 6) return null;
+  if (end < 0 || words(p.textContent.slice(end)) < minRest) return null;
   const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
   let seen = 0;
   while (walker.nextNode()) {
@@ -54,27 +63,72 @@ function make(tag, className, ...children) {
   return el;
 }
 
-function makeReveal(summaryParts, bodyParts, kind = "") {
+/* A bar with a label ("Step 1:"), a title and a plus sign. Opens to show `bodyParts`. */
+function makeReveal(label, titleParts, bodyParts) {
   const plus = make("span", "lf-plus");
   plus.setAttribute("aria-hidden", "true");
-  const summary = make("summary", "", make("span", "lf-summary", ...summaryParts), plus);
-  const reveal = make("details", `lf-more ${kind}`.trim(), summary, make("div", "lf-body", ...bodyParts));
-  return reveal;
+  const title = make("span", "lf-title", make("span", "lf-tag", label), " ", ...titleParts);
+  return make("details", "lf-more", make("summary", "", title, plus), make("div", "lf-body", ...bodyParts));
 }
 
-/* A heading and the paragraphs under it, or a run of paragraphs, become one card. */
+/* A long paragraph becomes its first sentence and one bullet for each sentence after it. */
+function toPoints(p) {
+  if (!isParagraph(p) || words(p.textContent) < 45 || p.querySelector("br")) return [p];
+  const rest = p.cloneNode(true);
+  const sentences = [];
+  for (let part = takeOpening(rest, 3, 1); part; part = takeOpening(rest, 3, 1)) sentences.push(part);
+  sentences.push(document.createRange().createContextualFragment(rest.innerHTML.trim()));
+  if (sentences.length < 4) return [p];
+  p.remove();
+  const [first, ...others] = sentences;
+  return [make("p", "", first), make("ul", "lf-points", ...others.map((part) => make("li", "", part)))];
+}
+
+/* A heading and the paragraphs under it, or a run of paragraphs, become one bar. */
 function foldGroup(heading, paragraphs) {
+  if (heading) {
+    tidyLabel(heading, ": ");
+    return makeReveal("Part:", [heading], paragraphs.flatMap(toPoints));
+  }
   const total = paragraphs.reduce((n, p) => n + words(p.textContent), 0);
-  const title = heading ? [heading] : [];
-  if (heading && total <= SHORT_SECTION_WORDS) return makeReveal(title, paragraphs);
   if (total <= FOLD_OVER_WORDS) return null;
   const opening = takeOpening(paragraphs[0]);
-  if (opening) return makeReveal([...title, make("span", "lf-lead", opening)], paragraphs);
-  if (heading) return makeReveal(title, paragraphs);
-  if (paragraphs.length > 1) {
-    return makeReveal([make("span", "lf-lead", ...paragraphs[0].childNodes)], paragraphs.slice(1));
-  }
+  if (opening) return makeReveal("Read more:", [opening], paragraphs.flatMap(toPoints));
+  if (paragraphs.length > 1) return makeReveal("Read more:", [...paragraphs[0].childNodes], paragraphs.slice(1).flatMap(toPoints));
   return null;
+}
+
+/* Numbered lists whose items start with a bold title: one bar per item.
+   Add data-steps to the <ol> when the order matters, so the label reads "Step 1:". */
+function foldNumberedLists(flow) {
+  flow.querySelectorAll(":scope > .numlist").forEach((list) => {
+    const items = [...list.children];
+    const titled = items.every((li) => {
+      const title = li.firstElementChild;
+      return title?.tagName === "STRONG" && !li.textContent.trim().indexOf(title.textContent.trim()) &&
+        words(li.textContent) > words(title.textContent) + 3;
+    });
+    if (!titled) return;
+    items.forEach((li, i) => {
+      const title = li.firstElementChild;
+      title.remove();
+      title.textContent = title.textContent.trim().replace(/\s+[—–]\s+/g, ": ").replace(/[.:]$/, "");
+      const label = "steps" in list.dataset ? `Step ${i + 1}:` : `${i + 1}`;
+      const first = li.firstChild;
+      if (first?.nodeType === Node.TEXT_NODE) {
+        first.data = first.data.replace(/^[\s—–:]+/, "").replace(/^[a-z]/, (c) => c.toUpperCase());
+      }
+      li.replaceChildren(makeReveal(label, [title], toPoints(make("p", "", ...li.childNodes))));
+    });
+    list.className = "lf-stack";
+  });
+}
+
+function numberParts(flow) {
+  const parts = [...flow.querySelectorAll(":scope > .lf-more h3")].map((h) => h.closest(".lf-title"));
+  parts.forEach((title, i) => {
+    title.querySelector(".lf-tag").textContent = `Part ${i + 1}:`;
+  });
 }
 
 function foldParagraphs(flow) {
@@ -112,20 +166,53 @@ function foldNotes(flow) {
     tidyLabel(label, ": ");
     const title = make("strong", "", label.textContent);
     label.remove();
-    aside.replaceWith(makeReveal([title], [...aside.childNodes]));
+    aside.replaceWith(makeReveal("Note:", [title], [...aside.children].flatMap(toPoints)));
   });
 }
 
-/* Side-by-side comparisons, tables and code stay open because they are the teaching. */
-function foldExamples(flow) {
+/* Worked examples and case studies: a heading, then the story in a framed box.
+   Long ones sit behind a bar. Comparisons, tables, code and data-open stay in view. */
+function layoutCases(flow) {
   flow.querySelectorAll(":scope > .ex").forEach((ex) => {
     const label = ex.querySelector(":scope > .ex-h");
+    if (!label) return;
     tidyLabel(label, ": ");
-    if (!label || ex.querySelector(".split, table, pre, code, svg") || words(ex.textContent) < 70) return;
-    const title = make("strong", "", label.textContent);
+    const keepOpen = "open" in ex.dataset || ex.querySelector(".split, table, pre, code, svg") || words(ex.textContent) < 70;
+    const isStory = new RegExp(PEOPLE_AND_BRANDS).test(ex.textContent);
     label.remove();
-    ex.replaceWith(makeReveal([make("span", "lf-tag", "Example"), title], [...ex.childNodes], "lf-example"));
+    ex.querySelectorAll(".ex-b > p:not([class])").forEach((p) => {
+      const marker = document.createComment("");
+      p.before(marker);
+      marker.replaceWith(...toPoints(p));
+    });
+    const box = make("div", "lf-case", ...ex.childNodes);
+    if (keepOpen) ex.replaceChildren(make("h3", "lf-case-title", label.textContent), box);
+    else ex.replaceWith(makeReveal(isStory ? "Case study:" : "Example:", [make("strong", "", label.textContent)], [box]));
   });
+}
+
+/* Gives the people and brands in the course stories their own colour. */
+function colourNames(root) {
+  const names = new RegExp(PEOPLE_AND_BRANDS, "g");
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const texts = [];
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    if (!node.parentElement.closest("code, pre, a, mark, h1, h2, h3, figcaption, summary, .post")) texts.push(node);
+  }
+  texts.forEach((node) => {
+    const parts = node.data.split(names);
+    if (parts.length < 2) return;
+    // split() with one capture group puts the names at the odd positions.
+    node.replaceWith(...parts.map((part, i) => (i % 2 ? make("span", "lf-name", part) : part)));
+  });
+}
+
+/* For stories that are written as data instead of HTML. */
+export function withNames(html) {
+  const holder = make("div", "", document.createRange().createContextualFragment(html));
+  colourNames(holder);
+  return holder.innerHTML;
 }
 
 function placeKeyPoints(flow, lead) {
@@ -158,9 +245,12 @@ export function layoutLesson(source) {
 
   placeKeyPoints(flow, lead && flow.firstElementChild);
   foldNotes(flow);
-  foldExamples(flow);
+  layoutCases(flow);
+  foldNumberedLists(flow);
   foldParagraphs(flow);
+  numberParts(flow);
   flow.querySelectorAll(".doit > span").forEach((label) => tidyLabel(label, ", "));
+  colourNames(flow);
   return flow.innerHTML;
 }
 

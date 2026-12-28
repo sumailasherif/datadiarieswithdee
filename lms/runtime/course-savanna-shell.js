@@ -28,13 +28,13 @@ import {
   renderInstructionBanner,
   renderMobileRailLinks,
   renderModuleCheckpointCard,
-  renderProjectMilestonePanel,
   renderReferencesAccordion,
   renderVideoEmbedCard,
   resolveLessonVideo,
   saveCourseStore,
 } from "./course-sync.js";
 import { layoutLesson } from "./lesson-layout.js";
+import { layoutMilestone, rememberOpenBars, renderMilestonePage } from "./milestone-page.js";
 
 function detectModuleId() {
   const path = window.location.pathname.replace(/\.html$/, "").replace(/^\/+/, "");
@@ -53,6 +53,7 @@ function initUniversalSavannaModule() {
   const rawSections = Array.from(document.querySelectorAll("section.lesson, section.drill-sec"));
   if (!rawSections.length) return;
 
+  const isCapstone = moduleId.endsWith("-capstone");
   const headerEl = document.querySelector("header.head");
   const standfirst = headerEl?.querySelector(".standfirst")?.textContent?.trim() || "";
 
@@ -100,7 +101,7 @@ function initUniversalSavannaModule() {
       isDrill,
       video,
       inlineRefs,
-      contentHtml: layoutLesson(flowNode),
+      contentHtml: isDrill || isCapstone ? layoutMilestone(flowNode, { keepOpen: isDrill }) : layoutLesson(flowNode),
     };
   });
 
@@ -237,7 +238,54 @@ function initUniversalSavannaModule() {
     `;
   }
 
+  function renderReadingPage(lesson, modCompleted, metrics) {
+    return `
+      ${renderContextHeader({
+        courseConfig,
+        modMeta,
+        modPercent: metrics.modPercent,
+        completedModulesCount: metrics.completedModulesCount,
+        totalModules: metrics.totalModules,
+        modCompleted,
+      })}
+
+      <header class="lms-editorial-header">
+        <div class="lms-editorial-kicker">
+          <span>${escapeHtml(courseConfig.codeLabel.toUpperCase())} · ${escapeHtml(modMeta.code.toUpperCase())} · ${escapeHtml(lesson.code.toUpperCase())}</span>
+          <span class="lms-anchor-tag lms-tabular">${escapeHtml(lesson.anchor)} · ${escapeHtml(lesson.duration)}</span>
+        </div>
+        <h1 class="lms-editorial-h1">${escapeHtml(lesson.title)}</h1>
+      </header>
+
+      ${renderInstructionBanner({
+        eyebrow: `${modMeta.code} · ${lesson.code}`,
+        title: `${lesson.code}: ${lesson.title}`,
+        subtitle: standfirst || `Complete this lesson and mark ${modMeta.code} complete to unlock the next module.`,
+        avatarText: modMeta.code.replace("Module ", "M"),
+        actionLabel: "Jump to notes ↓",
+        targetId: `reflection-${lesson.id}`,
+      })}
+
+      ${renderDeadlineCallout({
+        label: "Lesson Progress & Sync",
+        rules: [
+          `**Anchor:** \`${lesson.anchor}\` · **Estimated:** ${lesson.duration}.`,
+          nextModule
+            ? `**Sequential unlock:** Click **Mark ${modMeta.code} Complete** at the end of this module to unlock **${nextModule.code}: ${nextModule.title}**.`
+            : `**Course finale:** Completing this capstone finishes **${courseConfig.courseTitle}**.`,
+        ],
+      })}
+
+      ${lesson.video ? renderVideoEmbedCard(lesson.video) : ""}
+
+      <section class="lms-editorial-body">
+        ${lesson.contentHtml}
+      </section>
+    `;
+  }
+
   function render() {
+    const restoreOpenBars = rememberOpenBars(root);
     store = loadCourseStore(courseId);
     const unlocked = isModuleUnlocked(store, moduleId, courseId);
     const modCompleted = isModuleCompleted(store, moduleId);
@@ -254,68 +302,35 @@ function initUniversalSavannaModule() {
       .map((l) => `<span id="${escapeHtml(l.rawId)}" class="lms-anchor-sentinel" aria-hidden="true"></span>`)
       .join("");
 
-    const activeRailId = moduleId.endsWith("-capstone") ? "projects" : lesson.isDrill ? "planning" : "courses";
+    const isMilestone = isCapstone || lesson.isDrill;
+    const activeRailId = isCapstone ? "projects" : lesson.isDrill ? "planning" : "courses";
 
     const mainContentHtml = !unlocked
       ? renderLockedGate()
       : `
         ${anchorSentinels}
-        <article class="lms-reading-column" data-active-lesson="${escapeHtml(lesson.anchor)}">
-          ${renderContextHeader({
-            courseConfig,
-            modMeta,
-            modPercent: metrics.modPercent,
-            completedModulesCount: metrics.completedModulesCount,
-            totalModules: metrics.totalModules,
-            modCompleted,
-          })}
-
-          <header class="lms-editorial-header">
-            <div class="lms-editorial-kicker">
-              <span>${escapeHtml(courseConfig.codeLabel.toUpperCase())} · ${escapeHtml(modMeta.code.toUpperCase())} · ${escapeHtml(lesson.code.toUpperCase())}</span>
-              <span class="lms-anchor-tag lms-tabular">${escapeHtml(lesson.anchor)} · ${escapeHtml(lesson.duration)}</span>
-            </div>
-            <h1 class="lms-editorial-h1">${escapeHtml(lesson.title)}</h1>
-          </header>
-
-          ${renderInstructionBanner({
-            eyebrow: `${modMeta.code} · ${lesson.code}`,
-            title: lesson.isDrill ? `${modMeta.code} Milestone Instructions` : `${lesson.code}: ${lesson.title}`,
-            subtitle: standfirst || `Complete this lesson and mark ${modMeta.code} complete to unlock the next module.`,
-            avatarText: modMeta.code === "Capstone" ? "CP" : modMeta.code.replace("Module ", "M"),
-            actionLabel: "Jump to notes ↓",
-            targetId: `reflection-${lesson.id}`,
-          })}
-
+        <article class="lms-reading-column"${isMilestone ? " data-milestone" : ""} data-active-lesson="${escapeHtml(lesson.anchor)}">
           ${
-            lesson.isDrill || moduleId.endsWith("-capstone")
-              ? renderProjectMilestonePanel({
+            isMilestone
+              ? renderMilestonePage({
                   moduleId,
                   modMeta,
-                  title: lesson.title,
-                  weight: moduleId.endsWith("-capstone") ? 230 : 150,
+                  heading: isCapstone
+                    ? /capstone/i.test(modMeta.title) ? `${modMeta.title} Project` : `${courseConfig.codeLabel} Capstone Project: ${modMeta.title}`
+                    : `${modMeta.code} Milestone: ${lesson.title}`,
+                  taskLabel: isCapstone && lessons.length > 1 ? `Part ${lessonIdx + 1} of ${lessons.length}: ${lesson.code}` : isCapstone ? "Capstone task" : lesson.code,
+                  guideTitle: isCapstone && lessons.length > 1 ? lesson.title : `How to complete this ${isCapstone ? "capstone" : "milestone"}`,
+                  duration: isCapstone ? "" : lesson.duration,
+                  weight: isCapstone ? 230 : 150,
+                  nextModule,
                   modCompleted,
                   submission: store.submissionsByModule[moduleId] || null,
                   feedback: state.milestoneFeedback,
+                  contentHtml: `${lesson.video ? renderVideoEmbedCard(lesson.video) : ""}${lesson.contentHtml}`,
+                  showSubmission: !nextLesson,
                 })
-              : ""
+              : renderReadingPage(lesson, modCompleted, metrics)
           }
-
-          ${renderDeadlineCallout({
-            label: lesson.isDrill ? "Milestone & Unlock Rules" : "Lesson Progress & Sync",
-            rules: [
-              `**Anchor:** \`${lesson.anchor}\` · **Estimated:** ${lesson.duration}.`,
-              nextModule
-                ? `**Sequential unlock:** Click **Mark ${modMeta.code} Complete** at the end of this module to unlock **${nextModule.code}: ${nextModule.title}**.`
-                : `**Course finale:** Completing this capstone finishes **${courseConfig.courseTitle}**.`,
-            ],
-          })}
-
-          ${lesson.video ? renderVideoEmbedCard(lesson.video) : ""}
-
-          <section class="lms-editorial-body">
-            ${lesson.contentHtml}
-          </section>
 
           <section class="lms-reflection" aria-labelledby="reflection-${escapeHtml(lesson.id)}">
             <h2 class="lms-reflection-title" id="reflection-${escapeHtml(lesson.id)}">Ask Yourself · Lesson Notes</h2>
@@ -576,6 +591,7 @@ function initUniversalSavannaModule() {
         </main>
       </div>
     `;
+    restoreOpenBars();
   }
 
   function navigateToLesson(lessonId, anchor, scrollToTop = true) {

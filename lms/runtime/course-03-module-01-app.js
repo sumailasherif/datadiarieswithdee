@@ -25,12 +25,12 @@ import {
   renderInstructionBanner,
   renderMobileRailLinks,
   renderModuleCheckpointCard,
-  renderProjectMilestonePanel,
   renderReminderCard,
   renderVideoEmbedCard,
   saveCourseStore,
 } from "./course-sync.js";
-import { layoutProse } from "./lesson-layout.js";
+import { layoutProse, withNames } from "./lesson-layout.js";
+import { layoutMilestone, rememberOpenBars, renderBar, renderMilestonePage } from "./milestone-page.js";
 
 const MODULE_ID = "course-03-module-01";
 const TRACK = COURSE_03_TRACK;
@@ -611,12 +611,12 @@ const LESSONS = [
           {
             id: "drill-t0-c1",
             label: "Tag Lekki stockout (Req 1) and Abuja discounting (Req 5) with baseline-first checks.",
-            defaultPassed: true,
+            defaultPassed: false,
           },
           {
             id: "drill-t0-c2",
             label: "Identify Ikorodu tenth branch (Req 3) as a What-if simulation with trade-offs.",
-            defaultPassed: true,
+            defaultPassed: false,
           },
         ],
       },
@@ -844,6 +844,35 @@ function initCourseApp() {
     return "upcoming";
   }
 
+  function renderReadingPage(lesson, metrics) {
+    return `
+      ${renderContextHeader({
+        modMeta: MOD_META,
+        modPercent: metrics.percent,
+        completedModulesCount: metrics.completedModulesCount,
+        totalModules: metrics.totalModules,
+        modCompleted: isModuleCompleted(store, MODULE_ID),
+      })}
+      ${renderBanner(lesson)}
+      ${renderProjectMetaStack(lesson)}
+      ${renderNutshellCard(lesson)}
+      ${renderTasks(lesson)}
+      ${renderDeadlineCallout({
+        label: "Lesson Pace & Completion Rules",
+        rules: [
+          `**Anchor:** \`${lesson.anchor}\` · **Estimated time:** ${lesson.estimatedMinutes} minutes (**+${lesson.xpValue} pts**).`,
+          "**Sequential unlock:** Finishing Module 01 unlocks **Module 02: Excel That Holds Up Under Pressure** across all Course 03 pages.",
+        ],
+      })}
+      ${renderHookIntro(lesson)}
+      ${renderVideoEmbed(lesson)}
+      ${renderCaseStudy(lesson.caseStudy)}
+      ${renderPillars(lesson.pillars)}
+      ${renderAside(lesson.asideNote, lesson)}
+      ${renderOutcomes(lesson.outcomes)}
+    `;
+  }
+
   function renderBanner(lesson) {
     return `
       <header class="lms-editorial-header">
@@ -855,10 +884,10 @@ function initCourseApp() {
       </header>
       ${renderInstructionBanner({
         eyebrow: `${lesson.code} · Interactive Study Guide`,
-        title: lesson.anchor === "#drill" ? "Module 01 Milestone Instructions" : `${lesson.code}: ${lesson.title}`,
+        title: `${lesson.code}: ${lesson.title}`,
         subtitle: lesson.banner.subtitle,
-        avatarText: lesson.anchor === "#drill" ? "M1" : lesson.code.replace("Lesson ", ""),
-        actionLabel: lesson.anchor === "#drill" ? "Jump to requests ↓" : "Jump to field example ↓",
+        avatarText: lesson.code.replace("Lesson ", ""),
+        actionLabel: "Jump to field example ↓",
         targetId: lesson.caseStudy.id,
       })}
     `;
@@ -1107,11 +1136,10 @@ function initCourseApp() {
       <section class="lms-case-study" id="${cs.id}" aria-labelledby="${cs.id}-title">
         ${cs.eyebrow ? `<span class="lms-case-eyebrow">${escapeHtml(cs.eyebrow)}</span>` : ""}
         <h2 class="lms-case-title" id="${cs.id}-title">${escapeHtml(cs.title)}</h2>
-        <p class="lms-case-lead">${escapeHtml(cs.lead)}</p>
-        ${bulletsHtml}
-        ${matrixHtml}
-        ${comparisonHtml}
-        <div class="lms-case-takeaway"><strong>Key Takeaway: </strong>${escapeHtml(cs.takeaway)}</div>
+        <div class="lf-case">
+          ${withNames(`<p class="lms-case-lead">${escapeHtml(cs.lead)}</p>${bulletsHtml}${matrixHtml}${comparisonHtml}`)}
+        </div>
+        <p class="lms-case-takeaway"><mark>Key takeaway:</mark> ${withNames(escapeHtml(cs.takeaway))}</p>
       </section>
     `;
   }
@@ -1178,25 +1206,42 @@ function initCourseApp() {
     );
   }
 
-  function renderStepDeliverables(lesson) {
-    if (lesson.anchor !== "#drill") return "";
+  function renderMilestoneContent(lesson) {
+    const brief = lesson.caseStudy;
+    const steps = `
+      <ol class="numlist">
+        <li><strong>Classify each request</strong><ul class="list">
+          <li>Label each of Chidi's 5 messages as <strong>What happened</strong>, <strong>Why</strong>, <strong>What next</strong>, or <strong>What if</strong>.</li>
+          <li>Flag any request that silently jumps to <em>Why</em> before verifying <em>What happened</em>.</li>
+        </ul></li>
+        <li><strong>Write the scoped question and confirmation line</strong><ul class="list">
+          <li>Specify the exact metric (units vs. revenue, stockout rate, net margin), branch scope, and time comparison.</li>
+          <li>Draft one reply line stating what is included, what is explicitly excluded, and when it lands.</li>
+        </ul></li>
+      </ol>`;
+    const intro = lesson.hookIntro.map((p) => `<p>${formatRichText(p)}</p>`).join("");
+    const source = document.createElement("div");
+    source.innerHTML = intro + steps;
     return `
-      <section class="lms-step-blocks" aria-label="Milestone deliverables">
-        <div class="lms-step-card">
-          <h3 class="lms-step-heading"><span class="lms-step-pill">Step 1</span> Classify Each Request</h3>
-          <ul class="lms-step-bullets">
-            <li>Label each of Chidi's 5 messages as <strong>What happened</strong>, <strong>Why</strong>, <strong>What next</strong>, or <strong>What if</strong>.</li>
-            <li>Flag any request that silently jumps to <em>Why</em> before verifying <em>What happened</em>.</li>
-          </ul>
-        </div>
-        <div class="lms-step-card">
-          <h3 class="lms-step-heading"><span class="lms-step-pill">Step 2</span> Write the Scoped Question & Confirmation Line</h3>
-          <ul class="lms-step-bullets">
-            <li>Specify the exact metric (units vs. revenue, stockout rate, net margin), branch scope, and time comparison.</li>
-            <li>Draft one reply line stating what is included, what is explicitly excluded, and when it lands.</li>
-          </ul>
-        </div>
-      </section>
+      ${layoutMilestone(source)}
+      ${renderBar(
+        "Brief:",
+        brief.title,
+        `<p>${escapeHtml(brief.lead)}</p>
+         <ul class="list">${brief.bullets.map((b) => `<li>${formatRichText(b)}</li>`).join("")}</ul>
+         <p><strong>Key takeaway:</strong> ${escapeHtml(brief.takeaway)}</p>`,
+      )}
+      ${renderDrillRequests(lesson)}
+      ${renderTasks(lesson)}
+      ${renderBar(
+        "Check:",
+        lesson.pillars.sectionTitle,
+        lesson.pillars.items
+          .map((i) => `<p><strong>${escapeHtml(i.heading)}.</strong> ${formatRichText(i.body)} <em>${escapeHtml(i.question)}</em></p>`)
+          .join(""),
+      )}
+      ${renderBar("Note:", lesson.asideNote.eyebrow, `<p>${escapeHtml(lesson.asideNote.body)}</p>`)}
+      ${renderOutcomes(lesson.outcomes)}
     `;
   }
 
@@ -1402,6 +1447,7 @@ function initCourseApp() {
   }
 
   function render() {
+    const restoreOpenBars = rememberOpenBars(root);
     const lesson = LESSONS.find((l) => l.id === state.activeLessonId) || LESSONS[0];
     const metrics = getProgressMetrics();
 
@@ -1410,6 +1456,7 @@ function initCourseApp() {
       (l) => `<span id="${l.anchor.slice(1)}" class="lms-anchor-sentinel" aria-hidden="true"></span>`,
     ).join("");
 
+    const isMilestone = lesson.anchor === "#drill";
     root.innerHTML = `
       <header class="lms-topbar" role="banner">
         <div class="lms-topbar-inner">
@@ -1472,54 +1519,30 @@ function initCourseApp() {
 
         <main class="lms-main">
           ${anchorSentinels}
-          <article class="lms-reading-column" data-active-lesson="${lesson.anchor}">
-            ${renderContextHeader({
-              modMeta: MOD_META,
-              modPercent: metrics.percent,
-              completedModulesCount: metrics.completedModulesCount,
-              totalModules: metrics.totalModules,
-              modCompleted: isModuleCompleted(store, MODULE_ID),
-            })}
-            ${renderBanner(lesson)}
+          <article class="lms-reading-column"${isMilestone ? " data-milestone" : ""} data-active-lesson="${lesson.anchor}">
             ${
-              lesson.anchor === "#drill"
-                ? renderProjectMilestonePanel({
+              isMilestone
+                ? renderMilestonePage({
                     moduleId: MODULE_ID,
                     modMeta: MOD_META,
-                    title: lesson.title,
-                    weight: 230,
+                    heading: `${MOD_META.code} Milestone: ${lesson.title}`,
+                    taskLabel: lesson.code,
+                    guideTitle: "How to complete this milestone",
+                    duration: `${lesson.estimatedMinutes} minutes`,
+                    weight: 150,
+                    nextModule: NEXT_MODULE,
                     modCompleted: isModuleCompleted(store, MODULE_ID),
                     submission: (store.submissionsByModule && store.submissionsByModule[MODULE_ID]) || null,
                     feedback: state.milestoneFeedback,
+                    checksPercent: getLessonTaskScoreSummary(lesson).pct,
+                    contentHtml: renderMilestoneContent(lesson),
                   })
-                : `${renderProjectMetaStack(lesson)}${renderNutshellCard(lesson)}`
+                : renderReadingPage(lesson, metrics)
             }
-            ${renderTasks(lesson)}
-            ${renderDeadlineCallout({
-              label: lesson.anchor === "#drill" ? "Milestone Submission & Unlock Rules" : "Lesson Pace & Completion Rules",
-              rules:
-                lesson.anchor === "#drill"
-                  ? [
-                      "**Self-paced milestone:** Complete all 5 scoped requests and click **Mark Module 01 Complete** to unlock **Module 02**.",
-                      "**Resubmissions allowed:** Edit your notes or drill submission anytime; changes sync automatically.",
-                    ]
-                  : [
-                      `**Anchor:** \`${lesson.anchor}\` · **Estimated time:** ${lesson.estimatedMinutes} minutes (**+${lesson.xpValue} pts**).`,
-                      "**Sequential unlock:** Finishing Module 01 unlocks **Module 02: Excel That Holds Up Under Pressure** across all Course 03 pages.",
-                    ],
-            })}
-            ${renderHookIntro(lesson)}
-            ${renderVideoEmbed(lesson)}
-            ${renderCaseStudy(lesson.caseStudy)}
-            ${renderStepDeliverables(lesson)}
-            ${renderDrillRequests(lesson)}
-            ${renderPillars(lesson.pillars)}
-            ${renderAside(lesson.asideNote, lesson)}
-            ${renderOutcomes(lesson.outcomes)}
             ${renderReflection(lesson)}
             ${renderReferencesAccordion(lesson)}
             ${
-              !lesson.nextLesson
+              isMilestone
                 ? renderModuleCheckpointCard(
                     buildModuleCheckpointData({
                       courseId: "course-03",
@@ -1527,7 +1550,7 @@ function initCourseApp() {
                       modMeta: MOD_META,
                       nextModule: NEXT_MODULE,
                       modCompleted: isModuleCompleted(store, MODULE_ID),
-                      modPercent: metrics.modPercent,
+                      modPercent: metrics.percent,
                       portalHref: TRACK.portalHref,
                     }),
                   )
@@ -1538,6 +1561,7 @@ function initCourseApp() {
         </main>
       </div>
     `;
+    restoreOpenBars();
   }
 
   function navigateToLesson(lessonId, anchor, scrollToTop = true) {

@@ -352,7 +352,7 @@
 
       <div class="ex">
         <div class="ex-h">A ten-minute profiling pass</div>
-        <ol class="numlist">
+        <ol class="numlist" data-steps>
           <li><strong>Row count.</strong> Does it match what you'd expect given the date range and typical volume?</li>
           <li><strong>Column-by-column: nulls, ranges, distinct values.</strong> A quantity column with a maximum a hundred times the median is worth a second look before you trust it.</li>
           <li><strong>Distinct values in any "category" style column.</strong> If Branch has fourteen distinct values but Sahara Mart has nine branches, five of them are almost certainly the same branch spelled differently.</li>

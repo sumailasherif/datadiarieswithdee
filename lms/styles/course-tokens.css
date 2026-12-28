@@ -1223,10 +1223,6 @@ body.savanna-lms :focus-visible {
 /* ---------- 3. CaseStudyBlock ---------- */
 
 .lms-case-study {
-  background: var(--lms-surface-subtle);
-  border: 1px solid var(--lms-border);
-  border-radius: var(--lms-radius-md);
-  padding: clamp(18px, 3vw, 24px);
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -1366,17 +1362,10 @@ body.savanna-lms :focus-visible {
 }
 
 .lms-case-takeaway {
-  padding: 12px 14px;
-  background: var(--lms-canvas);
-  border: 1px solid var(--lms-border);
-  border-radius: var(--lms-radius-sm);
-  font-size: 15px;
-  line-height: 1.6;
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.7;
   color: var(--lms-ink);
-}
-
-.lms-case-takeaway strong {
-  color: var(--lms-teal);
 }
 
 /* ---------- 4. PillarCards (Savanna 3-Card Grid) ---------- */
@@ -2115,35 +2104,11 @@ body.savanna-lms :focus-visible {
   line-height: 1.32;
 }
 
-.lms-editorial-body .ex {
-  background: var(--lms-surface-subtle);
-  border: 1px solid var(--lms-border);
-  border-radius: var(--lms-radius-md);
-  overflow-x: auto;
-}
-
-.lms-editorial-body .ex > .ex-h {
-  background: var(--lms-surface-muted);
-  color: var(--lms-teal);
-  font-family: var(--lms-font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  padding: 10px 16px;
-  border-bottom: 1px solid var(--lms-border);
-}
-
-.lms-editorial-body .ex > .ex-b {
-  padding: 16px;
-  font-size: 15.5px;
-}
-
 .lms-editorial-body .ex .split {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 12px;
-  padding: 14px;
+  padding: 0;
   background: transparent;
 }
 
@@ -2678,43 +2643,6 @@ body.savanna-lms :focus-visible {
 
 /* ---------- Project / Milestone Header, In a Nutshell, Banner & Submission UI ---------- */
 
-.lms-milestone-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.lms-project-meta-strip {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 14px;
-  font-size: 13.5px;
-  color: var(--lms-muted);
-}
-
-.lms-weight-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 3px 10px;
-  border-radius: 6px;
-  background: var(--lms-surface-muted);
-  border: 1px solid var(--lms-border-strong);
-  font-family: var(--lms-font-mono);
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--lms-ink);
-}
-
-.lms-window-status {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  color: var(--lms-muted);
-}
-
 .lms-closed-pill {
   display: inline-flex;
   align-items: center;
@@ -2736,62 +2664,6 @@ body.savanna-lms :focus-visible {
   overflow: hidden;
 }
 
-.lms-nutshell-head {
-  padding: 11px 16px;
-  background: var(--lms-surface-subtle);
-  border-bottom: 1px solid var(--lms-border);
-  font-size: 14px;
-  font-weight: 800;
-  color: var(--lms-ink);
-}
-
-.lms-nutshell-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  divide-x: 1px solid var(--lms-border);
-}
-
-.lms-nutshell-metric {
-  padding: 14px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  border-right: 1px solid var(--lms-border);
-}
-
-.lms-nutshell-metric:last-child {
-  border-right: 0;
-}
-
-.lms-nutshell-label {
-  font-family: var(--lms-font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--lms-muted);
-}
-
-.lms-nutshell-value {
-  font-size: 17px;
-  font-weight: 800;
-  color: var(--lms-ink);
-}
-
-.lms-nutshell-score {
-  color: var(--lms-green);
-}
-
-.lms-milestone-banner {
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--lms-radius-lg);
-  background: var(--lms-banner-dark);
-  border: 1px solid #202943;
-  padding: 22px 24px;
-  color: #ffffff;
-}
-
 .lms-milestone-banner-art {
   position: absolute;
   right: -12px;
@@ -2802,42 +2674,6 @@ body.savanna-lms :focus-visible {
   pointer-events: none;
 }
 
-.lms-milestone-banner-inner {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.lms-milestone-pill {
-  align-self: flex-start;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  font-family: var(--lms-font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #ffffff;
-}
-
-.lms-milestone-banner-title {
-  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
-  font-weight: 800;
-  color: #ffffff;
-  line-height: 1.25;
-}
-
-.lms-milestone-banner-sub {
-  font-size: 14px;
-  color: #e5e1da;
-  max-width: 58ch;
-  line-height: 1.5;
-}
-
 .lms-submission-panel {
   background: var(--lms-surface-subtle);
   border: 1px solid var(--lms-border);
@@ -2846,25 +2682,6 @@ body.savanna-lms :focus-visible {
   display: flex;
   flex-direction: column;
   gap: 14px;
-}
-
-.lms-submission-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 6px 12px;
-}
-
-.lms-submission-head strong {
-  font-size: 15.5px;
-  color: var(--lms-ink);
-}
-
-.lms-submission-hint {
-  font-family: var(--lms-font-mono);
-  font-size: 12px;
-  color: var(--lms-muted);
 }
 
 .lms-dropzone {
@@ -2943,16 +2760,6 @@ body.savanna-lms :focus-visible {
   font-size: 12.5px;
 }
 
-.lms-closed-notice {
-  padding: 11px 14px;
-  border-radius: var(--lms-radius-sm);
-  background: #fffbeb;
-  border: 1px solid #fde68a;
-  color: #92400e;
-  font-size: 13.5px;
-  line-height: 1.5;
-}
-
 .lms-submission-actions {
   display: flex;
   flex-wrap: wrap;
@@ -2972,21 +2779,6 @@ body.savanna-lms :focus-visible {
 
 .lms-review-output[data-mode="results"] {
   border-color: var(--lms-green);
-}
-
-@media (max-width: 520px) {
-  .lms-nutshell-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .lms-nutshell-metric {
-    border-right: 0;
-    border-bottom: 1px solid var(--lms-border);
-  }
-
-  .lms-nutshell-metric:last-child {
-    border-bottom: 0;
-  }
 }
 
 /* ---------- Guided Video Block (VideoEmbedCard) ---------- */
@@ -3676,7 +3468,6 @@ body.savanna-lms :focus-visible {
   line-height: 1.65;
 }
 
-.lf-more,
 .lms-editorial-body .doit,
 .lms-editorial-body .keep {
   border: 1px solid var(--lms-border);
@@ -3713,34 +3504,72 @@ body.savanna-lms :focus-visible {
   flex-direction: column;
   gap: 14px;
   margin: 0;
-  padding: 0 0 0 22px;
-  list-style: disc;
+  padding: 0;
+  list-style: none;
   font-size: 16px;
   line-height: 1.6;
 }
 
 .lms-editorial-body .keep li,
-.lms-editorial-body .list li {
-  padding-left: 4px;
+.lms-editorial-body .list li,
+.lf-points li {
+  position: relative;
+  padding-left: 28px;
 }
 
+/* Cross-shaped bullets, the same shape as an open bar's cross */
 .lms-editorial-body .keep li::before,
-.lms-editorial-body .list li::before {
-  content: none;
+.lms-editorial-body .list li::before,
+.lf-points li::before {
+  content: "";
+  position: absolute;
+  top: 0.42em;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 0;
+  background:
+    linear-gradient(var(--lms-crimson) 0 0) center / 100% 4px no-repeat,
+    linear-gradient(var(--lms-crimson) 0 0) center / 4px 100% no-repeat;
+  transform: rotate(45deg);
 }
 
-.lms-editorial-body .keep li::marker,
-.lms-editorial-body .list li::marker {
-  color: var(--lms-crimson);
+.lf-points {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Plus-button bars: Ink bar, Clay label and title */
+.lf-more {
+  interpolate-size: allow-keywords;
+}
+
+.lms-editorial-body .lf-more + .lf-more {
+  margin-top: -14px;
+}
+
+.lf-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .lf-more summary {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 20px 24px;
-  border-radius: var(--lms-radius-lg);
+  padding: 18px 20px;
+  border-radius: var(--lms-radius-sm);
+  background: var(--lms-ink);
+  color: #d9a58d;
   cursor: pointer;
   list-style: none;
 }
@@ -3749,80 +3578,179 @@ body.savanna-lms :focus-visible {
   display: none;
 }
 
-.lf-summary {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-width: 0;
+.lf-more summary:focus-visible {
+  outline: 3px solid #d9a58d;
+  outline-offset: -5px;
 }
 
-.lf-summary h3,
-.lf-summary > strong {
-  margin: 0;
-  color: var(--lms-ink);
+.lf-title {
+  min-width: 0;
   font-size: 17.5px;
   font-weight: 700;
-  line-height: 1.4;
-}
-
-.lf-lead {
-  font-size: 16px;
   line-height: 1.6;
 }
 
+.lms-editorial-body .lf-title :is(h3, strong, em, a, code) {
+  display: inline;
+  margin: 0;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
 .lf-tag {
-  color: var(--lms-link);
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.4;
+  display: inline-block;
+  margin-right: 4px;
+  padding: 1px 8px;
+  background: #d9a58d;
+  color: var(--lms-ink);
+  white-space: nowrap;
 }
 
 .lf-plus {
   position: relative;
   flex: none;
-  width: 34px;
-  height: 34px;
-  border: 1px solid var(--lms-crimson);
-  border-radius: 50%;
+  width: 20px;
+  height: 20px;
 }
 
 .lf-plus::before,
 .lf-plus::after {
   content: "";
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 14px;
-  height: 2px;
-  background: var(--lms-link);
-  transform: translate(-50%, -50%);
+  top: 8px;
+  left: 0;
+  width: 20px;
+  height: 4px;
+  background: currentColor;
 }
 
 .lf-plus::after {
-  transform: translate(-50%, -50%) rotate(90deg);
+  transform: rotate(90deg);
 }
 
-.lf-more[open] .lf-plus::after {
-  opacity: 0;
+.lf-more[open] .lf-plus {
+  transform: rotate(45deg);
 }
 
-.lf-more summary:hover .lf-plus {
-  background: var(--lms-surface-muted);
+.lf-more summary:hover {
+  color: #ffffff;
 }
 
 .lf-body {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding: 0 24px 24px;
+  padding: 18px 20px 24px;
   font-size: 16px;
   line-height: 1.7;
+}
+
+/* The bar slides open and the plus turns into a cross. Older browsers open it at once. */
+@media (prefers-reduced-motion: no-preference) {
+  .lf-plus {
+    transition: transform 0.3s ease;
+  }
+
+  .lf-more::details-content {
+    height: 0;
+    overflow: clip;
+    transition: height 0.35s ease, content-visibility 0.35s allow-discrete;
+  }
+
+  .lf-more[open]::details-content {
+    height: auto;
+  }
 }
 
 .lf-body .ex-b {
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+/* High-impact words: a Clay marker behind bold text */
+.savanna-lms mark {
+  padding: 1px 6px;
+  background: #d9a58d;
+  color: var(--lms-ink);
+  font-weight: 700;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.savanna-lms .lf-title mark {
+  padding: 0;
+  background: none;
+  color: inherit;
+}
+
+/* Case studies and worked examples */
+.lms-editorial-body .ex {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  overflow: visible;
+}
+
+.lms-editorial-body .lf-case-title,
+.lms-case-title {
+  margin: 8px 0 0;
+  color: var(--lms-ink);
+  font-size: clamp(22px, 2.4vw, 27px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.lf-case {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px 24px;
+  overflow-x: auto;
+  border: 2px solid #b5ada1;
+  border-radius: var(--lms-radius-sm);
+  background: var(--lms-surface-subtle);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.lms-editorial-body .lf-case .ex-b {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 0;
+  font-size: inherit;
+}
+
+.lf-case ul,
+.lf-case .lms-case-bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0 0 0 24px;
+  list-style: disc;
+}
+
+.lf-case ul > li,
+.lf-case .lms-case-bullets li {
+  padding-left: 4px;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.lf-case ul > li::before {
+  content: none !important;
+}
+
+.lf-name {
+  color: var(--lms-link);
+  font-weight: 700;
 }
 
 /* Diagrams */
@@ -4008,11 +3936,265 @@ body.savanna-lms :focus-visible {
 @media (max-width: 480px) {
   .lf-more summary,
   .lms-editorial-body .doit,
-  .lms-editorial-body .keep {
+  .lms-editorial-body .keep,
+  .lf-case {
     padding: 18px;
   }
 
   .lf-body {
-    padding: 0 18px 20px;
+    padding: 18px;
+  }
+}
+
+/* ---------- Milestone and capstone pages ----------
+   Drawn by lms/runtime/milestone-page.js for every course. */
+
+.ms-header .lms-editorial-h1 {
+  max-width: none;
+  margin: 0;
+  font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+  text-wrap: balance;
+}
+
+.ms-meta,
+.ms-card {
+  border: 1px solid var(--lms-border);
+  border-radius: var(--lms-radius-md);
+  background: var(--lms-canvas);
+}
+
+.ms-meta {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--lms-ink);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.ms-meta li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 24px;
+}
+
+.ms-meta li + li {
+  border-top: 1px solid var(--lms-border);
+}
+
+.ms-meta svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--lms-crimson);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ms-nutshell {
+  padding: 22px 24px 24px;
+}
+
+.ms-nutshell h2 {
+  margin: 0 0 12px;
+  color: var(--lms-ink);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.ms-nutshell ul {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding-left: 24px;
+  list-style: disc;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.ms-nutshell li::marker {
+  color: var(--lms-crimson);
+}
+
+.ms-task {
+  overflow: hidden;
+}
+
+.ms-task-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--lms-border);
+  background: var(--lms-surface-subtle);
+}
+
+.ms-task-label {
+  color: var(--lms-ink);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.ms-pill {
+  flex: none;
+  padding: 4px 12px;
+  border-radius: 6px;
+  background: var(--lms-ink);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.ms-task-body {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 24px;
+}
+
+.ms-score {
+  margin: 0;
+  padding: 9px 14px;
+  border: 1px solid var(--lms-border);
+  border-radius: var(--lms-radius-sm);
+  color: var(--lms-ink);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.ms-score span {
+  color: var(--lms-muted);
+  font-size: 14px;
+}
+
+.ms-banner {
+  position: relative;
+  height: 120px;
+  overflow: hidden;
+  background: var(--lms-banner-dark);
+}
+
+.ms-banner svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ms-banner span {
+  position: absolute;
+  top: 16px;
+  left: 28px;
+  padding: 0 10px;
+  background: var(--lms-banner-dark);
+  color: #ffffff;
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.ms-guide-title {
+  margin: 4px 0 -8px;
+  color: var(--lms-ink);
+  font-size: clamp(1.5rem, 2.8vw, 1.95rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.ms-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 18px 20px;
+  border-radius: var(--lms-radius-sm);
+  background: var(--lms-ink);
+  color: #d9a58d;
+  font-size: 17.5px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.ms-step .lf-tag {
+  flex: none;
+  margin: 0;
+}
+
+.lms-editorial-body .ms-step :is(strong, em, a, code) {
+  color: inherit;
+}
+
+.ms-submit-title {
+  margin: 0;
+  color: var(--lms-ink);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.ms-submit-note {
+  margin: 0;
+  color: var(--lms-body);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.ms-task .lms-submission-panel {
+  padding: 24px;
+}
+
+.ms-content > section > .lms-section-heading {
+  margin: 8px 0 14px;
+}
+
+.ms-content .lms-task-title {
+  margin: 0;
+}
+
+/* Links to #drill must not hide the title under the sticky header, which is taller on phones. */
+body:has([data-milestone]) .lms-anchor-sentinel {
+  scroll-margin-top: 220px;
+}
+
+/* The checkpoint card already offers the same "complete and unlock" button. */
+[data-milestone] .lms-checkpoint-card ~ .lms-pager .lms-next-preview {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .ms-meta li,
+  .ms-task-head {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .ms-nutshell,
+  .ms-task-body,
+  .ms-task .lms-submission-panel {
+    padding: 18px 16px;
+  }
+
+  .ms-task-label {
+    font-size: 17px;
+  }
+
+  .ms-banner {
+    height: 92px;
+  }
+
+  .ms-banner span {
+    top: 11px;
+    left: 14px;
+    font-size: 27px;
   }
 }
