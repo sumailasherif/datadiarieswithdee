@@ -112,7 +112,7 @@ export function renderSubModules({ groups, openId, activeId, isDone, store }) {
   const row = (l) => {
     const done = isDone(l);
     const active = l.id === activeId;
-    const meta = [l.isCheck ? "Quiz" : l.code, l.duration || (l.estimatedMinutes ? `${l.estimatedMinutes} minutes` : "")];
+    const meta = [l.isCheck ? "Quiz" : l.code, l.duration || (l.estimatedMinutes ? `${l.estimatedMinutes} minutes` : "")].filter(Boolean).join(" · ");
     return `
       <li>
         <button type="button" class="lms-lesson-item"
@@ -122,7 +122,7 @@ export function renderSubModules({ groups, openId, activeId, isDone, store }) {
           <span class="lms-lesson-state-icon" aria-hidden="true">${done ? "✓" : ""}</span>
           <span class="lms-lesson-item-text">
             <span>${escapeHtml(l.isCheck ? "Knowledge Check" : l.menuTitle || l.title)}</span>
-            <span class="lms-lesson-item-meta lms-tabular">${escapeHtml(meta.filter(Boolean).join(" · "))}</span>
+            ${meta ? `<span class="lms-lesson-item-meta lms-tabular">${escapeHtml(meta)}</span>` : ""}
             ${done ? '<span class="sm-sr">Completed</span>' : ""}
           </span>
         </button>

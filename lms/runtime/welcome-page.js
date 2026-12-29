@@ -141,7 +141,6 @@ const isPlanned = (content) => content.stops.some(([id]) => !id);
 const PAGES = [
   {
     rawId: "story",
-    minutes: 2,
     title: (c) => c.hook.title,
     body: (c, { courseId }) => `
       ${renderPhoto(WELCOME_PHOTOS[courseId].hook, { first: true })}
@@ -151,7 +150,6 @@ const PAGES = [
   },
   {
     rawId: "overview",
-    minutes: 3,
     title: (c, courseTitle) => `Welcome to ${courseTitle}`,
     menu: "Welcome and overview",
     body: (c, { courseId }) => `
@@ -170,7 +168,6 @@ const PAGES = [
   },
   {
     rawId: "why",
-    minutes: 3,
     title: (c) => c.why.title,
     ask: (c) => c.why.ask,
     body: (c) => `
@@ -181,7 +178,6 @@ const PAGES = [
   },
   {
     rawId: "platform",
-    minutes: 2,
     title: () => "Finding Your Way Around",
     body: () => `
       <p>Everything in the course sits in ==one list on the left==. On a phone, tap the ☰ button to open it.</p>
@@ -214,13 +210,11 @@ const PAGES = [
   },
   {
     rawId: "road-map",
-    minutes: 4,
     title: () => "Your Road Map",
     body: (c, ctx) => renderRoadMap(c, ctx),
   },
   {
     rawId: "news",
-    minutes: 2,
     title: () => "Staying in the Loop",
     body: () => `
       <p>New lessons, live sessions and events are shared in these places. Follow ==the one you already use==, so you do not miss anything.</p>
@@ -234,7 +228,6 @@ const PAGES = [
   },
   {
     rawId: "assessments",
-    minutes: 3,
     title: () => "Assessments and How You Finish",
     body: (c) => `
       <p>Nobody gives you a grade here. Each piece of work shows you ==what you can do and what to practise again==.</p>
@@ -258,7 +251,6 @@ const PAGES = [
   },
   {
     rawId: "toolkit",
-    minutes: 2,
     title: () => "Your Toolkit",
     body: (c) => `
       ${renderPhoto(TOOLKIT_PHOTO, { first: true })}
@@ -272,7 +264,6 @@ const PAGES = [
   },
   {
     rawId: "community",
-    minutes: 2,
     title: () => "Community and Code of Conduct",
     ask: () => ["Who could you tell about this course, so that they ask you how it is going?"],
     body: () => `
@@ -291,7 +282,6 @@ const PAGES = [
   },
   {
     rawId: "ready",
-    minutes: 2,
     title: () => "Are You Ready?",
     body: (c, { courseId, store }) => `
       <p>Five quick questions. There are ==no wrong answers==, and nothing here stops you from starting.</p>
@@ -311,10 +301,10 @@ export function getWelcomeLessons(courseId) {
       rawId: page.rawId,
       anchor: `#${page.rawId}`,
       order: i + 1,
-      code: `Page ${i + 1} of ${PAGES.length}`,
+      code: "",
       title,
       menuTitle: page.menu || title,
-      duration: `${page.minutes} minutes`,
+      duration: "",
       isWelcome: true,
       ask: page.ask?.(content),
       video: null,
@@ -333,7 +323,7 @@ export function renderWelcomePage(lesson, { courseId, store }) {
   const body = lesson.page.body(WELCOME[courseId], { courseId, store }).replace(/==(.+?)==/g, "<mark>$1</mark>");
   return `
     <header class="lms-editorial-header">
-      <div class="lms-lesson-place"><span>Welcome · ${escapeHtml(lesson.code)} · ${escapeHtml(lesson.duration)}</span></div>
+      <div class="lms-lesson-place"><span>${lesson.rawId === "overview" ? "Welcome" : `Welcome to ${escapeHtml(WELCOME[courseId].short)}`}</span></div>
       <h1 class="lms-editorial-h1">${escapeHtml(lesson.title)}</h1>
     </header>
     <div class="wl-page">${body}</div>`;
