@@ -100,5 +100,8 @@ body :is(.pullquote, .pull, .task, .dec) {
   text-decoration: none;
   transition: background 200ms ease;
 }
+/* Highlighted words on the course details pages. */
+mark { padding: 0 4px; border-radius: 3px; background: #f3dccf; color: inherit; }
+
 .mast-start a:hover { background: #96523a; }
 .mast-start a:focus-visible { outline: 3px solid #d9a58d; outline-offset: 3px; }

@@ -385,6 +385,12 @@ function readSharedCompletions(courseId) {
   ];
 }
 
+/* THE SWITCH FOR ALL LOCKS. true = learners open modules in order, must pass the Knowledge Checks,
+   and need a free account after module 3. false = every module and lesson is open to everyone.
+   auth.js reads the same switch, because this file always runs first. */
+export const LOCKS_ON = false;
+if (typeof window !== "undefined") window.DD_LOCKS_OFF = !LOCKS_ON;
+
 /* The demo pass (auth.js) opens every module and keeps its own progress, apart from real progress. */
 export function isDemo() {
   try {
@@ -505,7 +511,7 @@ export function saveCourseStore(store, courseId = "course-03") {
 }
 
 export function isModuleUnlocked(store, moduleId, courseId = detectCourseIdFromModuleId(moduleId)) {
-  if (isDemo()) return true;
+  if (!LOCKS_ON || isDemo()) return true;
   if (isWelcomeModule(moduleId)) return true;
   if (store.unlockedModules.includes(moduleId)) return true;
   // Anyone who started the course before the Welcome module existed keeps their place.
@@ -550,13 +556,6 @@ export function markModuleCompletedAndUnlockNext(
   return { store, unlockedNext: nextModule };
 }
 
-/* One celebration for every course: confetti plus a message saying what just unlocked. */
-export function celebrateModuleComplete(modMeta, nextModule) {
-  window.DDMotion?.celebrate();
-  window.DDMotion?.toast(
-    nextModule ? `${modMeta.isWelcome ? "Welcome module" : modMeta.code} complete. ${nextModule.code} is unlocked.` : `${modMeta.code} complete. You finished the course.`,
-  );
-}
 
 /* auth.js may load after this file, so look for it now, then at each stage of page loading. */
 export const getAccount = () =>
@@ -1935,7 +1934,7 @@ export function buildModuleCheckpointData({
 
   const title = modCompleted
     ? nextModule
-      ? `${code} cleared. ${nextModule.code} unlocked.`
+      ? `${code} complete. ${nextModule.code} is next.`
       : `${code} completed. You have finished the course.`
     : modPercent > 0
       ? `You're ${modPercent}% Through ${code}`
@@ -1946,7 +1945,7 @@ export function buildModuleCheckpointData({
       ? `Strong work finishing ${code}. Your progress is synced and ${nextModule.code}: ${nextModule.title} is ready.`
       : `You completed every milestone in this track. Head back to the portal to view your overall progress.`
     : nextModule
-      ? `Complete this milestone and click Mark as complete to unlock ${nextModule.code}: ${nextModule.title}.`
+      ? `Complete this milestone and click Mark as complete. Next is ${nextModule.code}: ${nextModule.title}.`
       : `Finish your final deliverable and mark this capstone complete to wrap up the track.`;
 
   const nextActionLabel = modCompleted
@@ -1954,7 +1953,7 @@ export function buildModuleCheckpointData({
       ? `Continue to ${nextModule.code} →`
       : "Return to Portal →"
     : nextModule
-      ? `✓ Complete ${code} & Unlock ${nextModule.code}`
+      ? `✓ Complete ${code}`
       : `✓ Complete ${code}`;
 
   const nextHref = modCompleted
@@ -2021,7 +2020,8 @@ export function renderModuleCheckpointCard(checkpoint) {
         ${
           isCompleteTrigger
             ? `<button type="button" class="lms-btn lms-btn-primary lms-checkpoint-cta" data-pager-action="complete-module">${escapeHtml(checkpoint.nextActionLabel)}</button>`
-            : `<a class="lms-btn lms-btn-primary lms-checkpoint-cta" href="${escapeHtml(checkpoint.nextHref)}">${escapeHtml(checkpoint.nextActionLabel)}</a>`
+            : `<button type="button" class="lms-btn lms-checkpoint-cta" data-pager-action="show-badge">See my badge</button>
+               <a class="lms-btn lms-btn-primary lms-checkpoint-cta" href="${escapeHtml(checkpoint.nextHref)}">${escapeHtml(checkpoint.nextActionLabel)}</a>`
         }
       </div>
     </section>

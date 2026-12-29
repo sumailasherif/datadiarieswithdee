@@ -5,6 +5,7 @@
    their sub-modules. The choice is remembered on this device for every course.
    ========================================================================== */
 
+import { showBadge } from "./badges.js";
 import {
   escapeHtml,
   getCourseConfig,
@@ -84,34 +85,18 @@ export function renderCourseOutline({ courseId, moduleId, store, currentHtml }) 
     <div data-outline-modules data-show-all="${showAll}">${modules.map((mod) => (mod.id === moduleId ? `<div data-current-module>${currentHtml}</div>` : other(mod))).join("")}</div>`;
 }
 
-/* After "Mark as complete" on a module's last page: save it to the learner's account, then open the next
-   module, so the sidebar moves on to it. Waits long enough to see the celebration. Any click or key press
-   in that time keeps the learner here. If the account did not get it, they stay and can try again. */
-export function saveAndOpenNext(nextModule) {
-  const saving = Promise.resolve(window.DD?.ready)
-    .then(() => window.DD?.saveModuleDone?.())
-    .catch((error) => ({ error }))
-    .then((result) => {
-      if (result?.error) window.DDMotion?.toast("Not saved to your account yet. Check your connection, then choose “Save to my account” below.");
-      return !result?.error;
-    });
-  if (!nextModule) return;
+/* After "Mark as complete" on a module's last page: save it to the learner's account and show the badge.
+   "Continue" on the badge opens the next module. If the account did not get it, they stay and can try again. */
+export function finishModule({ modMeta, nextModule, courseId }) {
+  const tooSlow = new Promise((resolve) => setTimeout(resolve, 6000, { error: "slow" }));
+  const saving = Promise.race([Promise.resolve(window.DD?.ready).then(() => window.DD?.saveModuleDone?.()), tooSlow]).catch((error) => ({ error }));
   // Leaving now would lose a chosen file or an answer that is still being written.
-  if (document.querySelector('[data-submission-action="submit"], #dd-panel.open')) {
-    window.DDMotion?.toast(`Submit your work first, then start ${nextModule.code}.`);
-    return;
-  }
-  let staying = false;
-  const stay = () => {
-    staying = true;
-    window.removeEventListener("click", stay, true);
-    window.removeEventListener("keydown", stay, true);
-  };
-  window.addEventListener("click", stay, true);
-  window.addEventListener("keydown", stay, true);
-  const celebration = new Promise((resolve) => setTimeout(resolve, 1800));
-  Promise.all([saving, celebration]).then(([saved]) => {
-    if (saved && !staying) window.location.assign(nextModule.href);
+  const busy = nextModule && document.querySelector('[data-submission-action="submit"], #dd-panel.open');
+  showBadge({ modMeta, nextModule, courseId }).then(async (goOn) => {
+    const result = await saving;
+    if (result?.error) window.DDMotion?.toast("Not saved to your account yet. Check your connection, then choose “Save to my account” below.");
+    else if (goOn && busy) window.DDMotion?.toast(`Submit your work first, then start ${nextModule.code}.`);
+    else if (goOn) window.location.assign(nextModule.href);
   });
 }
 
@@ -132,35 +117,37 @@ export function rememberOutline(root) {
   };
 }
 
-/* The card a new learner meets before Module 01: a photo, the course name and one way in. */
-function renderWelcomeCard({ courseId, config, href }) {
+/* The top of "Welcome and overview", the first page of every course: a photo and the course name. */
+export function renderWelcomeCard({ courseId, config }) {
   const photos = WELCOME_PHOTOS[courseId];
   // Words with a hyphen, such as Top-Notch, stay on one line.
   const name = escapeHtml(config.courseTitle.replace(/ \(Core\)$/, "")).replace(/\w+-\w+/g, "<b>$&</b>");
   return `
-    <section class="lms-welcome-card" data-welcome-card aria-labelledby="welcome-card-title">
+    <header class="lms-welcome-card" data-welcome-card>
       <div class="lms-welcome-art">
         ${renderPhoto(photos?.card || photos?.hook, { first: true })}
         ${'<i aria-hidden="true"></i>'.repeat(8)}
       </div>
-      <h1 id="welcome-card-title"><span>Welcome to</span> <span>${name}</span></h1>
-      <div class="lms-locked-actions">
-        <a class="lms-btn lms-btn-primary" href="${href}">Start here →</a>
-        <a class="lms-btn" href="${config.portalHref}">Back to Portal</a>
-      </div>
-    </section>`;
+      <h1><span>Welcome to</span> <span>${name}</span></h1>
+    </header>`;
 }
 
-/* Confetti and the opening movement play once. Later redraws of the page show the card already settled. */
+/* Confetti and the opening movement play each time the learner opens the page. Redraws while they are on it stay still. */
 let greeted = false;
 function greet(root) {
   const card = root.querySelector("[data-welcome-card]");
-  if (!card || greeted) return;
-  greeted = true;
+  const isNew = card && !greeted;
+  greeted = !!card;
+  if (!isNew) return;
   card.classList.add("is-arriving");
-  const party = () => window.DDMotion?.celebrate();
-  if (window.DDMotion || document.readyState === "complete") party();
-  else window.addEventListener("load", party, { once: true });
+  // auth.js adds the confetti script after the page is drawn, so keep checking for a few seconds.
+  let tries = 60;
+  const party = () => {
+    if (!greeted) return; // they have already moved on
+    if (window.DDMotion) window.DDMotion.celebrate();
+    else if (tries-- > 0) setTimeout(party, 80);
+  };
+  party();
 }
 
 /* Shown instead of the lessons when the module before this one is not finished. */
@@ -175,7 +162,10 @@ export function renderLockedGate({ courseId, modMeta, prevModule, account = "" }
   }
   const config = getCourseConfig(courseId);
   const before = prevModule || config.modules[0];
-  if (before.isWelcome) return renderWelcomeCard({ courseId, config, href: before.href });
+  if (before.isWelcome) {
+    window.location.replace(before.href); // a new learner starts with the Welcome pages
+    return "";
+  }
   const text = `Complete <strong>${escapeHtml(before.code)}: ${escapeHtml(before.title)}</strong> to unlock this module. You need to pass all of its Knowledge Checks, then mark it complete.`;
   return `
     <section class="lms-locked-gate" role="region" aria-label="Module locked">

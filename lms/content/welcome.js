@@ -294,7 +294,7 @@ export default {
       headline: "You are about to learn how to protect your phone, your money and your work.",
       intro: [
         "Welcome. This is a beginner course, so there is ==no technical background needed==. You will use the accounts and devices you already have.",
-        "There are ==eight modules and a capstone==. Modules 1 to 3 open without an account, and a free account opens the rest.",
+        "There are ==eight modules and a capstone==. Every module is open, and you only need a free account to save and submit your work.",
       ],
       build: [
         ["A map of your digital life", "The accounts, devices and files that matter most to you."],
@@ -378,7 +378,7 @@ export default {
       headline: "You are about to learn how to write so that people can use your work.",
       intro: [
         "Welcome. This is a beginner course, so ==you need no writing experience==. If you can write a message to a friend, you can start.",
-        "There is ==one module with five lessons, and a capstone==. Allow three to four hours in total. The module opens without an account, and a free account opens the capstone.",
+        "There is ==one module with five lessons, and a capstone==. Allow three to four hours in total. Everything is open, and you only need a free account to save and submit your work.",
       ],
       build: [
         ["A purpose line", "One sentence that tells you what to include and what to remove."],
@@ -455,7 +455,7 @@ export default {
       headline: "You are about to learn how to judge AI in health work, calmly and responsibly.",
       intro: [
         "Welcome. This is a beginner course with ==no coding and no clinical decisions==. If you can open a spreadsheet, you can take part.",
-        "There are ==five modules and a capstone==. Modules 1 to 3 open without an account, and a free account opens the rest.",
+        "There are ==five modules and a capstone==. Every module is open, and you only need a free account to save and submit your work.",
         "**This course gives no medical advice.** Every patient and clinic in the exercises is invented. If you are ill, speak to a health worker.",
       ],
       build: [
@@ -537,7 +537,7 @@ export default {
       headline: "You are about to improve one real process, and prove whether it worked.",
       intro: [
         "Welcome. This course is for people who own a process that eats their week. ==You need no coding==, only a process that you know well, or our invented one.",
-        "There are ==eight modules and a capstone==. Modules 1 to 3 open without an account, and a free account opens the rest.",
+        "There are ==eight modules and a capstone==. Every module is open, and you only need a free account to save and submit your work.",
       ],
       build: [
         ["A one-page choice", "One process, one problem and clear limits."],

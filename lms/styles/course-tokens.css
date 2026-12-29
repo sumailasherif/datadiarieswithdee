@@ -1950,10 +1950,8 @@ body.savanna-lms #dd-bar .row {
   gap: 10px;
 }
 
-/* The welcome card before Module 01: photo, course name, and shapes that drift over the photo. */
+/* The welcome card on the first page of every course: photo, course name, and shapes that drift over the photo. */
 .lms-welcome-card {
-  max-width: 640px;
-  margin: 32px auto;
   overflow: hidden;
   border: 1px solid var(--lms-border);
   border-radius: 24px;
@@ -1994,7 +1992,7 @@ body.savanna-lms #dd-bar .row {
 
 .lms-welcome-card h1 {
   max-width: none;
-  margin: 28px 24px 0;
+  margin: 32px 24px 36px;
   color: var(--lms-ink);
   font-size: clamp(28px, 4.4vw, 40px);
   font-weight: 800;
@@ -2019,10 +2017,6 @@ body.savanna-lms #dd-bar .row {
   letter-spacing: -0.01em;
 }
 
-.lms-welcome-card .lms-locked-actions {
-  margin: 24px 24px 32px;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .lms-welcome-art i {
     animation: lms-welcome-drift 9s linear infinite;
@@ -2044,13 +2038,11 @@ body.savanna-lms #dd-bar .row {
     animation: lms-welcome-zoom 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
-  .lms-welcome-card.is-arriving h1 span,
-  .lms-welcome-card.is-arriving .lms-locked-actions {
+  .lms-welcome-card.is-arriving h1 span {
     animation: lms-welcome-rise 600ms 250ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   .lms-welcome-card.is-arriving h1 span:last-child { animation-delay: 380ms; }
-  .lms-welcome-card.is-arriving .lms-locked-actions { animation-delay: 540ms; }
 }
 
 @keyframes lms-welcome-drift {
@@ -4826,3 +4818,154 @@ body.savanna-lms #dd-bar .row {
     margin: 0 0 16px;
   }
 }
+
+/* ---------- Module badges ---------- */
+.bd-pop {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 16px;
+  border: 0;
+  background: transparent;
+  overflow: auto;
+}
+
+.bd-pop[open] {
+  display: grid;
+  place-items: center;
+}
+
+.bd-pop::backdrop {
+  background: rgba(20, 27, 46, 0.78);
+}
+
+.bd-card {
+  position: relative;
+  box-sizing: border-box;
+  width: min(100%, 460px);
+  padding: 44px 28px 22px;
+  border-radius: 24px;
+  background: #f5f2ec;
+  color: #202943;
+  text-align: center;
+  overflow: hidden;
+}
+
+.bd-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #41495b;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.bd-close:hover { background: #e5e1da; }
+
+.bd-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.bd-svg {
+  position: relative;
+  width: min(68%, 250px, 38vh);
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 14px 14px rgba(32, 41, 67, 0.22));
+}
+
+.bd-rays i {
+  --turn: 0deg;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 26px;
+  height: 4px;
+  margin: -2px 0 0;
+  border-radius: 4px;
+  background: #d9a58d;
+  transform-origin: 0 50%;
+  transform: rotate(var(--turn)) translateX(min(152px, 39vw));
+}
+
+.bd-pop h2 {
+  margin: 16px 0 6px;
+  color: #202943;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.bd-pop p {
+  margin: 0;
+  color: #41495b;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.bd-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.bd-pop .bd-note {
+  min-height: 4px;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bd-pop::backdrop { animation: bd-fade 250ms ease both; }
+  .bd-card { animation: bd-rise 450ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .bd-svg g, .bd-svg .bd-shine { transform-box: view-box; transform-origin: 50% 50%; }
+  .bd-shield { animation: bd-drop 800ms 150ms cubic-bezier(0.34, 1.5, 0.5, 1) both; }
+  .bd-name { animation: bd-up 450ms 650ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .bd-ribbon { animation: bd-unroll 500ms 750ms cubic-bezier(0.34, 1.3, 0.5, 1) both; }
+  .bd-year { animation: bd-fade 400ms 1100ms ease both; }
+  .bd-svg .bd-shine { animation: bd-shine 900ms 1300ms ease-in-out both; }
+  .bd-rays i { animation: bd-ray 900ms 600ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+}
+
+/* No lines under the badge, where the title sits */
+.bd-rays i:nth-child(n + 4):nth-child(-n + 6) { display: none; }
+
+@keyframes bd-fade { from { opacity: 0; } }
+@keyframes bd-rise { from { opacity: 0; transform: translateY(28px) scale(0.96); } }
+@keyframes bd-drop { from { opacity: 0; transform: scale(0.3) rotate(-14deg); } }
+@keyframes bd-up { from { opacity: 0; transform: translateY(22px); } }
+@keyframes bd-unroll { from { opacity: 0; transform: scaleX(0.1); } }
+@keyframes bd-shine { to { transform: translateX(760px); } }
+@keyframes bd-ray {
+  from { opacity: 0; transform: rotate(var(--turn)) translateX(80px) scaleX(0.2); }
+}
+.bd-rays i:nth-child(1) { --turn: 0deg; }
+.bd-rays i:nth-child(2) { --turn: 22.5deg; }
+.bd-rays i:nth-child(3) { --turn: 45deg; }
+.bd-rays i:nth-child(4) { --turn: 67.5deg; }
+.bd-rays i:nth-child(5) { --turn: 90deg; }
+.bd-rays i:nth-child(6) { --turn: 112.5deg; }
+.bd-rays i:nth-child(7) { --turn: 135deg; }
+.bd-rays i:nth-child(8) { --turn: 157.5deg; }
+.bd-rays i:nth-child(9) { --turn: 180deg; }
+.bd-rays i:nth-child(10) { --turn: 202.5deg; }
+.bd-rays i:nth-child(11) { --turn: 225deg; }
+.bd-rays i:nth-child(12) { --turn: 247.5deg; }
+.bd-rays i:nth-child(13) { --turn: 270deg; }
+.bd-rays i:nth-child(14) { --turn: 292.5deg; }
+.bd-rays i:nth-child(15) { --turn: 315deg; }
+.bd-rays i:nth-child(16) { --turn: 337.5deg; }

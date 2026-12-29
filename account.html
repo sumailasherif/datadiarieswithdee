@@ -127,7 +127,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var d = E('div', 'course'); d.appendChild(E('h2', '', c.title));
         var b = E('div', 'bar'); var i = E('i'); i.style.width = pct + '%'; b.appendChild(i); d.appendChild(b);
         d.appendChild(E('div', 'small', done + ' of ' + total + ' steps complete (modules + capstone)'));
-        var a = E('a', 'btn', done ? 'Continue' : 'Start'); a.href = c.url; a.style.marginTop = '12px'; d.appendChild(a);
+        var a = E('a', 'btn', done ? 'Continue' : 'Start'); a.href = done ? c.url : c.url + '-welcome'; a.style.marginTop = '12px'; d.appendChild(a);
         if (DD.demo) {
           var cert = E('a', 'btn', 'Sample certificate'); cert.href = '/certificate?course=' + k; cert.style.margin = '12px 0 0 10px'; d.appendChild(cert);
         } $('courses').appendChild(d);

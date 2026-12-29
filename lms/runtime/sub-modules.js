@@ -13,7 +13,7 @@ import courseCyber from "../content/course-cyber.js";
 import courseWriting from "../content/course-writing.js";
 import courseHealth from "../content/course-health.js";
 import courseAi from "../content/course-ai.js";
-import { escapeHtml, saveCourseStore } from "./course-sync.js";
+import { LOCKS_ON, escapeHtml, saveCourseStore } from "./course-sync.js";
 import { renderFlipCards } from "./lesson-layout.js";
 
 const CONTENT = { ...course01, ...course02, ...course03, ...course04, ...courseCyber, ...courseWriting, ...courseHealth, ...courseAi };
@@ -85,7 +85,7 @@ export const findGroupOf = (groups, lessonId) => groups?.find((g) => g.lessons.s
 
 /* A module can only be completed, and the next one unlocked, when every Knowledge Check is passed. */
 export const pendingChecks = (groups, store) =>
-  (groups || []).map((g) => g.check).filter((check) => check && !isCheckPassed(store, check.id));
+  (LOCKS_ON ? groups || [] : []).map((g) => g.check).filter((check) => check && !isCheckPassed(store, check.id));
 
 /* Call after drawing the page. The "complete module" buttons then say what is still needed.
    They stay clickable, because a click takes the learner to the next check. */

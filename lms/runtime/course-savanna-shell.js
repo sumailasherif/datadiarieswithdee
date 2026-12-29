@@ -22,7 +22,6 @@ import {
   addAccountProgress,
   loadCourseStore,
   mayBeSignedIn,
-  celebrateModuleComplete,
   markModuleCompletedAndUnlockNext,
   renderAppIconRail,
   renderLessonHeader,
@@ -50,7 +49,8 @@ import {
 } from "./sub-modules.js";
 import { getActivitiesLesson, renderActivitiesPage } from "./activities-page.js";
 import { createSubmission } from "./submission.js";
-import { saveAndOpenNext, rememberOutline, renderCourseOutline, renderLockedGate } from "./course-outline.js";
+import { showBadge } from "./badges.js";
+import { finishModule, rememberOutline, renderCourseOutline, renderLockedGate } from "./course-outline.js";
 import { getWelcomeLessons, getWelcomeSubs, listenForWelcome, paintRoadMap, renderWelcomePage } from "./welcome-page.js";
 import { LESSON_PHOTOS, PHOTOS, placePhoto, renderPhoto } from "../content/photos.js";
 
@@ -179,7 +179,7 @@ function initUniversalSavannaModule() {
 
   const initialLesson =
     findByAnchor(window.location.hash) ||
-    findByAnchor(store.lastVisitedByModule[moduleId]) ||
+    (!isWelcome && findByAnchor(store.lastVisitedByModule[moduleId])) || // "Start course" always opens on the welcome card
     lessons[0];
 
   const state = {
@@ -233,7 +233,7 @@ function initUniversalSavannaModule() {
     if (unlocked) {
       return `
         <div class="lms-next-module-card" data-unlocked="true">
-          <span class="lms-next-mod-eyebrow">✓ Unlocked Next</span>
+          <span class="lms-next-mod-eyebrow">Next Module</span>
           <strong class="lms-next-mod-title">${escapeHtml(nextModule.code)}: ${escapeHtml(nextModule.title)}</strong>
           <a class="lms-btn lms-btn-primary lms-btn-full" href="${nextModule.href}">Continue to ${escapeHtml(nextModule.code)} →</a>
         </div>
@@ -378,7 +378,7 @@ function initUniversalSavannaModule() {
                 : nextModule
                   ? `<div class="lms-next-preview" data-module-unlock="${nextUnlocked ? "unlocked" : "locked"}">
                        <div class="lms-next-preview-meta">
-                         <span class="lms-next-preview-eyebrow">${nextUnlocked ? "✓ Next Module Unlocked" : `🔒 Finish ${escapeHtml(modMeta.code)} to Unlock Next`}</span>
+                         <span class="lms-next-preview-eyebrow">${nextUnlocked ? "Next Module" : `🔒 Finish ${escapeHtml(modMeta.code)} to Unlock Next`}</span>
                          <span class="lms-next-preview-title">${escapeHtml(nextModule.code)}: ${escapeHtml(nextModule.title)}</span>
                        </div>
                        ${
@@ -636,10 +636,13 @@ function initUniversalSavannaModule() {
         }
         markModuleCompletedAndUnlockNext(store, moduleId, lessonIds, courseId);
         render();
-        if (firstTime) {
-          celebrateModuleComplete(modMeta, nextModule);
-          saveAndOpenNext(nextModule);
-        }
+        if (firstTime) finishModule({ modMeta, nextModule, courseId });
+        else showBadge({ modMeta, nextModule, courseId, isNew: false }).then((goOn) => goOn && window.location.assign(nextModule.href));
+        return;
+      }
+
+      if (action === "show-badge") {
+        showBadge({ modMeta, nextModule, courseId, isNew: false }).then((goOn) => goOn && window.location.assign(nextModule.href));
         return;
       }
 

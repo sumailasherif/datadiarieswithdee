@@ -55,7 +55,8 @@
     canvas.height = innerHeight * ratio;
     canvas.setAttribute('aria-hidden', 'true');
     canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999';
-    document.body.appendChild(canvas);
+    // Inside an open pop-up, so the confetti falls in front of it.
+    ((options && options.into) || document.body).appendChild(canvas);
     var ctx = canvas.getContext('2d');
     ctx.scale(ratio, ratio);
     var life = small ? 700 : 2200;

@@ -261,3 +261,20 @@ The small `goal-` pictures on milestone pages are 4:3 and 480 pixels wide.
 | welcome-ai-overview | https://burst.shopify.com/photos/woman-leads-creative-meeting |
 | welcome-health | https://burst.shopify.com/photos/doctor-sits-against-wall |
 | welcome-health-overview | https://burst.shopify.com/photos/woman-doctor |
+| support-01 | https://burst.shopify.com/photos/laughing-while-we-work |
+| support-01-b | https://burst.shopify.com/photos/the-arms-of-people-in-sweaters-holding-hands |
+| support-02 | https://burst.shopify.com/photos/four-friends |
+| support-02-b | https://burst.shopify.com/photos/two-women-on-laptop |
+| support-03 | https://burst.shopify.com/photos/university-study-group |
+| support-03-b | https://burst.shopify.com/photos/female-hands-in-the-center |
+| support-cyber | https://burst.shopify.com/photos/large-group-standing-in-office |
+| support-cyber-b | https://burst.shopify.com/photos/study-group |
+| support-writing | https://burst.shopify.com/photos/four-students-study-flatlay |
+| support-writing-b | https://burst.shopify.com/photos/laughter-in-a-coffee-shop |
+| support-health | https://burst.shopify.com/photos/meeting-participants |
+| support-health-b | https://burst.shopify.com/photos/hand-shake-on-yellow |
+| support-ai | https://burst.shopify.com/photos/team-whiteboard-brainstorm |
+| support-ai-b | https://burst.shopify.com/photos/students-at-coding-workshop |
+| IMAGES/courses/cyber-security (courses page cover, 3:2) | https://burst.shopify.com/photos/teen-texting-on-smartphone |
+| IMAGES/courses/technical-writing (courses page cover, 3:2) | https://burst.shopify.com/photos/write-notes-from-laptop |
+| IMAGES/courses/ai-in-health (courses page cover, 3:2) | https://burst.shopify.com/photos/male-dentist |

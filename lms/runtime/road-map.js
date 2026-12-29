@@ -5,7 +5,7 @@
    assessment (sub-modules come from lms/content/). Status and points come from the learner's progress.
    ========================================================================== */
 
-import {
+import { LOCKS_ON,
   escapeHtml,
   getCourseConfig,
   isModuleCompleted,
@@ -30,7 +30,7 @@ function toStops(content, { courseId, store }) {
     let status = "Being written";
     if (id) {
       if (isModuleCompleted(store, id)) status = "Done";
-      else if ((isCapstone || number > FREE_MODULES) && !window.DD?.user) status = "Free account needed";
+      else if (LOCKS_ON && (isCapstone || number > FREE_MODULES) && !window.DD?.user) status = "Free account needed";
       else status = isModuleUnlocked(store, id, courseId) ? "Open now" : i === 0 ? "Opens after Welcome" : "Opens later";
     }
     return {

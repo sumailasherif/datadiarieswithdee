@@ -203,6 +203,28 @@
 .wl-toolkit p { font-size: 16px; line-height: 1.55; }
 .wl-toolkit a { display: inline-block; padding: 4px 0; font-size: 15px; font-weight: 700; }
 
+/* ---------- Support page: the invitation to the WhatsApp group ---------- */
+
+.wl-join {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(16px, 3vw, 26px);
+  padding: clamp(22px, 4vw, 34px);
+  border-radius: var(--lms-radius-lg);
+  background: var(--lms-ink);
+}
+
+.wl-join > .wl-icon { flex: none; width: 44px; height: 44px; color: #d9a58d; }
+.wl-join > div { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.wl-page .wl-join h2 { margin: 0; color: #ffffff; }
+.wl-page .wl-join p { margin: 0; color: #e5e1da; }
+.wl-page .wl-join .lms-btn { min-height: 48px; padding-inline: 24px; color: #ffffff; font-size: 16px; }
+.wl-join small { color: #e5e1da; font-size: 14px; line-height: 1.5; }
+
+@media (max-width: 480px) {
+  .wl-join { flex-direction: column; }
+}
+
 /* ---------- Guided tour of the sidebar ---------- */
 
 .wl-tour { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(20px, 3vw, 34px); align-items: center; }

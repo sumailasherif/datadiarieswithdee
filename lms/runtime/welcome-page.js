@@ -7,6 +7,7 @@
 import WELCOME from "../content/welcome.js";
 import { TOOLKIT_PHOTO, WELCOME_PHOTOS, renderPhoto } from "../content/photos.js";
 import { escapeHtml, getCourseConfig, saveCourseStore, welcomeIdOf } from "./course-sync.js";
+import { renderWelcomeCard } from "./course-outline.js";
 import { renderFlipCards, withNames } from "./lesson-layout.js";
 import { handleRoadMapClick, paintRoadMap, renderRoadMap } from "./road-map.js";
 
@@ -21,6 +22,7 @@ const ICONS = {
   heart: '<path d="M12 20s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.4-7 10-7 10z"/>',
   users: '<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 5a3.5 3.5 0 0 1 0 6.5M18 14.5c1.9.9 3 2.9 3 5.5"/>',
   shield: '<path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6z"/><path d="m9 12 2 2 4-4"/>',
+  chat: '<path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M8.5 10.5h7M8.5 14h4.5"/>',
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
   play: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10.5 9 4.5 3-4.5 3z"/>',
   camera: '<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.5"/><path d="M16.5 7.5v.1"/>',
@@ -99,6 +101,27 @@ const guides = () => `
     <div class="wl-guide-bio" data-guide-bio aria-live="polite">${guideBio(GUIDES[guideIndex])}</div>
   </section>`;
 
+/* ---------- Support: the learners' WhatsApp group and our official email ---------- */
+
+const SUPPORT_EMAIL = "datadiarieswithdee@gmail.com";
+/* Paste the group's invite link here (https://chat.whatsapp.com/...). Until then the button opens an email to us. */
+const WHATSAPP_GROUP = "";
+const GROUP_NAME = "Data Diaries With Dee Emberlern";
+
+const joinGroup = () => {
+  const href = WHATSAPP_GROUP || `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(`Please add me to the ${GROUP_NAME} WhatsApp group`)}`;
+  return `
+  <section class="wl-join">
+    ${icon("chat")}
+    <div>
+      <h2>Join Our WhatsApp Group</h2>
+      <p>The ${GROUP_NAME} group is where learners from every course meet, ask questions and encourage each other. It is free.</p>
+      <a class="lms-btn lms-btn-primary" href="${href}" ${WHATSAPP_GROUP ? 'target="_blank" rel="noopener"' : ""}>Join group</a>
+      <small>${WHATSAPP_GROUP ? "" : "This opens an email to us, and we will send you the invite. "}Other members can see your phone number in a WhatsApp group.</small>
+    </div>
+  </section>`;
+};
+
 /* ---------- Readiness check ---------- */
 
 const ANSWERS = ["Yes", "Nearly", "Not yet"];
@@ -140,6 +163,24 @@ const isPlanned = (content) => content.stops.some(([id]) => !id);
 
 const PAGES = [
   {
+    rawId: "overview",
+    title: (c, courseTitle) => `Welcome to ${courseTitle}`,
+    menu: "Welcome and overview",
+    body: (c, { courseId }) => `
+      <p class="wl-lead">${escapeHtml(c.overview.headline)}</p>
+      ${paragraphs(c.overview.intro)}
+      <section class="wl-block">
+        <h2>What You're About to Build</h2>
+        <ol class="wl-build">${c.overview.build.map(([title, text]) => `<li><strong>${escapeHtml(title)}</strong><span>${escapeHtml(text)}</span></li>`).join("")}</ol>
+      </section>
+      ${renderPhoto(WELCOME_PHOTOS[courseId].overview)}
+      <section class="wl-block">
+        <h2>What You'll Gain Along the Way</h2>
+        <ul class="wl-ticks">${c.overview.gain.map((g) => `<li>${escapeHtml(g)}</li>`).join("")}</ul>
+      </section>
+      ${banner("Before you go on", c.overview.close, "bottom")}`,
+  },
+  {
     rawId: "story",
     title: (c) => c.hook.title,
     body: (c, { courseId }) => `
@@ -147,24 +188,6 @@ const PAGES = [
       ${paragraphs(c.hook.lines)}
       ${flipPair(...c.hook.choice)}
       ${paragraphs([c.hook.close])}`,
-  },
-  {
-    rawId: "overview",
-    title: (c, courseTitle) => `Welcome to ${courseTitle}`,
-    menu: "Welcome and overview",
-    body: (c, { courseId }) => `
-      <p class="wl-lead">${escapeHtml(c.overview.headline)}</p>
-      ${paragraphs(c.overview.intro)}
-      ${renderPhoto(WELCOME_PHOTOS[courseId].overview, { first: true })}
-      <section class="wl-block">
-        <h2>What You're About to Build</h2>
-        <ol class="wl-build">${c.overview.build.map(([title, text]) => `<li><strong>${escapeHtml(title)}</strong><span>${escapeHtml(text)}</span></li>`).join("")}</ol>
-      </section>
-      <section class="wl-block">
-        <h2>What You'll Gain Along the Way</h2>
-        <ul class="wl-ticks">${c.overview.gain.map((g) => `<li>${escapeHtml(g)}</li>`).join("")}</ul>
-      </section>
-      ${banner("Before you go on", c.overview.close, "bottom")}`,
   },
   {
     rawId: "why",
@@ -203,7 +226,7 @@ const PAGES = [
         ${cards([
           ["Read and continue", "Use ==Continue== at the bottom of each page. It marks the lesson as done.", "book"],
           ["Pass the checks", "Get two thirds of the answers right. You can try again as often as you like.", "quiz"],
-          ["Open the next module", "Pass every check, mark the module complete, and the next one opens.", "flag"],
+          ["Open the next module", "Mark the module complete, then go on to the next one. Every module is open, so you can also look ahead.", "flag"],
         ])}
       </section>
       <p>Your progress and notes are saved ==in this browser on this device==. If you clear your browser data or change devices, they do not move with you.</p>`,
@@ -247,7 +270,7 @@ const PAGES = [
         </ul>
         ${isPlanned(c) ? "<p>Some modules are still being written. You can finish the ones that are open now and come back for the rest.</p>" : ""}
       </section>
-      <p>${c.stops.length === 2 ? "Module 01 is open to everyone. You need a ==free account== for the capstone." : "Modules 01 to 03 are open to everyone. After that you need a ==free account==."} The whole course is free.</p>`,
+      <p>Every module is ==open to everyone==, and the whole course is free. You only need a free account to save and submit your work.</p>`,
   },
   {
     rawId: "toolkit",
@@ -279,6 +302,40 @@ const PAGES = [
         ["Ask early", "Say what you tried and where you stopped. That makes it easier to help you."],
       ])}
       <p>If someone treats you badly, email <a href="mailto:datadiarieswithdee@gmail.com">datadiarieswithdee@gmail.com</a>.</p>`,
+  },
+  {
+    rawId: "support",
+    title: () => "You Are Not Learning Alone",
+    menu: "Support and community group",
+    body: (c, { courseId }) => `
+      ${renderPhoto(WELCOME_PHOTOS[courseId].support, { first: true })}
+      <p>Everyone gets stuck at some point. It does not mean you are bad at this. It means you have reached ==something worth learning==, and there are people here to help.</p>
+      ${joinGroup()}
+      <section class="wl-block">
+        <h2>What the Group Is For</h2>
+        ${cards([
+          ["Ask questions", "Share the lesson you are on and where you stopped. Someone else may have had the same problem.", "quiz"],
+          ["Find study partners", "Meet people taking the same course, and agree on a time to study.", "users"],
+          ["Share your wins", "Finished a module or a milestone? Tell the group, so we can celebrate with you.", "flag"],
+          ["Help someone else", "Explaining an idea is one of the best ways to remember it.", "heart"],
+        ])}
+      </section>
+      ${renderPhoto(WELCOME_PHOTOS[courseId].supportTeam)}
+      <section class="wl-block">
+        <h2>How to Ask for Help</h2>
+        <ol class="wl-build">
+          <li><strong>Say where you are</strong><span>Give the course, the module and the lesson.</span></li>
+          <li><strong>Say what you tried</strong><span>One or two sentences are enough.</span></li>
+          <li><strong>Show what happened</strong><span>Add a screenshot, but hide passwords and private details first.</span></li>
+        </ol>
+      </section>
+      <section class="wl-block">
+        <h2>Email Us</h2>
+        <p>Write to us about your account, your progress, a file you submitted or anything private.</p>
+        <ul class="wl-links">
+          <li><a href="mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(`Help with ${c.short}`)}">${icon("mail")}<span><strong>Our official email</strong>${SUPPORT_EMAIL}</span></a></li>
+        </ul>
+      </section>`,
   },
   {
     rawId: "ready",
@@ -322,10 +379,10 @@ export function renderWelcomePage(lesson, { courseId, store }) {
   // Highlights in the page templates above use the same ==marks== as the content file.
   const body = lesson.page.body(WELCOME[courseId], { courseId, store }).replace(/==(.+?)==/g, "<mark>$1</mark>");
   return `
-    <header class="lms-editorial-header">
-      <div class="lms-lesson-place"><span>${lesson.rawId === "overview" ? "Welcome" : `Welcome to ${escapeHtml(WELCOME[courseId].short)}`}</span></div>
+    ${lesson.rawId === "overview" ? renderWelcomeCard({ courseId, config: getCourseConfig(courseId) }) : `<header class="lms-editorial-header">
+      <div class="lms-lesson-place"><span>Welcome to ${escapeHtml(WELCOME[courseId].short)}</span></div>
       <h1 class="lms-editorial-h1">${escapeHtml(lesson.title)}</h1>
-    </header>
+    </header>`}
     <div class="wl-page">${body}</div>`;
 }
 

@@ -60,7 +60,7 @@
   var page = m ? { course: normCourse, rawCourse: rawCourse, unit: m[3] ? 'capstone' : 'module-' + ('0' + parseInt(m[2], 10)).slice(-2),
                    num: m[3] ? 99 : parseInt(m[2], 10) } : null;
   var isCoursePage = !!(rawCourse && CONFIG.COURSE_ROUTES[rawCourse]);
-  var gated = !!(page && page.num > CONFIG.FREE_MODULES);
+  var gated = !window.DD_LOCKS_OFF && !!(page && page.num > CONFIG.FREE_MODULES);
 
   var css = '' +
     '.dd-gated body>*:not(#dd-gate):not(#dd-bar):not(#dd-focus-nav){display:none!important}' +
@@ -299,7 +299,7 @@
       right.appendChild(el('a', { class: 'dd-fn-btn', href: routes[idx - 1] }, '\u2190 Prev'));
     }
     if (idx >= 0 && idx < routes.length - 1) {
-      right.appendChild(el('a', { class: 'dd-fn-btn primary', href: routes[idx + 1] }, 'Next \u2192'));
+      right.appendChild(el('a', { class: 'dd-fn-btn primary', href: idx === 0 ? routes[0] + '-welcome' : routes[idx + 1] }, 'Next \u2192'));
     }
     right.appendChild(el('a', { id: 'dd-nav', class: 'dd-fn-btn', href: DD.user ? '/account' : '/login' }, DD.user ? 'My courses' : 'Sign in'));
     inner.appendChild(right);

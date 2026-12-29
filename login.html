@@ -399,7 +399,7 @@
     <div class="auth-card-wrap">
       <div class="auth-card">
         <h2 id="title">Welcome back</h2>
-        <p class="auth-sub" id="lead">Sign in to save your progress, submit drills, and unlock every module.</p>
+        <p class="auth-sub" id="lead">Sign in to save your progress and submit drills.</p>
 
         <div id="setup" class="msg err" style="display:none">Accounts are being configured. You can still browse free starter modules right now.</div>
 
@@ -485,7 +485,7 @@ document.addEventListener('DOMContentLoaded', function () {
     $('t-in').setAttribute('aria-selected', m === 'in' ? 'true' : 'false');
     $('t-up').setAttribute('aria-selected', m === 'up' ? 'true' : 'false');
     $('title').textContent = m === 'in' ? 'Welcome back' : 'Create your free account';
-    $('lead').textContent = (m === 'in' ? 'Sign in to save' : 'Save') + ' your progress, submit drills, and unlock every module.';
+    $('lead').textContent = (m === 'in' ? 'Sign in to save' : 'Save') + ' your progress and submit drills.';
     $('go').textContent = m === 'in' ? 'Sign in' : 'Create free account';
     $('g-label').textContent = m === 'in' ? 'Continue with Google' : 'Sign up with Google';
     $('pw').autocomplete = m === 'in' ? 'current-password' : 'new-password';
@@ -540,7 +540,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   DD.ready.then(function () {
     if (!DD.client) {
-      say('Sign-in service is currently offline. You can still open the first three modules.', 'err');
+      say('Sign-in service is currently offline. You can still open every module.', 'err');
       return;
     }
     if (/type=recovery/.test(location.hash)) {

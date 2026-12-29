@@ -5,7 +5,6 @@
    ========================================================================== */
 
 import {
-  celebrateModuleComplete,
   applyCourseTheme,
   buildModuleCheckpointData,
   COURSE_03_TRACK,
@@ -31,7 +30,8 @@ import {
 } from "./course-sync.js";
 import { layoutProse, renderFlipCards, withNames } from "./lesson-layout.js";
 import { layoutMilestone, rememberOpenBars, renderBar, renderMilestonePage } from "./milestone-page.js";
-import { saveAndOpenNext, rememberOutline, renderCourseOutline, renderLockedGate } from "./course-outline.js";
+import { showBadge } from "./badges.js";
+import { finishModule, rememberOutline, renderCourseOutline, renderLockedGate } from "./course-outline.js";
 import { LESSON_PHOTOS, PHOTOS, renderPhoto } from "../content/photos.js";
 import {
   buildSubModules,
@@ -1130,7 +1130,7 @@ function initCourseApp() {
       : NEXT_MODULE
         ? `<div class="lms-next-preview" data-module-unlock="${nextUnlocked ? "unlocked" : "locked"}">
              <div class="lms-next-preview-meta">
-               <span class="lms-next-preview-eyebrow">${nextUnlocked ? "✓ Next Module Unlocked" : "🔒 Finish Module 01 to Unlock Next"}</span>
+               <span class="lms-next-preview-eyebrow">${nextUnlocked ? "Next Module" : "🔒 Finish Module 01 to Unlock Next"}</span>
                <span class="lms-next-preview-title">${escapeHtml(NEXT_MODULE.code)}: ${escapeHtml(NEXT_MODULE.title)}</span>
              </div>
              ${
@@ -1188,7 +1188,7 @@ function initCourseApp() {
     const nextCard = NEXT_MODULE
       ? nextUnlocked
         ? `<div class="lms-next-module-card" data-unlocked="true">
-             <span class="lms-next-mod-eyebrow">✓ Unlocked Next</span>
+             <span class="lms-next-mod-eyebrow">Next Module</span>
              <strong class="lms-next-mod-title">${escapeHtml(NEXT_MODULE.code)}: ${escapeHtml(NEXT_MODULE.title)}</strong>
              <a class="lms-btn lms-btn-primary lms-btn-full" href="${NEXT_MODULE.href}">Continue to ${escapeHtml(NEXT_MODULE.code)} →</a>
            </div>`
@@ -1486,10 +1486,14 @@ function initCourseApp() {
         state.completedLessonIds = [...new Set([...state.completedLessonIds, ...allIds])];
         markModuleCompletedAndUnlockNext(store, MODULE_ID, allIds);
         render();
-        if (firstTime) {
-          celebrateModuleComplete(getModuleMeta(MODULE_ID), NEXT_MODULE);
-          saveAndOpenNext(NEXT_MODULE);
-        }
+        const badge = { modMeta: getModuleMeta(MODULE_ID), nextModule: NEXT_MODULE, courseId: "course-03" };
+        if (firstTime) finishModule(badge);
+        else showBadge({ ...badge, isNew: false }).then((goOn) => goOn && window.location.assign(NEXT_MODULE.href));
+        return;
+      }
+
+      if (action === "show-badge") {
+        showBadge({ modMeta: getModuleMeta(MODULE_ID), nextModule: NEXT_MODULE, courseId: "course-03", isNew: false }).then((goOn) => goOn && window.location.assign(NEXT_MODULE.href));
         return;
       }
 
