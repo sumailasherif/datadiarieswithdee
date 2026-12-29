@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fairness and local relevance | AI in Health</title>
+<link rel="icon" type="image/png" sizes="192x192" href="/brand/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/brand/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#202943">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<style>
+  :root{
+    --paper:#F2EDF0;
+    --surface:#FBF8FA;
+    --sunk:#EAE3E8;
+    --ink:#191420;
+    --body:#2E2733;
+    --muted:#6B6273;
+    --faint:#8F869A;
+    --ember:#B0522F;
+    --ember-wash:rgba(176,82,47,.08);
+    --ember-edge:rgba(176,82,47,.26);
+    --dusk:#635070;
+    --dusk-wash:rgba(99,80,112,.09);
+    --line:rgba(25,20,32,.13);
+    --line-soft:rgba(25,20,32,.07);
+
+    --display:"Fraunces",Georgia,"Times New Roman",serif;
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+
+    --read:70ch;
+    --pad:clamp(20px,5vw,44px);
+  }
+
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --paper:#100C13;
+      --surface:#1A1421;
+      --sunk:#080609;
+      --ink:#F6F0F3;
+      --body:#E2D9E1;
+      --muted:#A79CB0;
+      --faint:#847A8D;
+      --ember:#E4906F;
+      --ember-wash:rgba(228,144,111,.10);
+      --ember-edge:rgba(228,144,111,.28);
+      --dusk:#B197BC;
+      --dusk-wash:rgba(177,151,188,.11);
+      --line:rgba(246,240,243,.16);
+      --line-soft:rgba(246,240,243,.08);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#100C13;
+    --surface:#1A1421;
+    --sunk:#080609;
+    --ink:#F6F0F3;
+    --body:#E2D9E1;
+    --muted:#A79CB0;
+    --faint:#847A8D;
+    --ember:#E4906F;
+    --ember-wash:rgba(228,144,111,.10);
+    --ember-edge:rgba(228,144,111,.28);
+    --dusk:#B197BC;
+    --dusk-wash:rgba(177,151,188,.11);
+    --line:rgba(246,240,243,.16);
+    --line-soft:rgba(246,240,243,.08);
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--body);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.68;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--ember);color:var(--paper)}
+  :focus-visible{outline:2px solid var(--ember);outline-offset:3px;border-radius:4px}
+
+  h1,h2,h3{margin:0;font-family:var(--display);font-weight:400;color:var(--ink);text-wrap:balance}
+  p{margin:0}
+
+  .col{width:100%;max-width:var(--read);margin-inline:auto;padding-inline:var(--pad)}
+  .wide{width:100%;max-width:calc(var(--read) + 200px);margin-inline:auto;padding-inline:var(--pad)}
+
+  .label{
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.17em;
+    text-transform:uppercase;color:var(--faint);
+  }
+
+  /* ---------- head ---------- */
+
+  .head{
+    border-bottom:1px solid var(--line);
+    padding-block:clamp(34px,6vw,64px) clamp(26px,4vw,40px);
+    background:
+      radial-gradient(100% 90% at 88% 0%,var(--dusk-wash),transparent 60%),
+      radial-gradient(85% 85% at 2% 12%,var(--ember-wash),transparent 58%);
+  }
+  .crumbs{display:flex;flex-wrap:wrap;gap:9px 16px;align-items:baseline;padding-bottom:clamp(18px,3vw,28px)}
+  .crumbs .sep{color:var(--line)}
+
+  h1{
+    font-size:clamp(2.1rem,5.6vw,3.5rem);
+    line-height:1.04;letter-spacing:-.03em;
+    font-variation-settings:"SOFT" 20,"WONK" 1;
+    max-width:16ch;
+  }
+  .standfirst{margin-top:18px;color:var(--muted);font-size:1.05rem;max-width:60ch}
+
+  .toc{
+    margin-top:clamp(24px,4vw,34px);padding-top:20px;
+    border-top:1px solid var(--line-soft);
+    display:flex;flex-direction:column;gap:0;
+  }
+  .toc a{
+    display:grid;grid-template-columns:46px minmax(0,1fr) auto;
+    gap:0 16px;align-items:baseline;
+    padding:9px 4px;border-bottom:1px solid var(--line-soft);
+    color:var(--body);text-decoration:none;font-size:.95rem;
+  }
+  .toc a:last-child{border-bottom:0}
+  .toc a:hover{color:var(--ember)}
+  .toc a i{font-style:normal;font-family:var(--mono);font-size:.72rem;color:var(--ember);font-variant-numeric:tabular-nums}
+  .toc a u{
+    text-decoration:none;font-family:var(--mono);font-size:.68rem;
+    color:var(--faint);letter-spacing:.06em;
+  }
+
+  /* ---------- lesson ---------- */
+
+  .lesson{padding-block:clamp(40px,6vw,68px);border-bottom:1px solid var(--line)}
+
+  .lesson-head{display:flex;flex-direction:column;gap:12px;padding-bottom:clamp(20px,3vw,28px)}
+  .lesson-num{
+    display:flex;align-items:baseline;gap:14px;
+  }
+  .lesson-num b{
+    font-family:var(--mono);font-weight:500;font-size:.92rem;color:var(--ember);
+    font-variant-numeric:tabular-nums;letter-spacing:.04em;
+  }
+  .lesson h2{
+    font-size:clamp(1.55rem,3.4vw,2.25rem);
+    line-height:1.14;letter-spacing:-.025em;
+    font-variation-settings:"SOFT" 16;
+    max-width:24ch;
+  }
+
+  .flow{display:flex;flex-direction:column;gap:18px}
+  .flow p{color:var(--body)}
+  .flow strong{font-weight:600;color:var(--ink)}
+  .flow em{font-style:italic}
+
+  .flow h3{
+    font-family:var(--sans);font-size:1.02rem;font-weight:600;
+    color:var(--ink);letter-spacing:-.005em;margin-top:10px;
+  }
+
+  /* ---------- example blocks ---------- */
+
+  .ex{
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:var(--surface);
+    padding:0;
+    overflow:hidden;
+  }
+  .ex > .ex-h{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;
+    color:var(--faint);
+    padding:11px 18px;border-bottom:1px solid var(--line-soft);
+    background:var(--sunk);
+  }
+  .ex > .ex-b{padding:16px 18px;display:flex;flex-direction:column;gap:11px;font-size:.96rem}
+  .ex .who{
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ember);
+  }
+  .ex .bad .who{color:var(--dusk)}
+  .ex .quote{color:var(--body)}
+  .ex .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--line-soft)}
+  .ex .split > div{background:var(--surface);padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+
+  .post{
+    font-family:var(--mono);font-size:.88rem;line-height:1.6;
+    color:var(--body);white-space:pre-wrap;
+  }
+
+  .list{
+    display:flex;flex-direction:column;gap:11px;
+    margin:0;padding:0;list-style:none;
+  }
+  .list li{position:relative;padding-left:20px}
+  .list li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--ember)}
+
+  .numlist{display:flex;flex-direction:column;gap:14px;margin:0;padding:0;list-style:none;counter-reset:n}
+  .numlist li{position:relative;padding-left:42px;counter-increment:n}
+  .numlist li::before{
+    content:counter(n,decimal-leading-zero);
+    position:absolute;left:0;top:.22em;
+    font-family:var(--mono);font-size:.72rem;color:var(--ember);font-variant-numeric:tabular-nums;
+  }
+
+  .rungs{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+  .rung{
+    display:grid;grid-template-columns:minmax(0,1fr);
+    gap:6px;padding:16px 0;border-bottom:1px solid var(--line-soft);
+  }
+  .rung .r-top{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+  .rung .r-n{font-family:var(--mono);font-size:.7rem;color:var(--ember);letter-spacing:.1em;text-transform:uppercase}
+  .rung .r-t{font-family:var(--display);font-size:1.1rem;color:var(--ink);letter-spacing:-.015em}
+  .rung .r-w{margin-left:auto;font-family:var(--mono);font-size:.68rem;color:var(--faint);white-space:nowrap}
+  .rung .r-test{font-size:.95rem;color:var(--muted)}
+  .rung .r-test b{color:var(--ink);font-weight:600}
+
+  .pull{
+    font-family:var(--display);
+    font-size:clamp(1.18rem,2.2vw,1.5rem);
+    line-height:1.3;letter-spacing:-.018em;color:var(--ink);
+    font-variation-settings:"SOFT" 14;
+    
+    max-width:32ch;
+  }
+
+  .aside{
+    background:var(--dusk-wash);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:16px 18px;
+    display:flex;flex-direction:column;gap:8px;
+    font-size:.96rem;
+  }
+  .aside span{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--dusk);
+  }
+  .aside p{color:var(--body)}
+
+  .doit{
+    margin-top:8px;
+    border:1px solid var(--ember-edge);
+    background:var(--ember-wash);
+    border-radius:12px;
+    padding:16px 18px;
+    display:flex;flex-direction:column;gap:8px;
+  }
+  .doit span{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ember);
+  }
+  .doit p{font-size:.97rem;color:var(--body)}
+
+  .keep{
+    display:flex;flex-direction:column;gap:10px;
+    padding-top:18px;border-top:1px solid var(--line);
+  }
+  .keep .k-h{font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--faint)}
+  .keep ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:.95rem}
+  .keep li{position:relative;padding-left:26px}
+  .keep li::before{content:"";position:absolute;left:0;top:.72em;width:14px;height:1px;background:var(--ember)}
+
+  /* ---------- drill ---------- */
+
+  .drill-sec{padding-block:clamp(40px,6vw,68px);background:var(--sunk);border-bottom:1px solid var(--line)}
+  .posts{display:flex;flex-direction:column;gap:14px}
+  .job{
+    border:1px solid var(--line);border-radius:12px;background:var(--paper);
+    overflow:hidden;
+  }
+  .job .j-h{
+    display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;
+    padding:11px 16px;border-bottom:1px solid var(--line-soft);
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);
+  }
+  .job .j-h b{color:var(--ember);font-weight:500}
+  .job .j-b{padding:14px 16px;font-size:.95rem;color:var(--body)}
+  .job .j-b .rate{
+    display:block;margin-top:8px;font-family:var(--mono);font-size:.76rem;color:var(--muted);letter-spacing:.03em;
+  }
+
+  footer{padding-block:clamp(34px,5vw,52px)}
+  .colophon{
+    padding-top:18px;border-top:1px solid var(--line);
+    font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;color:var(--faint);
+    text-transform:uppercase;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;
+  }
+
+  @media (max-width:640px){
+    body{font-size:16.5px}
+    .toc a{grid-template-columns:38px minmax(0,1fr);gap:0 12px}
+    .toc a u{grid-column:2;padding-top:2px}
+    .rung .r-w{margin-left:0}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap">
+<link rel="stylesheet" href="/lms/styles/course-tokens.css">
+</head>
+<body class="savanna-lms" data-custom-lms="true">
+<div style="background:#12100E;border-bottom:1px solid rgba(255,255,255,.1);padding:11px 24px;font-family:ui-monospace,'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em"><a href="courses.html" style="color:#E8734A;text-decoration:none">&larr; Emberlern</a><span style="color:rgba(255,255,255,.25);margin:0 10px">/</span><a href="index.html" style="color:rgba(255,255,255,.55);text-decoration:none">The Data Diaries With Dee</a></div>
+<header class="head">
+  <div class="wide">
+    <div class="crumbs">
+      <span class="label">AI in Health</span>
+      <span class="sep">/</span>
+      <span class="label">Module 04</span>
+    </div>
+    <h1>Fairness and local relevance</h1>
+    <p class="standfirst">Four lessons, about 50 minutes. You will compare a tool's mistakes between groups, find out who is missing from the data, and test whether it understands local language.</p>
+
+    <nav class="toc">
+      <a href="#l1"><i>4.1</i><span>Where unfairness comes from</span><u>12 min</u></a>
+      <a href="#l2"><i>4.2</i><span>Compare errors between groups</span><u>13 min</u></a>
+      <a href="#l3"><i>4.3</i><span>Who is missing from the data?</span><u>11 min</u></a>
+      <a href="#l4"><i>4.4</i><span>Language and local fit</span><u>12 min</u></a>
+      <a href="#drill"><i>D</i><span>Drill: whom does the tool fail?</span><u>45 min</u></a>
+    </nav>
+  </div>
+</header>
+
+<section class="lesson" id="l1">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 4.1</b><span class="label">12 minutes</span></div>
+      <h2>Where unfairness comes from</h2>
+    </div>
+
+    <div class="flow">
+      <p>A tool can treat people unfairly even if nobody intended it. It learns from the past, and <mark>the past was not equal for everybody</mark>.</p>
+
+      <figure class="lf-fig" data-fig="cards"><figcaption>Four ways it gets in</figcaption><ul><li><strong>Who was included</strong><span>The examples came from big city hospitals, so rural patients are strangers to the tool.</span></li><li><strong>What was measured</strong><span>The tool predicts something easy, such as cost, instead of what matters, such as need.</span></li><li><strong>How it was labelled</strong><span>People made uneven decisions in the past, and the tool copies them.</span></li><li><strong>Where it is used</strong><span>A tool that was built in one country is used in another with different illnesses, languages and machines.</span></li></ul></figure>
+
+      <h3>A famous example</h3>
+
+      <p>In 2019, researchers studied a tool that was widely used in hospitals in the United States to choose patients for extra care. It used <mark>past spending</mark> to guess who was most ill. Less money had been spent on Black patients with the same level of illness, so the tool scored them as healthier than they were. The researchers estimated that a fair version would raise the share of Black patients chosen for extra help <a href="https://pubmed.ncbi.nlm.nih.gov/31649194/" target="_blank" rel="noopener">from 17.7% to 46.5%</a>.</p>
+
+      <h3>What to learn from it</h3>
+
+      <p>The tool was good at predicting cost. Cost was simply <mark>the wrong question</mark>. Ask of every tool: what exactly does it predict, and is that the same as what we care about?</p>
+
+      <div class="ex" data-open><div class="ex-h">The same mistake, closer to home</div><div class="ex-b"><p>A district wants to send a mobile clinic to the villages with the greatest need. Someone suggests using the number of past clinic visits.</p><ul>
+          <li>Villages far from a road have few visits, because the journey is long and expensive.</li>
+          <li>The list would send the clinic to people who already have one nearby.</li>
+          <li>Few visits can mean little illness, or it can mean <mark>little access</mark>.</li></ul></div></div>
+
+      <div class="doit"><span>Do this now</span><p>Think of a number that is used to judge people, such as exam marks or clinic visits. Who does it describe badly, and why?</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>A tool learns from the past, <mark>including its unfairness</mark>.</li>
+          <li>Ask <mark>what it really predicts</mark>.</li>
+          <li>Few records can mean <mark>little access</mark>, not little need.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l2">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 4.2</b><span class="label">13 minutes</span></div>
+      <h2>Compare errors between groups</h2>
+    </div>
+
+    <div class="flow">
+      <p>One total can hide a serious problem. <mark>Always split the results by group.</mark> You can do this with a calculator.</p>
+
+      <h3>One tool, two groups</h3>
+
+      <p>An invented tool looks for a condition in 1,000 people. In total, 100 people have the condition and the tool finds 82 of them. That is 82%. Now split it.</p>
+
+      <figure class="lf-fig" data-fig="compare"><figcaption>The same result, by group</figcaption><ul><li><strong>Urban: 800 people</strong><span>70 have the condition. The tool finds 64. It misses 6, which is about 9%.</span></li><li><strong>Rural: 200 people</strong><span>30 have the condition. The tool finds 18. It misses 12, which is 40%.</span></li><li><strong>Everyone: 1,000 people</strong><span>100 have the condition. The tool finds 82. It misses 18, which is 18%.</span></li></ul></figure>
+
+      <h3>Read it aloud</h3>
+
+      <p>"The tool misses about one in twelve ill people in the city, and <mark>two in five in the villages</mark>." The total of 82% looked acceptable. It was mostly a report about the city.</p>
+
+      <ol class="numlist" data-steps>
+          <li><strong>Choose groups that matter here.</strong> Urban and rural, women and men, age groups, languages or type of clinic.</li>
+          <li><strong>Count the people who are ill in each group.</strong> This is the number that you divide by.</li>
+          <li><strong>Count how many the tool missed.</strong> Divide the missed people by the ill people.</li>
+          <li><strong>Compare the groups.</strong> Look for a large gap, not for a perfect match.</li>
+          <li><strong>Check the size.</strong> With very few people in a group, one person changes the result a lot. Say so.</li>
+        </ol>
+
+      <div class="aside"><span>Small groups need honesty</span><p>If only five people in a group are ill, missing two of them gives 40%, but it could be chance. The answer is not to ignore the group. The answer is to say "we do not know yet" and collect more data.</p></div>
+
+      <div class="doit"><span>Do this now</span><p>Suppose the tool finds 24 of the 30 ill rural patients instead of 18. What percentage does it miss now? Would you use it?</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>A total can <mark>hide the group that is failed</mark>.</li>
+          <li>Missed people ÷ ill people = <mark>the miss rate for that group</mark>.</li>
+          <li>When a group is small, say <mark>how sure you are</mark>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l3">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 4.3</b><span class="label">11 minutes</span></div>
+      <h2>Who is missing from the data?</h2>
+    </div>
+
+    <div class="flow">
+      <p>You can compare groups only if they are in the data. <mark>The people who are missing are often the ones who most need to be seen.</mark></p>
+
+      <figure class="lf-fig" data-fig="cards"><figcaption>Reasons why people are missing</figcaption><ul><li><strong>Distance and cost</strong><span>They never reached a facility, so no record exists.</span></li><li><strong>Paper</strong><span>Their clinic uses a paper register that nobody typed in.</span></li><li><strong>Language</strong><span>The form was in English only, so answers are short or empty.</span></li><li><strong>Fear</strong><span>They gave no answer, or a false one, because the question felt unsafe.</span></li></ul></figure>
+
+      <h3>Two kinds of gap</h3>
+
+      <p>Sometimes a <mark>whole person</mark> is missing. Sometimes the person is there, but <mark>a value is missing</mark>. If temperature is empty for 5% of urban visits and 45% of rural visits, a tool that ignores incomplete rows will remove almost half of the rural patients. Nobody will notice, because the final table looks clean.</p>
+
+      <div class="ex" data-open><div class="ex-h">Funmi counts before she cleans</div><div class="ex-b"><p>Funmi received 500 invented visits: 400 urban and 100 rural. Her first idea was to delete every incomplete row.</p><ul>
+          <li>She would have kept 380 urban visits and only 55 rural ones.</li>
+          <li>The share of rural visits would have dropped from 20% to about 13%.</li>
+          <li>She kept all the rows, marked the gaps, and reported the numbers for each group.</li></ul></div></div>
+
+      <h3>Three questions for any dataset</h3>
+
+      <ul class="list">
+          <li>Who <mark>could not</mark> have been recorded here?</li>
+          <li>Which group has <mark>the most empty cells</mark>?</li>
+          <li>Who decided what to ask, and <mark>who was not in the room</mark>?</li>
+        </ul>
+
+      <div class="doit"><span>Do this now</span><p>Think of a form that you filled in recently. Who would find it hard to complete? What would their row look like in the data?</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Data shows the people who were <mark>able to be recorded</mark>.</li>
+          <li>Deleting incomplete rows can <mark>remove one group</mark>.</li>
+          <li>Count the gaps <mark>for each group</mark> before you clean.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l4">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 4.4</b><span class="label">12 minutes</span></div>
+      <h2>Language and local fit</h2>
+    </div>
+
+    <div class="flow">
+      <p>People in Ghana speak many languages, and often mix them with English. Most AI tools have learned mainly from English text written elsewhere. <mark>They may answer in Twi, Ewe, Dagbani or Ga, and still be wrong.</mark></p>
+
+      <h3>Three levels of local fit</h3>
+
+      <ul class="list">
+          <li><mark>Language</mark>: does it understand the words that people really use, including mixed sentences?</li>
+          <li><mark>Context</mark>: does it know local foods, prices, clinics and seasons?</li>
+          <li><mark>System</mark>: does it follow how care works here, such as insurance, referral and CHPS compounds?</li>
+        </ul>
+
+      <div class="ex"><div class="ex-h">A sentence that fits, and one that does not</div><div class="split"><div><span class="who">Fits</span><p>"Take your insurance card and go to your nearest CHPS compound or health centre."</p></div><div class="bad"><span class="who">Does not fit</span><p>"Call your primary care physician and book a visit to your local urgent care."</p></div></div></div>
+
+      <h3>Test the language with people</h3>
+
+      <figure class="lf-fig" data-fig="steps"><figcaption>Translate it there and back</figcaption><ol><li><strong>Translate</strong><span>Ask the tool to translate a short, safe sentence into the local language.</span></li><li><strong>Give it to a fluent speaker</strong><span>Ask them to say it back in English, without seeing the original.</span></li><li><strong>Compare</strong><span>Has the meaning changed? Is anything rude, childish or confusing?</span></li><li><strong>Decide</strong><span>For health information, a qualified speaker must approve the final text.</span></li></ol></figure>
+
+      <div class="ex" data-open><div class="ex-h">A small word with a large effect</div><div class="ex-b"><p>Tolu tested the sentence "Take the medicine twice a day for three days". A fluent speaker translated the result back as "Take the medicine two days, three times".</p><ul>
+          <li>Every word looked reasonable alone.</li>
+          <li>The instruction would have been dangerous.</li>
+          <li>The test took six minutes.</li></ul></div></div>
+
+      <div class="aside"><span>Voice tools need the same test</span><p>A tool that types what people say may work well for one accent and badly for another. Test it with several voices, old and young, before anybody depends on it.</p></div>
+
+      <div class="doit"><span>Do this now</span><p>Ask an AI tool to explain how to join health insurance in Ghana. Mark every word that belongs to another country's system. Then find the correct information from the National Health Insurance Authority.</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Fluent is <mark>not the same as correct</mark>.</li>
+          <li>Check language, <mark>context and system</mark>.</li>
+          <li>Translate <mark>there and back</mark> with a real speaker.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="drill-sec" id="drill">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Module 4 drill</b><span class="label">about 45 minutes</span></div>
+      <h2>Whom does the tool fail?</h2>
+    </div>
+
+    <div class="flow">
+      <p>You will compare one tool's results for two groups and explain the difference to people who have to make a decision.</p>
+
+      <div class="ex" data-open><div class="ex-h">The results</div><div class="ex-b"><p>An invented tool marks patients who may need a follow-up visit. A district tested it on 600 past visits.</p><ul>
+          <li><strong>Urban clinics:</strong> 400 visits. 60 patients needed a follow-up. The tool marked 54 of them.</li>
+          <li><strong>Rural clinics:</strong> 200 visits. 40 patients needed a follow-up. The tool marked 22 of them.</li>
+          <li><strong>Missing values:</strong> the distance to the clinic was empty for 4% of urban visits and 38% of rural visits.</li>
+          <li><strong>Language:</strong> the notes were in English. The tool was built with records from another country.</li></ul></div></div>
+
+      <ol class="numlist">
+          <li><strong>Work out the total.</strong> How many of the 100 patients did the tool mark? What would a sales leaflet say?</li>
+          <li><strong>Work out each group.</strong> What share of patients did the tool miss in urban clinics, and in rural clinics?</li>
+          <li><strong>Suggest three reasons.</strong> Use Lessons 4.1, 4.3 and 4.4. Say what you would check to find out which one is true.</li>
+          <li><strong>Write a warning.</strong> In 100 to 150 words, tell the district health manager what the tool does well, whom it fails, and what must happen before it is used in rural clinics.</li>
+          <li><strong>Name who should be in the room.</strong> List three people or groups who should be asked before a decision is made.</li>
+        </ol>
+
+      <h3>Check your numbers</h3>
+
+      <p>The total is 76 of 100. The tool misses 10% of the urban patients (6 of 60) and 45% of the rural patients (18 of 40).</p>
+
+      <h3>What to hand in</h3>
+
+      <p>Your calculations, your three reasons, your warning and your list of people.</p>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>The warning gives <mark>the result for each group</mark>, not only the total.</li>
+          <li>Reasons are written as <mark>possible causes to check</mark>.</li>
+          <li>The people who are affected <mark>have a voice</mark> in the decision.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="col">
+    <div class="colophon">
+      <span>Module 04 of 05 · AI in Health</span>
+      <span>January 2027</span>
+    </div>
+  </div>
+</footer>
+<script type="module" src="/lms/runtime/course-savanna-shell.js"></script>
+<script src="/auth.js" defer></script>
+</body>
+</html>

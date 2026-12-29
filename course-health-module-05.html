@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Law, governance and accountability | AI in Health</title>
+<link rel="icon" type="image/png" sizes="192x192" href="/brand/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/brand/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#202943">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<style>
+  :root{
+    --paper:#F2EDF0;
+    --surface:#FBF8FA;
+    --sunk:#EAE3E8;
+    --ink:#191420;
+    --body:#2E2733;
+    --muted:#6B6273;
+    --faint:#8F869A;
+    --ember:#B0522F;
+    --ember-wash:rgba(176,82,47,.08);
+    --ember-edge:rgba(176,82,47,.26);
+    --dusk:#635070;
+    --dusk-wash:rgba(99,80,112,.09);
+    --line:rgba(25,20,32,.13);
+    --line-soft:rgba(25,20,32,.07);
+
+    --display:"Fraunces",Georgia,"Times New Roman",serif;
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+
+    --read:70ch;
+    --pad:clamp(20px,5vw,44px);
+  }
+
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --paper:#100C13;
+      --surface:#1A1421;
+      --sunk:#080609;
+      --ink:#F6F0F3;
+      --body:#E2D9E1;
+      --muted:#A79CB0;
+      --faint:#847A8D;
+      --ember:#E4906F;
+      --ember-wash:rgba(228,144,111,.10);
+      --ember-edge:rgba(228,144,111,.28);
+      --dusk:#B197BC;
+      --dusk-wash:rgba(177,151,188,.11);
+      --line:rgba(246,240,243,.16);
+      --line-soft:rgba(246,240,243,.08);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#100C13;
+    --surface:#1A1421;
+    --sunk:#080609;
+    --ink:#F6F0F3;
+    --body:#E2D9E1;
+    --muted:#A79CB0;
+    --faint:#847A8D;
+    --ember:#E4906F;
+    --ember-wash:rgba(228,144,111,.10);
+    --ember-edge:rgba(228,144,111,.28);
+    --dusk:#B197BC;
+    --dusk-wash:rgba(177,151,188,.11);
+    --line:rgba(246,240,243,.16);
+    --line-soft:rgba(246,240,243,.08);
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--body);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.68;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--ember);color:var(--paper)}
+  :focus-visible{outline:2px solid var(--ember);outline-offset:3px;border-radius:4px}
+
+  h1,h2,h3{margin:0;font-family:var(--display);font-weight:400;color:var(--ink);text-wrap:balance}
+  p{margin:0}
+
+  .col{width:100%;max-width:var(--read);margin-inline:auto;padding-inline:var(--pad)}
+  .wide{width:100%;max-width:calc(var(--read) + 200px);margin-inline:auto;padding-inline:var(--pad)}
+
+  .label{
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.17em;
+    text-transform:uppercase;color:var(--faint);
+  }
+
+  /* ---------- head ---------- */
+
+  .head{
+    border-bottom:1px solid var(--line);
+    padding-block:clamp(34px,6vw,64px) clamp(26px,4vw,40px);
+    background:
+      radial-gradient(100% 90% at 88% 0%,var(--dusk-wash),transparent 60%),
+      radial-gradient(85% 85% at 2% 12%,var(--ember-wash),transparent 58%);
+  }
+  .crumbs{display:flex;flex-wrap:wrap;gap:9px 16px;align-items:baseline;padding-bottom:clamp(18px,3vw,28px)}
+  .crumbs .sep{color:var(--line)}
+
+  h1{
+    font-size:clamp(2.1rem,5.6vw,3.5rem);
+    line-height:1.04;letter-spacing:-.03em;
+    font-variation-settings:"SOFT" 20,"WONK" 1;
+    max-width:16ch;
+  }
+  .standfirst{margin-top:18px;color:var(--muted);font-size:1.05rem;max-width:60ch}
+
+  .toc{
+    margin-top:clamp(24px,4vw,34px);padding-top:20px;
+    border-top:1px solid var(--line-soft);
+    display:flex;flex-direction:column;gap:0;
+  }
+  .toc a{
+    display:grid;grid-template-columns:46px minmax(0,1fr) auto;
+    gap:0 16px;align-items:baseline;
+    padding:9px 4px;border-bottom:1px solid var(--line-soft);
+    color:var(--body);text-decoration:none;font-size:.95rem;
+  }
+  .toc a:last-child{border-bottom:0}
+  .toc a:hover{color:var(--ember)}
+  .toc a i{font-style:normal;font-family:var(--mono);font-size:.72rem;color:var(--ember);font-variant-numeric:tabular-nums}
+  .toc a u{
+    text-decoration:none;font-family:var(--mono);font-size:.68rem;
+    color:var(--faint);letter-spacing:.06em;
+  }
+
+  /* ---------- lesson ---------- */
+
+  .lesson{padding-block:clamp(40px,6vw,68px);border-bottom:1px solid var(--line)}
+
+  .lesson-head{display:flex;flex-direction:column;gap:12px;padding-bottom:clamp(20px,3vw,28px)}
+  .lesson-num{
+    display:flex;align-items:baseline;gap:14px;
+  }
+  .lesson-num b{
+    font-family:var(--mono);font-weight:500;font-size:.92rem;color:var(--ember);
+    font-variant-numeric:tabular-nums;letter-spacing:.04em;
+  }
+  .lesson h2{
+    font-size:clamp(1.55rem,3.4vw,2.25rem);
+    line-height:1.14;letter-spacing:-.025em;
+    font-variation-settings:"SOFT" 16;
+    max-width:24ch;
+  }
+
+  .flow{display:flex;flex-direction:column;gap:18px}
+  .flow p{color:var(--body)}
+  .flow strong{font-weight:600;color:var(--ink)}
+  .flow em{font-style:italic}
+
+  .flow h3{
+    font-family:var(--sans);font-size:1.02rem;font-weight:600;
+    color:var(--ink);letter-spacing:-.005em;margin-top:10px;
+  }
+
+  /* ---------- example blocks ---------- */
+
+  .ex{
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:var(--surface);
+    padding:0;
+    overflow:hidden;
+  }
+  .ex > .ex-h{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;
+    color:var(--faint);
+    padding:11px 18px;border-bottom:1px solid var(--line-soft);
+    background:var(--sunk);
+  }
+  .ex > .ex-b{padding:16px 18px;display:flex;flex-direction:column;gap:11px;font-size:.96rem}
+  .ex .who{
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ember);
+  }
+  .ex .bad .who{color:var(--dusk)}
+  .ex .quote{color:var(--body)}
+  .ex .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--line-soft)}
+  .ex .split > div{background:var(--surface);padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+
+  .post{
+    font-family:var(--mono);font-size:.88rem;line-height:1.6;
+    color:var(--body);white-space:pre-wrap;
+  }
+
+  .list{
+    display:flex;flex-direction:column;gap:11px;
+    margin:0;padding:0;list-style:none;
+  }
+  .list li{position:relative;padding-left:20px}
+  .list li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--ember)}
+
+  .numlist{display:flex;flex-direction:column;gap:14px;margin:0;padding:0;list-style:none;counter-reset:n}
+  .numlist li{position:relative;padding-left:42px;counter-increment:n}
+  .numlist li::before{
+    content:counter(n,decimal-leading-zero);
+    position:absolute;left:0;top:.22em;
+    font-family:var(--mono);font-size:.72rem;color:var(--ember);font-variant-numeric:tabular-nums;
+  }
+
+  .rungs{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+  .rung{
+    display:grid;grid-template-columns:minmax(0,1fr);
+    gap:6px;padding:16px 0;border-bottom:1px solid var(--line-soft);
+  }
+  .rung .r-top{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+  .rung .r-n{font-family:var(--mono);font-size:.7rem;color:var(--ember);letter-spacing:.1em;text-transform:uppercase}
+  .rung .r-t{font-family:var(--display);font-size:1.1rem;color:var(--ink);letter-spacing:-.015em}
+  .rung .r-w{margin-left:auto;font-family:var(--mono);font-size:.68rem;color:var(--faint);white-space:nowrap}
+  .rung .r-test{font-size:.95rem;color:var(--muted)}
+  .rung .r-test b{color:var(--ink);font-weight:600}
+
+  .pull{
+    font-family:var(--display);
+    font-size:clamp(1.18rem,2.2vw,1.5rem);
+    line-height:1.3;letter-spacing:-.018em;color:var(--ink);
+    font-variation-settings:"SOFT" 14;
+    
+    max-width:32ch;
+  }
+
+  .aside{
+    background:var(--dusk-wash);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:16px 18px;
+    display:flex;flex-direction:column;gap:8px;
+    font-size:.96rem;
+  }
+  .aside span{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--dusk);
+  }
+  .aside p{color:var(--body)}
+
+  .doit{
+    margin-top:8px;
+    border:1px solid var(--ember-edge);
+    background:var(--ember-wash);
+    border-radius:12px;
+    padding:16px 18px;
+    display:flex;flex-direction:column;gap:8px;
+  }
+  .doit span{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ember);
+  }
+  .doit p{font-size:.97rem;color:var(--body)}
+
+  .keep{
+    display:flex;flex-direction:column;gap:10px;
+    padding-top:18px;border-top:1px solid var(--line);
+  }
+  .keep .k-h{font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--faint)}
+  .keep ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:.95rem}
+  .keep li{position:relative;padding-left:26px}
+  .keep li::before{content:"";position:absolute;left:0;top:.72em;width:14px;height:1px;background:var(--ember)}
+
+  /* ---------- drill ---------- */
+
+  .drill-sec{padding-block:clamp(40px,6vw,68px);background:var(--sunk);border-bottom:1px solid var(--line)}
+  .posts{display:flex;flex-direction:column;gap:14px}
+  .job{
+    border:1px solid var(--line);border-radius:12px;background:var(--paper);
+    overflow:hidden;
+  }
+  .job .j-h{
+    display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;
+    padding:11px 16px;border-bottom:1px solid var(--line-soft);
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);
+  }
+  .job .j-h b{color:var(--ember);font-weight:500}
+  .job .j-b{padding:14px 16px;font-size:.95rem;color:var(--body)}
+  .job .j-b .rate{
+    display:block;margin-top:8px;font-family:var(--mono);font-size:.76rem;color:var(--muted);letter-spacing:.03em;
+  }
+
+  footer{padding-block:clamp(34px,5vw,52px)}
+  .colophon{
+    padding-top:18px;border-top:1px solid var(--line);
+    font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;color:var(--faint);
+    text-transform:uppercase;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;
+  }
+
+  @media (max-width:640px){
+    body{font-size:16.5px}
+    .toc a{grid-template-columns:38px minmax(0,1fr);gap:0 12px}
+    .toc a u{grid-column:2;padding-top:2px}
+    .rung .r-w{margin-left:0}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap">
+<link rel="stylesheet" href="/lms/styles/course-tokens.css">
+</head>
+<body class="savanna-lms" data-custom-lms="true">
+<div style="background:#12100E;border-bottom:1px solid rgba(255,255,255,.1);padding:11px 24px;font-family:ui-monospace,'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em"><a href="courses.html" style="color:#E8734A;text-decoration:none">&larr; Emberlern</a><span style="color:rgba(255,255,255,.25);margin:0 10px">/</span><a href="index.html" style="color:rgba(255,255,255,.55);text-decoration:none">The Data Diaries With Dee</a></div>
+<header class="head">
+  <div class="wide">
+    <div class="crumbs">
+      <span class="label">AI in Health</span>
+      <span class="sep">/</span>
+      <span class="label">Module 05</span>
+    </div>
+    <h1>Law, governance and accountability</h1>
+    <p class="standfirst">Four lessons, about 50 minutes. You will learn what Ghana's law and the WHO ask for, decide who answers for a mistake, and use a one-page checklist.</p>
+
+    <nav class="toc">
+      <a href="#l1"><i>5.1</i><span>What the law asks for</span><u>12 min</u></a>
+      <a href="#l2"><i>5.2</i><span>Six principles from the WHO</span><u>11 min</u></a>
+      <a href="#l3"><i>5.3</i><span>Who answers for a mistake?</span><u>12 min</u></a>
+      <a href="#l4"><i>5.4</i><span>The responsible-use checklist</span><u>12 min</u></a>
+      <a href="#drill"><i>D</i><span>Drill: review a clinic's plan</span><u>45 min</u></a>
+    </nav>
+  </div>
+</header>
+
+<section class="lesson" id="l1">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 5.1</b><span class="label">12 minutes</span></div>
+      <h2>What the law asks for</h2>
+    </div>
+
+    <div class="flow">
+      <p>Ghana's main law on personal data is the <mark>Data Protection Act, 2012 (Act 843)</mark>. It was written before chat tools became common, but it still applies when a tool uses information about people. This lesson is an introduction, not legal advice.</p>
+
+      <figure class="lf-fig" data-fig="cards"><figcaption>Five ideas to remember</figcaption><ul><li><strong>Permission or another lawful reason</strong><span>You need a reason that the Act accepts. Health data has stricter rules, in section 37.</span></li><li><strong>One purpose</strong><span>Data collected for care is not automatically free for training a tool.</span></li><li><strong>Only what is needed</strong><span>Do not collect or share more than the task requires.</span></li><li><strong>Security</strong><span>Protect the data, and make sure that companies working for you protect it too.</span></li><li><strong>Rights</strong><span>People may ask what you hold about them, and ask for mistakes to be corrected.</span></li></ul></figure>
+
+      <h3>When a machine decides</h3>
+
+      <p>Section 41 matters for AI. A person can give written notice that a decision with a serious effect on them <mark>must not be made only by automatic means</mark>. If such a decision has already been made, they must be told, and they can ask for it to be considered again. The section has exceptions, so ask for advice about a real case.</p>
+
+      <div class="ex" data-open><div class="ex-h">A letter with no person behind it</div><div class="ex-b"><p>A programme used a score to choose who would receive support for transport to hospital. A mother was refused. The letter gave no reason and no contact.</p><ul>
+          <li>Nobody on the staff could explain the score.</li>
+          <li>She did not know that she could ask for a new decision.</li>
+          <li>A better letter names a person, gives the main reason and says how to ask again.</li></ul></div></div>
+
+      <div class="aside"><span>Who oversees this?</span><p>The Data Protection Commission supervises the Act. Organisations that handle personal data must register with it. You can find guidance on <a href="https://dpc.gov.gh/" target="_blank" rel="noopener">its website</a>. Laws change, so check for a newer version.</p></div>
+
+      <div class="doit"><span>Do this now</span><p>Think of a decision about you that a computer made or influenced. Were you told? Could you ask a person to look again?</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Act 843 applies <mark>even when a tool does the work</mark>.</li>
+          <li>Data collected for one purpose is <mark>not free for another</mark>.</li>
+          <li>People can ask for <mark>a human to look again</mark>, with some exceptions.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l2">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 5.2</b><span class="label">11 minutes</span></div>
+      <h2>Six principles from the WHO</h2>
+    </div>
+
+    <div class="flow">
+      <p>The World Health Organization published <a href="https://www.who.int/news/item/28-06-2021-who-issues-first-global-report-on-ai-in-health-and-six-guiding-principles-for-its-design-and-use" target="_blank" rel="noopener">six principles for AI in health</a> in 2021. They are not a law. They are a shared way to ask good questions.</p>
+
+      <figure class="lf-fig" data-fig="matrix"><figcaption>The six principles in plain words</figcaption><ul><li><strong>Protect human autonomy</strong><span>People stay in control of care and decisions, and their privacy is respected.</span></li><li><strong>Promote well-being, safety and the public interest</strong><span>The tool must help, and must not harm.</span></li><li><strong>Be transparent and easy to understand</strong><span>People can find out how it was built, what it does and where it fails.</span></li><li><strong>Take responsibility</strong><span>Someone answers for it, and people can complain and be heard.</span></li><li><strong>Include everyone fairly</strong><span>It works for all groups, not only the easiest ones.</span></li><li><strong>Respond and last</strong><span>It is watched in real use, corrected, and can be maintained.</span></li></ul></figure>
+
+      <h3>Turn each one into a question</h3>
+
+      <p>A principle on a wall changes nothing. A question in a meeting does. For example, "Be transparent" becomes: <mark>Would we tell patients that we use this tool? What would we say?</mark></p>
+
+      <div class="ex" data-open><div class="ex-h">One tool, six questions</div><div class="ex-b"><p>A hospital wants a tool that writes a summary after each visit. The team asks one question for each principle.</p><ul>
+          <li>Can the doctor change the summary, and can the patient refuse?</li>
+          <li>What happens if an allergy is left out?</li>
+          <li>Do patients know that a tool wrote it?</li>
+          <li>Who signs it?</li>
+          <li>Does it work when the conversation is in Dagbani?</li>
+          <li>Who checks it next month, and who pays when the free trial ends?</li></ul></div></div>
+
+      <div class="doit"><span>Do this now</span><p>Choose one principle. Rewrite it as a question that you could ask at a meeting without sounding like a lawyer.</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>The six principles are <mark>questions to ask</mark>, not decorations.</li>
+          <li>"Would we tell the patient?" is <mark>a good first test</mark>.</li>
+          <li>A tool must be watched <mark>after it starts</mark>, too.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l3">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 5.3</b><span class="label">12 minutes</span></div>
+      <h2>Who answers for a mistake?</h2>
+    </div>
+
+    <div class="flow">
+      <p>When a tool is involved, everybody can point to somebody else. The nurse trusted the screen, the manager trusted the supplier, and the supplier says that a person should have checked. <mark>Decide who is responsible before you begin.</mark></p>
+
+      <figure class="lf-fig" data-fig="compare"><figcaption>Four roles to fill</figcaption><ul><li><strong>Owner</strong><span>Decides whether the tool is used, and can stop it.</span></li><li><strong>Checker</strong><span>Reads each result before it is used, and has the time and knowledge to do so.</span></li><li><strong>Data lead</strong><span>Makes sure that private data is protected and that the law is followed.</span></li><li><strong>Contact</strong><span>Receives questions and complaints, and answers them.</span></li></ul></figure>
+
+      <p>In a small clinic, one person may have two roles. What matters is that <mark>every role has a name beside it</mark>.</p>
+
+      <h3>A person in the loop, or a rubber stamp?</h3>
+
+      <p>"A human checks everything" sounds safe. It is true only if that person has <mark>time, training and permission to say no</mark>. Someone who must approve 200 summaries in an hour is not checking them.</p>
+
+      <div class="ex"><div class="ex-h">Two kinds of checking</div><div class="split"><div><span class="who">Real</span><p>The nurse reads each draft against the notes, corrects it, and is praised for finding a mistake.</p></div><div class="bad"><span class="who">Not real</span><p>The nurse clicks "approve" 200 times, because the queue is long and nobody has ever refused one.</p></div></div></div>
+
+      <h3>Plan for the bad day</h3>
+
+      <ol class="numlist" data-steps>
+          <li><strong>Stop.</strong> Say who can switch the tool off, and make sure that they know how.</li>
+          <li><strong>Protect people.</strong> Contact anyone who may have been affected, and correct the mistake.</li>
+          <li><strong>Record.</strong> Write down what happened, when, and which results were involved.</li>
+          <li><strong>Tell.</strong> Inform the owner, the data lead and any authority that must know.</li>
+          <li><strong>Learn.</strong> Decide what must change before the tool is used again.</li>
+        </ol>
+
+      <div class="doit"><span>Do this now</span><p>Think of a tool or machine at your school or workplace. Who can stop it if it goes wrong? If you do not know, ask.</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Every role needs <mark>a name</mark>: owner, checker, data lead, contact.</li>
+          <li>A check without time or power is <mark>a rubber stamp</mark>.</li>
+          <li>Know how to <mark>stop the tool</mark> before you start it.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l4">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 5.4</b><span class="label">12 minutes</span></div>
+      <h2>The responsible-use checklist</h2>
+    </div>
+
+    <div class="flow">
+      <p>You now have all the pieces. This checklist puts them on one page. Use it <mark>before</mark> a tool is tried, and again when anything changes.</p>
+
+      <figure class="lf-fig" data-fig="steps"><figcaption>Ten questions before you start</figcaption><ol><li><strong>Purpose</strong><span>What problem does it solve, and is AI needed?</span></li><li><strong>Risk</strong><span>What is the worst result, and would we notice?</span></li><li><strong>Care</strong><span>Is it kept away from diagnosis, treatment and choosing who is seen, unless it is approved for that and used by trained people?</span></li><li><strong>Data</strong><span>Can it work without personal data? If not, what permits us to use it?</span></li><li><strong>Tool</strong><span>Who made it, where does the data go, and is it approved here?</span></li><li><strong>Checking</strong><span>Who compares the results with a trusted source?</span></li><li><strong>Fairness</strong><span>Whom might it fail, and how will we find out?</span></li><li><strong>Openness</strong><span>Will we tell the people who are affected?</span></li><li><strong>Responsibility</strong><span>Who owns it, and who can stop it?</span></li><li><strong>Review</strong><span>When will we look again?</span></li></ol></figure>
+
+      <h3>How to use the answers</h3>
+
+      <ul class="list">
+          <li>If you answer "we do not know" to Care or Data, <mark>stop</mark> until you know.</li>
+          <li>Any other "we do not know" becomes a task with a name and a date.</li>
+          <li>"Not needed" is a good answer to the first question. <mark>Choosing not to use AI is a result, not a failure.</mark></li>
+        </ul>
+
+      <div class="ex" data-open><div class="ex-h">A ten-minute review</div><div class="ex-b"><p>Kemi's team wanted a chat tool to draft notices for a health centre. They completed the checklist together.</p><ul>
+          <li>Purpose, risk and care were clear: notices only, no health advice.</li>
+          <li>Data: no personal data. They wrote this rule on the notice board.</li>
+          <li>Fairness: they did not know whether the notices would be understood by people who read little English. Kemi took this task, with a date.</li>
+          <li>They began the next week, and chose a review date one month later.</li></ul></div></div>
+
+      <div class="doit"><span>Do this now</span><p>Use the first three questions on the low-risk task that you chose in Module 01. Does it still pass?</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Use the checklist <mark>before you start</mark>, and when something changes.</li>
+          <li>"We do not know" about <mark>care or data</mark> means stop.</li>
+          <li><mark>Not using AI</mark> can be the right answer.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="drill-sec" id="drill">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Module 5 drill</b><span class="label">about 45 minutes</span></div>
+      <h2>Review a clinic's plan</h2>
+    </div>
+
+    <div class="flow">
+      <p>You will apply the checklist to a realistic plan, decide what should happen and explain your decision.</p>
+
+      <div class="ex" data-open><div class="ex-h">The plan</div><div class="ex-b"><p>Nkwa Clinic, an invented clinic, wants to connect a public chat tool to its WhatsApp number. The manager's message says:</p><p>"Patients send us 80 messages a day. The tool will answer them all, day and night. It will explain test results, tell people whether they need to come in, and remind them of appointments. It is free for three months. It learns from our messages, so it will get better. Staff can look at the chats when they have time. We start on Monday."</p></div></div>
+
+      <ol class="numlist">
+          <li><strong>Complete the checklist.</strong> Answer all ten questions. Write "we do not know" where the message does not say.</li>
+          <li><strong>Mark the serious problems.</strong> Find at least four, and name the lesson or principle that each one belongs to.</li>
+          <li><strong>Decide.</strong> Choose go, change or stop for each of the three jobs: test results, advice about coming in, and reminders.</li>
+          <li><strong>Design a safer version.</strong> Describe a smaller plan that would help with the 80 messages without giving health advice or sharing private data.</li>
+          <li><strong>Reply to the manager.</strong> Write 120 to 150 words that are polite, clear and useful.</li>
+        </ol>
+
+      <h3>What to hand in</h3>
+
+      <p>The completed checklist, your list of problems, your three decisions, the safer plan and your reply.</p>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Test results and advice about care <mark>are not left to a chat tool</mark>.</li>
+          <li>The safer plan <mark>still helps with the real problem</mark>.</li>
+          <li>Every role has <mark>a name or a job title</mark>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="col">
+    <div class="colophon">
+      <span>Module 05 of 05 · AI in Health</span>
+      <span>January 2027</span>
+    </div>
+  </div>
+</footer>
+<script type="module" src="/lms/runtime/course-savanna-shell.js"></script>
+<script src="/auth.js" defer></script>
+</body>
+</html>

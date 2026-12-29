@@ -839,6 +839,13 @@ section:has(> .ig) {
   font-size: 15px;
 }
 
+/* Two across on tablets: a last card with no partner fills its row */
+@media (max-width: 1023px) {
+  .testi-grid figure:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
 /* Three across: the middle card is white and larger, the side cards sit back */
 @media (min-width: 1024px) {
   .testi-grid {

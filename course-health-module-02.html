@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Health data and privacy | AI in Health</title>
+<link rel="icon" type="image/png" sizes="192x192" href="/brand/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/brand/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#202943">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<style>
+  :root{
+    --paper:#F2EDF0;
+    --surface:#FBF8FA;
+    --sunk:#EAE3E8;
+    --ink:#191420;
+    --body:#2E2733;
+    --muted:#6B6273;
+    --faint:#8F869A;
+    --ember:#B0522F;
+    --ember-wash:rgba(176,82,47,.08);
+    --ember-edge:rgba(176,82,47,.26);
+    --dusk:#635070;
+    --dusk-wash:rgba(99,80,112,.09);
+    --line:rgba(25,20,32,.13);
+    --line-soft:rgba(25,20,32,.07);
+
+    --display:"Fraunces",Georgia,"Times New Roman",serif;
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+
+    --read:70ch;
+    --pad:clamp(20px,5vw,44px);
+  }
+
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --paper:#100C13;
+      --surface:#1A1421;
+      --sunk:#080609;
+      --ink:#F6F0F3;
+      --body:#E2D9E1;
+      --muted:#A79CB0;
+      --faint:#847A8D;
+      --ember:#E4906F;
+      --ember-wash:rgba(228,144,111,.10);
+      --ember-edge:rgba(228,144,111,.28);
+      --dusk:#B197BC;
+      --dusk-wash:rgba(177,151,188,.11);
+      --line:rgba(246,240,243,.16);
+      --line-soft:rgba(246,240,243,.08);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#100C13;
+    --surface:#1A1421;
+    --sunk:#080609;
+    --ink:#F6F0F3;
+    --body:#E2D9E1;
+    --muted:#A79CB0;
+    --faint:#847A8D;
+    --ember:#E4906F;
+    --ember-wash:rgba(228,144,111,.10);
+    --ember-edge:rgba(228,144,111,.28);
+    --dusk:#B197BC;
+    --dusk-wash:rgba(177,151,188,.11);
+    --line:rgba(246,240,243,.16);
+    --line-soft:rgba(246,240,243,.08);
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--body);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.68;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--ember);color:var(--paper)}
+  :focus-visible{outline:2px solid var(--ember);outline-offset:3px;border-radius:4px}
+
+  h1,h2,h3{margin:0;font-family:var(--display);font-weight:400;color:var(--ink);text-wrap:balance}
+  p{margin:0}
+
+  .col{width:100%;max-width:var(--read);margin-inline:auto;padding-inline:var(--pad)}
+  .wide{width:100%;max-width:calc(var(--read) + 200px);margin-inline:auto;padding-inline:var(--pad)}
+
+  .label{
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.17em;
+    text-transform:uppercase;color:var(--faint);
+  }
+
+  /* ---------- head ---------- */
+
+  .head{
+    border-bottom:1px solid var(--line);
+    padding-block:clamp(34px,6vw,64px) clamp(26px,4vw,40px);
+    background:
+      radial-gradient(100% 90% at 88% 0%,var(--dusk-wash),transparent 60%),
+      radial-gradient(85% 85% at 2% 12%,var(--ember-wash),transparent 58%);
+  }
+  .crumbs{display:flex;flex-wrap:wrap;gap:9px 16px;align-items:baseline;padding-bottom:clamp(18px,3vw,28px)}
+  .crumbs .sep{color:var(--line)}
+
+  h1{
+    font-size:clamp(2.1rem,5.6vw,3.5rem);
+    line-height:1.04;letter-spacing:-.03em;
+    font-variation-settings:"SOFT" 20,"WONK" 1;
+    max-width:16ch;
+  }
+  .standfirst{margin-top:18px;color:var(--muted);font-size:1.05rem;max-width:60ch}
+
+  .toc{
+    margin-top:clamp(24px,4vw,34px);padding-top:20px;
+    border-top:1px solid var(--line-soft);
+    display:flex;flex-direction:column;gap:0;
+  }
+  .toc a{
+    display:grid;grid-template-columns:46px minmax(0,1fr) auto;
+    gap:0 16px;align-items:baseline;
+    padding:9px 4px;border-bottom:1px solid var(--line-soft);
+    color:var(--body);text-decoration:none;font-size:.95rem;
+  }
+  .toc a:last-child{border-bottom:0}
+  .toc a:hover{color:var(--ember)}
+  .toc a i{font-style:normal;font-family:var(--mono);font-size:.72rem;color:var(--ember);font-variant-numeric:tabular-nums}
+  .toc a u{
+    text-decoration:none;font-family:var(--mono);font-size:.68rem;
+    color:var(--faint);letter-spacing:.06em;
+  }
+
+  /* ---------- lesson ---------- */
+
+  .lesson{padding-block:clamp(40px,6vw,68px);border-bottom:1px solid var(--line)}
+
+  .lesson-head{display:flex;flex-direction:column;gap:12px;padding-bottom:clamp(20px,3vw,28px)}
+  .lesson-num{
+    display:flex;align-items:baseline;gap:14px;
+  }
+  .lesson-num b{
+    font-family:var(--mono);font-weight:500;font-size:.92rem;color:var(--ember);
+    font-variant-numeric:tabular-nums;letter-spacing:.04em;
+  }
+  .lesson h2{
+    font-size:clamp(1.55rem,3.4vw,2.25rem);
+    line-height:1.14;letter-spacing:-.025em;
+    font-variation-settings:"SOFT" 16;
+    max-width:24ch;
+  }
+
+  .flow{display:flex;flex-direction:column;gap:18px}
+  .flow p{color:var(--body)}
+  .flow strong{font-weight:600;color:var(--ink)}
+  .flow em{font-style:italic}
+
+  .flow h3{
+    font-family:var(--sans);font-size:1.02rem;font-weight:600;
+    color:var(--ink);letter-spacing:-.005em;margin-top:10px;
+  }
+
+  /* ---------- example blocks ---------- */
+
+  .ex{
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:var(--surface);
+    padding:0;
+    overflow:hidden;
+  }
+  .ex > .ex-h{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;
+    color:var(--faint);
+    padding:11px 18px;border-bottom:1px solid var(--line-soft);
+    background:var(--sunk);
+  }
+  .ex > .ex-b{padding:16px 18px;display:flex;flex-direction:column;gap:11px;font-size:.96rem}
+  .ex .who{
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ember);
+  }
+  .ex .bad .who{color:var(--dusk)}
+  .ex .quote{color:var(--body)}
+  .ex .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--line-soft)}
+  .ex .split > div{background:var(--surface);padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+
+  .post{
+    font-family:var(--mono);font-size:.88rem;line-height:1.6;
+    color:var(--body);white-space:pre-wrap;
+  }
+
+  .list{
+    display:flex;flex-direction:column;gap:11px;
+    margin:0;padding:0;list-style:none;
+  }
+  .list li{position:relative;padding-left:20px}
+  .list li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--ember)}
+
+  .numlist{display:flex;flex-direction:column;gap:14px;margin:0;padding:0;list-style:none;counter-reset:n}
+  .numlist li{position:relative;padding-left:42px;counter-increment:n}
+  .numlist li::before{
+    content:counter(n,decimal-leading-zero);
+    position:absolute;left:0;top:.22em;
+    font-family:var(--mono);font-size:.72rem;color:var(--ember);font-variant-numeric:tabular-nums;
+  }
+
+  .rungs{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+  .rung{
+    display:grid;grid-template-columns:minmax(0,1fr);
+    gap:6px;padding:16px 0;border-bottom:1px solid var(--line-soft);
+  }
+  .rung .r-top{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+  .rung .r-n{font-family:var(--mono);font-size:.7rem;color:var(--ember);letter-spacing:.1em;text-transform:uppercase}
+  .rung .r-t{font-family:var(--display);font-size:1.1rem;color:var(--ink);letter-spacing:-.015em}
+  .rung .r-w{margin-left:auto;font-family:var(--mono);font-size:.68rem;color:var(--faint);white-space:nowrap}
+  .rung .r-test{font-size:.95rem;color:var(--muted)}
+  .rung .r-test b{color:var(--ink);font-weight:600}
+
+  .pull{
+    font-family:var(--display);
+    font-size:clamp(1.18rem,2.2vw,1.5rem);
+    line-height:1.3;letter-spacing:-.018em;color:var(--ink);
+    font-variation-settings:"SOFT" 14;
+    
+    max-width:32ch;
+  }
+
+  .aside{
+    background:var(--dusk-wash);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:16px 18px;
+    display:flex;flex-direction:column;gap:8px;
+    font-size:.96rem;
+  }
+  .aside span{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--dusk);
+  }
+  .aside p{color:var(--body)}
+
+  .doit{
+    margin-top:8px;
+    border:1px solid var(--ember-edge);
+    background:var(--ember-wash);
+    border-radius:12px;
+    padding:16px 18px;
+    display:flex;flex-direction:column;gap:8px;
+  }
+  .doit span{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ember);
+  }
+  .doit p{font-size:.97rem;color:var(--body)}
+
+  .keep{
+    display:flex;flex-direction:column;gap:10px;
+    padding-top:18px;border-top:1px solid var(--line);
+  }
+  .keep .k-h{font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--faint)}
+  .keep ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:.95rem}
+  .keep li{position:relative;padding-left:26px}
+  .keep li::before{content:"";position:absolute;left:0;top:.72em;width:14px;height:1px;background:var(--ember)}
+
+  /* ---------- drill ---------- */
+
+  .drill-sec{padding-block:clamp(40px,6vw,68px);background:var(--sunk);border-bottom:1px solid var(--line)}
+  .posts{display:flex;flex-direction:column;gap:14px}
+  .job{
+    border:1px solid var(--line);border-radius:12px;background:var(--paper);
+    overflow:hidden;
+  }
+  .job .j-h{
+    display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;
+    padding:11px 16px;border-bottom:1px solid var(--line-soft);
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);
+  }
+  .job .j-h b{color:var(--ember);font-weight:500}
+  .job .j-b{padding:14px 16px;font-size:.95rem;color:var(--body)}
+  .job .j-b .rate{
+    display:block;margin-top:8px;font-family:var(--mono);font-size:.76rem;color:var(--muted);letter-spacing:.03em;
+  }
+
+  footer{padding-block:clamp(34px,5vw,52px)}
+  .colophon{
+    padding-top:18px;border-top:1px solid var(--line);
+    font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;color:var(--faint);
+    text-transform:uppercase;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;
+  }
+
+  @media (max-width:640px){
+    body{font-size:16.5px}
+    .toc a{grid-template-columns:38px minmax(0,1fr);gap:0 12px}
+    .toc a u{grid-column:2;padding-top:2px}
+    .rung .r-w{margin-left:0}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap">
+<link rel="stylesheet" href="/lms/styles/course-tokens.css">
+</head>
+<body class="savanna-lms" data-custom-lms="true">
+<div style="background:#12100E;border-bottom:1px solid rgba(255,255,255,.1);padding:11px 24px;font-family:ui-monospace,'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em"><a href="courses.html" style="color:#E8734A;text-decoration:none">&larr; Emberlern</a><span style="color:rgba(255,255,255,.25);margin:0 10px">/</span><a href="index.html" style="color:rgba(255,255,255,.55);text-decoration:none">The Data Diaries With Dee</a></div>
+<header class="head">
+  <div class="wide">
+    <div class="crumbs">
+      <span class="label">AI in Health</span>
+      <span class="sep">/</span>
+      <span class="label">Module 02</span>
+    </div>
+    <h1>Health data and privacy</h1>
+    <p class="standfirst">Four lessons, about 50 minutes. You will learn what makes health data special, clean a small mock record, and know exactly what must never go into a public AI tool.</p>
+
+    <nav class="toc">
+      <a href="#l1"><i>2.1</i><span>What makes health data different</span><u>11 min</u></a>
+      <a href="#l2"><i>2.2</i><span>Read a health record as data</span><u>13 min</u></a>
+      <a href="#l3"><i>2.3</i><span>Clean the record without hiding anything</span><u>13 min</u></a>
+      <a href="#l4"><i>2.4</i><span>What must never enter a public AI tool</span><u>12 min</u></a>
+      <a href="#drill"><i>D</i><span>Drill: clean a mock register</span><u>45 min</u></a>
+    </nav>
+  </div>
+</header>
+
+<section class="lesson" id="l1">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 2.1</b><span class="label">11 minutes</span></div>
+      <h2>What makes health data different</h2>
+    </div>
+
+    <div class="flow">
+      <p>If your bank card number leaks, the bank can give you a new card. If your HIV status, pregnancy or mental health history leaks, <mark>nobody can take it back</mark>. That is why health data needs more care than most other data.</p>
+
+      <h3>What counts as health data</h3>
+
+      <p>It is wider than a doctor's notes. It includes a test result, an appointment at a certain clinic, a photo of a prescription, a health insurance number and a voice message about symptoms.</p>
+
+      <figure class="lf-fig" data-fig="cards"><figcaption>One small detail can say a lot</figcaption><ul><li><strong>An appointment</strong><span>"Tuesday, antenatal clinic" tells people that someone is probably pregnant.</span></li><li><strong>A place</strong><span>In a small village, "the teacher at the primary school" may be one person.</span></li><li><strong>A combination</strong><span>Age, town and date of visit can identify someone, even without a name.</span></li></ul></figure>
+
+      <h3>What the law says</h3>
+
+      <p>Ghana's Data Protection Act, 2012 (Act 843) treats health data as <mark>special personal data</mark>. In general it may not be processed unless the person agrees or the Act allows it. Section 37 allows it for medical purposes when a health professional does the work and has a duty of confidentiality. Curiosity, a class project and a quick test of a new tool are not on that list.</p>
+
+      <div class="ex" data-open><div class="ex-h">The photo in the group</div><div class="ex-b"><p>A student nurse was proud of a neat ward register and shared a photo of it with classmates. The names were small, but anyone could zoom in.</p><ul>
+          <li>Nobody intended any harm.</li>
+          <li>Forty phones now held the names and conditions of eleven people.</li>
+          <li>Deleting the photo from the group did not remove it from those phones.</li></ul></div></div>
+
+      <div class="doit"><span>Do this now</span><p>Look at the last three health-related messages on your phone, such as an appointment or a receipt. What could a stranger learn from each one? Do not share them.</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Health data can hurt people and <mark>cannot be taken back</mark>.</li>
+          <li>A <mark>combination</mark> of small details can identify someone.</li>
+          <li>Act 843 gives health data <mark>extra protection</mark>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l2">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 2.2</b><span class="label">13 minutes</span></div>
+      <h2>Read a health record as data</h2>
+    </div>
+
+    <div class="flow">
+      <p>A register or spreadsheet is a table. Each <mark>row</mark> is one visit, and each <mark>column</mark> is one kind of fact. Before anybody uses it, with or without AI, someone should check that it makes sense.</p>
+
+      <figure class="lf-fig" data-fig="matrix"><figcaption>A small mock register (every person is invented)</figcaption><ul><li><strong>Row 1</strong><span>Visit 001 · 04/03/2026 · age 34 · Tamale · temperature 36.8</span></li><li><strong>Row 2</strong><span>Visit 002 · 3 April 26 · age 7 · tamale · temperature 38.9</span></li><li><strong>Row 3</strong><span>Visit 002 · 3 April 26 · age 7 · tamale · temperature 38.9</span></li><li><strong>Row 4</strong><span>Visit 004 · 05/03/2026 · age 340 · Tamale · temperature (empty)</span></li></ul></figure>
+
+      <h3>What is wrong here?</h3>
+
+      <ul class="list">
+          <li><mark>Repeated</mark> | Row 3 is the same visit as row 2.</li>
+          <li><mark>Impossible</mark> | Nobody is 340 years old.</li>
+          <li><mark>Missing</mark> | Row 4 has no temperature.</li>
+          <li><mark>Written in different ways</mark> | Two date styles, and "Tamale" with and without a capital letter.</li>
+          <li><mark>Unclear</mark> | Is 04/03/2026 the fourth of March or the third of April?</li>
+        </ul>
+
+      <h3>Why this matters for AI</h3>
+
+      <p>A predictive tool learns from old records. If the records are wrong, it learns the mistakes. A chat tool may quietly "repair" a strange value without telling you. <mark>Poor data does not become good data because a clever tool has read it.</mark></p>
+
+      <div class="aside"><span>Missing is not zero</span><p>An empty temperature means "we do not know". If you replace it with 0, the average changes and somebody may believe it. Leave it empty and mark it as missing.</p></div>
+
+      <div class="doit"><span>Do this now</span><p>Copy the four rows into a spreadsheet. Mark each problem with a colour. Decide which ones you can fix, and which ones only the clinic could answer.</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Look for values that are <mark>repeated, impossible, missing, inconsistent or unclear</mark>.</li>
+          <li>A missing value is <mark>not a zero</mark>.</li>
+          <li>Some errors can only be fixed by <mark>going back to the source</mark>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l3">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 2.3</b><span class="label">13 minutes</span></div>
+      <h2>Clean the record without hiding anything</h2>
+    </div>
+
+    <div class="flow">
+      <p>Cleaning means making the data consistent and honest. It does not mean making it look nice. <mark>Another person should be able to see what you changed, and why.</mark></p>
+
+      <ol class="numlist" data-steps>
+          <li><strong>Keep the original.</strong> Make a copy, and work only on the copy.</li>
+          <li><strong>Fix the format first.</strong> Use one date style, one spelling for each town and one unit for each measurement.</li>
+          <li><strong>Remove true repeats.</strong> Delete a row only when it is clearly the same visit entered twice.</li>
+          <li><strong>Mark what you cannot fix.</strong> Write "check" beside an impossible value. Do not guess the right one.</li>
+          <li><strong>Write a change log.</strong> For every change, note the row, the old value, the new value and the reason.</li>
+        </ol>
+
+      <figure class="lf-fig" data-fig="compare"><figcaption>Three lines from a change log</figcaption><ul><li><strong>Row 2, date</strong><span>Changed "3 April 26" to 2026-04-03, so that all dates match.</span></li><li><strong>Row 3, whole row</strong><span>Removed. It repeats visit 002.</span></li><li><strong>Row 4, age</strong><span>Left as 340 and marked "check". It may be 34 or 40, and only the clinic can say.</span></li></ul></figure>
+
+      <h3>Do not guess, even when it seems obvious</h3>
+
+      <p>340 is probably 34 with an extra zero. Probably is not enough. In health data, a wrong guess becomes a fact that somebody else relies on.</p>
+
+      <h3>Should AI clean it for you?</h3>
+
+      <p>With <mark>invented</mark> data you can ask a tool to find possible problems, and compare its list with yours. With real patient data, do not use a public tool. Spreadsheet functions such as filters, sorting and "remove duplicates" can do most of this work without sending the data anywhere.</p>
+
+      <div class="ex" data-open><div class="ex-h">Yaw finds a hidden change</div><div class="ex-b"><p>Yaw gave a chat tool an invented register with 20 visits and asked it to "clean this up". The result looked perfect.</p><ul>
+          <li>It had 18 rows. One repeated row was gone, and so was one real visit.</li>
+          <li>It had also changed an age of 340 to 34 without saying so.</li>
+          <li>He found both because he compared the row count and the values with the original.</li></ul></div></div>
+
+      <div class="doit"><span>Do this now</span><p>Write a change log for the four rows in Lesson 2.2. Use the columns row, old value, new value and reason.</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Always <mark>keep the original</mark> and work on a copy.</li>
+          <li>Mark an impossible value. <mark>Never guess it.</mark></li>
+          <li>Count the rows <mark>before and after</mark>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l4">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 2.4</b><span class="label">12 minutes</span></div>
+      <h2>What must never enter a public AI tool</h2>
+    </div>
+
+    <div class="flow">
+      <p>When you paste text into a public AI tool, it leaves your control. It may be stored, read by people who check the service, or used to improve the product. <mark>If you would not pin it on the notice board, do not paste it.</mark></p>
+
+      <figure class="lf-fig" data-fig="cards"><figcaption>Never paste these</figcaption><ul><li><strong>Names and contacts</strong><span>Names, phone numbers, addresses, photos and voices.</span></li><li><strong>Numbers that identify</strong><span>Folder numbers, Ghana Card numbers and health insurance numbers.</span></li><li><strong>Health details of a real person</strong><span>Results, conditions, medicines and notes, even without the name.</span></li><li><strong>Work secrets</strong><span>Passwords, staff records and reports that are not public.</span></li></ul></figure>
+
+      <h3>Is removing the name enough?</h3>
+
+      <p>Usually not. "A 41-year-old midwife from a small town who was admitted on 6 May" has no name, and her neighbours would still know who she is. Remove or widen every detail that is not needed: "a woman in her forties", "a town in the north", "in May". Sometimes the only safe choice is <mark>not to use the case at all</mark>.</p>
+
+      <div class="ex"><div class="ex-h">The same request, two ways</div><div class="split"><div><span class="who">Safe</span><p>"Write a polite reminder for patients to bring their insurance card to every visit. 40 words, simple English."</p></div><div class="bad"><span class="who">Not safe</span><p>"Write a reminder to Abena M., folder 2231, who missed her blood pressure visit on Tuesday."</p></div></div></div>
+
+      <h3>Safer ways to get the same help</h3>
+
+      <ul class="list">
+          <li>Ask for a <mark>template</mark> with blanks, and fill in the details yourself on paper or in an approved system.</li>
+          <li>Use <mark>invented examples</mark> when you want to learn how something works.</li>
+          <li>Use only the tools that your workplace has approved, and only for the purpose it agreed to.</li>
+        </ul>
+
+      <div class="aside"><span>What if it has already happened?</span><p>Tell the person responsible for data at your workplace at once. Delete the chat if you can, and write down what was shared and when. Reporting it early helps the patient. Hiding it does not.</p></div>
+
+      <div class="doit"><span>Do this now</span><p>Write a two-line rule for a notice beside a shared computer: what may never be pasted into an AI tool, and whom to ask when you are not sure.</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Text in a public tool is <mark>out of your control</mark>.</li>
+          <li>Removing the name is <mark>usually not enough</mark>.</li>
+          <li>Ask for a <mark>template with blanks</mark> instead.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="drill-sec" id="drill">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Module 2 drill</b><span class="label">about 45 minutes</span></div>
+      <h2>Clean a mock register</h2>
+    </div>
+
+    <div class="flow">
+      <p>You will clean a small set of invented records, show your changes, and prepare a version that could be shared safely.</p>
+
+      <h3>Make the register</h3>
+
+      <p>Create a spreadsheet with <mark>twelve invented visits</mark> and these columns: visit number, name, date, age, town, reason for visit, temperature. Include at least six problems on purpose: one repeated visit, one impossible age, two missing values, two date styles and two spellings of one town.</p>
+
+      <ol class="numlist">
+          <li><strong>Swap if you can.</strong> Exchange registers with another learner, so that you do not know where the problems are. If you work alone, wait a day before you continue.</li>
+          <li><strong>Keep the original.</strong> Name one tab "Original" and never change it.</li>
+          <li><strong>Clean the copy.</strong> Follow the five steps from Lesson 2.3.</li>
+          <li><strong>Write the change log.</strong> One line for every change, and one line for every value that you left alone and marked "check".</li>
+          <li><strong>Make a safe version.</strong> Remove the names. Replace exact ages with groups, and exact dates with months. Remove anything else that is not needed.</li>
+          <li><strong>Explain it.</strong> In five lines, say what somebody could still learn from the safe version, and who should be allowed to see it.</li>
+        </ol>
+
+      <h3>What to hand in</h3>
+
+      <p>One spreadsheet with four tabs: Original, Clean, Change log and Safe version.</p>
+
+      <div class="aside"><span>Use invented people only</span><p>Do not copy from a real register, even if you change the names. Real details have a way of staying in.</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Every change can be traced <mark>from the log to the original</mark>.</li>
+          <li>No value was <mark>guessed</mark>.</li>
+          <li>The safe version <mark>cannot point to one person</mark>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="col">
+    <div class="colophon">
+      <span>Module 02 of 05 · AI in Health</span>
+      <span>January 2027</span>
+    </div>
+  </div>
+</footer>
+<script type="module" src="/lms/runtime/course-savanna-shell.js"></script>
+<script src="/auth.js" defer></script>
+</body>
+</html>

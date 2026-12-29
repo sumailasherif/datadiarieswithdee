@@ -12,7 +12,7 @@ and the site is hosted on Vercel.
 |---|---|
 | `index.html` | Home page |
 | `about-data-with-dee.html`, `faq.html`, `emberlern.html`, `corporate-data-training-ghana.html`, `python-training-ghana.html` | Information and landing pages |
-| `course-01*.html` ... `course-04*.html`, `course-cyber*.html` | Course overview pages, module pages and capstone pages |
+| `course-01*.html` ... `course-04*.html`, `course-cyber*.html`, `course-writing*.html`, `course-health*.html`, `course-ai*.html` | Course overview pages, module pages and capstone pages |
 | `login.html`, `account.html` | Sign-in page and learner account page |
 | `auth.js` | The accounts system as implemented in code: sign-up/sign-in, module gating, progress tracking and drill submissions (uses Supabase, see below) |
 | `vercel.json` | Vercel settings (clean URLs, no trailing slash) |
@@ -22,13 +22,15 @@ and the site is hosted on Vercel.
 
 ## How the courses are set up in the code
 
-`auth.js` configures five courses:
+`auth.js` configures seven courses:
 
 1. How to Be a Top-Notch Data Analyst (`course-01`, 10 modules + capstone)
-2. AI for Business Operations (`course-02`)
+2. AI for Business Operations (`course-ai`, 8 modules + capstone)
 3. The Assistant They Can't Replace (`course-03`, 10 modules + capstone)
 4. The Ticket That Doesn't Come Back (`course-04`, 10 modules + capstone)
 5. Cyber Security Fundamentals (`course-cyber`, 8 modules + capstone)
+6. Technical Writing for Data Learners (`course-writing`, 1 module + capstone)
+7. AI in Health (`course-health`, 5 modules + capstone)
 
 Per that configuration, the first 3 modules of every course are open to
 everyone; from module 4 onward (and all capstones) visitors are asked to create

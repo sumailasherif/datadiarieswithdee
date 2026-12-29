@@ -410,4 +410,154 @@ export const ACTIVITIES = {
       "Who would check, and ==how often==?",
     ]],
   ],
+
+  /* ---------- Technical Writing for Data Learners ---------- */
+  "course-writing-module-01": [
+    ["The question you keep answering", "Think of something that people often ask you to explain.", [
+      "Which ==step or word== confuses them?",
+      "Write ==one sentence== that would answer the question before they ask.",
+    ]],
+    ["Three readers", "You arrived late because the road was flooded.", [
+      "Tell ==your manager== in one sentence.",
+      "Tell ==a colleague who is about to leave home== in one sentence. What changed, and why?",
+    ]],
+    ["Cut it in half", "Open the last long message you sent.", [
+      "Which sentence could you ==remove== without losing anything?",
+      "Is the ==main point== in the first line? If not, write a new first line.",
+    ]],
+  ],
+
+  /* ---------- AI in Health ---------- */
+  "course-health-module-01": [
+    ["The confident friend", "Think of someone who always sounds certain.", [
+      "When were they ==wrong and convincing==?",
+      "What made you ==check, or not check==?",
+    ]],
+    ["Boring but safe", "Look at your last working or study day.", [
+      "Name ==one dull task== that uses no private data.",
+      "==Who could check it== if a tool helped you?",
+    ]],
+  ],
+  "course-health-module-02": [
+    ["The notice board test", "Think of the last health message on your phone.", [
+      "Would you ==pin it on a notice board==?",
+      "Which ==one detail== would you remove first?",
+    ]],
+    ["A zero that lies", "A form has an empty box and somebody writes 0.", [
+      "Think of a box where ==0 would be harmful==.",
+      "What should the person write ==instead==?",
+    ]],
+  ],
+  "course-health-module-03": [
+    ["Forwarded many times", "Find a health message that somebody forwarded to you.", [
+      "How many ==claims== does it contain?",
+      "Which one would you ==check first==, and where?",
+    ]],
+    ["What is missing?", "Read the label or leaflet of something in your home.", [
+      "What does it ==not tell you==?",
+      "Whom would you ==ask==?",
+    ]],
+  ],
+  "course-health-module-04": [
+    ["The clinic with no road", "Imagine a village that is four hours from a clinic.", [
+      "What would its ==records== look like?",
+      "What would somebody in the city ==wrongly conclude==?",
+    ]],
+    ["Say it at home", "Choose one short safety sentence in English.", [
+      "Say it in ==the language you use at home==.",
+      "Did the ==meaning change==? Which word was difficult?",
+    ]],
+  ],
+  "course-health-module-05": [
+    ["The computer said no", "Remember a refusal from a machine, a bank or a website.", [
+      "Did you get ==a reason==?",
+      "What ==one sentence== would have helped?",
+    ]],
+    ["Who has the switch?", "Think of one digital tool that many people depend on.", [
+      "Who can ==stop it== today?",
+      "What would people do ==without it== for a day?",
+    ]],
+  ],
+
+  /* ---------- AI for Business Operations ---------- */
+  "course-ai-module-01": [
+    ["Without the magic word", "Think of the task that annoys you most.", [
+      "Describe the problem ==without the words AI, app or tool==.",
+      "What would ==\"better\"== look like next month?",
+    ]],
+    ["Nobody would notice", "Think of everything you send out each week.", [
+      "Which one could you ==stop== for a month?",
+      "Who might ==miss it==, and will you ask them?",
+    ]],
+  ],
+  "course-ai-module-02": [
+    ["Where is it now?", "Choose something you are waiting for today.", [
+      "Is somebody ==working on it==, or is it ==waiting==?",
+      "What is it ==waiting for==?",
+    ]],
+    ["The secret step", "Think of a job that you do well.", [
+      "Which step would you ==forget to mention== to a new person?",
+      "Where could you ==write it down==?",
+    ]],
+  ],
+  "course-ai-module-03": [
+    ["Guess, then count", "Choose something you do several times a day.", [
+      "==Guess== how many times and how many minutes.",
+      "==Count== it tomorrow. How far away was your guess?",
+    ]],
+    ["Twice the work", "Think of something you had to do again this week.", [
+      "What was the ==real cause==?",
+      "How would you ==define that error== so that others count it in the same way?",
+    ]],
+  ],
+  "course-ai-module-04": [
+    ["The careful newcomer", "Imagine a careful new colleague with one page of notes.", [
+      "Which of your tasks could they do ==from the page alone==?",
+      "Which ==rule in your head== would be missing?",
+    ]],
+    ["Forty or fourteen", "Remember a message that you misunderstood.", [
+      "Which words had ==two meanings==?",
+      "What ==question== would have solved it?",
+    ]],
+  ],
+  "course-ai-module-05": [
+    ["The Friday test", "Imagine your busiest hour of the week.", [
+      "Which check would you ==skip== first?",
+      "How could it become ==easier to do properly==?",
+    ]],
+    ["Permission to stop", "Think of a time when you saw a problem and said nothing.", [
+      "What ==stopped you==?",
+      "What sentence from a manager would have ==helped==?",
+    ]],
+  ],
+  "course-ai-module-06": [
+    ["Ten seconds", "A colleague asks: \"May I paste this email into an AI tool?\"", [
+      "Which ==two things== would you look for in the email?",
+      "What would you ==suggest instead==?",
+    ]],
+    ["What do we still keep?", "Think of an old list of customers or contacts.", [
+      "Why do you ==still have it==?",
+      "What would happen if it ==leaked==?",
+    ]],
+  ],
+  "course-ai-module-07": [
+    ["The Later list", "Think of a project that grew too big.", [
+      "Which ==extra idea== made it grow?",
+      "How could you have said, ==\"Yes, later\"==?",
+    ]],
+    ["Honest sentence", "Imagine a colleague who is worried about a new tool.", [
+      "What are they ==afraid of==?",
+      "Write ==one honest sentence== for them. Do not promise too much.",
+    ]],
+  ],
+  "course-ai-module-08": [
+    ["Four free hours", "Next week you receive four extra hours at work.", [
+      "What ==exactly== would you do with them?",
+      "How would you ==show== that it was worth it?",
+    ]],
+    ["The first line", "Think of the last long report or message you sent.", [
+      "Was ==the answer in the first line==?",
+      "Rewrite that line so that a busy person could ==decide==.",
+    ]],
+  ],
 };

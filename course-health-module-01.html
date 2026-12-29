@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI basics and sensible uses | AI in Health</title>
+<link rel="icon" type="image/png" sizes="192x192" href="/brand/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/brand/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#202943">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<style>
+  :root{
+    --paper:#F2EDF0;
+    --surface:#FBF8FA;
+    --sunk:#EAE3E8;
+    --ink:#191420;
+    --body:#2E2733;
+    --muted:#6B6273;
+    --faint:#8F869A;
+    --ember:#B0522F;
+    --ember-wash:rgba(176,82,47,.08);
+    --ember-edge:rgba(176,82,47,.26);
+    --dusk:#635070;
+    --dusk-wash:rgba(99,80,112,.09);
+    --line:rgba(25,20,32,.13);
+    --line-soft:rgba(25,20,32,.07);
+
+    --display:"Fraunces",Georgia,"Times New Roman",serif;
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+
+    --read:70ch;
+    --pad:clamp(20px,5vw,44px);
+  }
+
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --paper:#100C13;
+      --surface:#1A1421;
+      --sunk:#080609;
+      --ink:#F6F0F3;
+      --body:#E2D9E1;
+      --muted:#A79CB0;
+      --faint:#847A8D;
+      --ember:#E4906F;
+      --ember-wash:rgba(228,144,111,.10);
+      --ember-edge:rgba(228,144,111,.28);
+      --dusk:#B197BC;
+      --dusk-wash:rgba(177,151,188,.11);
+      --line:rgba(246,240,243,.16);
+      --line-soft:rgba(246,240,243,.08);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#100C13;
+    --surface:#1A1421;
+    --sunk:#080609;
+    --ink:#F6F0F3;
+    --body:#E2D9E1;
+    --muted:#A79CB0;
+    --faint:#847A8D;
+    --ember:#E4906F;
+    --ember-wash:rgba(228,144,111,.10);
+    --ember-edge:rgba(228,144,111,.28);
+    --dusk:#B197BC;
+    --dusk-wash:rgba(177,151,188,.11);
+    --line:rgba(246,240,243,.16);
+    --line-soft:rgba(246,240,243,.08);
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--body);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.68;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--ember);color:var(--paper)}
+  :focus-visible{outline:2px solid var(--ember);outline-offset:3px;border-radius:4px}
+
+  h1,h2,h3{margin:0;font-family:var(--display);font-weight:400;color:var(--ink);text-wrap:balance}
+  p{margin:0}
+
+  .col{width:100%;max-width:var(--read);margin-inline:auto;padding-inline:var(--pad)}
+  .wide{width:100%;max-width:calc(var(--read) + 200px);margin-inline:auto;padding-inline:var(--pad)}
+
+  .label{
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.17em;
+    text-transform:uppercase;color:var(--faint);
+  }
+
+  /* ---------- head ---------- */
+
+  .head{
+    border-bottom:1px solid var(--line);
+    padding-block:clamp(34px,6vw,64px) clamp(26px,4vw,40px);
+    background:
+      radial-gradient(100% 90% at 88% 0%,var(--dusk-wash),transparent 60%),
+      radial-gradient(85% 85% at 2% 12%,var(--ember-wash),transparent 58%);
+  }
+  .crumbs{display:flex;flex-wrap:wrap;gap:9px 16px;align-items:baseline;padding-bottom:clamp(18px,3vw,28px)}
+  .crumbs .sep{color:var(--line)}
+
+  h1{
+    font-size:clamp(2.1rem,5.6vw,3.5rem);
+    line-height:1.04;letter-spacing:-.03em;
+    font-variation-settings:"SOFT" 20,"WONK" 1;
+    max-width:16ch;
+  }
+  .standfirst{margin-top:18px;color:var(--muted);font-size:1.05rem;max-width:60ch}
+
+  .toc{
+    margin-top:clamp(24px,4vw,34px);padding-top:20px;
+    border-top:1px solid var(--line-soft);
+    display:flex;flex-direction:column;gap:0;
+  }
+  .toc a{
+    display:grid;grid-template-columns:46px minmax(0,1fr) auto;
+    gap:0 16px;align-items:baseline;
+    padding:9px 4px;border-bottom:1px solid var(--line-soft);
+    color:var(--body);text-decoration:none;font-size:.95rem;
+  }
+  .toc a:last-child{border-bottom:0}
+  .toc a:hover{color:var(--ember)}
+  .toc a i{font-style:normal;font-family:var(--mono);font-size:.72rem;color:var(--ember);font-variant-numeric:tabular-nums}
+  .toc a u{
+    text-decoration:none;font-family:var(--mono);font-size:.68rem;
+    color:var(--faint);letter-spacing:.06em;
+  }
+
+  /* ---------- lesson ---------- */
+
+  .lesson{padding-block:clamp(40px,6vw,68px);border-bottom:1px solid var(--line)}
+
+  .lesson-head{display:flex;flex-direction:column;gap:12px;padding-bottom:clamp(20px,3vw,28px)}
+  .lesson-num{
+    display:flex;align-items:baseline;gap:14px;
+  }
+  .lesson-num b{
+    font-family:var(--mono);font-weight:500;font-size:.92rem;color:var(--ember);
+    font-variant-numeric:tabular-nums;letter-spacing:.04em;
+  }
+  .lesson h2{
+    font-size:clamp(1.55rem,3.4vw,2.25rem);
+    line-height:1.14;letter-spacing:-.025em;
+    font-variation-settings:"SOFT" 16;
+    max-width:24ch;
+  }
+
+  .flow{display:flex;flex-direction:column;gap:18px}
+  .flow p{color:var(--body)}
+  .flow strong{font-weight:600;color:var(--ink)}
+  .flow em{font-style:italic}
+
+  .flow h3{
+    font-family:var(--sans);font-size:1.02rem;font-weight:600;
+    color:var(--ink);letter-spacing:-.005em;margin-top:10px;
+  }
+
+  /* ---------- example blocks ---------- */
+
+  .ex{
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:var(--surface);
+    padding:0;
+    overflow:hidden;
+  }
+  .ex > .ex-h{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;
+    color:var(--faint);
+    padding:11px 18px;border-bottom:1px solid var(--line-soft);
+    background:var(--sunk);
+  }
+  .ex > .ex-b{padding:16px 18px;display:flex;flex-direction:column;gap:11px;font-size:.96rem}
+  .ex .who{
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ember);
+  }
+  .ex .bad .who{color:var(--dusk)}
+  .ex .quote{color:var(--body)}
+  .ex .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--line-soft)}
+  .ex .split > div{background:var(--surface);padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+
+  .post{
+    font-family:var(--mono);font-size:.88rem;line-height:1.6;
+    color:var(--body);white-space:pre-wrap;
+  }
+
+  .list{
+    display:flex;flex-direction:column;gap:11px;
+    margin:0;padding:0;list-style:none;
+  }
+  .list li{position:relative;padding-left:20px}
+  .list li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--ember)}
+
+  .numlist{display:flex;flex-direction:column;gap:14px;margin:0;padding:0;list-style:none;counter-reset:n}
+  .numlist li{position:relative;padding-left:42px;counter-increment:n}
+  .numlist li::before{
+    content:counter(n,decimal-leading-zero);
+    position:absolute;left:0;top:.22em;
+    font-family:var(--mono);font-size:.72rem;color:var(--ember);font-variant-numeric:tabular-nums;
+  }
+
+  .rungs{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+  .rung{
+    display:grid;grid-template-columns:minmax(0,1fr);
+    gap:6px;padding:16px 0;border-bottom:1px solid var(--line-soft);
+  }
+  .rung .r-top{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+  .rung .r-n{font-family:var(--mono);font-size:.7rem;color:var(--ember);letter-spacing:.1em;text-transform:uppercase}
+  .rung .r-t{font-family:var(--display);font-size:1.1rem;color:var(--ink);letter-spacing:-.015em}
+  .rung .r-w{margin-left:auto;font-family:var(--mono);font-size:.68rem;color:var(--faint);white-space:nowrap}
+  .rung .r-test{font-size:.95rem;color:var(--muted)}
+  .rung .r-test b{color:var(--ink);font-weight:600}
+
+  .pull{
+    font-family:var(--display);
+    font-size:clamp(1.18rem,2.2vw,1.5rem);
+    line-height:1.3;letter-spacing:-.018em;color:var(--ink);
+    font-variation-settings:"SOFT" 14;
+    
+    max-width:32ch;
+  }
+
+  .aside{
+    background:var(--dusk-wash);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:16px 18px;
+    display:flex;flex-direction:column;gap:8px;
+    font-size:.96rem;
+  }
+  .aside span{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--dusk);
+  }
+  .aside p{color:var(--body)}
+
+  .doit{
+    margin-top:8px;
+    border:1px solid var(--ember-edge);
+    background:var(--ember-wash);
+    border-radius:12px;
+    padding:16px 18px;
+    display:flex;flex-direction:column;gap:8px;
+  }
+  .doit span{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ember);
+  }
+  .doit p{font-size:.97rem;color:var(--body)}
+
+  .keep{
+    display:flex;flex-direction:column;gap:10px;
+    padding-top:18px;border-top:1px solid var(--line);
+  }
+  .keep .k-h{font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--faint)}
+  .keep ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:.95rem}
+  .keep li{position:relative;padding-left:26px}
+  .keep li::before{content:"";position:absolute;left:0;top:.72em;width:14px;height:1px;background:var(--ember)}
+
+  /* ---------- drill ---------- */
+
+  .drill-sec{padding-block:clamp(40px,6vw,68px);background:var(--sunk);border-bottom:1px solid var(--line)}
+  .posts{display:flex;flex-direction:column;gap:14px}
+  .job{
+    border:1px solid var(--line);border-radius:12px;background:var(--paper);
+    overflow:hidden;
+  }
+  .job .j-h{
+    display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;
+    padding:11px 16px;border-bottom:1px solid var(--line-soft);
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);
+  }
+  .job .j-h b{color:var(--ember);font-weight:500}
+  .job .j-b{padding:14px 16px;font-size:.95rem;color:var(--body)}
+  .job .j-b .rate{
+    display:block;margin-top:8px;font-family:var(--mono);font-size:.76rem;color:var(--muted);letter-spacing:.03em;
+  }
+
+  footer{padding-block:clamp(34px,5vw,52px)}
+  .colophon{
+    padding-top:18px;border-top:1px solid var(--line);
+    font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;color:var(--faint);
+    text-transform:uppercase;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;
+  }
+
+  @media (max-width:640px){
+    body{font-size:16.5px}
+    .toc a{grid-template-columns:38px minmax(0,1fr);gap:0 12px}
+    .toc a u{grid-column:2;padding-top:2px}
+    .rung .r-w{margin-left:0}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap">
+<link rel="stylesheet" href="/lms/styles/course-tokens.css">
+</head>
+<body class="savanna-lms" data-custom-lms="true">
+<div style="background:#12100E;border-bottom:1px solid rgba(255,255,255,.1);padding:11px 24px;font-family:ui-monospace,'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em"><a href="courses.html" style="color:#E8734A;text-decoration:none">&larr; Emberlern</a><span style="color:rgba(255,255,255,.25);margin:0 10px">/</span><a href="index.html" style="color:rgba(255,255,255,.55);text-decoration:none">The Data Diaries With Dee</a></div>
+<header class="head">
+  <div class="wide">
+    <div class="crumbs">
+      <span class="label">AI in Health</span>
+      <span class="sep">/</span>
+      <span class="label">Module 01</span>
+    </div>
+    <h1>AI basics and sensible uses</h1>
+    <p class="standfirst">Four lessons, about 50 minutes. You will learn what the word AI covers, why it can be confidently wrong, and how to choose a small, safe task to try it on.</p>
+
+    <nav class="toc">
+      <a href="#l1"><i>1.1</i><span>Three kinds of AI</span><u>12 min</u></a>
+      <a href="#l2"><i>1.2</i><span>Why AI can be confidently wrong</span><u>12 min</u></a>
+      <a href="#l3"><i>1.3</i><span>What AI is good and bad at</span><u>12 min</u></a>
+      <a href="#l4"><i>1.4</i><span>Choose one low-risk task</span><u>12 min</u></a>
+      <a href="#drill"><i>D</i><span>Drill: sort ten tasks by risk</span><u>45 min</u></a>
+    </nav>
+  </div>
+</header>
+
+<section class="lesson" id="l1">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 1.1</b><span class="label">12 minutes</span></div>
+      <h2>Three kinds of AI</h2>
+    </div>
+
+    <div class="flow">
+      <p>People use the word AI for very different things. Before you can judge a tool, you need to know <mark>which kind it is</mark>, because each kind fails in its own way.</p>
+
+      <figure class="lf-fig" data-fig="cards"><figcaption>Three kinds you will hear about</figcaption><ul><li><strong>Rules-based</strong><span>People write the rules. "If the clinic visit is tomorrow, send a reminder." It does exactly what it is told.</span></li><li><strong>Predictive</strong><span>It learns patterns from past examples and gives a score or a label, such as "likely to miss the appointment".</span></li><li><strong>Generative</strong><span>It produces new text, pictures or sound from a request, such as a first draft of a poster.</span></li></ul></figure>
+
+      <h3>One clinic, three tools</h3>
+
+      <p>Imagine a clinic in Tamale. A phone system sends a message the day before each visit: that is <mark>rules-based</mark>. Another tool looks at past visits and marks people who may not come: that is <mark>predictive</mark>. A nurse asks a chat tool to draft a notice about new opening hours: that is <mark>generative</mark>.</p>
+
+      <h3>A real example from Ghana</h3>
+
+      <p>In March 2026 the Ghana Health Service received <a href="https://gna.org.gh/2026/03/ghana-strengthens-tb-detection-with-gh%c2%a230-million-investment-in-al-advanced-diagnostics/" target="_blank" rel="noopener">ten digital X-ray systems with AI</a> to help find tuberculosis. This kind of AI is predictive. It looks at an image and scores how likely it is to show signs of TB. A person with a high score still needs a laboratory test.</p>
+
+      <figure class="lf-fig" data-fig="compare"><figcaption>How each kind goes wrong</figcaption><ul><li><strong>Rules-based</strong><span>The rule is wrong or out of date. It reminds people about a clinic day that has moved.</span></li><li><strong>Predictive</strong><span>The new patients are not like the examples it learned from, so the score is misleading.</span></li><li><strong>Generative</strong><span>It writes something smooth and false, because it aims to sound right.</span></li></ul></figure>
+
+      <div class="aside"><span>What this course does not do</span><p>It does not teach diagnosis or treatment, and it gives no medical advice. You will practise with invented records and everyday office tasks.</p></div>
+
+      <div class="doit"><span>Do this now</span><p>Think of one digital tool that you have seen in a hospital, a pharmacy or on your phone. Which of the three kinds is it? What would a mistake look like?</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Ask <mark>which kind of AI</mark> it is before you judge it.</li>
+          <li>Predictive tools give a <mark>score, not a fact</mark>.</li>
+          <li>Generative tools aim to <mark>sound right</mark>, which is different from being right.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l2">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 1.2</b><span class="label">12 minutes</span></div>
+      <h2>Why AI can be confidently wrong</h2>
+    </div>
+
+    <div class="flow">
+      <p>A chat tool writes one likely word after another. It does not look up the truth unless it is connected to a source, and even then it can misread it. When it produces something false in a confident voice, people call it a <mark>hallucination</mark>.</p>
+
+      <h3>What it looks like in health work</h3>
+
+      <ul class="list">
+          <li>A reference to a study that does not exist.</li>
+          <li>A phone number for a clinic that closed years ago.</li>
+          <li>A dose, a date or a percentage that is close to the real one, but wrong.</li>
+          <li>Advice that is correct for another country and does not fit Ghana.</li>
+        </ul>
+
+      <h3>Why it is hard to notice</h3>
+
+      <p>The wrong parts are written in the same calm style as the right parts. The World Health Organization warns that these tools can produce <a href="https://www.who.int/news/item/18-01-2024-who-releases-ai-ethics-and-governance-guidance-for-large-multi-modal-models" target="_blank" rel="noopener">false, inaccurate, biased or incomplete statements</a>. It also warns about <mark>automation bias</mark>: people stop checking because the machine is usually right.</p>
+
+      <div class="ex" data-open><div class="ex-h">Efua and the clinic list</div><div class="ex-b"><p>Efua volunteers for a community health group. She asked a chat tool for a list of clinics in her district with their opening hours. It gave her eight neat lines.</p><ul>
+          <li>Two of the clinics did not exist, and one phone number belonged to a shop.</li>
+          <li>Nothing on the page looked different for the wrong lines.</li>
+          <li>She now asks the tool only for the layout, and takes the facts from the district health office.</li></ul></div></div>
+
+      <div class="ex"><div class="ex-h">Two ways to use the same tool</div><div class="split"><div><span class="who">Safer</span><p>"Here is our official clinic list. Put it in a table with the columns name, area and opening hours. Do not add anything."</p></div><div class="bad"><span class="who">Riskier</span><p>"Give me a list of all the clinics in my district and their opening hours."</p></div></div></div>
+
+      <div class="doit"><span>Do this now</span><p>Ask a free chat tool for three facts about a place you know very well, such as your school or your town. Check each one. How many are right, and did the wrong ones look different?</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>A confident tone is <mark>not evidence</mark>.</li>
+          <li>Give the tool the facts, and ask it to <mark>arrange, not to know</mark>.</li>
+          <li>The more often it is right, the <mark>easier it is to stop checking</mark>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l3">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 1.3</b><span class="label">12 minutes</span></div>
+      <h2>What AI is good and bad at</h2>
+    </div>
+
+    <div class="flow">
+      <p>AI is useful for some work and dangerous for other work. The difference is usually not how clever the tool is. It is <mark>what happens when the tool is wrong</mark>, and whether anyone would notice.</p>
+
+      <figure class="lf-fig" data-fig="compare"><figcaption>A first sorting</figcaption><ul><li><strong>Often suitable</strong><span>Drafting a notice, shortening a long document, suggesting headings, sorting comments into themes, explaining a spreadsheet formula.</span></li><li><strong>Only with trained people and approved tools</strong><span>Reading X-rays, choosing which patients are seen first, giving health advice to the public.</span></li><li><strong>Not for a general chat tool</strong><span>Diagnosing someone, choosing a medicine or a dose, or deciding who receives care.</span></li></ul></figure>
+
+      <h3>Four questions to ask</h3>
+
+      <figure class="lf-fig" data-fig="steps"><figcaption>Sort any task</figcaption><ol><li><strong>What is the worst result?</strong><span>An ugly poster, or a person who is harmed?</span></li><li><strong>Would someone notice the mistake?</strong><span>A spelling error is visible. A wrong number may not be.</span></li><li><strong>Can it be undone?</strong><span>You can correct a notice. You cannot always undo a missed illness.</span></li><li><strong>Does it need private data?</strong><span>If the task cannot be done without patient details, stop.</span></li></ol></figure>
+
+      <h3>Words matter</h3>
+
+      <p>A tool that "helps with paperwork" can slowly become a tool that decides. A summary of a patient's visit sounds like office work, but a missing allergy could harm someone. <mark>Judge the task by its effect, not by its name.</mark></p>
+
+      <div class="ex" data-open><div class="ex-h">Kofi sorts three tasks</div><div class="ex-b"><p>Kofi does the office work at a health centre. His manager asks whether AI could help with three things.</p><ul>
+          <li><strong>A poster about handwashing.</strong> Low risk. A nurse checks the words before it is printed.</li>
+          <li><strong>Letters asking patients to come back.</strong> Higher risk. The letters contain names and conditions, so no public tool is used.</li>
+          <li><strong>Answers to questions about symptoms on WhatsApp.</strong> Not suitable. A trained person must answer.</li></ul></div></div>
+
+      <div class="doit"><span>Do this now</span><p>Write down three tasks you did this week. For each one, answer the first question: what is the worst result if it is wrong?</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Look at the <mark>worst result</mark>, not only at the usual one.</li>
+          <li>Mistakes that nobody would notice are <mark>the most dangerous</mark>.</li>
+          <li>Never use a general chat tool to diagnose, treat or decide on care.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l4">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 1.4</b><span class="label">12 minutes</span></div>
+      <h2>Choose one low-risk task</h2>
+    </div>
+
+    <div class="flow">
+      <p>Most people start with a tool and look for something to do with it. Start with <mark>a small problem that you already have</mark>, and then ask whether AI helps at all.</p>
+
+      <ol class="numlist" data-steps>
+          <li><strong>List the boring work.</strong> Write down tasks that repeat and take too long, such as notices, lists, minutes and forms.</li>
+          <li><strong>Remove anything about care.</strong> Cross out every task that affects a diagnosis, a treatment or who is seen first.</li>
+          <li><strong>Remove anything with private data.</strong> Cross out tasks that need names, folder numbers or conditions.</li>
+          <li><strong>Choose something you can check.</strong> You must be able to judge the result yourself, or know someone who can.</li>
+          <li><strong>Name the person who checks.</strong> Write down who will read the result before anybody uses it.</li>
+        </ol>
+
+      <figure class="lf-fig" data-fig="matrix"><figcaption>Is it a good first task?</figcaption><ul><li><strong>Easy to check, little harm</strong><span>Start here. For example, a draft agenda for a staff meeting.</span></li><li><strong>Easy to check, serious harm</strong><span>Only with a trained person who checks everything.</span></li><li><strong>Hard to check, little harm</strong><span>Possible, but you may be spreading errors. Keep it small.</span></li><li><strong>Hard to check, serious harm</strong><span>Do not do it.</span></li></ul></figure>
+
+      <h3>Write a clear request</h3>
+
+      <p>Say who the reader is, what you want, what to leave out and how long it should be. For example: "Write a notice of 80 words for visitors to a clinic. The visiting hours change to 2 p.m. to 4 p.m. from Monday. Use simple English. Do not add health advice."</p>
+
+      <div class="ex"><div class="ex-h">A good first task, and a bad one</div><div class="split"><div><span class="who">Good</span><p>Turn the agreed points of a staff meeting into a tidy list. No patient was discussed, and the person who led the meeting checks it.</p></div><div class="bad"><span class="who">Bad</span><p>Summarise this week's patient complaints. They contain names and health details, and a missed complaint could matter a great deal.</p></div></div></div>
+
+      <div class="aside"><span>Follow the rules of your workplace</span><p>Some hospitals and schools do not allow public AI tools, or allow only one. Ask before you try anything at work. Personal curiosity is not permission.</p></div>
+
+      <div class="doit"><span>Do this now</span><p>Choose one task that passes all five steps. Write one sentence: "I will use AI to help with..., and... will check it before..."</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Start with <mark>a problem, not a tool</mark>.</li>
+          <li>A good first task is <mark>easy to check and does little harm</mark>.</li>
+          <li>Every task needs <mark>a named person who checks</mark>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="drill-sec" id="drill">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Module 1 drill</b><span class="label">about 45 minutes</span></div>
+      <h2>Sort ten tasks by risk</h2>
+    </div>
+
+    <div class="flow">
+      <p>You will practise the most useful skill in this course: deciding where AI belongs, and where it does not.</p>
+
+      <div class="ex" data-open><div class="ex-h">The setting</div><div class="ex-b"><p>Nkwa Clinic is an invented community clinic with six staff. It has one laptop, a shared phone and a paper register. The manager has read about AI and wants to "use it for everything". You have been asked for calm advice.</p></div></div>
+
+      <ol class="numlist">
+          <li><strong>List ten tasks.</strong> Use tasks from the clinic, or from a place that you know. Mix office work, communication and care.</li>
+          <li><strong>Answer the four questions.</strong> For each task, note the worst result, whether anyone would notice, whether it can be undone and whether it needs private data.</li>
+          <li><strong>Sort the list.</strong> Put each task under "suitable", "only with trained people and approved tools" or "not for AI". Give one reason each.</li>
+          <li><strong>Choose one.</strong> Write the sentence from Lesson 1.4, with the name of the role that checks the result.</li>
+          <li><strong>Reply to the manager.</strong> In five or six lines, explain what you would start with and what you would leave alone.</li>
+        </ol>
+
+      <h3>What to hand in</h3>
+
+      <p>One page or spreadsheet with your ten tasks, your reasons and your reply to the manager.</p>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>At least <mark>three tasks</mark> are marked "not for AI", with a reason.</li>
+          <li>The chosen task is <mark>low risk and easy to check</mark>.</li>
+          <li>No real patient, colleague or clinic is named.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="col">
+    <div class="colophon">
+      <span>Module 01 of 05 · AI in Health</span>
+      <span>January 2027</span>
+    </div>
+  </div>
+</footer>
+<script type="module" src="/lms/runtime/course-savanna-shell.js"></script>
+<script src="/auth.js" defer></script>
+</body>
+</html>

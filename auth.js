@@ -24,19 +24,28 @@
     //   01 -> The Assistant They Can't Replace (/course-01, /course-01-module-01 .. -10, /course-01-capstone)
     //   02 -> The Ticket That Doesn't Come Back (/course-02, /course-02-module-02 .. -10, /course-02-capstone)
     //   cyber -> Cyber Security Fundamentals (/course-cyber, /course-cyber-module-01 .. -08, /course-cyber-capstone)
+    //   writing -> Technical Writing for Data Learners (/course-writing, /course-writing-module-01, /course-writing-capstone)
+    //   health -> AI in Health (/course-health, /course-health-module-01 .. -05, /course-health-capstone)
+    //   ai -> AI for Business Operations (/course-ai, /course-ai-module-01 .. -08, /course-ai-capstone)
     COURSES: {
       '03':    { title: 'How to Be a Top-Notch Data Analyst', modules: 10, url: '/course-03' },
       '01':    { title: "The Assistant They Can't Replace",   modules: 10, url: '/course-01' },
       '02':    { title: "The Ticket That Doesn't Come Back",  modules: 10, url: '/course-02' },
       '04':    { title: "The Ticket That Doesn't Come Back",  modules: 10,  url: '/course-04' },
-      'cyber': { title: 'Cyber Security Fundamentals',        modules: 8,  url: '/course-cyber' }
+      'cyber': { title: 'Cyber Security Fundamentals',        modules: 8,  url: '/course-cyber' },
+      'writing': { title: 'Technical Writing for Data Learners', modules: 1, url: '/course-writing' },
+      'health': { title: 'AI in Health', modules: 5, url: '/course-health' },
+      'ai': { title: 'AI for Business Operations', modules: 8, url: '/course-ai' }
     },
     COURSE_ROUTES: {
       '01': ['/course-01', '/course-01-module-01', '/course-01-module-02', '/course-01-module-03', '/course-01-module-04', '/course-01-module-05', '/course-01-module-06', '/course-01-module-07', '/course-01-module-08', '/course-01-module-09', '/course-01-module-10', '/course-01-capstone'],
       '02': ['/course-02', '/course-02-module-02', '/course-02-module-03', '/course-02-module-04', '/course-02-module-05', '/course-02-module-06', '/course-02-module-07', '/course-02-module-08', '/course-02-module-09', '/course-02-module-10', '/course-02-capstone'],
       '03': ['/course-03', '/course-03-module-01', '/course-03-module-02', '/course-03-module-03', '/course-03-module-04', '/course-03-module-05', '/course-03-module-06', '/course-03-module-07', '/course-03-module-08', '/course-03-module-09', '/course-03-module-10', '/course-03-capstone'],
       '04': ['/course-04', '/course-04-module-01', '/course-04-capstone'],
-      'cyber': ['/course-cyber', '/course-cyber-module-01', '/course-cyber-module-02', '/course-cyber-module-03', '/course-cyber-module-04', '/course-cyber-module-05', '/course-cyber-module-06', '/course-cyber-module-07', '/course-cyber-module-08', '/course-cyber-capstone']
+      'cyber': ['/course-cyber', '/course-cyber-module-01', '/course-cyber-module-02', '/course-cyber-module-03', '/course-cyber-module-04', '/course-cyber-module-05', '/course-cyber-module-06', '/course-cyber-module-07', '/course-cyber-module-08', '/course-cyber-capstone'],
+      'writing': ['/course-writing', '/course-writing-module-01', '/course-writing-capstone'],
+      'health': ['/course-health', '/course-health-module-01', '/course-health-module-02', '/course-health-module-03', '/course-health-module-04', '/course-health-module-05', '/course-health-capstone'],
+      'ai': ['/course-ai', '/course-ai-module-01', '/course-ai-module-02', '/course-ai-module-03', '/course-ai-module-04', '/course-ai-module-05', '/course-ai-module-06', '/course-ai-module-07', '/course-ai-module-08', '/course-ai-capstone']
     },
     COURSE_ALIASES: { '04': '02' }
   };

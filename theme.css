@@ -31,6 +31,9 @@ body[data-course="course-02"] { --course-accent: #1d4ed8; }
 body[data-course="course-03"] { --course-accent: #c81e2b; }
 body[data-course="course-04"] { --course-accent: #0f766e; }
 body[data-course="course-cyber"] { --course-accent: #6d28d9; }
+body[data-course="course-writing"] { --course-accent: #475569; }
+body[data-course="course-health"] { --course-accent: #be185d; }
+body[data-course="course-ai"] { --course-accent: #4d7c0f; }
 
 /* Ink course hero */
 body[data-course] .masthead,

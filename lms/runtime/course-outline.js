@@ -14,6 +14,7 @@ import {
   isModuleUnlocked,
 } from "./course-sync.js";
 import { getSubs } from "./sub-modules.js";
+import { WELCOME_PHOTOS, renderPhoto } from "../content/photos.js";
 
 const openIds = new Set();
 
@@ -121,6 +122,7 @@ export function rememberOutline(root) {
   const top = before?.scrollTop;
   root.querySelectorAll("[data-other-module]").forEach((d) => (d.open ? openIds.add(d.dataset.otherModule) : openIds.delete(d.dataset.otherModule)));
   return () => {
+    greet(root);
     const sidebar = root.querySelector(".lms-sidebar");
     const current = root.querySelector("[data-current-module]");
     if (!sidebar || !current) return;
@@ -128,6 +130,37 @@ export function rememberOutline(root) {
     const isFirst = !showAll || !current.previousElementSibling;
     sidebar.scrollTop = before ? top : isFirst ? 0 : current.offsetTop - sidebar.offsetTop - 8;
   };
+}
+
+/* The card a new learner meets before Module 01: a photo, the course name and one way in. */
+function renderWelcomeCard({ courseId, config, href }) {
+  const photos = WELCOME_PHOTOS[courseId];
+  // Words with a hyphen, such as Top-Notch, stay on one line.
+  const name = escapeHtml(config.courseTitle.replace(/ \(Core\)$/, "")).replace(/\w+-\w+/g, "<b>$&</b>");
+  return `
+    <section class="lms-welcome-card" data-welcome-card aria-labelledby="welcome-card-title">
+      <div class="lms-welcome-art">
+        ${renderPhoto(photos?.card || photos?.hook, { first: true })}
+        ${'<i aria-hidden="true"></i>'.repeat(8)}
+      </div>
+      <h1 id="welcome-card-title"><span>Welcome to</span> <span>${name}</span></h1>
+      <div class="lms-locked-actions">
+        <a class="lms-btn lms-btn-primary" href="${href}">Start here →</a>
+        <a class="lms-btn" href="${config.portalHref}">Back to Portal</a>
+      </div>
+    </section>`;
+}
+
+/* Confetti and the opening movement play once. Later redraws of the page show the card already settled. */
+let greeted = false;
+function greet(root) {
+  const card = root.querySelector("[data-welcome-card]");
+  if (!card || greeted) return;
+  greeted = true;
+  card.classList.add("is-arriving");
+  const party = () => window.DDMotion?.celebrate();
+  if (window.DDMotion || document.readyState === "complete") party();
+  else window.addEventListener("load", party, { once: true });
 }
 
 /* Shown instead of the lessons when the module before this one is not finished. */
@@ -142,16 +175,15 @@ export function renderLockedGate({ courseId, modMeta, prevModule, account = "" }
   }
   const config = getCourseConfig(courseId);
   const before = prevModule || config.modules[0];
-  const text = before.isWelcome
-    ? "Start with the Welcome pages. They take about 25 minutes, show you what you will learn, and open this module when you finish them."
-    : `Complete <strong>${escapeHtml(before.code)}: ${escapeHtml(before.title)}</strong> to unlock this module. You need to pass all of its Knowledge Checks, then mark it complete.`;
+  if (before.isWelcome) return renderWelcomeCard({ courseId, config, href: before.href });
+  const text = `Complete <strong>${escapeHtml(before.code)}: ${escapeHtml(before.title)}</strong> to unlock this module. You need to pass all of its Knowledge Checks, then mark it complete.`;
   return `
     <section class="lms-locked-gate" role="region" aria-label="Module locked">
-      <span class="lms-locked-icon" aria-hidden="true">${before.isWelcome ? "👋" : "🔒"}</span>
-      <h1>${before.isWelcome ? "Welcome first, then " + escapeHtml(modMeta.code) : `${escapeHtml(modMeta.code)}: ${escapeHtml(modMeta.title)} is locked`}</h1>
+      <span class="lms-locked-icon" aria-hidden="true">🔒</span>
+      <h1>${escapeHtml(modMeta.code)}: ${escapeHtml(modMeta.title)} is locked</h1>
       <p>${text}</p>
       <div class="lms-locked-actions">
-        <a class="lms-btn lms-btn-primary" href="${before.href}">${before.isWelcome ? "Start with Welcome" : `← Go to ${escapeHtml(before.code)}`}</a>
+        <a class="lms-btn lms-btn-primary" href="${before.href}">← Go to ${escapeHtml(before.code)}</a>
         <a class="lms-btn" href="${config.portalHref}">Back to Portal</a>
       </div>
     </section>`;

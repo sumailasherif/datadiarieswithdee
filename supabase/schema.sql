@@ -116,7 +116,7 @@ create policy "Learners add own milestone files"
   on storage.objects for insert to authenticated
   with check (
     bucket_id = 'milestone-files'
-    and name ~ ('^' || (select auth.uid())::text || '/(01|02|03|04|cyber)-(module-(0[1-9]|10)|capstone)/submission\.(pdf|doc|docx|xlsx|csv|sql|ipynb|zip)$')
+    and name ~ ('^' || (select auth.uid())::text || '/(01|02|03|04|cyber|writing|health|ai)-(module-(0[1-9]|10)|capstone)/submission\.(pdf|doc|docx|xlsx|csv|sql|ipynb|zip)$')
   );
 
 drop policy if exists "Learners see own milestone files" on storage.objects;
@@ -130,7 +130,7 @@ create policy "Learners replace own milestone files"
   using (bucket_id = 'milestone-files' and split_part(name, '/', 1) = (select auth.uid())::text)
   with check (
     bucket_id = 'milestone-files'
-    and name ~ ('^' || (select auth.uid())::text || '/(01|02|03|04|cyber)-(module-(0[1-9]|10)|capstone)/submission\.(pdf|doc|docx|xlsx|csv|sql|ipynb|zip)$')
+    and name ~ ('^' || (select auth.uid())::text || '/(01|02|03|04|cyber|writing|health|ai)-(module-(0[1-9]|10)|capstone)/submission\.(pdf|doc|docx|xlsx|csv|sql|ipynb|zip)$')
   );
 
 drop policy if exists "Learners remove own milestone files" on storage.objects;

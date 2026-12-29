@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Run a small pilot | AI for Business Operations</title>
+<link rel="icon" type="image/png" sizes="192x192" href="/brand/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/brand/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#202943">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<style>
+  :root{
+    --paper:#F2EDF0;
+    --surface:#FBF8FA;
+    --sunk:#EAE3E8;
+    --ink:#191420;
+    --body:#2E2733;
+    --muted:#6B6273;
+    --faint:#8F869A;
+    --ember:#B0522F;
+    --ember-wash:rgba(176,82,47,.08);
+    --ember-edge:rgba(176,82,47,.26);
+    --dusk:#635070;
+    --dusk-wash:rgba(99,80,112,.09);
+    --line:rgba(25,20,32,.13);
+    --line-soft:rgba(25,20,32,.07);
+
+    --display:"Fraunces",Georgia,"Times New Roman",serif;
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+
+    --read:70ch;
+    --pad:clamp(20px,5vw,44px);
+  }
+
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --paper:#100C13;
+      --surface:#1A1421;
+      --sunk:#080609;
+      --ink:#F6F0F3;
+      --body:#E2D9E1;
+      --muted:#A79CB0;
+      --faint:#847A8D;
+      --ember:#E4906F;
+      --ember-wash:rgba(228,144,111,.10);
+      --ember-edge:rgba(228,144,111,.28);
+      --dusk:#B197BC;
+      --dusk-wash:rgba(177,151,188,.11);
+      --line:rgba(246,240,243,.16);
+      --line-soft:rgba(246,240,243,.08);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#100C13;
+    --surface:#1A1421;
+    --sunk:#080609;
+    --ink:#F6F0F3;
+    --body:#E2D9E1;
+    --muted:#A79CB0;
+    --faint:#847A8D;
+    --ember:#E4906F;
+    --ember-wash:rgba(228,144,111,.10);
+    --ember-edge:rgba(228,144,111,.28);
+    --dusk:#B197BC;
+    --dusk-wash:rgba(177,151,188,.11);
+    --line:rgba(246,240,243,.16);
+    --line-soft:rgba(246,240,243,.08);
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--body);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.68;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--ember);color:var(--paper)}
+  :focus-visible{outline:2px solid var(--ember);outline-offset:3px;border-radius:4px}
+
+  h1,h2,h3{margin:0;font-family:var(--display);font-weight:400;color:var(--ink);text-wrap:balance}
+  p{margin:0}
+
+  .col{width:100%;max-width:var(--read);margin-inline:auto;padding-inline:var(--pad)}
+  .wide{width:100%;max-width:calc(var(--read) + 200px);margin-inline:auto;padding-inline:var(--pad)}
+
+  .label{
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.17em;
+    text-transform:uppercase;color:var(--faint);
+  }
+
+  /* ---------- head ---------- */
+
+  .head{
+    border-bottom:1px solid var(--line);
+    padding-block:clamp(34px,6vw,64px) clamp(26px,4vw,40px);
+    background:
+      radial-gradient(100% 90% at 88% 0%,var(--dusk-wash),transparent 60%),
+      radial-gradient(85% 85% at 2% 12%,var(--ember-wash),transparent 58%);
+  }
+  .crumbs{display:flex;flex-wrap:wrap;gap:9px 16px;align-items:baseline;padding-bottom:clamp(18px,3vw,28px)}
+  .crumbs .sep{color:var(--line)}
+
+  h1{
+    font-size:clamp(2.1rem,5.6vw,3.5rem);
+    line-height:1.04;letter-spacing:-.03em;
+    font-variation-settings:"SOFT" 20,"WONK" 1;
+    max-width:16ch;
+  }
+  .standfirst{margin-top:18px;color:var(--muted);font-size:1.05rem;max-width:60ch}
+
+  .toc{
+    margin-top:clamp(24px,4vw,34px);padding-top:20px;
+    border-top:1px solid var(--line-soft);
+    display:flex;flex-direction:column;gap:0;
+  }
+  .toc a{
+    display:grid;grid-template-columns:46px minmax(0,1fr) auto;
+    gap:0 16px;align-items:baseline;
+    padding:9px 4px;border-bottom:1px solid var(--line-soft);
+    color:var(--body);text-decoration:none;font-size:.95rem;
+  }
+  .toc a:last-child{border-bottom:0}
+  .toc a:hover{color:var(--ember)}
+  .toc a i{font-style:normal;font-family:var(--mono);font-size:.72rem;color:var(--ember);font-variant-numeric:tabular-nums}
+  .toc a u{
+    text-decoration:none;font-family:var(--mono);font-size:.68rem;
+    color:var(--faint);letter-spacing:.06em;
+  }
+
+  /* ---------- lesson ---------- */
+
+  .lesson{padding-block:clamp(40px,6vw,68px);border-bottom:1px solid var(--line)}
+
+  .lesson-head{display:flex;flex-direction:column;gap:12px;padding-bottom:clamp(20px,3vw,28px)}
+  .lesson-num{
+    display:flex;align-items:baseline;gap:14px;
+  }
+  .lesson-num b{
+    font-family:var(--mono);font-weight:500;font-size:.92rem;color:var(--ember);
+    font-variant-numeric:tabular-nums;letter-spacing:.04em;
+  }
+  .lesson h2{
+    font-size:clamp(1.55rem,3.4vw,2.25rem);
+    line-height:1.14;letter-spacing:-.025em;
+    font-variation-settings:"SOFT" 16;
+    max-width:24ch;
+  }
+
+  .flow{display:flex;flex-direction:column;gap:18px}
+  .flow p{color:var(--body)}
+  .flow strong{font-weight:600;color:var(--ink)}
+  .flow em{font-style:italic}
+
+  .flow h3{
+    font-family:var(--sans);font-size:1.02rem;font-weight:600;
+    color:var(--ink);letter-spacing:-.005em;margin-top:10px;
+  }
+
+  /* ---------- example blocks ---------- */
+
+  .ex{
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:var(--surface);
+    padding:0;
+    overflow:hidden;
+  }
+  .ex > .ex-h{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;
+    color:var(--faint);
+    padding:11px 18px;border-bottom:1px solid var(--line-soft);
+    background:var(--sunk);
+  }
+  .ex > .ex-b{padding:16px 18px;display:flex;flex-direction:column;gap:11px;font-size:.96rem}
+  .ex .who{
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ember);
+  }
+  .ex .bad .who{color:var(--dusk)}
+  .ex .quote{color:var(--body)}
+  .ex .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--line-soft)}
+  .ex .split > div{background:var(--surface);padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+
+  .post{
+    font-family:var(--mono);font-size:.88rem;line-height:1.6;
+    color:var(--body);white-space:pre-wrap;
+  }
+
+  .list{
+    display:flex;flex-direction:column;gap:11px;
+    margin:0;padding:0;list-style:none;
+  }
+  .list li{position:relative;padding-left:20px}
+  .list li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--ember)}
+
+  .numlist{display:flex;flex-direction:column;gap:14px;margin:0;padding:0;list-style:none;counter-reset:n}
+  .numlist li{position:relative;padding-left:42px;counter-increment:n}
+  .numlist li::before{
+    content:counter(n,decimal-leading-zero);
+    position:absolute;left:0;top:.22em;
+    font-family:var(--mono);font-size:.72rem;color:var(--ember);font-variant-numeric:tabular-nums;
+  }
+
+  .rungs{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+  .rung{
+    display:grid;grid-template-columns:minmax(0,1fr);
+    gap:6px;padding:16px 0;border-bottom:1px solid var(--line-soft);
+  }
+  .rung .r-top{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+  .rung .r-n{font-family:var(--mono);font-size:.7rem;color:var(--ember);letter-spacing:.1em;text-transform:uppercase}
+  .rung .r-t{font-family:var(--display);font-size:1.1rem;color:var(--ink);letter-spacing:-.015em}
+  .rung .r-w{margin-left:auto;font-family:var(--mono);font-size:.68rem;color:var(--faint);white-space:nowrap}
+  .rung .r-test{font-size:.95rem;color:var(--muted)}
+  .rung .r-test b{color:var(--ink);font-weight:600}
+
+  .pull{
+    font-family:var(--display);
+    font-size:clamp(1.18rem,2.2vw,1.5rem);
+    line-height:1.3;letter-spacing:-.018em;color:var(--ink);
+    font-variation-settings:"SOFT" 14;
+    
+    max-width:32ch;
+  }
+
+  .aside{
+    background:var(--dusk-wash);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:16px 18px;
+    display:flex;flex-direction:column;gap:8px;
+    font-size:.96rem;
+  }
+  .aside span{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--dusk);
+  }
+  .aside p{color:var(--body)}
+
+  .doit{
+    margin-top:8px;
+    border:1px solid var(--ember-edge);
+    background:var(--ember-wash);
+    border-radius:12px;
+    padding:16px 18px;
+    display:flex;flex-direction:column;gap:8px;
+  }
+  .doit span{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ember);
+  }
+  .doit p{font-size:.97rem;color:var(--body)}
+
+  .keep{
+    display:flex;flex-direction:column;gap:10px;
+    padding-top:18px;border-top:1px solid var(--line);
+  }
+  .keep .k-h{font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--faint)}
+  .keep ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:.95rem}
+  .keep li{position:relative;padding-left:26px}
+  .keep li::before{content:"";position:absolute;left:0;top:.72em;width:14px;height:1px;background:var(--ember)}
+
+  /* ---------- drill ---------- */
+
+  .drill-sec{padding-block:clamp(40px,6vw,68px);background:var(--sunk);border-bottom:1px solid var(--line)}
+  .posts{display:flex;flex-direction:column;gap:14px}
+  .job{
+    border:1px solid var(--line);border-radius:12px;background:var(--paper);
+    overflow:hidden;
+  }
+  .job .j-h{
+    display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;
+    padding:11px 16px;border-bottom:1px solid var(--line-soft);
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);
+  }
+  .job .j-h b{color:var(--ember);font-weight:500}
+  .job .j-b{padding:14px 16px;font-size:.95rem;color:var(--body)}
+  .job .j-b .rate{
+    display:block;margin-top:8px;font-family:var(--mono);font-size:.76rem;color:var(--muted);letter-spacing:.03em;
+  }
+
+  footer{padding-block:clamp(34px,5vw,52px)}
+  .colophon{
+    padding-top:18px;border-top:1px solid var(--line);
+    font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;color:var(--faint);
+    text-transform:uppercase;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;
+  }
+
+  @media (max-width:640px){
+    body{font-size:16.5px}
+    .toc a{grid-template-columns:38px minmax(0,1fr);gap:0 12px}
+    .toc a u{grid-column:2;padding-top:2px}
+    .rung .r-w{margin-left:0}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap">
+<link rel="stylesheet" href="/lms/styles/course-tokens.css">
+</head>
+<body class="savanna-lms" data-custom-lms="true">
+<div style="background:#12100E;border-bottom:1px solid rgba(255,255,255,.1);padding:11px 24px;font-family:ui-monospace,'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em"><a href="courses.html" style="color:#E8734A;text-decoration:none">&larr; Emberlern</a><span style="color:rgba(255,255,255,.25);margin:0 10px">/</span><a href="index.html" style="color:rgba(255,255,255,.55);text-decoration:none">The Data Diaries With Dee</a></div>
+<header class="head">
+  <div class="wide">
+    <div class="crumbs">
+      <span class="label">AI for Business Operations</span>
+      <span class="sep">/</span>
+      <span class="label">Module 07</span>
+    </div>
+    <h1>Run a small pilot</h1>
+    <p class="standfirst">Six lessons, about an hour. You will plan a short test with real work, run the old and new ways side by side, and decide what to do with the results.</p>
+
+    <nav class="toc">
+      <a href="#l1"><i>7.1</i><span>Keep it small</span><u>11 min</u></a>
+      <a href="#l2"><i>7.2</i><span>Run the old and new ways side by side</span><u>11 min</u></a>
+      <a href="#l3"><i>7.3</i><span>Bring the team with you</span><u>11 min</u></a>
+      <a href="#l4"><i>7.4</i><span>Log every error</span><u>11 min</u></a>
+      <a href="#l5"><i>7.5</i><span>Review it every week</span><u>11 min</u></a>
+      <a href="#l6"><i>7.6</i><span>Continue, change or stop</span><u>10 min</u></a>
+      <a href="#drill"><i>D</i><span>Drill: plan the pilot</span><u>50 min</u></a>
+    </nav>
+  </div>
+</header>
+
+<section class="lesson" id="l1">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 7.1</b><span class="label">11 minutes</span></div>
+      <h2>Keep it small</h2>
+    </div>
+
+    <div class="flow">
+      <p>A <mark>pilot</mark> is a small, safe test with real work and a clear end. It is not a slow launch. <mark>Its job is to answer a question</mark>, and "no" is a useful answer.</p>
+
+      <figure class="lf-fig" data-fig="steps"><figcaption>Five limits to set</figcaption><ol><li><strong>One step</strong><span>For example, listing the details from price requests. Nothing else.</span></li><li><strong>A few people</strong><span>One or two people who are willing and who know the work well.</span></li><li><strong>Some of the cases</strong><span>Only normal orders, for up to 200 people.</span></li><li><strong>A fixed time</strong><span>Four weeks is often enough to see a pattern.</span></li><li><strong>One question</strong><span>"Does it save at least five hours a week without more corrections?"</span></li></ol></figure>
+
+      <div class="ex" data-open><div class="ex-h">Efua wants more</div><div class="ex-b"><p>In the second week Efua asked, "It works! Can it answer complaints as well?"</p><ul>
+          <li>Kofi showed her the page. Complaints were outside the pilot.</li>
+          <li>He wrote her idea on a list called "Later".</li>
+          <li>In week three they found a problem that would have been far worse with complaints included.</li></ul></div></div>
+
+      <div class="ex"><div class="ex-h">Two pilot questions</div><div class="split"><div><span class="who">Can be answered</span><p>"In four weeks, do 60 requests a week take 9 minutes or less each, with no more than 9 corrections?"</p></div><div class="bad"><span class="who">Cannot be answered</span><p>"Does AI improve our customer service?"</p></div></div></div>
+
+      <div class="aside"><span>A pilot can fail and still be a success</span><p>If you learn in four weeks, for a few hundred cedis, that a tool does not suit you, you have saved the cost of a year.</p></div>
+
+      <div class="doit"><span>Do this now</span><p>Write the five limits for your own pilot. Which one will somebody try to stretch first?</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>A pilot answers <mark>one question</mark>, by a fixed date.</li>
+          <li>Set limits on <mark>step, people, cases and time</mark>.</li>
+          <li>Put new ideas on <mark>a list called "Later"</mark>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l2">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 7.2</b><span class="label">11 minutes</span></div>
+      <h2>Run the old and new ways side by side</h2>
+    </div>
+
+    <div class="flow">
+      <p>The safest way to test is to <mark>run both for a short time</mark>. The old way protects the customer, while the new way shows what it can do.</p>
+
+      <figure class="lf-fig" data-fig="cards"><figcaption>Three ways to compare</figcaption><ul><li><strong>Shadow</strong><span>The tool does the step, but nobody uses the result. You compare it with what the person did.</span></li><li><strong>Side by side</strong><span>Half of the cases use the new way and half use the old way, in the same week.</span></li><li><strong>Before and after</strong><span>You compare the pilot with your baseline. Easiest, but other things may have changed.</span></li></ul></figure>
+
+      <h3>A good order for small businesses</h3>
+
+      <ol class="numlist" data-steps>
+          <li><strong>Week 1: shadow.</strong> Nothing changes for customers. Compare the results and correct the instructions.</li>
+          <li><strong>Weeks 2 to 4: live, with approval.</strong> A person approves every result. Record the time and the errors.</li>
+          <li><strong>At the end: compare with the baseline.</strong> Use the same definitions, the same sheet and the same start and end.</li>
+        </ol>
+
+      <h3>Be fair to both</h3>
+
+      <p>Do not give the easy cases to the new tool and the hard ones to Ama. Use a simple rule that nobody can influence, such as <mark>even case numbers for one way and odd numbers for the other</mark>.</p>
+
+      <div class="ex" data-open><div class="ex-h">What the shadow week showed</div><div class="ex-b"><p>Kofi compared 60 results with Ama's own lists.</p><ul>
+          <li>54 matched.</li>
+          <li>In 4 cases the tool wrote ASK, and it was right to ask.</li>
+          <li>In 2 cases it missed a detail at the end of a long message. He changed the instructions and tested again.</li>
+          <li>No customer was affected, because <mark>nobody had used the results yet</mark>.</li></ul></div></div>
+
+      <div class="doit"><span>Do this now</span><p>Decide which of the three ways suits your process. What could make the comparison unfair?</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Begin <mark>in the shadow</mark>, where mistakes are harmless.</li>
+          <li>Use the <mark>same definitions</mark> as your baseline.</li>
+          <li>Let <mark>a rule</mark>, not a person, decide who gets which case.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l3">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 7.3</b><span class="label">11 minutes</span></div>
+      <h2>Bring the team with you</h2>
+    </div>
+
+    <div class="flow">
+      <p>People do not resist tools. They resist <mark>losing control, looking slow, or losing a job</mark>. If you ignore these fears, they will not disappear. They will go quiet.</p>
+
+      <figure class="lf-fig" data-fig="compare"><figcaption>What people say, and what they may mean</figcaption><ul><li><strong>"It will never work here."</strong><span>"Nobody asked me, and I know why it is difficult."</span></li><li><strong>"I do not have time to learn it."</strong><span>"I am afraid of looking foolish."</span></li><li><strong>"What happens to my job?"</strong><span>Exactly what it says. Answer it.</span></li></ul></figure>
+
+      <ol class="numlist" data-steps>
+          <li><strong>Ask before you announce.</strong> Invite the person who does the work to help to choose and test.</li>
+          <li><strong>Say what will happen to the time.</strong> "The hours you save go to calling old customers." Say it only if it is true.</li>
+          <li><strong>Do not promise what you cannot promise.</strong> "I do not know yet, and I will tell you by Friday" builds more trust than a slogan.</li>
+          <li><strong>Teach with real cases.</strong> Thirty minutes with yesterday's work beats a two-hour presentation.</li>
+          <li><strong>Thank people for finding faults.</strong> They are doing the most valuable work in the pilot.</li>
+        </ol>
+
+      <div class="ex" data-open><div class="ex-h">Ama changes her mind</div><div class="ex-b"><p>At first Ama said that the tool was slower. She was right. She was typing every detail twice.</p><ul>
+          <li>Kofi watched her for ten minutes and removed one screen.</li>
+          <li>Ama wrote the next version of the instructions herself.</li>
+          <li>She now explains the tool to new staff, and to Efua.</li></ul></div></div>
+
+      <div class="aside"><span>If jobs may really change</span><p>Say so early, privately and with respect, and get proper advice. People remember for years how they were told.</p></div>
+
+      <div class="doit"><span>Do this now</span><p>Write down one honest sentence about what the saved time will be used for. Would you be comfortable saying it to the person who does the work?</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Involve <mark>the person who does the work</mark> from the start.</li>
+          <li>Answer the question about jobs <mark>honestly</mark>.</li>
+          <li>Reward people who <mark>find faults</mark>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l4">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 7.4</b><span class="label">11 minutes</span></div>
+      <h2>Log every error</h2>
+    </div>
+
+    <div class="flow">
+      <p>In a pilot, an error is not an embarrassment. <mark>It is what you paid for.</mark> Write each one down while it is fresh.</p>
+
+      <figure class="lf-fig" data-fig="matrix"><figcaption>Six columns are enough</figcaption><ul><li><strong>Date and case number</strong><span>No customer names.</span></li><li><strong>What happened</strong><span>One sentence.</span></li><li><strong>Who noticed</strong><span>The check, a colleague or the customer.</span></li><li><strong>How serious</strong><span>Minor, costly or dangerous.</span></li><li><strong>Cause</strong><span>Instructions, information, tool, or the check itself.</span></li><li><strong>What changed</strong><span>And the test result afterwards.</span></li></ul></figure>
+
+      <h3>Read the column "who noticed"</h3>
+
+      <p>If the <mark>check</mark> finds the errors, the process works. If <mark>customers</mark> find them, the check has failed, even if there are only a few. This column tells you more than the total does.</p>
+
+      <div class="ex" data-open><div class="ex-h">One week in the log at Mansa Foods</div><div class="ex-b"><ul>
+          <li>Case 131: wrong menu name. Noticed by the check. Minor. Cause: old name in the list.</li>
+          <li>Case 144: date missing. The tool wrote ASK. Not an error.</li>
+          <li>Case 152: number of people wrong. <mark>Noticed by the customer.</mark> Costly. Cause: Ama approved it while on the phone.</li>
+          <li>The first needed a new list. The third needed a quieter time for checking. Neither needed a better tool.</li></ul></div></div>
+
+      <div class="aside"><span>Decide now what stops the pilot</span><p>For example: any dangerous error, two costly errors in a week that customers noticed, or any leak of private data. Write it down before you begin, because it is hard to stop something you are proud of.</p></div>
+
+      <div class="doit"><span>Do this now</span><p>Create the six columns in a sheet and enter one mistake from last week, even if no tool was involved. What was the real cause?</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Log errors <mark>at once, without names or blame</mark>.</li>
+          <li>Watch <mark>who noticed</mark>, not only how many.</li>
+          <li>Agree <mark>in advance</mark> what will stop the pilot.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l5">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 7.5</b><span class="label">11 minutes</span></div>
+      <h2>Review it every week</h2>
+    </div>
+
+    <div class="flow">
+      <p>A pilot without reviews drifts. <mark>Fifteen minutes a week, with the same questions,</mark> is enough.</p>
+
+      <figure class="lf-fig" data-fig="steps"><figcaption>The weekly review</figcaption><ol><li><strong>Look at the numbers</strong><span>Cases, minutes, waiting, corrections. Compare them with the baseline.</span></li><li><strong>Read the error log</strong><span>What is the most common cause?</span></li><li><strong>Listen</strong><span>What does the operator say? What did customers say?</span></li><li><strong>Change one thing</strong><span>Then run the test cases again.</span></li><li><strong>Write it down</strong><span>Date, change, reason and who decided.</span></li></ol></figure>
+
+      <figure class="lf-fig" data-fig="compare"><figcaption>Four weeks at Mansa Foods</figcaption><ul><li><strong>Week 1 (shadow)</strong><span>60 cases. Nothing changed for customers. Instructions improved twice.</span></li><li><strong>Week 2 (live)</strong><span>11 minutes for each request. 8 corrections. Ama was still learning.</span></li><li><strong>Week 3 (live)</strong><span>9 minutes. 7 corrections. One costly error, noticed by a customer.</span></li><li><strong>Week 4 (live)</strong><span>8 minutes. 6 corrections. Median wait: 50 minutes.</span></li></ul></figure>
+
+      <h3>Read it carefully</h3>
+
+      <p>The first live week is nearly always disappointing, because people are learning. The last week may be too good, because everybody is paying attention. <mark>Look at the direction, and at the reasons.</mark> One good week does not prove that the result will last.</p>
+
+      <div class="doit"><span>Do this now</span><p>Put four weekly reviews of fifteen minutes in your calendar now. Who must be there, and who only needs to hear the result?</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Same questions, <mark>every week, fifteen minutes</mark>.</li>
+          <li>Change <mark>one thing at a time</mark>, and test it.</li>
+          <li>Early weeks look <mark>worse</mark>, and closely watched weeks look <mark>better</mark>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l6">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 7.6</b><span class="label">10 minutes</span></div>
+      <h2>Continue, change or stop</h2>
+    </div>
+
+    <div class="flow">
+      <p>A pilot must end with a decision. Without one it becomes "that thing Ama still does", and <mark>nobody looks after it</mark>.</p>
+
+      <figure class="lf-fig" data-fig="compare"><figcaption>Three honest endings</figcaption><ul><li><strong>Continue</strong><span>It met the targets, errors were caught by the check, and somebody will own it.</span></li><li><strong>Change</strong><span>It is promising, but one clear problem remains. Fix it, and test again for a fixed time.</span></li><li><strong>Stop</strong><span>It missed the targets, or the risk is too high, or a simpler answer works.</span></li></ul></figure>
+
+      <div class="ex" data-open><div class="ex-h">The decision at Mansa Foods</div><div class="ex-b"><p><strong>Target 1:</strong> save at least five hours a week. Result: from 17 hours to 10. <mark>Met.</mark></p><p><strong>Target 2:</strong> no more than 9 corrections in 60. Result: 6. <mark>Met.</mark></p><p><strong>Target 3:</strong> a median wait of under one hour. Result: 50 minutes. <mark>Met.</mark></p><p><strong>Concern:</strong> one error reached a customer.</p><p><strong>Decision:</strong> continue with normal orders. Approval stays. Look again in three months.</p></div></div>
+
+      <h3>Stopping well</h3>
+
+      <p>Tell people why, keep the test cases and the notes, delete the data that you no longer need, cancel the payment and thank the team. <mark>The better price list and the clearer map stay.</mark> They were worth the effort on their own.</p>
+
+      <div class="aside"><span>Beware of the money already spent</span><p>"We have already paid for it" is not a reason to continue. Ask instead: if we had not started, would we start today?</p></div>
+
+      <div class="doit"><span>Do this now</span><p>Write the three endings for your pilot, with numbers: continue if..., change if..., stop if...</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>End with <mark>continue, change or stop</mark>.</li>
+          <li>Compare with the <mark>targets you set before</mark>.</li>
+          <li>Money already spent is <mark>not a reason to go on</mark>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="drill-sec" id="drill">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Module 7 drill</b><span class="label">about 50 minutes</span></div>
+      <h2>Plan the pilot</h2>
+    </div>
+
+    <div class="flow">
+      <p>You will write a pilot plan that somebody else could run if you were ill.</p>
+
+      <ol class="numlist">
+          <li><strong>Set the limits.</strong> Step, people, cases, time and one question that can be answered.</li>
+          <li><strong>Plan the comparison.</strong> Say which way you will use, how cases are chosen, and how you will keep it fair.</li>
+          <li><strong>Prepare the people.</strong> Write the message that you would send to the team. Say what happens to the time that is saved.</li>
+          <li><strong>Set up the log.</strong> Create the six columns, and add two example lines.</li>
+          <li><strong>Plan the reviews.</strong> Dates, people and the five steps.</li>
+          <li><strong>Write the endings.</strong> Continue, change or stop, with numbers. Add what would stop the pilot at once.</li>
+        </ol>
+
+      <h3>What to hand in</h3>
+
+      <p>A plan of no more than two pages, with your empty log. Use job titles instead of real names.</p>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>The question can be answered <mark>with yes or no</mark>.</li>
+          <li>Customers are <mark>protected during the first week</mark>.</li>
+          <li>The rules for stopping were written <mark>before the start</mark>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="col">
+    <div class="colophon">
+      <span>Module 07 of 08 · AI for Business Operations</span>
+      <span>January 2027</span>
+    </div>
+  </div>
+</footer>
+<script type="module" src="/lms/runtime/course-savanna-shell.js"></script>
+<script src="/auth.js" defer></script>
+</body>
+</html>

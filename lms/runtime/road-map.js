@@ -157,7 +157,7 @@ export function renderRoadMap(content, ctx) {
   const written = stops.filter((s) => s.id && !s.isCapstone);
 
   return `
-    <p>This is the whole course on one page: <span class="wl-pill">${stops.length - 1} modules</span> <span class="wl-pill">${lessonCount} lessons${written.length < stops.length - 1 ? " ready now" : ""}</span> <span class="wl-pill">1 capstone</span></p>
+    <p>This is the whole course on one page: <span class="wl-pill">${stops.length - 1} ${stops.length === 2 ? "module" : "modules"}</span> <span class="wl-pill">${lessonCount} lessons${written.length < stops.length - 1 ? " ready now" : ""}</span> <span class="wl-pill">1 capstone</span></p>
     <p>You decide how fast you go. The order matters more than the speed, because ==each stop uses what you made at the one before==.</p>
 
     <div class="lf-stack">

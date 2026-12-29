@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data, privacy and rules | AI for Business Operations</title>
+<link rel="icon" type="image/png" sizes="192x192" href="/brand/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/brand/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#202943">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<style>
+  :root{
+    --paper:#F2EDF0;
+    --surface:#FBF8FA;
+    --sunk:#EAE3E8;
+    --ink:#191420;
+    --body:#2E2733;
+    --muted:#6B6273;
+    --faint:#8F869A;
+    --ember:#B0522F;
+    --ember-wash:rgba(176,82,47,.08);
+    --ember-edge:rgba(176,82,47,.26);
+    --dusk:#635070;
+    --dusk-wash:rgba(99,80,112,.09);
+    --line:rgba(25,20,32,.13);
+    --line-soft:rgba(25,20,32,.07);
+
+    --display:"Fraunces",Georgia,"Times New Roman",serif;
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+
+    --read:70ch;
+    --pad:clamp(20px,5vw,44px);
+  }
+
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --paper:#100C13;
+      --surface:#1A1421;
+      --sunk:#080609;
+      --ink:#F6F0F3;
+      --body:#E2D9E1;
+      --muted:#A79CB0;
+      --faint:#847A8D;
+      --ember:#E4906F;
+      --ember-wash:rgba(228,144,111,.10);
+      --ember-edge:rgba(228,144,111,.28);
+      --dusk:#B197BC;
+      --dusk-wash:rgba(177,151,188,.11);
+      --line:rgba(246,240,243,.16);
+      --line-soft:rgba(246,240,243,.08);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#100C13;
+    --surface:#1A1421;
+    --sunk:#080609;
+    --ink:#F6F0F3;
+    --body:#E2D9E1;
+    --muted:#A79CB0;
+    --faint:#847A8D;
+    --ember:#E4906F;
+    --ember-wash:rgba(228,144,111,.10);
+    --ember-edge:rgba(228,144,111,.28);
+    --dusk:#B197BC;
+    --dusk-wash:rgba(177,151,188,.11);
+    --line:rgba(246,240,243,.16);
+    --line-soft:rgba(246,240,243,.08);
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--body);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.68;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--ember);color:var(--paper)}
+  :focus-visible{outline:2px solid var(--ember);outline-offset:3px;border-radius:4px}
+
+  h1,h2,h3{margin:0;font-family:var(--display);font-weight:400;color:var(--ink);text-wrap:balance}
+  p{margin:0}
+
+  .col{width:100%;max-width:var(--read);margin-inline:auto;padding-inline:var(--pad)}
+  .wide{width:100%;max-width:calc(var(--read) + 200px);margin-inline:auto;padding-inline:var(--pad)}
+
+  .label{
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.17em;
+    text-transform:uppercase;color:var(--faint);
+  }
+
+  /* ---------- head ---------- */
+
+  .head{
+    border-bottom:1px solid var(--line);
+    padding-block:clamp(34px,6vw,64px) clamp(26px,4vw,40px);
+    background:
+      radial-gradient(100% 90% at 88% 0%,var(--dusk-wash),transparent 60%),
+      radial-gradient(85% 85% at 2% 12%,var(--ember-wash),transparent 58%);
+  }
+  .crumbs{display:flex;flex-wrap:wrap;gap:9px 16px;align-items:baseline;padding-bottom:clamp(18px,3vw,28px)}
+  .crumbs .sep{color:var(--line)}
+
+  h1{
+    font-size:clamp(2.1rem,5.6vw,3.5rem);
+    line-height:1.04;letter-spacing:-.03em;
+    font-variation-settings:"SOFT" 20,"WONK" 1;
+    max-width:16ch;
+  }
+  .standfirst{margin-top:18px;color:var(--muted);font-size:1.05rem;max-width:60ch}
+
+  .toc{
+    margin-top:clamp(24px,4vw,34px);padding-top:20px;
+    border-top:1px solid var(--line-soft);
+    display:flex;flex-direction:column;gap:0;
+  }
+  .toc a{
+    display:grid;grid-template-columns:46px minmax(0,1fr) auto;
+    gap:0 16px;align-items:baseline;
+    padding:9px 4px;border-bottom:1px solid var(--line-soft);
+    color:var(--body);text-decoration:none;font-size:.95rem;
+  }
+  .toc a:last-child{border-bottom:0}
+  .toc a:hover{color:var(--ember)}
+  .toc a i{font-style:normal;font-family:var(--mono);font-size:.72rem;color:var(--ember);font-variant-numeric:tabular-nums}
+  .toc a u{
+    text-decoration:none;font-family:var(--mono);font-size:.68rem;
+    color:var(--faint);letter-spacing:.06em;
+  }
+
+  /* ---------- lesson ---------- */
+
+  .lesson{padding-block:clamp(40px,6vw,68px);border-bottom:1px solid var(--line)}
+
+  .lesson-head{display:flex;flex-direction:column;gap:12px;padding-bottom:clamp(20px,3vw,28px)}
+  .lesson-num{
+    display:flex;align-items:baseline;gap:14px;
+  }
+  .lesson-num b{
+    font-family:var(--mono);font-weight:500;font-size:.92rem;color:var(--ember);
+    font-variant-numeric:tabular-nums;letter-spacing:.04em;
+  }
+  .lesson h2{
+    font-size:clamp(1.55rem,3.4vw,2.25rem);
+    line-height:1.14;letter-spacing:-.025em;
+    font-variation-settings:"SOFT" 16;
+    max-width:24ch;
+  }
+
+  .flow{display:flex;flex-direction:column;gap:18px}
+  .flow p{color:var(--body)}
+  .flow strong{font-weight:600;color:var(--ink)}
+  .flow em{font-style:italic}
+
+  .flow h3{
+    font-family:var(--sans);font-size:1.02rem;font-weight:600;
+    color:var(--ink);letter-spacing:-.005em;margin-top:10px;
+  }
+
+  /* ---------- example blocks ---------- */
+
+  .ex{
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:var(--surface);
+    padding:0;
+    overflow:hidden;
+  }
+  .ex > .ex-h{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;
+    color:var(--faint);
+    padding:11px 18px;border-bottom:1px solid var(--line-soft);
+    background:var(--sunk);
+  }
+  .ex > .ex-b{padding:16px 18px;display:flex;flex-direction:column;gap:11px;font-size:.96rem}
+  .ex .who{
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ember);
+  }
+  .ex .bad .who{color:var(--dusk)}
+  .ex .quote{color:var(--body)}
+  .ex .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--line-soft)}
+  .ex .split > div{background:var(--surface);padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+
+  .post{
+    font-family:var(--mono);font-size:.88rem;line-height:1.6;
+    color:var(--body);white-space:pre-wrap;
+  }
+
+  .list{
+    display:flex;flex-direction:column;gap:11px;
+    margin:0;padding:0;list-style:none;
+  }
+  .list li{position:relative;padding-left:20px}
+  .list li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--ember)}
+
+  .numlist{display:flex;flex-direction:column;gap:14px;margin:0;padding:0;list-style:none;counter-reset:n}
+  .numlist li{position:relative;padding-left:42px;counter-increment:n}
+  .numlist li::before{
+    content:counter(n,decimal-leading-zero);
+    position:absolute;left:0;top:.22em;
+    font-family:var(--mono);font-size:.72rem;color:var(--ember);font-variant-numeric:tabular-nums;
+  }
+
+  .rungs{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+  .rung{
+    display:grid;grid-template-columns:minmax(0,1fr);
+    gap:6px;padding:16px 0;border-bottom:1px solid var(--line-soft);
+  }
+  .rung .r-top{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+  .rung .r-n{font-family:var(--mono);font-size:.7rem;color:var(--ember);letter-spacing:.1em;text-transform:uppercase}
+  .rung .r-t{font-family:var(--display);font-size:1.1rem;color:var(--ink);letter-spacing:-.015em}
+  .rung .r-w{margin-left:auto;font-family:var(--mono);font-size:.68rem;color:var(--faint);white-space:nowrap}
+  .rung .r-test{font-size:.95rem;color:var(--muted)}
+  .rung .r-test b{color:var(--ink);font-weight:600}
+
+  .pull{
+    font-family:var(--display);
+    font-size:clamp(1.18rem,2.2vw,1.5rem);
+    line-height:1.3;letter-spacing:-.018em;color:var(--ink);
+    font-variation-settings:"SOFT" 14;
+    
+    max-width:32ch;
+  }
+
+  .aside{
+    background:var(--dusk-wash);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:16px 18px;
+    display:flex;flex-direction:column;gap:8px;
+    font-size:.96rem;
+  }
+  .aside span{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--dusk);
+  }
+  .aside p{color:var(--body)}
+
+  .doit{
+    margin-top:8px;
+    border:1px solid var(--ember-edge);
+    background:var(--ember-wash);
+    border-radius:12px;
+    padding:16px 18px;
+    display:flex;flex-direction:column;gap:8px;
+  }
+  .doit span{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ember);
+  }
+  .doit p{font-size:.97rem;color:var(--body)}
+
+  .keep{
+    display:flex;flex-direction:column;gap:10px;
+    padding-top:18px;border-top:1px solid var(--line);
+  }
+  .keep .k-h{font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--faint)}
+  .keep ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:.95rem}
+  .keep li{position:relative;padding-left:26px}
+  .keep li::before{content:"";position:absolute;left:0;top:.72em;width:14px;height:1px;background:var(--ember)}
+
+  /* ---------- drill ---------- */
+
+  .drill-sec{padding-block:clamp(40px,6vw,68px);background:var(--sunk);border-bottom:1px solid var(--line)}
+  .posts{display:flex;flex-direction:column;gap:14px}
+  .job{
+    border:1px solid var(--line);border-radius:12px;background:var(--paper);
+    overflow:hidden;
+  }
+  .job .j-h{
+    display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;
+    padding:11px 16px;border-bottom:1px solid var(--line-soft);
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);
+  }
+  .job .j-h b{color:var(--ember);font-weight:500}
+  .job .j-b{padding:14px 16px;font-size:.95rem;color:var(--body)}
+  .job .j-b .rate{
+    display:block;margin-top:8px;font-family:var(--mono);font-size:.76rem;color:var(--muted);letter-spacing:.03em;
+  }
+
+  footer{padding-block:clamp(34px,5vw,52px)}
+  .colophon{
+    padding-top:18px;border-top:1px solid var(--line);
+    font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;color:var(--faint);
+    text-transform:uppercase;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;
+  }
+
+  @media (max-width:640px){
+    body{font-size:16.5px}
+    .toc a{grid-template-columns:38px minmax(0,1fr);gap:0 12px}
+    .toc a u{grid-column:2;padding-top:2px}
+    .rung .r-w{margin-left:0}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap">
+<link rel="stylesheet" href="/lms/styles/course-tokens.css">
+</head>
+<body class="savanna-lms" data-custom-lms="true">
+<div style="background:#12100E;border-bottom:1px solid rgba(255,255,255,.1);padding:11px 24px;font-family:ui-monospace,'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em"><a href="courses.html" style="color:#E8734A;text-decoration:none">&larr; Emberlern</a><span style="color:rgba(255,255,255,.25);margin:0 10px">/</span><a href="index.html" style="color:rgba(255,255,255,.55);text-decoration:none">The Data Diaries With Dee</a></div>
+<header class="head">
+  <div class="wide">
+    <div class="crumbs">
+      <span class="label">AI for Business Operations</span>
+      <span class="sep">/</span>
+      <span class="label">Module 06</span>
+    </div>
+    <h1>Data, privacy and rules</h1>
+    <p class="standfirst">Five lessons, about 55 minutes. You will decide what may go into a tool, question a supplier, and write a one-page AI policy that people can follow.</p>
+
+    <nav class="toc">
+      <a href="#l1"><i>6.1</i><span>What must never go into a tool</span><u>11 min</u></a>
+      <a href="#l2"><i>6.2</i><span>Customer data and Act 843</span><u>11 min</u></a>
+      <a href="#l3"><i>6.3</i><span>Questions for a supplier</span><u>11 min</u></a>
+      <a href="#l4"><i>6.4</i><span>A one-page AI policy</span><u>11 min</u></a>
+      <a href="#l5"><i>6.5</i><span>Keep a record</span><u>11 min</u></a>
+      <a href="#drill"><i>D</i><span>Drill: write the rules on one page</span><u>45 min</u></a>
+    </nav>
+  </div>
+</header>
+
+<section class="lesson" id="l1">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 6.1</b><span class="label">11 minutes</span></div>
+      <h2>What must never go into a tool</h2>
+    </div>
+
+    <div class="flow">
+      <p>Your team is probably using AI tools already, on their own phones and with good intentions. <mark>Tell them what is safe before something leaks.</mark></p>
+
+      <figure class="lf-fig" data-fig="matrix"><figcaption>Sort your information into four groups</figcaption><ul><li><strong>Public</strong><span>Opening hours, menus, published prices. Fine to use.</span></li><li><strong>Internal</strong><span>Meeting notes, plans, supplier prices. Only in tools that the business has approved.</span></li><li><strong>Personal</strong><span>Names, phone numbers, addresses, orders and photos. Only with a lawful reason and an approved tool.</span></li><li><strong>Never</strong><span>Passwords, PINs, card numbers, Ghana Card numbers, health details and staff files.</span></li></ul></figure>
+
+      <h3>Why public tools are different</h3>
+
+      <p>When someone pastes text into a free tool, it leaves your business. It may be stored or read, or used to improve the service, depending on the terms and the settings. You usually cannot get it back. <mark>Assume that what you paste could be seen.</mark></p>
+
+      <div class="ex" data-open><div class="ex-h">The helpful assistant</div><div class="ex-b"><p>A new colleague at Mansa Foods wanted to write kinder payment reminders. They pasted in the full list of customers with names, phone numbers and debts.</p><ul>
+          <li>The reminders were excellent.</li>
+          <li>The debts of 38 customers were now outside the business.</li>
+          <li>The same help was possible with one invented customer and a template with blanks.</li></ul></div></div>
+
+      <div class="ex"><div class="ex-h">The same request</div><div class="split"><div><span class="who">Safe</span><p>"Write a friendly reminder for a customer who is two weeks late. Leave blanks for the name and the amount."</p></div><div class="bad"><span class="who">Not safe</span><p>"Write reminders for these 38 customers," followed by the full list.</p></div></div></div>
+
+      <div class="doit"><span>Do this now</span><p>Ask three colleagues, in a friendly way, what they have pasted into an AI tool this month. Listen, and do not blame anyone.</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Four groups: <mark>public, internal, personal, never</mark>.</li>
+          <li>What you paste is <mark>hard to get back</mark>.</li>
+          <li>Ask for <mark>a template with blanks</mark> instead of sending real data.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l2">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 6.2</b><span class="label">11 minutes</span></div>
+      <h2>Customer data and Act 843</h2>
+    </div>
+
+    <div class="flow">
+      <p>If your business keeps names, phone numbers or orders, Ghana's <mark>Data Protection Act, 2012 (Act 843)</mark> applies to you. Using a clever tool does not change that. This lesson is an introduction, not legal advice.</p>
+
+      <figure class="lf-fig" data-fig="cards"><figcaption>What the Act expects, in plain words</figcaption><ul><li><strong>A lawful reason</strong><span>Agreement, a contract with the customer, or another reason in the Act.</span></li><li><strong>A clear purpose</strong><span>A number that was given for a delivery is not automatically yours for advertising.</span></li><li><strong>Only what you need</strong><span>Do not collect or share more than the task requires.</span></li><li><strong>Security</strong><span>Protect the data, and make sure that your suppliers protect it as well.</span></li><li><strong>Rights</strong><span>People may ask what you hold, and ask you to correct it.</span></li><li><strong>Registration</strong><span>Organisations that handle personal data must register with the Data Protection Commission.</span></li></ul></figure>
+
+      <h3>Decisions made by machines</h3>
+
+      <p>Section 41 covers decisions that seriously affect a person and are made <mark>only by automatic means</mark>. A person can object in writing. If such a decision has been made, they must be told, and they can ask for it to be considered again within 21 days. Some decisions connected with contracts are exceptions, so take advice about a real case.</p>
+
+      <div class="ex" data-open><div class="ex-h">A refusal without a reason</div><div class="ex-b"><p>A shop used a score to decide who could pay later. A loyal customer was refused, and staff could only say, "The system said no."</p><ul>
+          <li>Nobody could explain the score.</li>
+          <li>The customer told her whole church.</li>
+          <li>A better process lets the tool suggest and <mark>a person decide</mark>, with a reason that can be said aloud.</li></ul></div></div>
+
+      <div class="aside"><span>Read the source</span><p>The <a href="https://dpc.gov.gh/" target="_blank" rel="noopener">Data Protection Commission</a> publishes guidance for organisations. Laws are updated, so check for a newer version, and ask a professional when the stakes are high.</p></div>
+
+      <div class="doit"><span>Do this now</span><p>List the personal data that your process uses. Beside each item, write why you need it. Is there one that you could stop collecting?</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Act 843 applies <mark>whichever tool you use</mark>.</li>
+          <li>Use data for <mark>the purpose it was given for</mark>.</li>
+          <li>For serious decisions, <mark>a person decides and can explain</mark>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l3">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 6.3</b><span class="label">11 minutes</span></div>
+      <h2>Questions for a supplier</h2>
+    </div>
+
+    <div class="flow">
+      <p>A sales meeting is designed to answer the questions that the seller likes. <mark>Bring your own.</mark></p>
+
+      <figure class="lf-fig" data-fig="steps"><figcaption>Eight questions to ask before you sign</figcaption><ol><li><strong>Where is our data kept, and who can see it?</strong><span>Ask for the country and for the names of other companies involved.</span></li><li><strong>Is our data used to train your systems?</strong><span>Ask how to switch it off, and get the answer in writing.</span></li><li><strong>How long do you keep it?</strong><span>Ask how it is deleted when you leave.</span></li><li><strong>What happens after a mistake or a leak?</strong><span>How quickly will they tell you?</span></li><li><strong>How do you know that it works for a business like ours?</strong><span>Ask for evidence from similar customers.</span></li><li><strong>What does it do badly?</strong><span>An honest supplier has an answer.</span></li><li><strong>What will it cost after the trial?</strong><span>Include users, messages, set-up and support.</span></li><li><strong>How do we leave?</strong><span>Which files do you receive, and in what format?</span></li></ol></figure>
+
+      <h3>Listen to how they answer</h3>
+
+      <div class="ex"><div class="ex-h">Two answers to "What does it do badly?"</div><div class="split"><div><span class="who">Good sign</span><p>"It struggles with voice notes and with messages in two languages. Most customers send those to a person."</p></div><div class="bad"><span class="who">Warning sign</span><p>"Nothing, really. It is 99% accurate and it learns by itself."</p></div></div></div>
+
+      <div class="ex" data-open><div class="ex-h">Yaw asks question seven</div><div class="ex-b"><p>The offer said GH¢300 a month. Yaw asked what other customers with 250 messages a month really pay.</p><ul>
+          <li>The answer was GH¢300, plus GH¢1 for each message above 100.</li>
+          <li>That is GH¢300 + GH¢150 = <mark>GH¢450 a month</mark>.</li>
+          <li>Nobody had lied. Nobody had mentioned it either.</li></ul></div></div>
+
+      <div class="doit"><span>Do this now</span><p>Choose one digital tool that you already use. Look for the answers to the first three questions on its website. How long did it take?</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Ask about <mark>data, training, mistakes, cost and leaving</mark>.</li>
+          <li>Get important answers <mark>in writing</mark>.</li>
+          <li>"It has no weaknesses" is <mark>a weakness</mark>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l4">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 6.4</b><span class="label">11 minutes</span></div>
+      <h2>A one-page AI policy</h2>
+    </div>
+
+    <div class="flow">
+      <p>A twenty-page policy protects nobody, because nobody reads it. <mark>One page on the wall is better.</mark> It should help a colleague to decide in ten seconds.</p>
+
+      <figure class="lf-fig" data-fig="steps"><figcaption>What goes on the page</figcaption><ol><li><strong>Why we have it</strong><span>One friendly sentence.</span></li><li><strong>Approved tools</strong><span>A short list, and what each one is for.</span></li><li><strong>Always</strong><span>For example: check facts and figures before you send anything.</span></li><li><strong>Never</strong><span>For example: customer lists, passwords, health details.</span></li><li><strong>Tell people</strong><span>When we say that something was written with AI.</span></li><li><strong>Ask</strong><span>The name of the person who answers questions, and how to report a mistake.</span></li></ol></figure>
+
+      <div class="ex" data-open><div class="ex-h">The page at Mansa Foods</div><div class="ex-b"><p><strong>Why.</strong> AI can save us time. Our customers trust us with their details, and we protect them.</p><p><strong>Approved.</strong> One chat tool, in the business account, for listing order details and for first drafts.</p><p><strong>Always.</strong> Remove names and numbers first. Check every date, price and allergy yourself.</p><p><strong>Never.</strong> Customer lists, payment details, passwords, staff files or health information.</p><p><strong>Tell people.</strong> Automatic first replies say that they are automatic.</p><p><strong>Ask.</strong> Kofi. If something goes wrong, tell him the same day. <mark>Nobody is in trouble for telling us.</mark></p></div></div>
+
+      <h3>Write it with the team</h3>
+
+      <p>Ask people what they already use AI for, and what would help them. If you simply ban everything, people continue in secret, and <mark>you lose the chance to make it safe</mark>.</p>
+
+      <div class="doit"><span>Do this now</span><p>Write the "Always" and "Never" lines for your own workplace. Keep each one under fifteen words.</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>One page that answers a question <mark>in ten seconds</mark>.</li>
+          <li>Say what <mark>is allowed</mark>, not only what is forbidden.</li>
+          <li>Make it <mark>safe to report a mistake</mark>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l5">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 6.5</b><span class="label">11 minutes</span></div>
+      <h2>Keep a record</h2>
+    </div>
+
+    <div class="flow">
+      <p>Six months from now, somebody will ask: "Why does it work like this?" or "Who approved that?" <mark>A short record answers in a minute.</mark></p>
+
+      <figure class="lf-fig" data-fig="compare"><figcaption>Three small records</figcaption><ul><li><strong>The tool list</strong><span>Each tool, its purpose, its owner, its cost and what data it sees.</span></li><li><strong>The change log</strong><span>Each change to the instructions, the price list or the tool: date, change, reason, test result.</span></li><li><strong>The mistake log</strong><span>What happened, who noticed, what was done and what changed afterwards.</span></li></ul></figure>
+
+      <div class="ex" data-open><div class="ex-h">Two lines that saved an afternoon</div><div class="ex-b"><p><strong>Change log, 12 May.</strong> Added the rule "If there are two numbers, write ASK". Reason: 14 read as 40. Test: 20 of 20 cases safe.</p><p><strong>Change log, 3 June.</strong> New price list loaded. Test: 19 of 20. One old menu name corrected, then 20 of 20.</p><ul>
+          <li>In July a customer said that they had been given an old price.</li>
+          <li>Kofi saw at once which list had been in use on that day.</li></ul></div></div>
+
+      <h3>Keep it light</h3>
+
+      <p>If a record takes longer than two minutes, people will stop doing it. A shared sheet with three tabs is enough. <mark>Do not put private customer details in the mistake log.</mark> Write "order 218", not the person's name.</p>
+
+      <div class="aside"><span>Clean up as well</span><p>Decide how long you keep messages, test cases and results. Delete what you no longer need. Data that you do not hold cannot leak.</p></div>
+
+      <div class="doit"><span>Do this now</span><p>Start the tool list today. Write down every AI feature that your team uses, including the ones inside software that you already had.</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Keep <mark>three short lists</mark>: tools, changes, mistakes.</li>
+          <li>Every change has <mark>a date, a reason and a test</mark>.</li>
+          <li>Delete <mark>what you no longer need</mark>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="drill-sec" id="drill">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Module 6 drill</b><span class="label">about 45 minutes</span></div>
+      <h2>Write the rules on one page</h2>
+    </div>
+
+    <div class="flow">
+      <p>You will decide which data your process may use, and write a policy that a colleague could follow today.</p>
+
+      <ol class="numlist">
+          <li><strong>Sort the data.</strong> List at least ten pieces of information that your process uses. Put each one in a group: public, internal, personal or never.</li>
+          <li><strong>Reduce it.</strong> Mark what the tool does not need. Show how you would replace personal details with blanks or invented examples.</li>
+          <li><strong>Question one supplier.</strong> Choose a real AI tool. Use its public pages to answer at least five of the eight questions. Write "not found" where you cannot find the answer.</li>
+          <li><strong>Write the policy.</strong> One page, with the six parts from Lesson 6.4.</li>
+          <li><strong>Test it.</strong> Give the page to somebody and ask three questions, such as "May I paste in this order?" Fix any answer that took more than ten seconds.</li>
+        </ol>
+
+      <h3>What to hand in</h3>
+
+      <p>Your sorted list, your answers about the supplier with links, your policy and what you changed after the test. Do not include real customer details.</p>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Nothing in the "never" group <mark>goes into any tool</mark>.</li>
+          <li>"Not found" is <mark>recorded honestly</mark>.</li>
+          <li>The policy <mark>fits on one page</mark> and names a person.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="col">
+    <div class="colophon">
+      <span>Module 06 of 08 · AI for Business Operations</span>
+      <span>January 2027</span>
+    </div>
+  </div>
+</footer>
+<script type="module" src="/lms/runtime/course-savanna-shell.js"></script>
+<script src="/auth.js" defer></script>
+</body>
+</html>

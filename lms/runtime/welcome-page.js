@@ -72,7 +72,7 @@ const flipPair = (title, pairs) => `
 /* ---------- Meet your guides: the real team, as described on the home page ---------- */
 
 const GUIDES = [
-  ["dee", "Adeolu Deborah Boluwatife", "Founder and Project Lead", "Leads the project and brings together the mentors, partners and live events."],
+  ["dee", "Deborah Boluwatife Adeolu", "Founder and Project Lead", "Leads the project and brings together the mentors, partners and live events."],
   ["amara", "Amara Florence Okeke", "Curriculum Lead", "Designs the learning tracks, module drills and capstone projects."],
   ["tayyaba", "Tayyaba Noor Ansari", "Frontend and STEM Educator Lead", "Makes the site easy to use and writes beginner-friendly tutorials."],
   ["sherif", "Sumaila Sherif", "AI and Entrepreneurship Lead", "Leads the AI tools, startup stories and platform features."],
@@ -247,13 +247,13 @@ const PAGES = [
         </ul>
         ${isPlanned(c) ? "<p>Some modules are still being written. You can finish the ones that are open now and come back for the rest.</p>" : ""}
       </section>
-      <p>Modules 01 to 03 are open to everyone. After that you need a ==free account==. The whole course is free.</p>`,
+      <p>${c.stops.length === 2 ? "Module 01 is open to everyone. You need a ==free account== for the capstone." : "Modules 01 to 03 are open to everyone. After that you need a ==free account==."} The whole course is free.</p>`,
   },
   {
     rawId: "toolkit",
     title: () => "Your Toolkit",
-    body: (c) => `
-      ${renderPhoto(TOOLKIT_PHOTO, { first: true })}
+    body: (c, { courseId }) => `
+      ${renderPhoto(WELCOME_PHOTOS[courseId].toolkit || TOOLKIT_PHOTO, { first: true })}
       <p>You will build these as you go. By the end you have ==a set of tools you can use at work==.</p>
       <ul class="wl-toolkit">
         ${c.toolkit
@@ -266,11 +266,11 @@ const PAGES = [
     rawId: "community",
     title: () => "Community and Code of Conduct",
     ask: () => ["Who could you tell about this course, so that they ask you how it is going?"],
-    body: () => `
-      <figure class="lms-photo">
+    body: (c, { courseId }) => `
+      ${WELCOME_PHOTOS[courseId].community ? renderPhoto(WELCOME_PHOTOS[courseId].community, { first: true }) : `<figure class="lms-photo">
         <img src="/IMAGES/gallery-1.jpg" width="800" height="533" alt="Training graduates holding their certificates at a Data Diaries With Dee event" fetchpriority="high">
         <figcaption>Graduates of our data analytics training with STEMinist.</figcaption>
-      </figure>
+      </figure>`}
       <p>People who learn together ==keep going for longer==. Share your work, ask questions and help someone who is one step behind you.</p>
       ${flipPair("How We Treat Each Other", [
         ["Be kind", "Comment on the work, not the person. Everyone here was a beginner once."],

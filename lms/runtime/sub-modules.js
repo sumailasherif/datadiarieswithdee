@@ -10,10 +10,13 @@ import course02 from "../content/course-02.js";
 import course03 from "../content/course-03.js";
 import course04 from "../content/course-04.js";
 import courseCyber from "../content/course-cyber.js";
+import courseWriting from "../content/course-writing.js";
+import courseHealth from "../content/course-health.js";
+import courseAi from "../content/course-ai.js";
 import { escapeHtml, saveCourseStore } from "./course-sync.js";
 import { renderFlipCards } from "./lesson-layout.js";
 
-const CONTENT = { ...course01, ...course02, ...course03, ...course04, ...courseCyber };
+const CONTENT = { ...course01, ...course02, ...course03, ...course04, ...courseCyber, ...courseWriting, ...courseHealth, ...courseAi };
 
 /* A check is passed with two thirds of the answers right, so 2 of 3 or 3 of 4. */
 const PASS_SHARE = 2 / 3;

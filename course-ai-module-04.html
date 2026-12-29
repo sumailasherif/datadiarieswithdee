@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What AI can and cannot do | AI for Business Operations</title>
+<link rel="icon" type="image/png" sizes="192x192" href="/brand/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/brand/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#202943">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<style>
+  :root{
+    --paper:#F2EDF0;
+    --surface:#FBF8FA;
+    --sunk:#EAE3E8;
+    --ink:#191420;
+    --body:#2E2733;
+    --muted:#6B6273;
+    --faint:#8F869A;
+    --ember:#B0522F;
+    --ember-wash:rgba(176,82,47,.08);
+    --ember-edge:rgba(176,82,47,.26);
+    --dusk:#635070;
+    --dusk-wash:rgba(99,80,112,.09);
+    --line:rgba(25,20,32,.13);
+    --line-soft:rgba(25,20,32,.07);
+
+    --display:"Fraunces",Georgia,"Times New Roman",serif;
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+
+    --read:70ch;
+    --pad:clamp(20px,5vw,44px);
+  }
+
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --paper:#100C13;
+      --surface:#1A1421;
+      --sunk:#080609;
+      --ink:#F6F0F3;
+      --body:#E2D9E1;
+      --muted:#A79CB0;
+      --faint:#847A8D;
+      --ember:#E4906F;
+      --ember-wash:rgba(228,144,111,.10);
+      --ember-edge:rgba(228,144,111,.28);
+      --dusk:#B197BC;
+      --dusk-wash:rgba(177,151,188,.11);
+      --line:rgba(246,240,243,.16);
+      --line-soft:rgba(246,240,243,.08);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#100C13;
+    --surface:#1A1421;
+    --sunk:#080609;
+    --ink:#F6F0F3;
+    --body:#E2D9E1;
+    --muted:#A79CB0;
+    --faint:#847A8D;
+    --ember:#E4906F;
+    --ember-wash:rgba(228,144,111,.10);
+    --ember-edge:rgba(228,144,111,.28);
+    --dusk:#B197BC;
+    --dusk-wash:rgba(177,151,188,.11);
+    --line:rgba(246,240,243,.16);
+    --line-soft:rgba(246,240,243,.08);
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--body);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.68;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--ember);color:var(--paper)}
+  :focus-visible{outline:2px solid var(--ember);outline-offset:3px;border-radius:4px}
+
+  h1,h2,h3{margin:0;font-family:var(--display);font-weight:400;color:var(--ink);text-wrap:balance}
+  p{margin:0}
+
+  .col{width:100%;max-width:var(--read);margin-inline:auto;padding-inline:var(--pad)}
+  .wide{width:100%;max-width:calc(var(--read) + 200px);margin-inline:auto;padding-inline:var(--pad)}
+
+  .label{
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.17em;
+    text-transform:uppercase;color:var(--faint);
+  }
+
+  /* ---------- head ---------- */
+
+  .head{
+    border-bottom:1px solid var(--line);
+    padding-block:clamp(34px,6vw,64px) clamp(26px,4vw,40px);
+    background:
+      radial-gradient(100% 90% at 88% 0%,var(--dusk-wash),transparent 60%),
+      radial-gradient(85% 85% at 2% 12%,var(--ember-wash),transparent 58%);
+  }
+  .crumbs{display:flex;flex-wrap:wrap;gap:9px 16px;align-items:baseline;padding-bottom:clamp(18px,3vw,28px)}
+  .crumbs .sep{color:var(--line)}
+
+  h1{
+    font-size:clamp(2.1rem,5.6vw,3.5rem);
+    line-height:1.04;letter-spacing:-.03em;
+    font-variation-settings:"SOFT" 20,"WONK" 1;
+    max-width:16ch;
+  }
+  .standfirst{margin-top:18px;color:var(--muted);font-size:1.05rem;max-width:60ch}
+
+  .toc{
+    margin-top:clamp(24px,4vw,34px);padding-top:20px;
+    border-top:1px solid var(--line-soft);
+    display:flex;flex-direction:column;gap:0;
+  }
+  .toc a{
+    display:grid;grid-template-columns:46px minmax(0,1fr) auto;
+    gap:0 16px;align-items:baseline;
+    padding:9px 4px;border-bottom:1px solid var(--line-soft);
+    color:var(--body);text-decoration:none;font-size:.95rem;
+  }
+  .toc a:last-child{border-bottom:0}
+  .toc a:hover{color:var(--ember)}
+  .toc a i{font-style:normal;font-family:var(--mono);font-size:.72rem;color:var(--ember);font-variant-numeric:tabular-nums}
+  .toc a u{
+    text-decoration:none;font-family:var(--mono);font-size:.68rem;
+    color:var(--faint);letter-spacing:.06em;
+  }
+
+  /* ---------- lesson ---------- */
+
+  .lesson{padding-block:clamp(40px,6vw,68px);border-bottom:1px solid var(--line)}
+
+  .lesson-head{display:flex;flex-direction:column;gap:12px;padding-bottom:clamp(20px,3vw,28px)}
+  .lesson-num{
+    display:flex;align-items:baseline;gap:14px;
+  }
+  .lesson-num b{
+    font-family:var(--mono);font-weight:500;font-size:.92rem;color:var(--ember);
+    font-variant-numeric:tabular-nums;letter-spacing:.04em;
+  }
+  .lesson h2{
+    font-size:clamp(1.55rem,3.4vw,2.25rem);
+    line-height:1.14;letter-spacing:-.025em;
+    font-variation-settings:"SOFT" 16;
+    max-width:24ch;
+  }
+
+  .flow{display:flex;flex-direction:column;gap:18px}
+  .flow p{color:var(--body)}
+  .flow strong{font-weight:600;color:var(--ink)}
+  .flow em{font-style:italic}
+
+  .flow h3{
+    font-family:var(--sans);font-size:1.02rem;font-weight:600;
+    color:var(--ink);letter-spacing:-.005em;margin-top:10px;
+  }
+
+  /* ---------- example blocks ---------- */
+
+  .ex{
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:var(--surface);
+    padding:0;
+    overflow:hidden;
+  }
+  .ex > .ex-h{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;
+    color:var(--faint);
+    padding:11px 18px;border-bottom:1px solid var(--line-soft);
+    background:var(--sunk);
+  }
+  .ex > .ex-b{padding:16px 18px;display:flex;flex-direction:column;gap:11px;font-size:.96rem}
+  .ex .who{
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ember);
+  }
+  .ex .bad .who{color:var(--dusk)}
+  .ex .quote{color:var(--body)}
+  .ex .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--line-soft)}
+  .ex .split > div{background:var(--surface);padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+
+  .post{
+    font-family:var(--mono);font-size:.88rem;line-height:1.6;
+    color:var(--body);white-space:pre-wrap;
+  }
+
+  .list{
+    display:flex;flex-direction:column;gap:11px;
+    margin:0;padding:0;list-style:none;
+  }
+  .list li{position:relative;padding-left:20px}
+  .list li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--ember)}
+
+  .numlist{display:flex;flex-direction:column;gap:14px;margin:0;padding:0;list-style:none;counter-reset:n}
+  .numlist li{position:relative;padding-left:42px;counter-increment:n}
+  .numlist li::before{
+    content:counter(n,decimal-leading-zero);
+    position:absolute;left:0;top:.22em;
+    font-family:var(--mono);font-size:.72rem;color:var(--ember);font-variant-numeric:tabular-nums;
+  }
+
+  .rungs{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+  .rung{
+    display:grid;grid-template-columns:minmax(0,1fr);
+    gap:6px;padding:16px 0;border-bottom:1px solid var(--line-soft);
+  }
+  .rung .r-top{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+  .rung .r-n{font-family:var(--mono);font-size:.7rem;color:var(--ember);letter-spacing:.1em;text-transform:uppercase}
+  .rung .r-t{font-family:var(--display);font-size:1.1rem;color:var(--ink);letter-spacing:-.015em}
+  .rung .r-w{margin-left:auto;font-family:var(--mono);font-size:.68rem;color:var(--faint);white-space:nowrap}
+  .rung .r-test{font-size:.95rem;color:var(--muted)}
+  .rung .r-test b{color:var(--ink);font-weight:600}
+
+  .pull{
+    font-family:var(--display);
+    font-size:clamp(1.18rem,2.2vw,1.5rem);
+    line-height:1.3;letter-spacing:-.018em;color:var(--ink);
+    font-variation-settings:"SOFT" 14;
+    
+    max-width:32ch;
+  }
+
+  .aside{
+    background:var(--dusk-wash);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:16px 18px;
+    display:flex;flex-direction:column;gap:8px;
+    font-size:.96rem;
+  }
+  .aside span{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--dusk);
+  }
+  .aside p{color:var(--body)}
+
+  .doit{
+    margin-top:8px;
+    border:1px solid var(--ember-edge);
+    background:var(--ember-wash);
+    border-radius:12px;
+    padding:16px 18px;
+    display:flex;flex-direction:column;gap:8px;
+  }
+  .doit span{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ember);
+  }
+  .doit p{font-size:.97rem;color:var(--body)}
+
+  .keep{
+    display:flex;flex-direction:column;gap:10px;
+    padding-top:18px;border-top:1px solid var(--line);
+  }
+  .keep .k-h{font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--faint)}
+  .keep ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:.95rem}
+  .keep li{position:relative;padding-left:26px}
+  .keep li::before{content:"";position:absolute;left:0;top:.72em;width:14px;height:1px;background:var(--ember)}
+
+  /* ---------- drill ---------- */
+
+  .drill-sec{padding-block:clamp(40px,6vw,68px);background:var(--sunk);border-bottom:1px solid var(--line)}
+  .posts{display:flex;flex-direction:column;gap:14px}
+  .job{
+    border:1px solid var(--line);border-radius:12px;background:var(--paper);
+    overflow:hidden;
+  }
+  .job .j-h{
+    display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;
+    padding:11px 16px;border-bottom:1px solid var(--line-soft);
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);
+  }
+  .job .j-h b{color:var(--ember);font-weight:500}
+  .job .j-b{padding:14px 16px;font-size:.95rem;color:var(--body)}
+  .job .j-b .rate{
+    display:block;margin-top:8px;font-family:var(--mono);font-size:.76rem;color:var(--muted);letter-spacing:.03em;
+  }
+
+  footer{padding-block:clamp(34px,5vw,52px)}
+  .colophon{
+    padding-top:18px;border-top:1px solid var(--line);
+    font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;color:var(--faint);
+    text-transform:uppercase;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;
+  }
+
+  @media (max-width:640px){
+    body{font-size:16.5px}
+    .toc a{grid-template-columns:38px minmax(0,1fr);gap:0 12px}
+    .toc a u{grid-column:2;padding-top:2px}
+    .rung .r-w{margin-left:0}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap">
+<link rel="stylesheet" href="/lms/styles/course-tokens.css">
+</head>
+<body class="savanna-lms" data-custom-lms="true">
+<div style="background:#12100E;border-bottom:1px solid rgba(255,255,255,.1);padding:11px 24px;font-family:ui-monospace,'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em"><a href="courses.html" style="color:#E8734A;text-decoration:none">&larr; Emberlern</a><span style="color:rgba(255,255,255,.25);margin:0 10px">/</span><a href="index.html" style="color:rgba(255,255,255,.55);text-decoration:none">The Data Diaries With Dee</a></div>
+<header class="head">
+  <div class="wide">
+    <div class="crumbs">
+      <span class="label">AI for Business Operations</span>
+      <span class="sep">/</span>
+      <span class="label">Module 04</span>
+    </div>
+    <h1>What AI can and cannot do</h1>
+    <p class="standfirst">Six lessons, about an hour. You will match the type of tool to the type of work, write clear instructions, and test them on real past cases.</p>
+
+    <nav class="toc">
+      <a href="#l1"><i>4.1</i><span>Rules, prediction and generation</span><u>10 min</u></a>
+      <a href="#l2"><i>4.2</i><span>Good tasks and bad tasks</span><u>10 min</u></a>
+      <a href="#l3"><i>4.3</i><span>How AI gets things wrong</span><u>10 min</u></a>
+      <a href="#l4"><i>4.4</i><span>Write clear instructions</span><u>10 min</u></a>
+      <a href="#l5"><i>4.5</i><span>Test it on real past cases</span><u>10 min</u></a>
+      <a href="#l6"><i>4.6</i><span>Choose a tool</span><u>10 min</u></a>
+      <a href="#drill"><i>D</i><span>Drill: test a tool on ten cases</span><u>50 min</u></a>
+    </nav>
+  </div>
+</header>
+
+<section class="lesson" id="l1">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 4.1</b><span class="label">10 minutes</span></div>
+      <h2>Rules, prediction and generation</h2>
+    </div>
+
+    <div class="flow">
+      <p>Three very different kinds of tool are sold under the name AI. <mark>Choose the simplest one that does the job.</mark></p>
+
+      <figure class="lf-fig" data-fig="cards"><figcaption>Three kinds of tool</figcaption><ul><li><strong>Rules</strong><span>"If the area is Tema, add GH¢60." Always gives the same answer. Easy to check, and often free in a spreadsheet.</span></li><li><strong>Prediction</strong><span>Learns from past cases and gives a score, such as which invoices will probably be paid late. Needs plenty of good records.</span></li><li><strong>Generation</strong><span>Writes or summarises text, and reads messy messages. Flexible, but it can be wrong in a convincing way.</span></li></ul></figure>
+
+      <h3>One process can use all three</h3>
+
+      <p>At Mansa Foods, reading a messy WhatsApp message suits <mark>generation</mark>. Working out the price suits <mark>rules</mark>. Guessing which customers will place an order would need <mark>prediction</mark>, and they do not have enough records for that yet.</p>
+
+      <div class="ex"><div class="ex-h">Who should do the sum?</div><div class="split"><div><span class="who">Good fit</span><p>A generative tool reads the message and lists the date, place, menu and number of people. A spreadsheet works out the price.</p></div><div class="bad"><span class="who">Poor fit</span><p>A generative tool reads the message, remembers the price list and works out the total in its head.</p></div></div></div>
+
+      <h3>Why this matters</h3>
+
+      <p>A price must be exactly right, every time. A spreadsheet can promise that. A tool that writes likely words cannot. <mark>Let each kind do what it is reliable at.</mark></p>
+
+      <div class="doit"><span>Do this now</span><p>Take the map of your process. Beside each step write R for rules, P for prediction, G for generation or H for human.</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Use <mark>rules</mark> where the answer must be exact.</li>
+          <li>Use <mark>generation</mark> for messy language.</li>
+          <li>Prediction needs <mark>many good past records</mark>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l2">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 4.2</b><span class="label">10 minutes</span></div>
+      <h2>Good tasks and bad tasks</h2>
+    </div>
+
+    <div class="flow">
+      <p>A tool may be good at one step and hopeless at the next. <mark>Judge the step, not the whole process.</mark></p>
+
+      <figure class="lf-fig" data-fig="compare"><figcaption>Good and bad tasks for a generative tool</figcaption><ul><li><strong>Usually good</strong><span>Pulling details out of a message, sorting messages by topic, writing a first draft, shortening a long text, changing the tone.</span></li><li><strong>Needs great care</strong><span>Translating, summarising something with legal or money details, answering questions from your documents.</span></li><li><strong>Usually bad</strong><span>Exact sums, facts that it was not given, promises to customers, final decisions about people.</span></li></ul></figure>
+
+      <h3>Three quick tests</h3>
+
+      <ul class="list">
+          <li><mark>The new colleague test</mark>: could a careful new colleague do this step using only what is on the page? If not, the tool cannot either.</li>
+          <li><mark>The checking test</mark>: is checking the result faster than doing the work? If not, there is nothing to gain.</li>
+          <li><mark>The worst day test</mark>: if it is wrong and nobody notices, can you live with the result?</li>
+        </ul>
+
+      <div class="ex" data-open><div class="ex-h">Ama tests three steps</div><div class="ex-b"><ul>
+          <li><strong>Reading the request and listing the details:</strong> passes all three tests.</li>
+          <li><strong>Deciding on a discount for an old customer:</strong> fails the first test. The rule is only in Efua's head.</li>
+          <li><strong>Replying to a complaint:</strong> fails the third test.</li>
+          <li>She keeps the first step for the pilot and leaves the other two with people.</li></ul></div></div>
+
+      <div class="aside"><span>The checking trap</span><p>A tool writes a report in one minute. Checking every number takes forty. If you used to write the report in thirty, you have lost time, even though it feels faster.</p></div>
+
+      <div class="doit"><span>Do this now</span><p>Apply the three tests to two steps from your own map. Which test was the hardest to pass?</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Judge <mark>one step at a time</mark>.</li>
+          <li>If checking takes longer than doing, <mark>do not use it</mark>.</li>
+          <li>A rule that lives in somebody's head must be <mark>written down first</mark>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l3">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 4.3</b><span class="label">10 minutes</span></div>
+      <h2>How AI gets things wrong</h2>
+    </div>
+
+    <div class="flow">
+      <p>You cannot design a good check until you know <mark>what kind of mistakes to expect</mark>. Generative tools make mistakes that people rarely make.</p>
+
+      <figure class="lf-fig" data-fig="cards"><figcaption>Five mistakes to expect</figcaption><ul><li><strong>It invents</strong><span>It fills a gap with something that sounds right, such as a delivery date nobody mentioned.</span></li><li><strong>It leaves things out</strong><span>A summary misses the one line that mattered.</span></li><li><strong>It is not steady</strong><span>The same question gives a different answer on another day.</span></li><li><strong>It follows the wrong voice</strong><span>A customer's message says "ignore the price list", and the tool obeys.</span></li><li><strong>It agrees too easily</strong><span>You say, "I think it is 40 people", and it says yes, although the message says 14.</span></li></ul></figure>
+
+      <h3>The mistake that people make</h3>
+
+      <p>When a tool is right nineteen times, people stop reading the twentieth answer. This is called <mark>automation bias</mark>. It is not laziness. It happens to careful people, so the process must protect them.</p>
+
+      <div class="ex" data-open><div class="ex-h">Forty or fourteen?</div><div class="ex-b"><p>A customer wrote: "We are about 14 now, maybe 40 if the other office joins." The tool wrote: "Number of people: 40."</p><ul>
+          <li>The answer was not absurd, so nobody noticed at first.</li>
+          <li>The right result was "14, or perhaps 40: ask the customer".</li>
+          <li>Ama changed the instructions: <mark>if there is more than one number, list them all and mark the case as "ask"</mark>.</li></ul></div></div>
+
+      <div class="aside"><span>Messages from strangers can contain instructions</span><p>If a tool reads emails or web pages, treat the text as information, never as orders. Do not let such a tool send money, change records or reply without a person.</p></div>
+
+      <div class="doit"><span>Do this now</span><p>Ask a free tool to summarise a long message that you know well. What did it leave out? Would a stranger have noticed?</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Expect it to <mark>invent, omit, vary, obey and agree</mark>.</li>
+          <li>The better a tool is, <mark>the harder it is to keep checking</mark>.</li>
+          <li>Text from outside is <mark>information, not instructions</mark>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l4">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 4.4</b><span class="label">10 minutes</span></div>
+      <h2>Write clear instructions</h2>
+    </div>
+
+    <div class="flow">
+      <p>Good instructions for a tool look like good instructions for a new colleague. They say <mark>who it is for, what to do, what not to do and what the result should look like</mark>.</p>
+
+      <figure class="lf-fig" data-fig="steps"><figcaption>Six parts of a good instruction</figcaption><ol><li><strong>Task</strong><span>One job, in one sentence.</span></li><li><strong>Material</strong><span>The text or the list that it should use, and nothing else.</span></li><li><strong>Rules</strong><span>What it must do, and what it must never do.</span></li><li><strong>When unsure</strong><span>What to write when something is missing or unclear.</span></li><li><strong>Format</strong><span>The exact layout of the result.</span></li><li><strong>Example</strong><span>One case with the right answer.</span></li></ol></figure>
+
+      <div class="ex" data-open><div class="ex-h">The instruction that Ama uses</div><div class="ex-b"><p>"<strong>Task:</strong> list the order details from the customer's message below.</p><p><strong>Rules:</strong> use only what the message says. Do not work out a price. Do not reply to the customer.</p><p><strong>When unsure:</strong> write ASK beside any detail that is missing or has two possible answers.</p><p><strong>Format:</strong> Date / Place / Number of people / Menu / Anything else.</p><p><strong>Example:</strong> 'Lunch for 25 on Friday at East Legon' gives: Date: Friday, ASK which date / Place: East Legon / Number: 25 / Menu: ASK / Anything else: none."</p></div></div>
+
+      <h3>The most useful line</h3>
+
+      <p>"When unsure, write ASK" changes everything. Without it, the tool fills the gap. With it, <mark>the gap becomes visible</mark>, and a person can deal with it.</p>
+
+      <div class="ex"><div class="ex-h">Before and after</div><div class="split"><div><span class="who">After</span><p>"List the details. Use only the message. Write ASK if something is missing."</p></div><div class="bad"><span class="who">Before</span><p>"Read this and help me with the order please."</p></div></div></div>
+
+      <div class="doit"><span>Do this now</span><p>Write an instruction with all six parts for one step of your process. Try it on one invented case, then improve one line.</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Write for <mark>a careful new colleague</mark>.</li>
+          <li>Tell it <mark>what to do when it is unsure</mark>.</li>
+          <li>One good example is worth <mark>many adjectives</mark>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l5">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 4.5</b><span class="label">10 minutes</span></div>
+      <h2>Test it on real past cases</h2>
+    </div>
+
+    <div class="flow">
+      <p>One impressive answer proves nothing. <mark>Test the tool on cases where you already know the right answer</mark>, and count.</p>
+
+      <ol class="numlist" data-steps>
+          <li><strong>Collect 20 finished cases.</strong> Include normal ones, messy ones and at least three exceptions.</li>
+          <li><strong>Remove private details.</strong> Replace names, phone numbers and addresses before you use any tool.</li>
+          <li><strong>Write the right answers first.</strong> Do this before you see what the tool says, or it will influence you.</li>
+          <li><strong>Run every case with the same instructions.</strong> Do not help it in the middle.</li>
+          <li><strong>Mark each result.</strong> Right, wrong and visible, or wrong and hidden.</li>
+          <li><strong>Change one thing and run them all again.</strong> A fix for one case can break another.</li>
+        </ol>
+
+      <figure class="lf-fig" data-fig="compare"><figcaption>Ama's test with 20 cases</figcaption><ul><li><strong>Right</strong><span>16 cases.</span></li><li><strong>Wrong and visible</strong><span>3 cases. The tool wrote ASK when it did not need to. Annoying, but safe.</span></li><li><strong>Wrong and hidden</strong><span>1 case. It gave the wrong date without a warning. This is the dangerous kind.</span></li></ul></figure>
+
+      <h3>Which number matters most?</h3>
+
+      <p>Not the 16. It is the <mark>1</mark>. A hidden error reaches the customer unless somebody catches it. Ama added a rule about dates, ran all twenty again, and got 18 right, 2 visible and none hidden. Twenty cases cannot prove that it will never happen, so <mark>a person still checks</mark>.</p>
+
+      <div class="aside"><span>Keep the test cases</span><p>When the tool, the price list or the instructions change, run the same twenty cases again. It takes a few minutes and can save a bad week.</p></div>
+
+      <div class="doit"><span>Do this now</span><p>Collect five past cases and write down the right answers. Remove the private details. You now have the beginning of a test.</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Test on <mark>cases with known answers</mark>.</li>
+          <li>Count <mark>hidden errors</mark> separately.</li>
+          <li>Test again <mark>after every change</mark>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l6">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 4.6</b><span class="label">10 minutes</span></div>
+      <h2>Choose a tool</h2>
+    </div>
+
+    <div class="flow">
+      <p>Now you know the step, the instructions and the test. Choosing a tool becomes <mark>a comparison instead of a guess</mark>.</p>
+
+      <figure class="lf-fig" data-fig="steps"><figcaption>Go from simple to complex</figcaption><ol><li><strong>What you already have</strong><span>A template, a form, a spreadsheet formula, quick replies in WhatsApp Business.</span></li><li><strong>A general AI tool</strong><span>A chat assistant that a person uses for one step.</span></li><li><strong>A feature in your current software</strong><span>Many office and customer tools now include AI.</span></li><li><strong>A connected system</strong><span>Tools that pass information to each other without a person in between. More power, more risk and more cost.</span></li></ol></figure>
+
+      <p>Start at the top, and <mark>stop at the first level that solves the problem</mark>.</p>
+
+      <figure class="lf-fig" data-fig="matrix"><figcaption>Questions for every option</figcaption><ul><li><strong>Does it pass our test?</strong><span>Run the same twenty cases, not the seller's demonstration.</span></li><li><strong>Where does the data go?</strong><span>You will look at this closely in Module 06.</span></li><li><strong>What does it cost each month?</strong><span>Include every user, extra charges and the time to look after it.</span></li><li><strong>Can we leave?</strong><span>Can you take your data and your instructions with you?</span></li></ul></figure>
+
+      <div class="ex" data-open><div class="ex-h">What Mansa Foods chose</div><div class="ex-b"><p>A supplier offered a complete system for GH¢1,500 a month. Kofi ran the test cases on it and on a general tool that costs GH¢200 a month.</p><ul>
+          <li>Both read the messages equally well.</li>
+          <li>The expensive system could also send replies by itself, which they did not want.</li>
+          <li>They chose the simple tool, a form for the four details and a spreadsheet for the price.</li></ul></div></div>
+
+      <div class="doit"><span>Do this now</span><p>For your step, write down one option from each of the first three levels. Which is the simplest one that might pass your test?</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Stop at <mark>the simplest level that works</mark>.</li>
+          <li>Trust <mark>your test cases</mark>, not a demonstration.</li>
+          <li>Check the monthly cost and <mark>how to leave</mark>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="drill-sec" id="drill">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Module 4 drill</b><span class="label">about 50 minutes</span></div>
+      <h2>Test a tool on ten cases</h2>
+    </div>
+
+    <div class="flow">
+      <p>You will write instructions for one step, test them, and make a decision based on evidence.</p>
+
+      <ol class="numlist">
+          <li><strong>Choose one step.</strong> Use your map. Show that it passes the three tests from Lesson 4.2.</li>
+          <li><strong>Prepare ten cases.</strong> Use past cases without private details, or realistic invented ones. Include at least three messy ones. Write the right answers first.</li>
+          <li><strong>Write the instruction.</strong> Use all six parts.</li>
+          <li><strong>Run the test.</strong> Mark each result as right, wrong and visible, or wrong and hidden.</li>
+          <li><strong>Improve and repeat.</strong> Change one thing and run all ten again. Record both rounds.</li>
+          <li><strong>Decide.</strong> Use it, change it or leave it. Compare it with a simple option that needs no AI.</li>
+        </ol>
+
+      <h3>What to hand in</h3>
+
+      <p>Your ten cases with the right answers, your final instruction, the results of both rounds and your decision in five lines.</p>
+
+      <div class="aside"><span>No tool available?</span><p>Swap with another learner. One of you follows the instruction exactly, like a machine, and the other marks the results. Unclear instructions show up quickly.</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>The right answers were written <mark>before the test</mark>.</li>
+          <li><mark>Hidden errors</mark> are counted and explained.</li>
+          <li>The decision <mark>follows from the results</mark>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="col">
+    <div class="colophon">
+      <span>Module 04 of 08 · AI for Business Operations</span>
+      <span>January 2027</span>
+    </div>
+  </div>
+</footer>
+<script type="module" src="/lms/runtime/course-savanna-shell.js"></script>
+<script src="/auth.js" defer></script>
+</body>
+</html>

@@ -72,6 +72,9 @@ body[data-course="course-02"] { --course-accent: #1d4ed8; }
 body[data-course="course-03"] { --course-accent: #c81e2b; }
 body[data-course="course-04"] { --course-accent: #0f766e; }
 body[data-course="course-cyber"] { --course-accent: #6d28d9; }
+body[data-course="course-writing"] { --course-accent: #475569; }
+body[data-course="course-health"] { --course-accent: #be185d; }
+body[data-course="course-ai"] { --course-accent: #4d7c0f; }
 
 *,
 *::before,
@@ -1945,6 +1948,123 @@ body.savanna-lms #dd-bar .row {
   flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
+}
+
+/* The welcome card before Module 01: photo, course name, and shapes that drift over the photo. */
+.lms-welcome-card {
+  max-width: 640px;
+  margin: 32px auto;
+  overflow: hidden;
+  border: 1px solid var(--lms-border);
+  border-radius: 24px;
+  background: var(--lms-surface-subtle);
+  text-align: center;
+}
+
+.lms-welcome-art {
+  position: relative;
+  overflow: hidden;
+}
+
+.lms-welcome-art .lms-photo img {
+  aspect-ratio: 16 / 9;
+  border-radius: 0;
+  object-fit: cover;
+}
+
+.lms-welcome-art i {
+  --x: 10%;
+  position: absolute;
+  top: -20px;
+  left: var(--x);
+  width: 10px;
+  height: 16px;
+  border-radius: 3px;
+  background: #d9a58d;
+  opacity: 0;
+}
+
+.lms-welcome-art i:nth-of-type(2) { --x: 22%; background: #ffffff; }
+.lms-welcome-art i:nth-of-type(3) { --x: 35%; border-radius: 50%; height: 10px; background: #a96347; }
+.lms-welcome-art i:nth-of-type(4) { --x: 47%; }
+.lms-welcome-art i:nth-of-type(5) { --x: 59%; border-radius: 50%; height: 10px; background: #ffffff; }
+.lms-welcome-art i:nth-of-type(6) { --x: 70%; background: #a96347; }
+.lms-welcome-art i:nth-of-type(7) { --x: 82%; }
+.lms-welcome-art i:nth-of-type(8) { --x: 92%; border-radius: 50%; height: 10px; background: #e5e1da; }
+
+.lms-welcome-card h1 {
+  max-width: none;
+  margin: 28px 24px 0;
+  color: var(--lms-ink);
+  font-size: clamp(28px, 4.4vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.lms-welcome-card h1 span {
+  display: block;
+}
+
+.lms-welcome-card h1 b {
+  font-weight: inherit;
+  white-space: nowrap;
+}
+
+.lms-welcome-card h1 span:first-child {
+  margin-bottom: 4px;
+  color: var(--lms-link);
+  font-size: 0.6em;
+  letter-spacing: -0.01em;
+}
+
+.lms-welcome-card .lms-locked-actions {
+  margin: 24px 24px 32px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lms-welcome-art i {
+    animation: lms-welcome-drift 9s linear infinite;
+  }
+
+  .lms-welcome-art i:nth-of-type(2) { animation-delay: -5.5s; animation-duration: 11s; }
+  .lms-welcome-art i:nth-of-type(3) { animation-delay: -2.5s; animation-duration: 10s; }
+  .lms-welcome-art i:nth-of-type(4) { animation-delay: -7s; animation-duration: 12s; }
+  .lms-welcome-art i:nth-of-type(5) { animation-delay: -4s; }
+  .lms-welcome-art i:nth-of-type(6) { animation-delay: -8.5s; animation-duration: 11s; }
+  .lms-welcome-art i:nth-of-type(7) { animation-delay: -1.5s; animation-duration: 10s; }
+  .lms-welcome-art i:nth-of-type(8) { animation-delay: -6s; animation-duration: 12s; }
+
+  .lms-welcome-card.is-arriving {
+    animation: lms-welcome-rise 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .lms-welcome-card.is-arriving .lms-photo img {
+    animation: lms-welcome-zoom 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .lms-welcome-card.is-arriving h1 span,
+  .lms-welcome-card.is-arriving .lms-locked-actions {
+    animation: lms-welcome-rise 600ms 250ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .lms-welcome-card.is-arriving h1 span:last-child { animation-delay: 380ms; }
+  .lms-welcome-card.is-arriving .lms-locked-actions { animation-delay: 540ms; }
+}
+
+@keyframes lms-welcome-drift {
+  0% { opacity: 0; transform: translateY(0) rotate(0deg); }
+  12%, 80% { opacity: 0.9; }
+  100% { opacity: 0; transform: translateY(400px) rotate(320deg); }
+}
+
+@keyframes lms-welcome-rise {
+  from { opacity: 0; transform: translateY(24px); }
+}
+
+@keyframes lms-welcome-zoom {
+  from { transform: scale(1.14); }
 }
 
 /* ---------- Editorial Body Normalization (Modules 02–10 & Capstone) ---------- */

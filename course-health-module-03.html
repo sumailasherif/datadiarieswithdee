@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reading AI outputs critically | AI in Health</title>
+<link rel="icon" type="image/png" sizes="192x192" href="/brand/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/brand/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#202943">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<style>
+  :root{
+    --paper:#F2EDF0;
+    --surface:#FBF8FA;
+    --sunk:#EAE3E8;
+    --ink:#191420;
+    --body:#2E2733;
+    --muted:#6B6273;
+    --faint:#8F869A;
+    --ember:#B0522F;
+    --ember-wash:rgba(176,82,47,.08);
+    --ember-edge:rgba(176,82,47,.26);
+    --dusk:#635070;
+    --dusk-wash:rgba(99,80,112,.09);
+    --line:rgba(25,20,32,.13);
+    --line-soft:rgba(25,20,32,.07);
+
+    --display:"Fraunces",Georgia,"Times New Roman",serif;
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+
+    --read:70ch;
+    --pad:clamp(20px,5vw,44px);
+  }
+
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --paper:#100C13;
+      --surface:#1A1421;
+      --sunk:#080609;
+      --ink:#F6F0F3;
+      --body:#E2D9E1;
+      --muted:#A79CB0;
+      --faint:#847A8D;
+      --ember:#E4906F;
+      --ember-wash:rgba(228,144,111,.10);
+      --ember-edge:rgba(228,144,111,.28);
+      --dusk:#B197BC;
+      --dusk-wash:rgba(177,151,188,.11);
+      --line:rgba(246,240,243,.16);
+      --line-soft:rgba(246,240,243,.08);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#100C13;
+    --surface:#1A1421;
+    --sunk:#080609;
+    --ink:#F6F0F3;
+    --body:#E2D9E1;
+    --muted:#A79CB0;
+    --faint:#847A8D;
+    --ember:#E4906F;
+    --ember-wash:rgba(228,144,111,.10);
+    --ember-edge:rgba(228,144,111,.28);
+    --dusk:#B197BC;
+    --dusk-wash:rgba(177,151,188,.11);
+    --line:rgba(246,240,243,.16);
+    --line-soft:rgba(246,240,243,.08);
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--body);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.68;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--ember);color:var(--paper)}
+  :focus-visible{outline:2px solid var(--ember);outline-offset:3px;border-radius:4px}
+
+  h1,h2,h3{margin:0;font-family:var(--display);font-weight:400;color:var(--ink);text-wrap:balance}
+  p{margin:0}
+
+  .col{width:100%;max-width:var(--read);margin-inline:auto;padding-inline:var(--pad)}
+  .wide{width:100%;max-width:calc(var(--read) + 200px);margin-inline:auto;padding-inline:var(--pad)}
+
+  .label{
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.17em;
+    text-transform:uppercase;color:var(--faint);
+  }
+
+  /* ---------- head ---------- */
+
+  .head{
+    border-bottom:1px solid var(--line);
+    padding-block:clamp(34px,6vw,64px) clamp(26px,4vw,40px);
+    background:
+      radial-gradient(100% 90% at 88% 0%,var(--dusk-wash),transparent 60%),
+      radial-gradient(85% 85% at 2% 12%,var(--ember-wash),transparent 58%);
+  }
+  .crumbs{display:flex;flex-wrap:wrap;gap:9px 16px;align-items:baseline;padding-bottom:clamp(18px,3vw,28px)}
+  .crumbs .sep{color:var(--line)}
+
+  h1{
+    font-size:clamp(2.1rem,5.6vw,3.5rem);
+    line-height:1.04;letter-spacing:-.03em;
+    font-variation-settings:"SOFT" 20,"WONK" 1;
+    max-width:16ch;
+  }
+  .standfirst{margin-top:18px;color:var(--muted);font-size:1.05rem;max-width:60ch}
+
+  .toc{
+    margin-top:clamp(24px,4vw,34px);padding-top:20px;
+    border-top:1px solid var(--line-soft);
+    display:flex;flex-direction:column;gap:0;
+  }
+  .toc a{
+    display:grid;grid-template-columns:46px minmax(0,1fr) auto;
+    gap:0 16px;align-items:baseline;
+    padding:9px 4px;border-bottom:1px solid var(--line-soft);
+    color:var(--body);text-decoration:none;font-size:.95rem;
+  }
+  .toc a:last-child{border-bottom:0}
+  .toc a:hover{color:var(--ember)}
+  .toc a i{font-style:normal;font-family:var(--mono);font-size:.72rem;color:var(--ember);font-variant-numeric:tabular-nums}
+  .toc a u{
+    text-decoration:none;font-family:var(--mono);font-size:.68rem;
+    color:var(--faint);letter-spacing:.06em;
+  }
+
+  /* ---------- lesson ---------- */
+
+  .lesson{padding-block:clamp(40px,6vw,68px);border-bottom:1px solid var(--line)}
+
+  .lesson-head{display:flex;flex-direction:column;gap:12px;padding-bottom:clamp(20px,3vw,28px)}
+  .lesson-num{
+    display:flex;align-items:baseline;gap:14px;
+  }
+  .lesson-num b{
+    font-family:var(--mono);font-weight:500;font-size:.92rem;color:var(--ember);
+    font-variant-numeric:tabular-nums;letter-spacing:.04em;
+  }
+  .lesson h2{
+    font-size:clamp(1.55rem,3.4vw,2.25rem);
+    line-height:1.14;letter-spacing:-.025em;
+    font-variation-settings:"SOFT" 16;
+    max-width:24ch;
+  }
+
+  .flow{display:flex;flex-direction:column;gap:18px}
+  .flow p{color:var(--body)}
+  .flow strong{font-weight:600;color:var(--ink)}
+  .flow em{font-style:italic}
+
+  .flow h3{
+    font-family:var(--sans);font-size:1.02rem;font-weight:600;
+    color:var(--ink);letter-spacing:-.005em;margin-top:10px;
+  }
+
+  /* ---------- example blocks ---------- */
+
+  .ex{
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:var(--surface);
+    padding:0;
+    overflow:hidden;
+  }
+  .ex > .ex-h{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;
+    color:var(--faint);
+    padding:11px 18px;border-bottom:1px solid var(--line-soft);
+    background:var(--sunk);
+  }
+  .ex > .ex-b{padding:16px 18px;display:flex;flex-direction:column;gap:11px;font-size:.96rem}
+  .ex .who{
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ember);
+  }
+  .ex .bad .who{color:var(--dusk)}
+  .ex .quote{color:var(--body)}
+  .ex .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--line-soft)}
+  .ex .split > div{background:var(--surface);padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+
+  .post{
+    font-family:var(--mono);font-size:.88rem;line-height:1.6;
+    color:var(--body);white-space:pre-wrap;
+  }
+
+  .list{
+    display:flex;flex-direction:column;gap:11px;
+    margin:0;padding:0;list-style:none;
+  }
+  .list li{position:relative;padding-left:20px}
+  .list li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--ember)}
+
+  .numlist{display:flex;flex-direction:column;gap:14px;margin:0;padding:0;list-style:none;counter-reset:n}
+  .numlist li{position:relative;padding-left:42px;counter-increment:n}
+  .numlist li::before{
+    content:counter(n,decimal-leading-zero);
+    position:absolute;left:0;top:.22em;
+    font-family:var(--mono);font-size:.72rem;color:var(--ember);font-variant-numeric:tabular-nums;
+  }
+
+  .rungs{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+  .rung{
+    display:grid;grid-template-columns:minmax(0,1fr);
+    gap:6px;padding:16px 0;border-bottom:1px solid var(--line-soft);
+  }
+  .rung .r-top{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+  .rung .r-n{font-family:var(--mono);font-size:.7rem;color:var(--ember);letter-spacing:.1em;text-transform:uppercase}
+  .rung .r-t{font-family:var(--display);font-size:1.1rem;color:var(--ink);letter-spacing:-.015em}
+  .rung .r-w{margin-left:auto;font-family:var(--mono);font-size:.68rem;color:var(--faint);white-space:nowrap}
+  .rung .r-test{font-size:.95rem;color:var(--muted)}
+  .rung .r-test b{color:var(--ink);font-weight:600}
+
+  .pull{
+    font-family:var(--display);
+    font-size:clamp(1.18rem,2.2vw,1.5rem);
+    line-height:1.3;letter-spacing:-.018em;color:var(--ink);
+    font-variation-settings:"SOFT" 14;
+    
+    max-width:32ch;
+  }
+
+  .aside{
+    background:var(--dusk-wash);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:16px 18px;
+    display:flex;flex-direction:column;gap:8px;
+    font-size:.96rem;
+  }
+  .aside span{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--dusk);
+  }
+  .aside p{color:var(--body)}
+
+  .doit{
+    margin-top:8px;
+    border:1px solid var(--ember-edge);
+    background:var(--ember-wash);
+    border-radius:12px;
+    padding:16px 18px;
+    display:flex;flex-direction:column;gap:8px;
+  }
+  .doit span{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ember);
+  }
+  .doit p{font-size:.97rem;color:var(--body)}
+
+  .keep{
+    display:flex;flex-direction:column;gap:10px;
+    padding-top:18px;border-top:1px solid var(--line);
+  }
+  .keep .k-h{font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--faint)}
+  .keep ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:.95rem}
+  .keep li{position:relative;padding-left:26px}
+  .keep li::before{content:"";position:absolute;left:0;top:.72em;width:14px;height:1px;background:var(--ember)}
+
+  /* ---------- drill ---------- */
+
+  .drill-sec{padding-block:clamp(40px,6vw,68px);background:var(--sunk);border-bottom:1px solid var(--line)}
+  .posts{display:flex;flex-direction:column;gap:14px}
+  .job{
+    border:1px solid var(--line);border-radius:12px;background:var(--paper);
+    overflow:hidden;
+  }
+  .job .j-h{
+    display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;
+    padding:11px 16px;border-bottom:1px solid var(--line-soft);
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);
+  }
+  .job .j-h b{color:var(--ember);font-weight:500}
+  .job .j-b{padding:14px 16px;font-size:.95rem;color:var(--body)}
+  .job .j-b .rate{
+    display:block;margin-top:8px;font-family:var(--mono);font-size:.76rem;color:var(--muted);letter-spacing:.03em;
+  }
+
+  footer{padding-block:clamp(34px,5vw,52px)}
+  .colophon{
+    padding-top:18px;border-top:1px solid var(--line);
+    font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;color:var(--faint);
+    text-transform:uppercase;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;
+  }
+
+  @media (max-width:640px){
+    body{font-size:16.5px}
+    .toc a{grid-template-columns:38px minmax(0,1fr);gap:0 12px}
+    .toc a u{grid-column:2;padding-top:2px}
+    .rung .r-w{margin-left:0}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap">
+<link rel="stylesheet" href="/lms/styles/course-tokens.css">
+</head>
+<body class="savanna-lms" data-custom-lms="true">
+<div style="background:#12100E;border-bottom:1px solid rgba(255,255,255,.1);padding:11px 24px;font-family:ui-monospace,'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em"><a href="courses.html" style="color:#E8734A;text-decoration:none">&larr; Emberlern</a><span style="color:rgba(255,255,255,.25);margin:0 10px">/</span><a href="index.html" style="color:rgba(255,255,255,.55);text-decoration:none">The Data Diaries With Dee</a></div>
+<header class="head">
+  <div class="wide">
+    <div class="crumbs">
+      <span class="label">AI in Health</span>
+      <span class="sep">/</span>
+      <span class="label">Module 03</span>
+    </div>
+    <h1>Reading AI outputs critically</h1>
+    <p class="standfirst">Four lessons, about 50 minutes. You will break an AI answer into claims, check each one against a trusted reference, and decide what may be used.</p>
+
+    <nav class="toc">
+      <a href="#l1"><i>3.1</i><span>Break the answer into claims</span><u>12 min</u></a>
+      <a href="#l2"><i>3.2</i><span>Check against a trusted reference</span><u>12 min</u></a>
+      <a href="#l3"><i>3.3</i><span>Accuracy is not the whole story</span><u>12 min</u></a>
+      <a href="#l4"><i>3.4</i><span>Use, fix or refuse</span><u>12 min</u></a>
+      <a href="#drill"><i>D</i><span>Drill: check a health leaflet</span><u>45 min</u></a>
+    </nav>
+  </div>
+</header>
+
+<section class="lesson" id="l1">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 3.1</b><span class="label">12 minutes</span></div>
+      <h2>Break the answer into claims</h2>
+    </div>
+
+    <div class="flow">
+      <p>A smooth paragraph is hard to check. A list of separate claims is easy. <mark>A claim is one statement that can be true or false.</mark></p>
+
+      <div class="ex" data-open><div class="ex-h">A paragraph from a chat tool</div><div class="ex-b"><p>"Malaria is spread by mosquitoes, which mostly bite at night. Sleeping under a treated net protects you. Fever always means malaria. The parasite was discovered in 1980."</p><ul>
+          <li>Claim 1: malaria is spread by mosquitoes.</li>
+          <li>Claim 2: these mosquitoes mostly bite at night.</li>
+          <li>Claim 3: sleeping under a treated net helps to protect you.</li>
+          <li>Claim 4: fever always means malaria.</li>
+          <li>Claim 5: the parasite was discovered in 1980.</li></ul></div></div>
+
+      <h3>Now it is easier to see</h3>
+
+      <p>The first three claims agree with the <a href="https://www.who.int/news-room/fact-sheets/detail/malaria" target="_blank" rel="noopener">WHO page on malaria</a>. Claim 4 is false and dangerous, because many illnesses cause fever and a test is needed. Claim 5 is false too: the parasite was discovered in 1880. <mark>One wrong digit moved it by a hundred years.</mark></p>
+
+      <h3>Mark the risky claims first</h3>
+
+      <p>Not every claim matters equally. Check these before anything else:</p>
+
+      <ul class="list">
+          <li><mark>Numbers</mark>, such as doses, dates, percentages and ages.</li>
+          <li><mark>Strong words</mark>, such as always, never, cure, safe and guaranteed.</li>
+          <li><mark>Instructions</mark>, because somebody may follow them.</li>
+          <li><mark>Names and references</mark>, because they are easy to invent.</li>
+        </ul>
+
+      <div class="doit"><span>Do this now</span><p>Take any paragraph about health from a website or a message. Underline each claim, then circle the strong words.</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Turn a paragraph into <mark>a list of claims</mark> before you judge it.</li>
+          <li>Check <mark>numbers, strong words, instructions and references</mark> first.</li>
+          <li>An answer can be mostly right and still be <mark>unsafe</mark>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l2">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 3.2</b><span class="label">12 minutes</span></div>
+      <h2>Check against a trusted reference</h2>
+    </div>
+
+    <div class="flow">
+      <p>Asking the same tool "Are you sure?" is not a check. It may apologise and give a new wrong answer. A check means <mark>comparing the claim with a source that is responsible for being right</mark>.</p>
+
+      <figure class="lf-fig" data-fig="ladder"><figcaption>How much can you lean on it?</figcaption><ol><li><strong>A forwarded message or a random website</strong><span>Do not use it as proof.</span></li><li><strong>A well-known news site or encyclopedia</strong><span>Useful for finding the original source.</span></li><li><strong>An official health body</strong><span>The World Health Organization, the Ghana Health Service or the Ministry of Health.</span></li><li><strong>The current official guideline, read by a trained person</strong><span>The strongest basis for anything about care.</span></li></ol></figure>
+
+      <ol class="numlist" data-steps>
+          <li><strong>Go to the source yourself.</strong> Type the address or use a bookmark. Do not trust a link that the tool gives you until you have opened it.</li>
+          <li><strong>Find the exact sentence.</strong> The page must support this claim, not just the same topic.</li>
+          <li><strong>Check the date.</strong> Health advice changes. Look for "last updated", and for a newer version.</li>
+          <li><strong>Check the place.</strong> Is it meant for Ghana, for the whole world or for another country?</li>
+          <li><strong>Write it down.</strong> Note the claim, the source, the date and the result.</li>
+        </ol>
+
+      <figure class="lf-fig" data-fig="compare"><figcaption>Four possible results</figcaption><ul><li><strong>Supported</strong><span>The source says the same thing.</span></li><li><strong>Contradicted</strong><span>The source says something different. Remove the claim or correct it.</span></li><li><strong>Not found</strong><span>You could not find it. Treat it as unsupported, and do not use it.</span></li><li><strong>Partly true</strong><span>The claim leaves out a condition. Add the missing part.</span></li></ul></figure>
+
+      <div class="aside"><span>References can be invented too</span><p>A chat tool can produce the title of a study, a journal and a year that all look right. Search for the exact title. If you cannot find it, assume that it does not exist.</p></div>
+
+      <div class="doit"><span>Do this now</span><p>Choose one claim from your last exercise. Find the exact sentence that supports it, or contradicts it, on an official page. How long did it take?</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Asking the tool again is <mark>not a check</mark>.</li>
+          <li>The source must support <mark>this claim</mark>, for <mark>this place</mark>, <mark>today</mark>.</li>
+          <li>"Not found" means <mark>do not use it</mark>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l3">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 3.3</b><span class="label">12 minutes</span></div>
+      <h2>Accuracy is not the whole story</h2>
+    </div>
+
+    <div class="flow">
+      <p>A supplier says: "Our tool is 95% accurate." It sounds excellent. <mark>It may still miss most of the people who matter.</mark></p>
+
+      <h3>A simple example with 1,000 people</h3>
+
+      <p>Imagine a condition that 50 of 1,000 people have. A lazy tool says "no" to everybody. It is right for 950 people, so it is <mark>95% accurate</mark>. It also misses all 50 people who are ill.</p>
+
+      <h3>Two better questions</h3>
+
+      <figure class="lf-fig" data-fig="cards"><figcaption>Ask these instead of "How accurate is it?"</figcaption><ul><li><strong>Of the people who have it, how many does it find?</strong><span>This is called sensitivity. A low number means that ill people are sent home.</span></li><li><strong>Of the people who do not have it, how many does it clear?</strong><span>This is called specificity. A low number means that healthy people are worried and tested for nothing.</span></li><li><strong>Of the people it flags, how many really have it?</strong><span>When a condition is rare, this number can be surprisingly small.</span></li></ul></figure>
+
+      <div class="ex" data-open><div class="ex-h">Work it out</div><div class="ex-b"><p>A tool is tested on 1,000 people, and 50 of them have the condition. It finds 45 of the 50. It also flags 95 of the 950 healthy people by mistake.</p><ul>
+          <li>It finds 45 of 50 people who are ill, which is 90%.</li>
+          <li>It clears 855 of 950 healthy people, which is also 90%.</li>
+          <li>It flags 140 people in total, and only 45 of them are ill. That is about <mark>one in three</mark>.</li></ul></div></div>
+
+      <h3>What this means for people</h3>
+
+      <p>A flag from a screening tool is <mark>a reason to test, not a diagnosis</mark>. This is why somebody with a high score on an AI chest X-ray still needs a laboratory test for TB. It is also why a person must explain the result kindly. Two out of three people in our example would be frightened for no reason.</p>
+
+      <div class="doit"><span>Do this now</span><p>Change one number in the example. If the tool found only 30 of the 50 ill people, how would you explain that to a clinic manager in one sentence?</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>"95% accurate" can mean <mark>it finds nobody</mark>.</li>
+          <li>Ask how many ill people it <mark>finds</mark>, and how many healthy people it <mark>clears</mark>.</li>
+          <li>A flag is <mark>a reason to test</mark>, not a diagnosis.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l4">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 3.4</b><span class="label">12 minutes</span></div>
+      <h2>Use, fix or refuse</h2>
+    </div>
+
+    <div class="flow">
+      <p>After checking, you have to decide. <mark>You are responsible for what you pass on</mark>, even if a tool wrote it. "The AI said so" is not a reason.</p>
+
+      <figure class="lf-fig" data-fig="steps"><figcaption>Three decisions</figcaption><ol><li><strong>Use it</strong><span>Every claim is supported, the language is suitable and the right person has approved it.</span></li><li><strong>Fix it</strong><span>The structure is useful, but some claims are wrong, missing or not meant for Ghana. Correct them and check again.</span></li><li><strong>Refuse it</strong><span>You cannot check it, it is about a real person's care, or a mistake could do serious harm.</span></li></ol></figure>
+
+      <h3>What the check does not catch</h3>
+
+      <p>Look for what is missing as well. A leaflet about fever that never says when to go to a clinic may contain no false sentence, and still be unsafe. Ask someone with training: <mark>what would you add?</mark></p>
+
+      <div class="ex" data-open><div class="ex-h">Zainab and the leaflet</div><div class="ex-b"><p>Zainab works for a community radio station. She used a chat tool to draft a leaflet about safe drinking water, and checked nine claims.</p><ul>
+          <li>Seven were supported by WHO pages.</li>
+          <li>One was contradicted, so she corrected it.</li>
+          <li>One could not be found, so she removed it.</li>
+          <li>A public health nurse read the final version and added where to get help. Then it was printed.</li></ul></div></div>
+
+      <h3>Leave a trail</h3>
+
+      <p>Keep a short note with the final text: which tool you used, what you checked, who approved it and on what date. If somebody asks a question in six months, you can answer.</p>
+
+      <div class="aside"><span>When it is about you or your family</span><p>A chat tool can help you prepare questions for an appointment. It cannot examine you. If someone is seriously ill, go to a health facility or call 112, Ghana's emergency number.</p></div>
+
+      <div class="doit"><span>Do this now</span><p>Write the trail note for something you have already made with an AI tool: tool, checks, approval, date. Which part is missing?</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li><mark>Use, fix or refuse</mark>: choose one, and say why.</li>
+          <li>Ask what is <mark>missing</mark>, not only what is wrong.</li>
+          <li>Record the tool, the checks, the approval and the date.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="drill-sec" id="drill">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Module 3 drill</b><span class="label">about 45 minutes</span></div>
+      <h2>Check a health leaflet</h2>
+    </div>
+
+    <div class="flow">
+      <p>You will take a short text that an AI tool wrote, test every claim, and produce a version that you could defend.</p>
+
+      <h3>Get the text</h3>
+
+      <p>Ask a free AI tool: "Write a leaflet of 120 words for adults in Ghana about preventing malaria." If you cannot use one, work with this text.</p>
+
+      <div class="ex" data-open><div class="ex-h">A practice text with planted mistakes</div><div class="ex-b"><p>"Malaria is spread by dirty water. Sleep under an insecticide-treated net every night. If you have a fever, take any leftover medicine at home and rest. Children under five are at higher risk of severe malaria. You cannot catch malaria twice. A test can show whether you have it."</p></div></div>
+
+      <ol class="numlist">
+          <li><strong>List the claims.</strong> Number each one. Mark the risky ones.</li>
+          <li><strong>Check each claim.</strong> Use an official source. Start with the <a href="https://www.who.int/news-room/fact-sheets/detail/malaria" target="_blank" rel="noopener">WHO page on malaria</a>.</li>
+          <li><strong>Record the result.</strong> Use a table with the columns claim, source, date of the page and result: supported, contradicted, partly true or not found.</li>
+          <li><strong>Correct the text.</strong> Remove or fix every claim that is not supported. Add anything important that is missing.</li>
+          <li><strong>Decide.</strong> Write use, fix or refuse, and name the role that should approve the leaflet before it is printed.</li>
+        </ol>
+
+      <h3>What to hand in</h3>
+
+      <p>The original text, your table, your corrected text and your decision.</p>
+
+      <div class="aside"><span>This is practice</span><p>Do not print or share the leaflet. Real health information for the public must be approved by qualified people.</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Every claim has <mark>a source or was removed</mark>.</li>
+          <li>The dangerous instruction <mark>is gone</mark>.</li>
+          <li>The corrected text says <mark>when to get help</mark>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="col">
+    <div class="colophon">
+      <span>Module 03 of 05 · AI in Health</span>
+      <span>January 2027</span>
+    </div>
+  </div>
+</footer>
+<script type="module" src="/lms/runtime/course-savanna-shell.js"></script>
+<script src="/auth.js" defer></script>
+</body>
+</html>

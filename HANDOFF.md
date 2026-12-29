@@ -14,6 +14,13 @@
 - Removed Founder Bio, Corporate Training, and Python Coaching links from the footer (`4bf6a90`).
 - Added Drive photos for 4 team members and displayed only Kambria & She Informed Initiative partners (`69d2b6a`).
 
+- **Welcome card before Module 01:** a new learner who opens Module 01 first sees one card with a course photo, "Welcome to [course name]", a "Start here" button and confetti. It has no other text, on purpose. It is drawn once for every course by `renderWelcomeCard` in `lms/runtime/course-outline.js` (styles: `.lms-welcome-card` in `lms/styles/course-tokens.css`). The name comes from `courseTitle` in `course-sync.js` and the photo from the `card` entry of `WELCOME_PHOTOS` in `lms/content/photos.js`, so a new course gets its card by adding those two. Later modules still use the padlock card. Confetti plays once per page visit and is off for `prefers-reduced-motion`. To see the card, clear the course's saved progress and make sure the demo pass is off.
+- **No repeated pictures:** every course photo is used once only, across all courses. `WELCOME_PHOTOS` (card, hook, overview, toolkit, community) and `GOAL_PHOTOS` (one per milestone and capstone) are in `lms/content/photos.js`; sources are in `IMAGES/lessons/CREDITS.md`. A new course needs its own set.
+- **Sidebar:** shows only the current module. "Show all modules" brings the full list back.
+- **Mark as complete:** opens the next lesson or module, and saves finished modules to the learner's account (`saveAndOpenNext`, `DD.saveModuleDone`). Account progress loads on every device (`addAccountProgress` in `course-sync.js`).
+- **Footers:** seven links at most on the main site, five on the courses page.
+- **Testimonials:** only comments about the community or the training, never ones addressed to Dee. Never invent comments.
+
 ## Notes for Next Session
 - Project-level agent instructions are stored in `AGENTS.md` at the repo root (auto-loaded by Antigravity).
 - Check `git status` before committing if multiple sessions are editing the workspace concurrently.

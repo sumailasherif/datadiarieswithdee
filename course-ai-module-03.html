@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Take a baseline | AI for Business Operations</title>
+<link rel="icon" type="image/png" sizes="192x192" href="/brand/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/brand/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#202943">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<style>
+  :root{
+    --paper:#F2EDF0;
+    --surface:#FBF8FA;
+    --sunk:#EAE3E8;
+    --ink:#191420;
+    --body:#2E2733;
+    --muted:#6B6273;
+    --faint:#8F869A;
+    --ember:#B0522F;
+    --ember-wash:rgba(176,82,47,.08);
+    --ember-edge:rgba(176,82,47,.26);
+    --dusk:#635070;
+    --dusk-wash:rgba(99,80,112,.09);
+    --line:rgba(25,20,32,.13);
+    --line-soft:rgba(25,20,32,.07);
+
+    --display:"Fraunces",Georgia,"Times New Roman",serif;
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+
+    --read:70ch;
+    --pad:clamp(20px,5vw,44px);
+  }
+
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --paper:#100C13;
+      --surface:#1A1421;
+      --sunk:#080609;
+      --ink:#F6F0F3;
+      --body:#E2D9E1;
+      --muted:#A79CB0;
+      --faint:#847A8D;
+      --ember:#E4906F;
+      --ember-wash:rgba(228,144,111,.10);
+      --ember-edge:rgba(228,144,111,.28);
+      --dusk:#B197BC;
+      --dusk-wash:rgba(177,151,188,.11);
+      --line:rgba(246,240,243,.16);
+      --line-soft:rgba(246,240,243,.08);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#100C13;
+    --surface:#1A1421;
+    --sunk:#080609;
+    --ink:#F6F0F3;
+    --body:#E2D9E1;
+    --muted:#A79CB0;
+    --faint:#847A8D;
+    --ember:#E4906F;
+    --ember-wash:rgba(228,144,111,.10);
+    --ember-edge:rgba(228,144,111,.28);
+    --dusk:#B197BC;
+    --dusk-wash:rgba(177,151,188,.11);
+    --line:rgba(246,240,243,.16);
+    --line-soft:rgba(246,240,243,.08);
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--body);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.68;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--ember);color:var(--paper)}
+  :focus-visible{outline:2px solid var(--ember);outline-offset:3px;border-radius:4px}
+
+  h1,h2,h3{margin:0;font-family:var(--display);font-weight:400;color:var(--ink);text-wrap:balance}
+  p{margin:0}
+
+  .col{width:100%;max-width:var(--read);margin-inline:auto;padding-inline:var(--pad)}
+  .wide{width:100%;max-width:calc(var(--read) + 200px);margin-inline:auto;padding-inline:var(--pad)}
+
+  .label{
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.17em;
+    text-transform:uppercase;color:var(--faint);
+  }
+
+  /* ---------- head ---------- */
+
+  .head{
+    border-bottom:1px solid var(--line);
+    padding-block:clamp(34px,6vw,64px) clamp(26px,4vw,40px);
+    background:
+      radial-gradient(100% 90% at 88% 0%,var(--dusk-wash),transparent 60%),
+      radial-gradient(85% 85% at 2% 12%,var(--ember-wash),transparent 58%);
+  }
+  .crumbs{display:flex;flex-wrap:wrap;gap:9px 16px;align-items:baseline;padding-bottom:clamp(18px,3vw,28px)}
+  .crumbs .sep{color:var(--line)}
+
+  h1{
+    font-size:clamp(2.1rem,5.6vw,3.5rem);
+    line-height:1.04;letter-spacing:-.03em;
+    font-variation-settings:"SOFT" 20,"WONK" 1;
+    max-width:16ch;
+  }
+  .standfirst{margin-top:18px;color:var(--muted);font-size:1.05rem;max-width:60ch}
+
+  .toc{
+    margin-top:clamp(24px,4vw,34px);padding-top:20px;
+    border-top:1px solid var(--line-soft);
+    display:flex;flex-direction:column;gap:0;
+  }
+  .toc a{
+    display:grid;grid-template-columns:46px minmax(0,1fr) auto;
+    gap:0 16px;align-items:baseline;
+    padding:9px 4px;border-bottom:1px solid var(--line-soft);
+    color:var(--body);text-decoration:none;font-size:.95rem;
+  }
+  .toc a:last-child{border-bottom:0}
+  .toc a:hover{color:var(--ember)}
+  .toc a i{font-style:normal;font-family:var(--mono);font-size:.72rem;color:var(--ember);font-variant-numeric:tabular-nums}
+  .toc a u{
+    text-decoration:none;font-family:var(--mono);font-size:.68rem;
+    color:var(--faint);letter-spacing:.06em;
+  }
+
+  /* ---------- lesson ---------- */
+
+  .lesson{padding-block:clamp(40px,6vw,68px);border-bottom:1px solid var(--line)}
+
+  .lesson-head{display:flex;flex-direction:column;gap:12px;padding-bottom:clamp(20px,3vw,28px)}
+  .lesson-num{
+    display:flex;align-items:baseline;gap:14px;
+  }
+  .lesson-num b{
+    font-family:var(--mono);font-weight:500;font-size:.92rem;color:var(--ember);
+    font-variant-numeric:tabular-nums;letter-spacing:.04em;
+  }
+  .lesson h2{
+    font-size:clamp(1.55rem,3.4vw,2.25rem);
+    line-height:1.14;letter-spacing:-.025em;
+    font-variation-settings:"SOFT" 16;
+    max-width:24ch;
+  }
+
+  .flow{display:flex;flex-direction:column;gap:18px}
+  .flow p{color:var(--body)}
+  .flow strong{font-weight:600;color:var(--ink)}
+  .flow em{font-style:italic}
+
+  .flow h3{
+    font-family:var(--sans);font-size:1.02rem;font-weight:600;
+    color:var(--ink);letter-spacing:-.005em;margin-top:10px;
+  }
+
+  /* ---------- example blocks ---------- */
+
+  .ex{
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:var(--surface);
+    padding:0;
+    overflow:hidden;
+  }
+  .ex > .ex-h{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;
+    color:var(--faint);
+    padding:11px 18px;border-bottom:1px solid var(--line-soft);
+    background:var(--sunk);
+  }
+  .ex > .ex-b{padding:16px 18px;display:flex;flex-direction:column;gap:11px;font-size:.96rem}
+  .ex .who{
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ember);
+  }
+  .ex .bad .who{color:var(--dusk)}
+  .ex .quote{color:var(--body)}
+  .ex .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--line-soft)}
+  .ex .split > div{background:var(--surface);padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+
+  .post{
+    font-family:var(--mono);font-size:.88rem;line-height:1.6;
+    color:var(--body);white-space:pre-wrap;
+  }
+
+  .list{
+    display:flex;flex-direction:column;gap:11px;
+    margin:0;padding:0;list-style:none;
+  }
+  .list li{position:relative;padding-left:20px}
+  .list li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--ember)}
+
+  .numlist{display:flex;flex-direction:column;gap:14px;margin:0;padding:0;list-style:none;counter-reset:n}
+  .numlist li{position:relative;padding-left:42px;counter-increment:n}
+  .numlist li::before{
+    content:counter(n,decimal-leading-zero);
+    position:absolute;left:0;top:.22em;
+    font-family:var(--mono);font-size:.72rem;color:var(--ember);font-variant-numeric:tabular-nums;
+  }
+
+  .rungs{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+  .rung{
+    display:grid;grid-template-columns:minmax(0,1fr);
+    gap:6px;padding:16px 0;border-bottom:1px solid var(--line-soft);
+  }
+  .rung .r-top{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+  .rung .r-n{font-family:var(--mono);font-size:.7rem;color:var(--ember);letter-spacing:.1em;text-transform:uppercase}
+  .rung .r-t{font-family:var(--display);font-size:1.1rem;color:var(--ink);letter-spacing:-.015em}
+  .rung .r-w{margin-left:auto;font-family:var(--mono);font-size:.68rem;color:var(--faint);white-space:nowrap}
+  .rung .r-test{font-size:.95rem;color:var(--muted)}
+  .rung .r-test b{color:var(--ink);font-weight:600}
+
+  .pull{
+    font-family:var(--display);
+    font-size:clamp(1.18rem,2.2vw,1.5rem);
+    line-height:1.3;letter-spacing:-.018em;color:var(--ink);
+    font-variation-settings:"SOFT" 14;
+    
+    max-width:32ch;
+  }
+
+  .aside{
+    background:var(--dusk-wash);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:16px 18px;
+    display:flex;flex-direction:column;gap:8px;
+    font-size:.96rem;
+  }
+  .aside span{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--dusk);
+  }
+  .aside p{color:var(--body)}
+
+  .doit{
+    margin-top:8px;
+    border:1px solid var(--ember-edge);
+    background:var(--ember-wash);
+    border-radius:12px;
+    padding:16px 18px;
+    display:flex;flex-direction:column;gap:8px;
+  }
+  .doit span{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ember);
+  }
+  .doit p{font-size:.97rem;color:var(--body)}
+
+  .keep{
+    display:flex;flex-direction:column;gap:10px;
+    padding-top:18px;border-top:1px solid var(--line);
+  }
+  .keep .k-h{font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--faint)}
+  .keep ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:.95rem}
+  .keep li{position:relative;padding-left:26px}
+  .keep li::before{content:"";position:absolute;left:0;top:.72em;width:14px;height:1px;background:var(--ember)}
+
+  /* ---------- drill ---------- */
+
+  .drill-sec{padding-block:clamp(40px,6vw,68px);background:var(--sunk);border-bottom:1px solid var(--line)}
+  .posts{display:flex;flex-direction:column;gap:14px}
+  .job{
+    border:1px solid var(--line);border-radius:12px;background:var(--paper);
+    overflow:hidden;
+  }
+  .job .j-h{
+    display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;
+    padding:11px 16px;border-bottom:1px solid var(--line-soft);
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);
+  }
+  .job .j-h b{color:var(--ember);font-weight:500}
+  .job .j-b{padding:14px 16px;font-size:.95rem;color:var(--body)}
+  .job .j-b .rate{
+    display:block;margin-top:8px;font-family:var(--mono);font-size:.76rem;color:var(--muted);letter-spacing:.03em;
+  }
+
+  footer{padding-block:clamp(34px,5vw,52px)}
+  .colophon{
+    padding-top:18px;border-top:1px solid var(--line);
+    font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;color:var(--faint);
+    text-transform:uppercase;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;
+  }
+
+  @media (max-width:640px){
+    body{font-size:16.5px}
+    .toc a{grid-template-columns:38px minmax(0,1fr);gap:0 12px}
+    .toc a u{grid-column:2;padding-top:2px}
+    .rung .r-w{margin-left:0}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap">
+<link rel="stylesheet" href="/lms/styles/course-tokens.css">
+</head>
+<body class="savanna-lms" data-custom-lms="true">
+<div style="background:#12100E;border-bottom:1px solid rgba(255,255,255,.1);padding:11px 24px;font-family:ui-monospace,'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em"><a href="courses.html" style="color:#E8734A;text-decoration:none">&larr; Emberlern</a><span style="color:rgba(255,255,255,.25);margin:0 10px">/</span><a href="index.html" style="color:rgba(255,255,255,.55);text-decoration:none">The Data Diaries With Dee</a></div>
+<header class="head">
+  <div class="wide">
+    <div class="crumbs">
+      <span class="label">AI for Business Operations</span>
+      <span class="sep">/</span>
+      <span class="label">Module 03</span>
+    </div>
+    <h1>Take a baseline</h1>
+    <p class="standfirst">Five lessons, about 55 minutes. You will measure how the process performs today, so that you can prove later whether anything improved.</p>
+
+    <nav class="toc">
+      <a href="#l1"><i>3.1</i><span>Why measure first</span><u>11 min</u></a>
+      <a href="#l2"><i>3.2</i><span>Measure time and volume</span><u>11 min</u></a>
+      <a href="#l3"><i>3.3</i><span>Count errors and repeated work</span><u>11 min</u></a>
+      <a href="#l4"><i>3.4</i><span>What it costs today</span><u>11 min</u></a>
+      <a href="#l5"><i>3.5</i><span>A baseline that others will trust</span><u>11 min</u></a>
+      <a href="#drill"><i>D</i><span>Drill: write your baseline</span><u>50 min</u></a>
+    </nav>
+  </div>
+</header>
+
+<section class="lesson" id="l1">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 3.1</b><span class="label">11 minutes</span></div>
+      <h2>Why measure first</h2>
+    </div>
+
+    <div class="flow">
+      <p>A <mark>baseline</mark> is a picture of how things are before you change them. Without one, the end of the project is an argument about feelings.</p>
+
+      <div class="ex"><div class="ex-h">Two conversations three months later</div><div class="split"><div><span class="who">With a baseline</span><p>"Each request took 14 minutes, and now it takes 8. Here are 60 cases from before and 60 from after."</p></div><div class="bad"><span class="who">Without a baseline</span><p>"It feels faster." "Does it? I think customers complain more."</p></div></div></div>
+
+      <h3>You cannot go back</h3>
+
+      <p>You can measure the old way of working <mark>only while people are still using it</mark>. Once the new tool starts, that chance has gone. This is the step that people skip most often, and regret most.</p>
+
+      <h3>Measure what you may lose</h3>
+
+      <p>Speed is easy to improve if you stop caring about quality. Choose at least one measure for each of these.</p>
+
+      <figure class="lf-fig" data-fig="cards"><figcaption>Four things to measure</figcaption><ul><li><strong>Time</strong><span>How long people work, and how long customers wait.</span></li><li><strong>Volume</strong><span>How many cases there are.</span></li><li><strong>Quality</strong><span>How many are wrong, incomplete or have to be done again.</span></li><li><strong>Experience</strong><span>What customers and staff say about it.</span></li></ul></figure>
+
+      <div class="ex" data-open><div class="ex-h">Efua is impatient</div><div class="ex-b"><p>"Can we not just start?" asked Efua. Kofi offered her a deal: one normal week of measuring, using a sheet that takes Ama ten seconds for each case.</p><ul>
+          <li>In that week they counted 60 requests.</li>
+          <li>They also learned that nobody could say how often prices were wrong.</li>
+          <li>Efua now asks for that number every month.</li></ul></div></div>
+
+      <div class="doit"><span>Do this now</span><p>For your process, write down one question that somebody will ask at the end, such as "Did it really save time?" What number would answer it?</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Measure <mark>before</mark> you change anything.</li>
+          <li>Always measure <mark>quality as well as speed</mark>.</li>
+          <li>One normal week is often <mark>enough to begin</mark>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l2">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 3.2</b><span class="label">11 minutes</span></div>
+      <h2>Measure time and volume</h2>
+    </div>
+
+    <div class="flow">
+      <p>There are two different times, and people often confuse them. <mark>Work time</mark> is how long somebody is busy. <mark>Waiting time</mark> is how long the customer waits from start to finish.</p>
+
+      <ol class="numlist" data-steps>
+          <li><strong>Decide the start and the end.</strong> Use the ones on your one-page choice. Do not change them later.</li>
+          <li><strong>Make a tiny sheet.</strong> Five columns: case number, time started, time finished, minutes of work, notes.</li>
+          <li><strong>Record every case for one normal week.</strong> Not a holiday, and not the busiest week of the year.</li>
+          <li><strong>Count the volume.</strong> The number of cases matters as much as the minutes.</li>
+          <li><strong>Use the middle value.</strong> Put the times in order and take the one in the middle. This is the median, and one strange case does not move it much.</li>
+        </ol>
+
+      <figure class="lf-fig" data-fig="compare"><figcaption>One week at Mansa Foods</figcaption><ul><li><strong>Volume</strong><span>60 price requests.</span></li><li><strong>Work time</strong><span>14 minutes for each request. That is 840 minutes, or 14 hours a week.</span></li><li><strong>Waiting time</strong><span>A median of 3 hours, after the simple fixes from Module 02.</span></li></ul></figure>
+
+      <h3>Why the middle value?</h3>
+
+      <p>Imagine five waits: 1, 2, 3, 3 and 26 hours. The average is 7 hours, which describes nobody. The median is 3 hours. <mark>Report the median, and mention the worst case beside it.</mark></p>
+
+      <div class="aside"><span>Do not use a stopwatch on people</span><p>Let them write down their own times, and explain what the numbers are for. If people think the numbers will be used against them, the numbers will be wrong.</p></div>
+
+      <div class="doit"><span>Do this now</span><p>Record your next five cases in a small sheet. How different are the shortest and the longest?</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li><mark>Work time</mark> and <mark>waiting time</mark> are different.</li>
+          <li>Minutes for each case × number of cases = <mark>the real load</mark>.</li>
+          <li>Report the <mark>median and the worst case</mark>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l3">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 3.3</b><span class="label">11 minutes</span></div>
+      <h2>Count errors and repeated work</h2>
+    </div>
+
+    <div class="flow">
+      <p>Work that is done twice is invisible, because it looks like normal work. <mark>Count it separately.</mark></p>
+
+      <h3>Say what an error is</h3>
+
+      <p>Before you count, write a definition that two people would use in the same way. At Mansa Foods: <mark>a price is wrong if it had to be changed after it was sent</mark>, for any reason except a change that the customer asked for.</p>
+
+      <figure class="lf-fig" data-fig="compare"><figcaption>Vague and countable</figcaption><ul><li><strong>"Some prices are not good"</strong><span>"9 of 60 prices were corrected after they were sent."</span></li><li><strong>"Customers are unhappy"</strong><span>"4 customers asked again because they had no answer after one day."</span></li><li><strong>"The address is often wrong"</strong><span>"6 of 45 deliveries went to an incomplete address."</span></li></ul></figure>
+
+      <h3>Add the cost of correcting</h3>
+
+      <ul class="list">
+          <li>9 of 60 prices were wrong, which is <mark>15%</mark>.</li>
+          <li>Correcting one takes about 20 minutes: finding the mistake, a call and a new message.</li>
+          <li>That is 180 minutes, or <mark>3 hours a week</mark>, that no timetable shows.</li>
+        </ul>
+
+      <div class="ex" data-open><div class="ex-h">Why were they wrong?</div><div class="ex-b"><p>Kofi wrote the reason beside each of the nine errors.</p><ul>
+          <li>4 used an old price list.</li>
+          <li>3 had the wrong transport price.</li>
+          <li>2 were simple slips in the sum.</li>
+          <li>Seven of the nine came from <mark>out-of-date information</mark>. A clever tool with the old price list would make the same mistakes, only faster.</li></ul></div></div>
+
+      <div class="doit"><span>Do this now</span><p>Write a definition of an error for your process. Ask a colleague to apply it to five old cases. Did you count the same ones?</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Write <mark>a definition</mark> before you count.</li>
+          <li>Repeated work has <mark>its own hours</mark>.</li>
+          <li>Record <mark>the reason</mark> for every error.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l4">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 3.4</b><span class="label">11 minutes</span></div>
+      <h2>What it costs today</h2>
+    </div>
+
+    <div class="flow">
+      <p>Owners make decisions with money, so translate the hours. Keep the sum simple, and <mark>show every assumption</mark>.</p>
+
+      <figure class="lf-fig" data-fig="steps"><figcaption>From minutes to money</figcaption><ol><li><strong>Work</strong><span>60 requests × 14 minutes = 14 hours a week.</span></li><li><strong>Repeated work</strong><span>9 corrections × 20 minutes = 3 hours a week.</span></li><li><strong>Total time</strong><span>17 hours a week.</span></li><li><strong>Cost of an hour</strong><span>GH¢25, including pay and other staff costs. This is an invented figure.</span></li><li><strong>Cost of the process</strong><span>17 × 25 = GH¢425 a week.</span></li></ol></figure>
+
+      <h3>What the sum leaves out</h3>
+
+      <ul class="list">
+          <li>Customers who <mark>stopped waiting</mark> and bought somewhere else.</li>
+          <li>The work that Ama <mark>did not do</mark> during those 17 hours.</li>
+          <li>The stress of a queue that never becomes empty.</li>
+        </ul>
+
+      <p>Name these in words. Do not invent numbers for them. <mark>One invented number makes people doubt all the others.</mark></p>
+
+      <div class="ex" data-open><div class="ex-h">Two ways to say it</div><div class="ex-b"><p>Kofi's first draft said: "This process costs us over GH¢20,000 a year!" Efua asked how he knew.</p><ul>
+          <li>He showed her the sum: GH¢425 × 48 working weeks = GH¢20,400.</li>
+          <li>She asked where the GH¢25 came from, and they checked it together against the pay records.</li>
+          <li>It was right. Now <mark>she believed the total</mark>, because she had tested it herself.</li></ul></div></div>
+
+      <div class="aside"><span>Hours are not the same as cash</span><p>If Ama saves five hours, her pay does not go down. The hours are worth something only if they are used well. You will return to this in Module 08.</p></div>
+
+      <div class="doit"><span>Do this now</span><p>Work out the weekly cost of your process. Write each assumption on its own line, so that somebody can change it.</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Hours × cost of an hour = <mark>a number that an owner understands</mark>.</li>
+          <li><mark>Show the assumptions</mark>, and let people change them.</li>
+          <li>Name what you cannot measure, but <mark>do not invent a number</mark>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l5">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 3.5</b><span class="label">11 minutes</span></div>
+      <h2>A baseline that others will trust</h2>
+    </div>
+
+    <div class="flow">
+      <p>One page is enough. It should let somebody who was not there <mark>understand the numbers and repeat them</mark>.</p>
+
+      <figure class="lf-fig" data-fig="steps"><figcaption>What goes on the page</figcaption><ol><li><strong>What was measured</strong><span>The process, with its start and its end.</span></li><li><strong>When and how</strong><span>The dates, the number of cases and who recorded them.</span></li><li><strong>The results</strong><span>Volume, work time, waiting time, errors and cost.</span></li><li><strong>What was unusual</strong><span>A holiday, a sick colleague or a very large order.</span></li><li><strong>What is not known</strong><span>The gaps, stated plainly.</span></li></ol></figure>
+
+      <div class="ex" data-open><div class="ex-h">The baseline at Mansa Foods</div><div class="ex-b"><p><strong>Measured:</strong> price requests, from the first message until a correct price is sent.</p><p><strong>When:</strong> one normal week, 60 requests, recorded by Ama and checked by Kofi.</p><p><strong>Results:</strong> 14 minutes of work for each request, a median wait of 3 hours, 9 of 60 prices corrected, 17 hours a week, GH¢425 a week.</p><p><strong>Unusual:</strong> one request for 600 people was left out of the times and reported separately.</p><p><strong>Not known:</strong> how many customers left without an order.</p></div></div>
+
+      <h3>Set the target now</h3>
+
+      <p>Choose what success looks like <mark>before you see any results</mark>. At Mansa Foods: at least five hours saved each week, no more than 9 corrections in 60, and a median wait of under one hour. If you choose the target afterwards, every result can be called a success.</p>
+
+      <div class="doit"><span>Do this now</span><p>Give your baseline page to somebody and ask, "What would you not believe?" Fix that part first.</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Somebody else should be able to <mark>repeat your measurement</mark>.</li>
+          <li>Say what was <mark>unusual and unknown</mark>.</li>
+          <li>Set the target <mark>before the pilot begins</mark>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="drill-sec" id="drill">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Module 3 drill</b><span class="label">about 50 minutes</span></div>
+      <h2>Write your baseline</h2>
+    </div>
+
+    <div class="flow">
+      <p>You will measure your process and present the result on one page.</p>
+
+      <h3>Get the numbers</h3>
+
+      <p>If you can, record a real week. If you cannot, build a realistic sample of <mark>20 cases</mark> in a spreadsheet, with the time started, the time finished, the minutes of work and whether each case had to be corrected. Include two unusual cases.</p>
+
+      <ol class="numlist">
+          <li><strong>Write your definitions.</strong> Say when a case starts, when it ends, and what counts as an error.</li>
+          <li><strong>Work out the times.</strong> Give the median work time, the median wait and the longest wait.</li>
+          <li><strong>Count the errors.</strong> Give the count, the percentage and the main reasons.</li>
+          <li><strong>Work out the cost.</strong> Show each assumption on its own line.</li>
+          <li><strong>Set three targets.</strong> One for time, one for quality, and one thing that must not get worse.</li>
+          <li><strong>Put it on one page.</strong> Use the five parts from Lesson 3.5.</li>
+        </ol>
+
+      <h3>What to hand in</h3>
+
+      <p>Your spreadsheet and your one-page baseline. If the cases are invented, say so on the page.</p>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>The page has <mark>counts as well as percentages</mark>.</li>
+          <li>The assumptions <mark>can be changed by the reader</mark>.</li>
+          <li>The targets were written <mark>before any new tool was tried</mark>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="col">
+    <div class="colophon">
+      <span>Module 03 of 08 · AI for Business Operations</span>
+      <span>January 2027</span>
+    </div>
+  </div>
+</footer>
+<script type="module" src="/lms/runtime/course-savanna-shell.js"></script>
+<script src="/auth.js" defer></script>
+</body>
+</html>

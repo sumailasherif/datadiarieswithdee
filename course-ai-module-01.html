@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pick the right process | AI for Business Operations</title>
+<link rel="icon" type="image/png" sizes="192x192" href="/brand/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/brand/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#202943">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<style>
+  :root{
+    --paper:#F2EDF0;
+    --surface:#FBF8FA;
+    --sunk:#EAE3E8;
+    --ink:#191420;
+    --body:#2E2733;
+    --muted:#6B6273;
+    --faint:#8F869A;
+    --ember:#B0522F;
+    --ember-wash:rgba(176,82,47,.08);
+    --ember-edge:rgba(176,82,47,.26);
+    --dusk:#635070;
+    --dusk-wash:rgba(99,80,112,.09);
+    --line:rgba(25,20,32,.13);
+    --line-soft:rgba(25,20,32,.07);
+
+    --display:"Fraunces",Georgia,"Times New Roman",serif;
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+
+    --read:70ch;
+    --pad:clamp(20px,5vw,44px);
+  }
+
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --paper:#100C13;
+      --surface:#1A1421;
+      --sunk:#080609;
+      --ink:#F6F0F3;
+      --body:#E2D9E1;
+      --muted:#A79CB0;
+      --faint:#847A8D;
+      --ember:#E4906F;
+      --ember-wash:rgba(228,144,111,.10);
+      --ember-edge:rgba(228,144,111,.28);
+      --dusk:#B197BC;
+      --dusk-wash:rgba(177,151,188,.11);
+      --line:rgba(246,240,243,.16);
+      --line-soft:rgba(246,240,243,.08);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#100C13;
+    --surface:#1A1421;
+    --sunk:#080609;
+    --ink:#F6F0F3;
+    --body:#E2D9E1;
+    --muted:#A79CB0;
+    --faint:#847A8D;
+    --ember:#E4906F;
+    --ember-wash:rgba(228,144,111,.10);
+    --ember-edge:rgba(228,144,111,.28);
+    --dusk:#B197BC;
+    --dusk-wash:rgba(177,151,188,.11);
+    --line:rgba(246,240,243,.16);
+    --line-soft:rgba(246,240,243,.08);
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--body);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.68;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--ember);color:var(--paper)}
+  :focus-visible{outline:2px solid var(--ember);outline-offset:3px;border-radius:4px}
+
+  h1,h2,h3{margin:0;font-family:var(--display);font-weight:400;color:var(--ink);text-wrap:balance}
+  p{margin:0}
+
+  .col{width:100%;max-width:var(--read);margin-inline:auto;padding-inline:var(--pad)}
+  .wide{width:100%;max-width:calc(var(--read) + 200px);margin-inline:auto;padding-inline:var(--pad)}
+
+  .label{
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.17em;
+    text-transform:uppercase;color:var(--faint);
+  }
+
+  /* ---------- head ---------- */
+
+  .head{
+    border-bottom:1px solid var(--line);
+    padding-block:clamp(34px,6vw,64px) clamp(26px,4vw,40px);
+    background:
+      radial-gradient(100% 90% at 88% 0%,var(--dusk-wash),transparent 60%),
+      radial-gradient(85% 85% at 2% 12%,var(--ember-wash),transparent 58%);
+  }
+  .crumbs{display:flex;flex-wrap:wrap;gap:9px 16px;align-items:baseline;padding-bottom:clamp(18px,3vw,28px)}
+  .crumbs .sep{color:var(--line)}
+
+  h1{
+    font-size:clamp(2.1rem,5.6vw,3.5rem);
+    line-height:1.04;letter-spacing:-.03em;
+    font-variation-settings:"SOFT" 20,"WONK" 1;
+    max-width:16ch;
+  }
+  .standfirst{margin-top:18px;color:var(--muted);font-size:1.05rem;max-width:60ch}
+
+  .toc{
+    margin-top:clamp(24px,4vw,34px);padding-top:20px;
+    border-top:1px solid var(--line-soft);
+    display:flex;flex-direction:column;gap:0;
+  }
+  .toc a{
+    display:grid;grid-template-columns:46px minmax(0,1fr) auto;
+    gap:0 16px;align-items:baseline;
+    padding:9px 4px;border-bottom:1px solid var(--line-soft);
+    color:var(--body);text-decoration:none;font-size:.95rem;
+  }
+  .toc a:last-child{border-bottom:0}
+  .toc a:hover{color:var(--ember)}
+  .toc a i{font-style:normal;font-family:var(--mono);font-size:.72rem;color:var(--ember);font-variant-numeric:tabular-nums}
+  .toc a u{
+    text-decoration:none;font-family:var(--mono);font-size:.68rem;
+    color:var(--faint);letter-spacing:.06em;
+  }
+
+  /* ---------- lesson ---------- */
+
+  .lesson{padding-block:clamp(40px,6vw,68px);border-bottom:1px solid var(--line)}
+
+  .lesson-head{display:flex;flex-direction:column;gap:12px;padding-bottom:clamp(20px,3vw,28px)}
+  .lesson-num{
+    display:flex;align-items:baseline;gap:14px;
+  }
+  .lesson-num b{
+    font-family:var(--mono);font-weight:500;font-size:.92rem;color:var(--ember);
+    font-variant-numeric:tabular-nums;letter-spacing:.04em;
+  }
+  .lesson h2{
+    font-size:clamp(1.55rem,3.4vw,2.25rem);
+    line-height:1.14;letter-spacing:-.025em;
+    font-variation-settings:"SOFT" 16;
+    max-width:24ch;
+  }
+
+  .flow{display:flex;flex-direction:column;gap:18px}
+  .flow p{color:var(--body)}
+  .flow strong{font-weight:600;color:var(--ink)}
+  .flow em{font-style:italic}
+
+  .flow h3{
+    font-family:var(--sans);font-size:1.02rem;font-weight:600;
+    color:var(--ink);letter-spacing:-.005em;margin-top:10px;
+  }
+
+  /* ---------- example blocks ---------- */
+
+  .ex{
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:var(--surface);
+    padding:0;
+    overflow:hidden;
+  }
+  .ex > .ex-h{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;
+    color:var(--faint);
+    padding:11px 18px;border-bottom:1px solid var(--line-soft);
+    background:var(--sunk);
+  }
+  .ex > .ex-b{padding:16px 18px;display:flex;flex-direction:column;gap:11px;font-size:.96rem}
+  .ex .who{
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ember);
+  }
+  .ex .bad .who{color:var(--dusk)}
+  .ex .quote{color:var(--body)}
+  .ex .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--line-soft)}
+  .ex .split > div{background:var(--surface);padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+
+  .post{
+    font-family:var(--mono);font-size:.88rem;line-height:1.6;
+    color:var(--body);white-space:pre-wrap;
+  }
+
+  .list{
+    display:flex;flex-direction:column;gap:11px;
+    margin:0;padding:0;list-style:none;
+  }
+  .list li{position:relative;padding-left:20px}
+  .list li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--ember)}
+
+  .numlist{display:flex;flex-direction:column;gap:14px;margin:0;padding:0;list-style:none;counter-reset:n}
+  .numlist li{position:relative;padding-left:42px;counter-increment:n}
+  .numlist li::before{
+    content:counter(n,decimal-leading-zero);
+    position:absolute;left:0;top:.22em;
+    font-family:var(--mono);font-size:.72rem;color:var(--ember);font-variant-numeric:tabular-nums;
+  }
+
+  .rungs{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+  .rung{
+    display:grid;grid-template-columns:minmax(0,1fr);
+    gap:6px;padding:16px 0;border-bottom:1px solid var(--line-soft);
+  }
+  .rung .r-top{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+  .rung .r-n{font-family:var(--mono);font-size:.7rem;color:var(--ember);letter-spacing:.1em;text-transform:uppercase}
+  .rung .r-t{font-family:var(--display);font-size:1.1rem;color:var(--ink);letter-spacing:-.015em}
+  .rung .r-w{margin-left:auto;font-family:var(--mono);font-size:.68rem;color:var(--faint);white-space:nowrap}
+  .rung .r-test{font-size:.95rem;color:var(--muted)}
+  .rung .r-test b{color:var(--ink);font-weight:600}
+
+  .pull{
+    font-family:var(--display);
+    font-size:clamp(1.18rem,2.2vw,1.5rem);
+    line-height:1.3;letter-spacing:-.018em;color:var(--ink);
+    font-variation-settings:"SOFT" 14;
+    
+    max-width:32ch;
+  }
+
+  .aside{
+    background:var(--dusk-wash);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:16px 18px;
+    display:flex;flex-direction:column;gap:8px;
+    font-size:.96rem;
+  }
+  .aside span{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--dusk);
+  }
+  .aside p{color:var(--body)}
+
+  .doit{
+    margin-top:8px;
+    border:1px solid var(--ember-edge);
+    background:var(--ember-wash);
+    border-radius:12px;
+    padding:16px 18px;
+    display:flex;flex-direction:column;gap:8px;
+  }
+  .doit span{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ember);
+  }
+  .doit p{font-size:.97rem;color:var(--body)}
+
+  .keep{
+    display:flex;flex-direction:column;gap:10px;
+    padding-top:18px;border-top:1px solid var(--line);
+  }
+  .keep .k-h{font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--faint)}
+  .keep ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:.95rem}
+  .keep li{position:relative;padding-left:26px}
+  .keep li::before{content:"";position:absolute;left:0;top:.72em;width:14px;height:1px;background:var(--ember)}
+
+  /* ---------- drill ---------- */
+
+  .drill-sec{padding-block:clamp(40px,6vw,68px);background:var(--sunk);border-bottom:1px solid var(--line)}
+  .posts{display:flex;flex-direction:column;gap:14px}
+  .job{
+    border:1px solid var(--line);border-radius:12px;background:var(--paper);
+    overflow:hidden;
+  }
+  .job .j-h{
+    display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;
+    padding:11px 16px;border-bottom:1px solid var(--line-soft);
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);
+  }
+  .job .j-h b{color:var(--ember);font-weight:500}
+  .job .j-b{padding:14px 16px;font-size:.95rem;color:var(--body)}
+  .job .j-b .rate{
+    display:block;margin-top:8px;font-family:var(--mono);font-size:.76rem;color:var(--muted);letter-spacing:.03em;
+  }
+
+  footer{padding-block:clamp(34px,5vw,52px)}
+  .colophon{
+    padding-top:18px;border-top:1px solid var(--line);
+    font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;color:var(--faint);
+    text-transform:uppercase;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;
+  }
+
+  @media (max-width:640px){
+    body{font-size:16.5px}
+    .toc a{grid-template-columns:38px minmax(0,1fr);gap:0 12px}
+    .toc a u{grid-column:2;padding-top:2px}
+    .rung .r-w{margin-left:0}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap">
+<link rel="stylesheet" href="/lms/styles/course-tokens.css">
+</head>
+<body class="savanna-lms" data-custom-lms="true">
+<div style="background:#12100E;border-bottom:1px solid rgba(255,255,255,.1);padding:11px 24px;font-family:ui-monospace,'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em"><a href="courses.html" style="color:#E8734A;text-decoration:none">&larr; Emberlern</a><span style="color:rgba(255,255,255,.25);margin:0 10px">/</span><a href="index.html" style="color:rgba(255,255,255,.55);text-decoration:none">The Data Diaries With Dee</a></div>
+<header class="head">
+  <div class="wide">
+    <div class="crumbs">
+      <span class="label">AI for Business Operations</span>
+      <span class="sep">/</span>
+      <span class="label">Module 01</span>
+    </div>
+    <h1>Pick the right process</h1>
+    <p class="standfirst">Five lessons, about 50 minutes. You will list the work that eats your week, score it, and choose one process that is worth improving.</p>
+
+    <nav class="toc">
+      <a href="#l1"><i>1.1</i><span>Why AI projects fail</span><u>10 min</u></a>
+      <a href="#l2"><i>1.2</i><span>List the work that eats your week</span><u>10 min</u></a>
+      <a href="#l3"><i>1.3</i><span>Score each process</span><u>10 min</u></a>
+      <a href="#l4"><i>1.4</i><span>Processes to leave alone</span><u>10 min</u></a>
+      <a href="#l5"><i>1.5</i><span>Choose one and write it down</span><u>10 min</u></a>
+      <a href="#drill"><i>D</i><span>Drill: choose and defend one process</span><u>45 min</u></a>
+    </nav>
+  </div>
+</header>
+
+<section class="lesson" id="l1">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 1.1</b><span class="label">10 minutes</span></div>
+      <h2>Why AI projects fail</h2>
+    </div>
+
+    <div class="flow">
+      <p>Most failed AI projects do not fail because the technology is weak. They fail because <mark>nobody agreed what problem they were solving</mark>.</p>
+
+      <p>RAND, a research organisation, reports that by some estimates <a href="https://www.rand.org/pubs/research_reports/RRA2680-1.html" target="_blank" rel="noopener">more than 80 percent of AI projects fail</a>. Its researchers interviewed 65 experienced people who build these systems. The most common reason was a misunderstanding about the problem or the purpose.</p>
+
+      <figure class="lf-fig" data-fig="cards"><figcaption>Four ways to waste a good budget</figcaption><ul><li><strong>Tool first</strong><span>Somebody sees a demonstration, buys the tool and then looks for a use.</span></li><li><strong>Vague goal</strong><span>"Use AI to be more efficient" cannot be tested, so nobody knows if it worked.</span></li><li><strong>Poor information</strong><span>The records are missing, wrong or kept in five places.</span></li><li><strong>Wrong job</strong><span>The task is rare, or it needs judgement that cannot be written down.</span></li></ul></figure>
+
+      <h3>What this course does instead</h3>
+
+      <p>You start with <mark>one process</mark> that you know. You map it, measure it, decide where a person must stay in control, test a small change, and prove whether it saved anything. The tool comes in the middle, not at the beginning.</p>
+
+      <h3>Meet Mansa Foods</h3>
+
+      <p>We will follow one invented business. Mansa Foods supplies food for events and offices in Accra. <mark>Efua</mark> owns it, <mark>Kofi</mark> runs operations, <mark>Ama</mark> answers customers and <mark>Yaw</mark> plans deliveries. There are nine staff. Efua has just said: "Everybody is using AI. We should too."</p>
+
+      <div class="doit"><span>Do this now</span><p>Finish this sentence for your own work, without using the words AI, tool or app: "Every week we lose time because..."</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Projects usually fail because of <mark>an unclear problem</mark>.</li>
+          <li>Start with <mark>a process, not a product</mark>.</li>
+          <li>A goal that cannot be tested <mark>cannot be reached</mark>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l2">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 1.2</b><span class="label">10 minutes</span></div>
+      <h2>List the work that eats your week</h2>
+    </div>
+
+    <div class="flow">
+      <p>A <mark>process</mark> is work that repeats: something starts it, people follow steps, and something comes out. "Marketing" is not a process. "Answering a request for a price" is.</p>
+
+      <ol class="numlist" data-steps>
+          <li><strong>Keep a rough diary for one week.</strong> Every hour or two, write down what you were doing. Rough is fine.</li>
+          <li><strong>Name each process with a verb.</strong> Answer price requests. Chase late payments. Plan deliveries.</li>
+          <li><strong>Write what starts it and what ends it.</strong> A message arrives. A price is sent.</li>
+          <li><strong>Estimate how often and how long.</strong> "About 60 a week, about 15 minutes each."</li>
+          <li><strong>Ask the people who do it.</strong> They know about the parts that nobody mentions in meetings.</li>
+        </ol>
+
+      <figure class="lf-fig" data-fig="compare"><figcaption>Part of the list at Mansa Foods</figcaption><ul><li><strong>Answer price requests</strong><span>Starts with a WhatsApp message. Ends when a price is sent. About 60 a week.</span></li><li><strong>Plan tomorrow's deliveries</strong><span>Starts at 4 p.m. Ends with a list for the drivers. 5 a week.</span></li><li><strong>Chase late payments</strong><span>Starts on Monday. Ends when the customer pays or Efua decides. About 12 a week.</span></li><li><strong>Write the monthly report</strong><span>Starts on the first of the month. Ends with an email to Efua. 1 a month.</span></li></ul></figure>
+
+      <div class="ex" data-open><div class="ex-h">The job nobody had listed</div><div class="ex-b"><p>Kofi's list had eleven processes. Ama added a twelfth: copying addresses from WhatsApp into the delivery sheet.</p><ul>
+          <li>It took two minutes each time, so nobody had noticed it.</li>
+          <li>It happened more than forty times a week.</li>
+          <li>Wrong addresses were the main reason for late deliveries.</li></ul></div></div>
+
+      <div class="doit"><span>Do this now</span><p>Write down six processes from your own week. Give each one a verb, a start and an end.</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>A process has <mark>a start, steps and an end</mark>, and it repeats.</li>
+          <li><mark>Small tasks that repeat often</mark> hide a lot of time.</li>
+          <li>Ask the person <mark>who does the work</mark>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l3">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 1.3</b><span class="label">10 minutes</span></div>
+      <h2>Score each process</h2>
+    </div>
+
+    <div class="flow">
+      <p>You cannot improve everything at once. A simple score helps you to <mark>compare processes fairly</mark>, instead of choosing the one that annoyed you this morning.</p>
+
+      <p>Give each question 0, 1 or 2 points.</p>
+
+      <figure class="lf-fig" data-fig="steps"><figcaption>Five questions, two points each</figcaption><ol><li><strong>Does it happen often?</strong><span>0 for a few times a year, 1 for monthly or weekly, 2 for daily.</span></li><li><strong>Does it take real time?</strong><span>0 for under an hour a week in total, 1 for one to five hours, 2 for more than five.</span></li><li><strong>Are the rules clear?</strong><span>0 if it depends on judgement, 1 if partly, 2 if a new person could follow written rules.</span></li><li><strong>Is the information available?</strong><span>0 if it is in people's heads, 1 if it is scattered, 2 if it is written in one place.</span></li><li><strong>Is a mistake easy to catch and correct?</strong><span>0 if it could do serious harm, 1 if it costs money or trust, 2 if it is quickly fixed.</span></li></ol></figure>
+
+      <figure class="lf-fig" data-fig="compare"><figcaption>The scores at Mansa Foods</figcaption><ul><li><strong>Answer price requests</strong><span>Often 2, time 2, rules 2, information 1, mistakes 1. Total 8.</span></li><li><strong>Plan deliveries</strong><span>Often 2, time 1, rules 1, information 1, mistakes 1. Total 6.</span></li><li><strong>Chase late payments</strong><span>Often 1, time 1, rules 1, information 2, mistakes 1. Total 6.</span></li><li><strong>Write the monthly report</strong><span>Often 1, time 0, rules 1, information 1, mistakes 1. Total 4.</span></li></ul></figure>
+
+      <h3>A score is a conversation, not a verdict</h3>
+
+      <p>If two people give very different scores, that is useful. Ask why. It often shows that <mark>they do the process in different ways</mark>.</p>
+
+      <div class="aside"><span>Some answers end the discussion</span><p>If a mistake could injure someone, break the law or destroy trust, a high total does not rescue it. Put it on the list in the next lesson.</p></div>
+
+      <div class="doit"><span>Do this now</span><p>Score three of your processes. Ask a colleague to score the same three without seeing your numbers. Where do you disagree?</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Score <mark>frequency, time, rules, information and risk</mark>.</li>
+          <li>A disagreement about a score is <mark>information</mark>.</li>
+          <li>A serious risk <mark>cannot be balanced</mark> by other points.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l4">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 1.4</b><span class="label">10 minutes</span></div>
+      <h2>Processes to leave alone</h2>
+    </div>
+
+    <div class="flow">
+      <p>Knowing what not to touch saves more money than any tool. Some work should <mark>stay with people</mark>, and some work should simply stop.</p>
+
+      <figure class="lf-fig" data-fig="cards"><figcaption>Leave these alone</figcaption><ul><li><strong>Decisions about people</strong><span>Hiring, dismissing, lending, punishing. The harm can be serious, and the person deserves a human answer.</span></li><li><strong>Moments that need care</strong><span>A death in a customer's family, a serious complaint, a frightened colleague.</span></li><li><strong>Rare work</strong><span>A task that happens twice a year is not worth a system.</span></li><li><strong>Broken processes</strong><span>If nobody agrees how it should work, a tool will spread the confusion faster.</span></li></ul></figure>
+
+      <h3>Stop it before you speed it up</h3>
+
+      <p>Ask what would happen if nobody did this task for a month. Kofi asked this about a daily stock email. <mark>Nobody had opened it since June.</mark> He stopped sending it. That was the best improvement of the year, and it cost nothing.</p>
+
+      <div class="ex"><div class="ex-h">Two answers to the same question</div><div class="split"><div><span class="who">Stop it</span><p>"Nobody reads the daily stock email. We will stop, and keep the live sheet."</p></div><div class="bad"><span class="who">Speed it up</span><p>"We could use AI to write the daily stock email in half the time."</p></div></div></div>
+
+      <div class="ex" data-open><div class="ex-h">The complaint that should not be automated</div><div class="ex-b"><p>A customer wrote that food had arrived two hours late for a funeral. A chat tool could have drafted a polite apology in four seconds.</p><ul>
+          <li>Efua called instead, listened, and returned part of the payment.</li>
+          <li>The customer has ordered again twice.</li>
+          <li>The apology was not the slow part. Listening was the work.</li></ul></div></div>
+
+      <div class="doit"><span>Do this now</span><p>Choose one task that you do every week. Ask three people who receive the result what they would miss if it stopped.</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Leave <mark>decisions about people and moments that need care</mark> to people.</li>
+          <li>Ask whether the task <mark>should exist at all</mark>.</li>
+          <li>Do not automate <mark>a process that nobody agrees on</mark>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l5">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 1.5</b><span class="label">10 minutes</span></div>
+      <h2>Choose one and write it down</h2>
+    </div>
+
+    <div class="flow">
+      <p>Choose <mark>one</mark> process. Not two. A small success gives you evidence, trust and practice. A big plan gives you meetings.</p>
+
+      <figure class="lf-fig" data-fig="steps"><figcaption>The one-page choice</figcaption><ol><li><strong>The process</strong><span>Its name, its start and its end.</span></li><li><strong>The problem</strong><span>What goes wrong today, in one sentence, with no tool in it.</span></li><li><strong>The people</strong><span>Who does the work, who receives the result, and who decides.</span></li><li><strong>The hope</strong><span>What would be better, and roughly by how much.</span></li><li><strong>The limits</strong><span>What must not get worse, and what is outside this project.</span></li></ol></figure>
+
+      <div class="ex" data-open><div class="ex-h">What Efua signed</div><div class="ex-b"><p><strong>Process.</strong> Answering price requests, from the customer's message until a correct price is sent.</p><p><strong>Problem.</strong> Customers wait about five hours, and some prices have to be corrected.</p><p><strong>People.</strong> Ama does it, customers receive it, Kofi leads the change and Efua decides.</p><p><strong>Hope.</strong> Faster answers and fewer corrections, with less of Ama's time.</p><p><strong>Limits.</strong> Prices must not become less accurate. Complaints and special events are outside this project.</p></div></div>
+
+      <h3>Why the limits matter</h3>
+
+      <p>Without limits, every project grows. "While you are at it, could it also handle payments?" The page gives you a polite answer: <mark>yes, later, on its own page</mark>.</p>
+
+      <div class="aside"><span>Nobody mentioned AI</span><p>The page describes a problem and a result. AI may be part of the answer, or a better price list may be enough. You will find out in Module 04.</p></div>
+
+      <div class="doit"><span>Do this now</span><p>Write the page for your chosen process. Read it to the person who does the work. Change it until they say, "Yes, that is the problem."</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Choose <mark>one</mark> process and put it on one page.</li>
+          <li>The problem sentence contains <mark>no tool</mark>.</li>
+          <li>Write down <mark>what must not get worse</mark>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="drill-sec" id="drill">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Module 1 drill</b><span class="label">about 45 minutes</span></div>
+      <h2>Choose and defend one process</h2>
+    </div>
+
+    <div class="flow">
+      <p>You will go from a messy week to one clear choice that you can explain to an owner.</p>
+
+      <ol class="numlist">
+          <li><strong>Choose a business.</strong> Use your own work, a business that you know, or Mansa Foods. If it is real, change the names.</li>
+          <li><strong>List eight processes.</strong> Give each one a verb, a start, an end, and a rough number for how often and how long.</li>
+          <li><strong>Score them.</strong> Use the five questions. Write one short reason beside any score that could be argued about.</li>
+          <li><strong>Say what you would leave alone.</strong> Name at least two processes to leave with people or to stop, and say why.</li>
+          <li><strong>Write the one-page choice.</strong> Process, problem, people, hope and limits.</li>
+        </ol>
+
+      <h3>What to hand in</h3>
+
+      <p>One document or spreadsheet with your list, your scores, your "leave alone" list and your one-page choice. You will use the same process <mark>in every module that follows</mark>.</p>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>The problem is described <mark>without naming a tool</mark>.</li>
+          <li>A low score or a serious risk <mark>was taken seriously</mark>.</li>
+          <li>The page names <mark>who decides</mark>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="col">
+    <div class="colophon">
+      <span>Module 01 of 08 · AI for Business Operations</span>
+      <span>January 2027</span>
+    </div>
+  </div>
+</footer>
+<script type="module" src="/lms/runtime/course-savanna-shell.js"></script>
+<script src="/auth.js" defer></script>
+</body>
+</html>

@@ -44,4 +44,16 @@
     <loc>https://datadiarieswithdee.vercel.app/course-cyber-welcome</loc>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://datadiarieswithdee.vercel.app/course-writing-welcome</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://datadiarieswithdee.vercel.app/course-health-welcome</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://datadiarieswithdee.vercel.app/course-ai-welcome</loc>
+    <priority>0.7</priority>
+  </url>
 </urlset>

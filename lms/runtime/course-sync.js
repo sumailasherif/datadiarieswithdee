@@ -194,6 +194,137 @@ export const COURSES_CATALOG = {
       { id: "course-cyber-capstone", code: "Capstone", title: "Security check-up for a small business", href: "/course-cyber-capstone", xp: 800 },
     ],
   },
+  "course-writing": {
+    courseId: "course-writing",
+    codeLabel: "Writing Track",
+    trackEyebrow: "Technical Writing · Short Course",
+    courseTitle: "Technical Writing for Data Learners",
+    badgeLabel: "Free Course",
+    portalHref: "/courses",
+    capstoneHref: "/course-writing-capstone",
+    themeLabel: "Slate",
+    references: [
+      {
+        title: "Technical Writing for Data Learners · Course Overview",
+        source: "The Data Diaries With Dee",
+        url: "/course-writing",
+        note: "What the five lessons, the practice task and the capstone cover.",
+      },
+      {
+        title: "Technical Writing courses",
+        source: "Google for Developers",
+        url: "https://developers.google.com/tech-writing",
+        note: "Free courses with exercises, for when you want more practice.",
+      },
+      {
+        title: "Plain language guide",
+        source: "Digital.gov",
+        url: "https://digital.gov/guides/plain-language",
+        note: "Advice on writing for your reader, from the United States government.",
+      },
+      {
+        title: "Markdown basic syntax",
+        source: "Markdown Guide",
+        url: "https://www.markdownguide.org/basic-syntax/",
+        note: "Every basic Markdown mark, with an example of each.",
+      },
+    ],
+    modules: [
+      { id: "course-writing-module-01", code: "Module 01", title: "Technical writing for data learners", href: "/course-writing-module-01", xp: 550 },
+      { id: "course-writing-capstone", code: "Capstone", title: "Your first tutorial or data summary", href: "/course-writing-capstone", xp: 800 },
+    ],
+  },
+  "course-health": {
+    courseId: "course-health",
+    codeLabel: "Health Track",
+    trackEyebrow: "AI in Health · Beginner Track",
+    courseTitle: "AI in Health",
+    badgeLabel: "Free Course",
+    portalHref: "/courses",
+    capstoneHref: "/course-health-capstone",
+    themeLabel: "Emberlern",
+    references: [
+      {
+        title: "AI in Health · Course Overview",
+        source: "The Data Diaries With Dee",
+        url: "/course-health",
+        note: "What each of the five modules covers, with every lesson and task.",
+      },
+      {
+        title: "Ethics and governance of artificial intelligence for health",
+        source: "World Health Organization",
+        url: "https://www.who.int/publications/i/item/9789240029200",
+        note: "The 2021 guidance with the six principles from Lesson 5.2.",
+      },
+      {
+        title: "Guidance on large multi-modal models",
+        source: "World Health Organization",
+        url: "https://www.who.int/news/item/18-01-2024-who-releases-ai-ethics-and-governance-guidance-for-large-multi-modal-models",
+        note: "The risks of chat tools and other generative AI in health.",
+      },
+      {
+        title: "Data Protection Commission",
+        source: "Data Protection Commission, Ghana",
+        url: "https://dpc.gov.gh/",
+        note: "The body that supervises the Data Protection Act, 2012 (Act 843).",
+      },
+    ],
+    modules: [
+      { id: "course-health-module-01", code: "Module 01", title: "AI basics and sensible uses", href: "/course-health-module-01", xp: 550 },
+      { id: "course-health-module-02", code: "Module 02", title: "Health data and privacy", href: "/course-health-module-02", xp: 600 },
+      { id: "course-health-module-03", code: "Module 03", title: "Reading AI outputs critically", href: "/course-health-module-03", xp: 600 },
+      { id: "course-health-module-04", code: "Module 04", title: "Fairness and local relevance", href: "/course-health-module-04", xp: 600 },
+      { id: "course-health-module-05", code: "Module 05", title: "Law, governance and accountability", href: "/course-health-module-05", xp: 600 },
+      { id: "course-health-capstone", code: "Capstone", title: "A safer AI use plan", href: "/course-health-capstone", xp: 800 },
+    ],
+  },
+  "course-ai": {
+    courseId: "course-ai",
+    codeLabel: "AI Operations Track",
+    trackEyebrow: "AI for Business Operations · Practical Track",
+    courseTitle: "AI for Business Operations",
+    badgeLabel: "Free Course",
+    portalHref: "/courses",
+    capstoneHref: "/course-ai-capstone",
+    themeLabel: "Emberlern",
+    references: [
+      {
+        title: "AI for Business Operations · Course Overview",
+        source: "The Data Diaries With Dee",
+        url: "/course-ai",
+        note: "What each of the eight modules covers, with every lesson and task.",
+      },
+      {
+        title: "The Root Causes of Failure for Artificial Intelligence Projects",
+        source: "RAND Corporation",
+        url: "https://www.rand.org/pubs/research_reports/RRA2680-1.html",
+        note: "The 2024 study behind Lesson 1.1.",
+      },
+      {
+        title: "AI Risk Management Framework",
+        source: "NIST · Standards",
+        url: "https://www.nist.gov/itl/ai-risk-management-framework",
+        note: "A voluntary framework for managing the risks of AI.",
+      },
+      {
+        title: "Data Protection Commission",
+        source: "Data Protection Commission, Ghana",
+        url: "https://dpc.gov.gh/",
+        note: "The body that supervises the Data Protection Act, 2012 (Act 843).",
+      },
+    ],
+    modules: [
+      { id: "course-ai-module-01", code: "Module 01", title: "Pick the right process", href: "/course-ai-module-01", xp: 550 },
+      { id: "course-ai-module-02", code: "Module 02", title: "Map how the work really happens", href: "/course-ai-module-02", xp: 600 },
+      { id: "course-ai-module-03", code: "Module 03", title: "Take a baseline", href: "/course-ai-module-03", xp: 600 },
+      { id: "course-ai-module-04", code: "Module 04", title: "What AI can and cannot do", href: "/course-ai-module-04", xp: 600 },
+      { id: "course-ai-module-05", code: "Module 05", title: "Put the human where the risk is", href: "/course-ai-module-05", xp: 600 },
+      { id: "course-ai-module-06", code: "Module 06", title: "Data, privacy and rules", href: "/course-ai-module-06", xp: 600 },
+      { id: "course-ai-module-07", code: "Module 07", title: "Run a small pilot", href: "/course-ai-module-07", xp: 600 },
+      { id: "course-ai-module-08", code: "Module 08", title: "Prove the saving and keep it", href: "/course-ai-module-08", xp: 600 },
+      { id: "course-ai-capstone", code: "Capstone", title: "One process, start to finish", href: "/course-ai-capstone", xp: 800 },
+    ],
+  },
 };
 
 // Backwards-compatible exports for Course 03 Module 01 runtime
@@ -202,7 +333,7 @@ export const COURSE_03_TRACK = COURSES_CATALOG["course-03"];
 export const COURSE_03_SEQUENCE = COURSES_CATALOG["course-03"].modules;
 
 export function detectCourseIdFromModuleId(moduleId) {
-  const m = String(moduleId || "").match(/^(course-(?:01|02|03|04|cyber))/);
+  const m = String(moduleId || "").match(/^(course-(?:01|02|03|04|cyber|writing|health|ai))/);
   return m ? m[1] : "course-03";
 }
 
@@ -1222,6 +1353,241 @@ export const COURSE_VIDEO_CONFIG = {
     },
     byLesson: {},
   },
+  "course-writing": {
+    defaultVideo: makeModuleVideo({
+      videoId: "hKKeqDERssg",
+      eyebrow: "Guided Video · Technical Writing",
+      title: "Every Engineer is also a Writer",
+      channelTitle: "Google Open Online Education",
+      watchQuestions: [
+        "Why does someone who writes code or works with data also need to write clearly?",
+        "Who reads the things that you write at work or school?",
+        "What is one thing you could explain better this week?",
+      ],
+    }),
+    byModule: {
+      "course-writing-module-01": makeModuleVideo({
+        videoId: "hKKeqDERssg",
+        eyebrow: "Guided Video · Module 01 · Why Writing Matters",
+        title: "Every Engineer is also a Writer",
+        channelTitle: "Google Open Online Education",
+        watchQuestions: [
+          "Why does someone who writes code or works with data also need to write clearly?",
+          "Who reads the things that you write at work or school?",
+          "What is one thing you could explain better this week?",
+        ],
+      }),
+      "course-writing-capstone": makeModuleVideo({
+        videoId: "vT5pcc30Ffw",
+        eyebrow: "Guided Video · Capstone · Watch Any Ten Minutes",
+        title: "Technical Writing Course for Beginners",
+        channelTitle: "freeCodeCamp.org",
+        watchQuestions: [
+          "Choose any ten minutes. Which piece of advice could you use in your capstone?",
+          "Which advice have you already followed?",
+          "What will you check again before you submit?",
+        ],
+      }),
+    },
+    byLesson: {},
+  },
+  "course-health": {
+    defaultVideo: makeModuleVideo({
+      videoId: "cfqtFvWOfg0",
+      eyebrow: "Guided Video · AI in Health",
+      title: "Why Large Language Models Hallucinate",
+      channelTitle: "IBM Technology",
+      watchQuestions: [
+        "Why can a chat tool sound certain and still be wrong?",
+        "Which ways of reducing mistakes could you use yourself?",
+        "What would you still check by hand?",
+      ],
+    }),
+    byModule: {
+      "course-health-module-01": makeModuleVideo({
+        videoId: "cfqtFvWOfg0",
+        eyebrow: "Guided Video · Module 01 · Why AI Gets Things Wrong",
+        title: "Why Large Language Models Hallucinate",
+        channelTitle: "IBM Technology",
+        watchQuestions: [
+          "Why can a chat tool sound certain and still be wrong?",
+          "Which ways of reducing mistakes could you use yourself?",
+          "What would you still check by hand?",
+        ],
+      }),
+      "course-health-module-02": makeModuleVideo({
+        videoId: "dfAZbuAQxi8",
+        eyebrow: "Guided Video · Module 02 · What Not to Share",
+        title: "ChatGPT Privacy: What Not to Share and When to Double-Check",
+        channelTitle: "OpenAI",
+        watchQuestions: [
+          "Which information should stay out of a chat tool?",
+          "Which of these examples could appear in a clinic?",
+          "What would you add for health data?",
+        ],
+      }),
+      "course-health-module-03": makeModuleVideo({
+        videoId: "ky0gP4_HWnA",
+        eyebrow: "Guided Video · Module 03 · AI for Health",
+        title: "Harnessing Artificial Intelligence for Health",
+        channelTitle: "World Health Organization (WHO)",
+        watchQuestions: [
+          "Which possible benefits does the video name?",
+          "Which claims would you want to check?",
+          "Who needs to be involved before a tool is used?",
+        ],
+      }),
+      "course-health-module-04": makeModuleVideo({
+        videoId: "KU8r-YaGChw",
+        eyebrow: "Guided Video · Module 04 · Algorithmic Bias",
+        title: "What Is Algorithmic Bias?",
+        channelTitle: "TEDMED",
+        watchQuestions: [
+          "Where can bias enter a tool?",
+          "Who could be harmed without anyone noticing?",
+          "Which groups would you compare in your own district?",
+        ],
+      }),
+      "course-health-module-05": makeModuleVideo({
+        videoId: "lYfRXj6i9N8",
+        eyebrow: "Guided Video · Module 05 · Ethics and Governance",
+        title: "Dr Tedros video message on Ethics and governance of AI for health",
+        channelTitle: "World Health Organization (WHO)",
+        watchQuestions: [
+          "Which principle seems most important to you, and why?",
+          "What does the speaker say about people and control?",
+          "How would you turn one idea into a question for a meeting?",
+        ],
+      }),
+      "course-health-capstone": makeModuleVideo({
+        videoId: "yh-3WU1FKrk",
+        eyebrow: "Guided Video · Capstone · Responsible AI",
+        title: "What is Responsible AI? A Guide to AI Governance",
+        channelTitle: "IBM Technology",
+        watchQuestions: [
+          "Which ideas belong in your one-page plan?",
+          "Who is responsible when a tool makes a mistake?",
+          "What will you review after a month?",
+        ],
+      }),
+    },
+    byLesson: {},
+  },
+  "course-ai": {
+    defaultVideo: makeModuleVideo({
+      videoId: "otghPRgJD3I",
+      eyebrow: "Guided Video · AI for Business Operations",
+      title: "Why Most AI Projects Fail",
+      channelTitle: "Bernard Marr",
+      watchQuestions: [
+        "Which reasons did you already meet in Lesson 1.1?",
+        "Which one is most likely in a small business?",
+        "What would you do first to avoid it?",
+      ],
+    }),
+    byModule: {
+      "course-ai-module-01": makeModuleVideo({
+        videoId: "otghPRgJD3I",
+        eyebrow: "Guided Video · Module 01 · Why Projects Fail",
+        title: "Why Most AI Projects Fail",
+        channelTitle: "Bernard Marr",
+        watchQuestions: [
+          "Which reasons did you already meet in Lesson 1.1?",
+          "Which one is most likely in a small business?",
+          "What would you do first to avoid it?",
+        ],
+      }),
+      "course-ai-module-02": makeModuleVideo({
+        videoId: "Y7g8vWv11Vk",
+        eyebrow: "Guided Video · Module 02 · Process Mapping",
+        title: "Process Mapping",
+        channelTitle: "LeanOhio",
+        watchQuestions: [
+          "Who should be in the room when you draw a map?",
+          "What does the map show that a description hides?",
+          "What will you add to your own map?",
+        ],
+      }),
+      "course-ai-module-03": makeModuleVideo({
+        videoId: "hNvYgnSLst4",
+        eyebrow: "Guided Video · Module 03 · Choosing Measures",
+        title: "Choosing Measures That Matter: Measurement for Improvement, Part 1",
+        channelTitle: "Population Health Improvement Partners",
+        watchQuestions: [
+          "Which measures would you choose for your process?",
+          "Which one protects quality?",
+          "How could you collect it in a few seconds?",
+        ],
+      }),
+      "course-ai-module-04": makeModuleVideo({
+        videoId: "QAKtNOWsaHI",
+        eyebrow: "Guided Video · Module 04 · Writing Instructions",
+        title: "How to write an AI prompt",
+        channelTitle: "Google",
+        watchQuestions: [
+          "Which parts match the six parts in Lesson 4.4?",
+          "What is missing for a business task?",
+          "Which line will you add to your own instruction?",
+        ],
+      }),
+      "course-ai-module-05": makeModuleVideo({
+        videoId: "GYZKgXfeh-A",
+        eyebrow: "Guided Video · Module 05 · The Human in the Loop",
+        title: "What is human in the loop?",
+        channelTitle: "Local Government Association",
+        watchQuestions: [
+          "Where should a person stay in control?",
+          "What makes a human check real?",
+          "Which step in your process needs one?",
+        ],
+      }),
+      "course-ai-module-06": makeModuleVideo({
+        videoId: "Z71DBzHrd-Q",
+        eyebrow: "Guided Video · Module 06 · What Not to Share",
+        title: "What NOT to Share with AI: 5 Things to Keep Private When Using LLMs",
+        channelTitle: "Security Journey",
+        watchQuestions: [
+          "Which of the five things does your team handle?",
+          "Which rule belongs on your one-page policy?",
+          "What could people use instead?",
+        ],
+      }),
+      "course-ai-module-07": makeModuleVideo({
+        videoId: "q8F81DlbwEM",
+        eyebrow: "Guided Video · Module 07 · Running a Pilot",
+        title: "6 Steps for a Successful Pilot Project",
+        channelTitle: "Coffee in the Cloud",
+        watchQuestions: [
+          "Which steps are already in your plan?",
+          "How will you decide whether the pilot worked?",
+          "Who needs to be involved from the beginning?",
+        ],
+      }),
+      "course-ai-module-08": makeModuleVideo({
+        videoId: "Z4gc471xmf0",
+        eyebrow: "Guided Video · Module 08 · Measuring the Result",
+        title: "The REAL Way to Measure AI ROI (Hint: It's Not Usage)",
+        channelTitle: "AI4teams",
+        watchQuestions: [
+          "Why is counting the number of users not enough?",
+          "Which number would your owner care about?",
+          "What would you subtract from the saving?",
+        ],
+      }),
+      "course-ai-capstone": makeModuleVideo({
+        videoId: "6qn5aBtTmMw",
+        eyebrow: "Guided Video · Capstone · Choosing a Process",
+        title: "How to Decide Which Business Processes to Automate",
+        channelTitle: "Kesslernity",
+        watchQuestions: [
+          "How does this method compare with the five questions in Lesson 1.3?",
+          "Which advice would you give to the owner in your capstone?",
+          "What does the video leave out about risk?",
+        ],
+      }),
+    },
+    byLesson: {},
+  },
 };
 
 export async function fetchCourseVideos(topicQuery, apiKey, maxResults = 4) {
@@ -1521,6 +1887,30 @@ export const COURSE_CHECKPOINT_MEDIA = {
     }),
   },
   "course-cyber": {
+    headerImageUrl: buildCheckpointPatternSvg({
+      bgStart: "#202943",
+      bgEnd: "#202943",
+      accent: "#d9a58d",
+      accentSoft: "#e5e1da",
+    }),
+  },
+  "course-writing": {
+    headerImageUrl: buildCheckpointPatternSvg({
+      bgStart: "#202943",
+      bgEnd: "#202943",
+      accent: "#d9a58d",
+      accentSoft: "#e5e1da",
+    }),
+  },
+  "course-health": {
+    headerImageUrl: buildCheckpointPatternSvg({
+      bgStart: "#202943",
+      bgEnd: "#202943",
+      accent: "#d9a58d",
+      accentSoft: "#e5e1da",
+    }),
+  },
+  "course-ai": {
     headerImageUrl: buildCheckpointPatternSvg({
       bgStart: "#202943",
       bgEnd: "#202943",

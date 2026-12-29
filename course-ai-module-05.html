@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Put the human where the risk is | AI for Business Operations</title>
+<link rel="icon" type="image/png" sizes="192x192" href="/brand/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/brand/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#202943">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<style>
+  :root{
+    --paper:#F2EDF0;
+    --surface:#FBF8FA;
+    --sunk:#EAE3E8;
+    --ink:#191420;
+    --body:#2E2733;
+    --muted:#6B6273;
+    --faint:#8F869A;
+    --ember:#B0522F;
+    --ember-wash:rgba(176,82,47,.08);
+    --ember-edge:rgba(176,82,47,.26);
+    --dusk:#635070;
+    --dusk-wash:rgba(99,80,112,.09);
+    --line:rgba(25,20,32,.13);
+    --line-soft:rgba(25,20,32,.07);
+
+    --display:"Fraunces",Georgia,"Times New Roman",serif;
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+
+    --read:70ch;
+    --pad:clamp(20px,5vw,44px);
+  }
+
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --paper:#100C13;
+      --surface:#1A1421;
+      --sunk:#080609;
+      --ink:#F6F0F3;
+      --body:#E2D9E1;
+      --muted:#A79CB0;
+      --faint:#847A8D;
+      --ember:#E4906F;
+      --ember-wash:rgba(228,144,111,.10);
+      --ember-edge:rgba(228,144,111,.28);
+      --dusk:#B197BC;
+      --dusk-wash:rgba(177,151,188,.11);
+      --line:rgba(246,240,243,.16);
+      --line-soft:rgba(246,240,243,.08);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#100C13;
+    --surface:#1A1421;
+    --sunk:#080609;
+    --ink:#F6F0F3;
+    --body:#E2D9E1;
+    --muted:#A79CB0;
+    --faint:#847A8D;
+    --ember:#E4906F;
+    --ember-wash:rgba(228,144,111,.10);
+    --ember-edge:rgba(228,144,111,.28);
+    --dusk:#B197BC;
+    --dusk-wash:rgba(177,151,188,.11);
+    --line:rgba(246,240,243,.16);
+    --line-soft:rgba(246,240,243,.08);
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--body);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.68;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--ember);color:var(--paper)}
+  :focus-visible{outline:2px solid var(--ember);outline-offset:3px;border-radius:4px}
+
+  h1,h2,h3{margin:0;font-family:var(--display);font-weight:400;color:var(--ink);text-wrap:balance}
+  p{margin:0}
+
+  .col{width:100%;max-width:var(--read);margin-inline:auto;padding-inline:var(--pad)}
+  .wide{width:100%;max-width:calc(var(--read) + 200px);margin-inline:auto;padding-inline:var(--pad)}
+
+  .label{
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.17em;
+    text-transform:uppercase;color:var(--faint);
+  }
+
+  /* ---------- head ---------- */
+
+  .head{
+    border-bottom:1px solid var(--line);
+    padding-block:clamp(34px,6vw,64px) clamp(26px,4vw,40px);
+    background:
+      radial-gradient(100% 90% at 88% 0%,var(--dusk-wash),transparent 60%),
+      radial-gradient(85% 85% at 2% 12%,var(--ember-wash),transparent 58%);
+  }
+  .crumbs{display:flex;flex-wrap:wrap;gap:9px 16px;align-items:baseline;padding-bottom:clamp(18px,3vw,28px)}
+  .crumbs .sep{color:var(--line)}
+
+  h1{
+    font-size:clamp(2.1rem,5.6vw,3.5rem);
+    line-height:1.04;letter-spacing:-.03em;
+    font-variation-settings:"SOFT" 20,"WONK" 1;
+    max-width:16ch;
+  }
+  .standfirst{margin-top:18px;color:var(--muted);font-size:1.05rem;max-width:60ch}
+
+  .toc{
+    margin-top:clamp(24px,4vw,34px);padding-top:20px;
+    border-top:1px solid var(--line-soft);
+    display:flex;flex-direction:column;gap:0;
+  }
+  .toc a{
+    display:grid;grid-template-columns:46px minmax(0,1fr) auto;
+    gap:0 16px;align-items:baseline;
+    padding:9px 4px;border-bottom:1px solid var(--line-soft);
+    color:var(--body);text-decoration:none;font-size:.95rem;
+  }
+  .toc a:last-child{border-bottom:0}
+  .toc a:hover{color:var(--ember)}
+  .toc a i{font-style:normal;font-family:var(--mono);font-size:.72rem;color:var(--ember);font-variant-numeric:tabular-nums}
+  .toc a u{
+    text-decoration:none;font-family:var(--mono);font-size:.68rem;
+    color:var(--faint);letter-spacing:.06em;
+  }
+
+  /* ---------- lesson ---------- */
+
+  .lesson{padding-block:clamp(40px,6vw,68px);border-bottom:1px solid var(--line)}
+
+  .lesson-head{display:flex;flex-direction:column;gap:12px;padding-bottom:clamp(20px,3vw,28px)}
+  .lesson-num{
+    display:flex;align-items:baseline;gap:14px;
+  }
+  .lesson-num b{
+    font-family:var(--mono);font-weight:500;font-size:.92rem;color:var(--ember);
+    font-variant-numeric:tabular-nums;letter-spacing:.04em;
+  }
+  .lesson h2{
+    font-size:clamp(1.55rem,3.4vw,2.25rem);
+    line-height:1.14;letter-spacing:-.025em;
+    font-variation-settings:"SOFT" 16;
+    max-width:24ch;
+  }
+
+  .flow{display:flex;flex-direction:column;gap:18px}
+  .flow p{color:var(--body)}
+  .flow strong{font-weight:600;color:var(--ink)}
+  .flow em{font-style:italic}
+
+  .flow h3{
+    font-family:var(--sans);font-size:1.02rem;font-weight:600;
+    color:var(--ink);letter-spacing:-.005em;margin-top:10px;
+  }
+
+  /* ---------- example blocks ---------- */
+
+  .ex{
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:var(--surface);
+    padding:0;
+    overflow:hidden;
+  }
+  .ex > .ex-h{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;
+    color:var(--faint);
+    padding:11px 18px;border-bottom:1px solid var(--line-soft);
+    background:var(--sunk);
+  }
+  .ex > .ex-b{padding:16px 18px;display:flex;flex-direction:column;gap:11px;font-size:.96rem}
+  .ex .who{
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ember);
+  }
+  .ex .bad .who{color:var(--dusk)}
+  .ex .quote{color:var(--body)}
+  .ex .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--line-soft)}
+  .ex .split > div{background:var(--surface);padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+
+  .post{
+    font-family:var(--mono);font-size:.88rem;line-height:1.6;
+    color:var(--body);white-space:pre-wrap;
+  }
+
+  .list{
+    display:flex;flex-direction:column;gap:11px;
+    margin:0;padding:0;list-style:none;
+  }
+  .list li{position:relative;padding-left:20px}
+  .list li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--ember)}
+
+  .numlist{display:flex;flex-direction:column;gap:14px;margin:0;padding:0;list-style:none;counter-reset:n}
+  .numlist li{position:relative;padding-left:42px;counter-increment:n}
+  .numlist li::before{
+    content:counter(n,decimal-leading-zero);
+    position:absolute;left:0;top:.22em;
+    font-family:var(--mono);font-size:.72rem;color:var(--ember);font-variant-numeric:tabular-nums;
+  }
+
+  .rungs{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+  .rung{
+    display:grid;grid-template-columns:minmax(0,1fr);
+    gap:6px;padding:16px 0;border-bottom:1px solid var(--line-soft);
+  }
+  .rung .r-top{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+  .rung .r-n{font-family:var(--mono);font-size:.7rem;color:var(--ember);letter-spacing:.1em;text-transform:uppercase}
+  .rung .r-t{font-family:var(--display);font-size:1.1rem;color:var(--ink);letter-spacing:-.015em}
+  .rung .r-w{margin-left:auto;font-family:var(--mono);font-size:.68rem;color:var(--faint);white-space:nowrap}
+  .rung .r-test{font-size:.95rem;color:var(--muted)}
+  .rung .r-test b{color:var(--ink);font-weight:600}
+
+  .pull{
+    font-family:var(--display);
+    font-size:clamp(1.18rem,2.2vw,1.5rem);
+    line-height:1.3;letter-spacing:-.018em;color:var(--ink);
+    font-variation-settings:"SOFT" 14;
+    
+    max-width:32ch;
+  }
+
+  .aside{
+    background:var(--dusk-wash);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:16px 18px;
+    display:flex;flex-direction:column;gap:8px;
+    font-size:.96rem;
+  }
+  .aside span{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--dusk);
+  }
+  .aside p{color:var(--body)}
+
+  .doit{
+    margin-top:8px;
+    border:1px solid var(--ember-edge);
+    background:var(--ember-wash);
+    border-radius:12px;
+    padding:16px 18px;
+    display:flex;flex-direction:column;gap:8px;
+  }
+  .doit span{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ember);
+  }
+  .doit p{font-size:.97rem;color:var(--body)}
+
+  .keep{
+    display:flex;flex-direction:column;gap:10px;
+    padding-top:18px;border-top:1px solid var(--line);
+  }
+  .keep .k-h{font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--faint)}
+  .keep ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:.95rem}
+  .keep li{position:relative;padding-left:26px}
+  .keep li::before{content:"";position:absolute;left:0;top:.72em;width:14px;height:1px;background:var(--ember)}
+
+  /* ---------- drill ---------- */
+
+  .drill-sec{padding-block:clamp(40px,6vw,68px);background:var(--sunk);border-bottom:1px solid var(--line)}
+  .posts{display:flex;flex-direction:column;gap:14px}
+  .job{
+    border:1px solid var(--line);border-radius:12px;background:var(--paper);
+    overflow:hidden;
+  }
+  .job .j-h{
+    display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;
+    padding:11px 16px;border-bottom:1px solid var(--line-soft);
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);
+  }
+  .job .j-h b{color:var(--ember);font-weight:500}
+  .job .j-b{padding:14px 16px;font-size:.95rem;color:var(--body)}
+  .job .j-b .rate{
+    display:block;margin-top:8px;font-family:var(--mono);font-size:.76rem;color:var(--muted);letter-spacing:.03em;
+  }
+
+  footer{padding-block:clamp(34px,5vw,52px)}
+  .colophon{
+    padding-top:18px;border-top:1px solid var(--line);
+    font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;color:var(--faint);
+    text-transform:uppercase;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;
+  }
+
+  @media (max-width:640px){
+    body{font-size:16.5px}
+    .toc a{grid-template-columns:38px minmax(0,1fr);gap:0 12px}
+    .toc a u{grid-column:2;padding-top:2px}
+    .rung .r-w{margin-left:0}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap">
+<link rel="stylesheet" href="/lms/styles/course-tokens.css">
+</head>
+<body class="savanna-lms" data-custom-lms="true">
+<div style="background:#12100E;border-bottom:1px solid rgba(255,255,255,.1);padding:11px 24px;font-family:ui-monospace,'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em"><a href="courses.html" style="color:#E8734A;text-decoration:none">&larr; Emberlern</a><span style="color:rgba(255,255,255,.25);margin:0 10px">/</span><a href="index.html" style="color:rgba(255,255,255,.55);text-decoration:none">The Data Diaries With Dee</a></div>
+<header class="head">
+  <div class="wide">
+    <div class="crumbs">
+      <span class="label">AI for Business Operations</span>
+      <span class="sep">/</span>
+      <span class="label">Module 05</span>
+    </div>
+    <h1>Put the human where the risk is</h1>
+    <p class="standfirst">Five lessons, about 55 minutes. You will rank the risks in your process, choose how much control a person needs, and design a check that really works.</p>
+
+    <nav class="toc">
+      <a href="#l1"><i>5.1</i><span>What happens if it is wrong?</span><u>11 min</u></a>
+      <a href="#l2"><i>5.2</i><span>Four levels of human control</span><u>11 min</u></a>
+      <a href="#l3"><i>5.3</i><span>Design a check that works</span><u>11 min</u></a>
+      <a href="#l4"><i>5.4</i><span>When to stop and ask a person</span><u>11 min</u></a>
+      <a href="#l5"><i>5.5</i><span>Who is accountable?</span><u>11 min</u></a>
+      <a href="#drill"><i>D</i><span>Drill: place the people</span><u>45 min</u></a>
+    </nav>
+  </div>
+</header>
+
+<section class="lesson" id="l1">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 5.1</b><span class="label">11 minutes</span></div>
+      <h2>What happens if it is wrong?</h2>
+    </div>
+
+    <div class="flow">
+      <p>"A person checks everything" sounds responsible, but nobody can check everything well. <mark>Put people's attention where a mistake would hurt.</mark></p>
+
+      <figure class="lf-fig" data-fig="matrix"><figcaption>Two questions for every step</figcaption><ul><li><strong>Serious and hard to notice</strong><span>A person decides, every time. For example, the final price for a large event.</span></li><li><strong>Serious but easy to notice</strong><span>A person approves before it goes out.</span></li><li><strong>Minor but hard to notice</strong><span>Check a sample every week.</span></li><li><strong>Minor and easy to notice</strong><span>Let it run, and correct it when somebody tells you.</span></li></ul></figure>
+
+      <h3>Think about people, not only money</h3>
+
+      <p>Ask who would be affected. A wrong price costs money. A wrong allergy note could <mark>put someone in hospital</mark>. A message that sounds cold to a grieving family costs trust. A process can be cheap to correct for you, and expensive for the customer.</p>
+
+      <div class="ex" data-open><div class="ex-h">The line nobody had marked</div><div class="ex-b"><p>Kofi's team looked at each step of the price request.</p><ul>
+          <li>Wrong menu: easy to notice and easy to correct.</li>
+          <li>Wrong date: hard to notice, and very serious on the day.</li>
+          <li>"One guest cannot eat groundnuts", written at the end of a long message: <mark>hard to notice, and dangerous</mark>.</li>
+          <li>They added a rule: allergies are always read and confirmed by a person, in writing.</li></ul></div></div>
+
+      <div class="doit"><span>Do this now</span><p>Take your map. For each step, write the worst realistic result of a mistake, and how soon somebody would notice it.</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Ask <mark>how serious</mark> and <mark>how easy to notice</mark>.</li>
+          <li>Attention is limited, so <mark>spend it on the risky steps</mark>.</li>
+          <li>Include harm <mark>to other people</mark>, not only cost to you.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l2">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 5.2</b><span class="label">11 minutes</span></div>
+      <h2>Four levels of human control</h2>
+    </div>
+
+    <div class="flow">
+      <p>Control is not simply on or off. There are <mark>four levels</mark>, and different steps in one process can use different levels.</p>
+
+      <figure class="lf-fig" data-fig="ladder"><figcaption>From least to most control</figcaption><ol><li><strong>A person checks samples</strong><span>The tool works alone, and somebody looks at some of the results each week.</span></li><li><strong>A person can step in</strong><span>The tool works alone, but unusual cases are sent to a person.</span></li><li><strong>A person approves</strong><span>The tool prepares, and nothing leaves without a person's yes.</span></li><li><strong>A person does it</strong><span>The tool is not used, or it only finds information.</span></li></ol></figure>
+
+      <h3>Match the level to the risk</h3>
+
+      <figure class="lf-fig" data-fig="compare"><figcaption>Levels at Mansa Foods</figcaption><ul><li><strong>Listing the details from a message</strong><span>A person approves, because the date may be wrong.</span></li><li><strong>Working out a normal price</strong><span>The spreadsheet does it. A person checks a sample.</span></li><li><strong>Orders above 200 people</strong><span>A person does it. Efua decides.</span></li><li><strong>Allergies and complaints</strong><span>A person does it, always.</span></li></ul></figure>
+
+      <h3>Begin high, then relax</h3>
+
+      <p>Start the pilot one level <mark>higher</mark> than you think you need. Go down a level only when you have evidence, for example 100 cases with no hidden errors. Going down is easy to explain. Explaining why you had no control on the day of a disaster is not.</p>
+
+      <div class="aside"><span>The law may set a minimum</span><p>Section 41 of Ghana's Data Protection Act lets a person object, in writing, to important decisions about them that are made only by automatic means. There are exceptions. Module 06 returns to this.</p></div>
+
+      <div class="doit"><span>Do this now</span><p>Give every step on your map a level. Where did you choose "approves" from habit, although a sample would be enough?</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>The four levels: <mark>does, approves, steps in, samples</mark>.</li>
+          <li>Choose a level for <mark>each step</mark>, not for the whole process.</li>
+          <li>Start with <mark>more control</mark>, and relax it with evidence.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l3">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 5.3</b><span class="label">11 minutes</span></div>
+      <h2>Design a check that works</h2>
+    </div>
+
+    <div class="flow">
+      <p>Most checks fail because they ask a tired person to "have a look". A good check says <mark>what to compare, with what, and what to do next</mark>.</p>
+
+      <ol class="numlist" data-steps>
+          <li><strong>Put the source beside the result.</strong> The person sees the customer's message and the tool's list on one screen.</li>
+          <li><strong>Name three things to compare.</strong> Not everything. For example: date, number of people, allergies.</li>
+          <li><strong>Make them act.</strong> Ask them to type the date again, instead of only clicking "OK".</li>
+          <li><strong>Give them time.</strong> If a check takes one minute and there are 60 a day, plan an hour.</li>
+          <li><strong>Make "no" easy.</strong> One click sends it back, with a short reason. Nobody has to defend it.</li>
+        </ol>
+
+      <div class="ex"><div class="ex-h">Two checks for the same step</div><div class="split"><div><span class="who">Works</span><p>"Compare date, number and allergies with the message. Type the date. Then approve or return."</p></div><div class="bad"><span class="who">Fails</span><p>"Please review the output for accuracy before sending."</p></div></div></div>
+
+      <h3>Test the checker, kindly</h3>
+
+      <p>Now and then, put a planted mistake into the list, after telling the team that you do this. If it gets through, the <mark>check</mark> needs work, not the person. Perhaps there are too many cases, or the mistake is hard to see.</p>
+
+      <div class="ex" data-open><div class="ex-h">What the planted date showed</div><div class="ex-b"><p>Kofi planted one wrong date in fifty cases. Nobody caught it.</p><ul>
+          <li>Ama was approving in the last ten minutes of the day.</li>
+          <li>They moved the check to after each request, and she now types the date.</li>
+          <li>The next planted mistake was caught in seconds.</li></ul></div></div>
+
+      <div class="doit"><span>Do this now</span><p>Rewrite one check in your process, so that it names three things to compare and one action to take.</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Say <mark>what to compare and with what</mark>.</li>
+          <li>A check needs <mark>time and an easy way to say no</mark>.</li>
+          <li>When a check fails, <mark>change the check</mark>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l4">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 5.4</b><span class="label">11 minutes</span></div>
+      <h2>When to stop and ask a person</h2>
+    </div>
+
+    <div class="flow">
+      <p>Every process with a tool needs an exit. <mark>The tool must know when to stop, and the case must arrive somewhere.</mark></p>
+
+      <figure class="lf-fig" data-fig="cards"><figcaption>Stop and send it to a person when...</figcaption><ul><li><strong>Something is missing</strong><span>The date, the amount or the name is not there, or there are two of them.</span></li><li><strong>Feelings are strong</strong><span>A complaint, bad news, or words such as "disappointed", "lawyer" or "hospital".</span></li><li><strong>The stakes are high</strong><span>A large order, a new kind of request, or anything about health or safety.</span></li><li><strong>The customer asks</strong><span>"Can I speak to a person?" should always work the first time.</span></li></ul></figure>
+
+      <h3>Where does it go?</h3>
+
+      <p>A case that is "sent to a person" and lands in an inbox that nobody opens is worse than no system at all. For each exit, write <mark>who receives it, how they are told, and how quickly they reply</mark>.</p>
+
+      <div class="ex" data-open><div class="ex-h">The exit at Mansa Foods</div><div class="ex-b"><p><strong>Trigger:</strong> any message with ASK, an allergy, a complaint or more than 200 people.</p><p><strong>Goes to:</strong> Ama, or Kofi when she is away.</p><p><strong>How:</strong> a red label in the shared list, and a message.</p><p><strong>Reply:</strong> within one working hour.</p><p><strong>The customer sees:</strong> "Thank you. Ama will answer you personally before 3 p.m."</p></div></div>
+
+      <div class="aside"><span>Be honest with customers</span><p>If a machine writes or answers, do not pretend that it is a person. A simple line such as "This first reply is automatic" is enough, and it makes the human reply more welcome.</p></div>
+
+      <div class="doit"><span>Do this now</span><p>Write the exit for your process: trigger, receiver, signal and time. Then ask what happens when the receiver is on leave.</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Define <mark>clear triggers</mark>, not "if necessary".</li>
+          <li>Every exit has <mark>a person and a time</mark>.</li>
+          <li><mark>Asking for a human</mark> must always work.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l5">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 5.5</b><span class="label">11 minutes</span></div>
+      <h2>Who is accountable?</h2>
+    </div>
+
+    <div class="flow">
+      <p>When a tool makes a mistake, the customer does not blame the tool. They blame you, and they are right. <mark>A tool cannot be responsible. A person can.</mark></p>
+
+      <figure class="lf-fig" data-fig="compare"><figcaption>Four roles, four names</figcaption><ul><li><strong>Owner</strong><span>Decides whether the process uses the tool, and can stop it. At Mansa Foods: Efua.</span></li><li><strong>Operator</strong><span>Uses it every day and checks the results. Ama.</span></li><li><strong>Improver</strong><span>Changes the instructions, runs the tests and keeps the record. Kofi.</span></li><li><strong>Deputy</strong><span>Can do all of this when somebody is away. Yaw.</span></li></ul></figure>
+
+      <h3>Three sentences to agree on</h3>
+
+      <ul class="list">
+          <li>"<mark>Anyone</mark> may stop the tool if they see something serious."</li>
+          <li>"<mark>Nobody</mark> is in trouble for stopping it, even if it was a false alarm."</li>
+          <li>"<mark>One person</mark> decides when it starts again."</li>
+        </ul>
+
+      <div class="ex" data-open><div class="ex-h">Yaw presses stop</div><div class="ex-b"><p>On a Friday the tool began to put yesterday's date on every request. Yaw noticed the second one and stopped it.</p><ul>
+          <li>For two hours, Ama did the work by hand, using the old sheet.</li>
+          <li>Kofi found the cause, ran the twenty test cases and started it again.</li>
+          <li>Efua thanked Yaw in front of everybody. The next problem will be reported early too.</li></ul></div></div>
+
+      <h3>Keep the old way alive</h3>
+
+      <p>Tools fail. Networks fail. Prices change. Keep a <mark>simple manual way</mark> of doing the work, and practise it once in a while. If only the tool knows how your business works, you no longer run the business.</p>
+
+      <div class="doit"><span>Do this now</span><p>Write four names beside the four roles for your process. If one name appears four times, who is the deputy?</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>A tool <mark>cannot be accountable</mark>.</li>
+          <li>Anyone may <mark>stop it</mark> without fear.</li>
+          <li>Keep <mark>a manual way</mark> that people still know.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="drill-sec" id="drill">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Module 5 drill</b><span class="label">about 45 minutes</span></div>
+      <h2>Place the people</h2>
+    </div>
+
+    <div class="flow">
+      <p>You will decide where your process needs a person, and design one check in detail.</p>
+
+      <ol class="numlist">
+          <li><strong>Mark the risks.</strong> For each step on your map, write the worst realistic result, and how easy it would be to notice.</li>
+          <li><strong>Choose the levels.</strong> Give each step one of the four levels of control, with a reason.</li>
+          <li><strong>Design one check.</strong> Choose the riskiest step. Say what is compared, with what, how long it takes and what happens when the answer is no.</li>
+          <li><strong>Write the exits.</strong> List at least four triggers, with the receiver, the signal and the time.</li>
+          <li><strong>Fill the roles.</strong> Owner, operator, improver and deputy. Add the three sentences about stopping.</li>
+        </ol>
+
+      <h3>What to hand in</h3>
+
+      <p>Your marked map, a table with the levels, your check on half a page, and your list of exits and roles. Use job titles instead of real names.</p>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>The <mark>riskiest step</mark> has the strongest control.</li>
+          <li>The check would still work <mark>on a busy Friday</mark>.</li>
+          <li>The process <mark>can be stopped</mark> and done by hand.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="col">
+    <div class="colophon">
+      <span>Module 05 of 08 · AI for Business Operations</span>
+      <span>January 2027</span>
+    </div>
+  </div>
+</footer>
+<script type="module" src="/lms/runtime/course-savanna-shell.js"></script>
+<script src="/auth.js" defer></script>
+</body>
+</html>
