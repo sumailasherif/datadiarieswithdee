@@ -197,42 +197,33 @@ footer.sf {
   margin: 0 auto;
 }
 
-.sf-cols {
-  display: grid;
-  grid-template-columns: 1.5fr repeat(4, 1fr);
-  gap: 36px 28px;
+.sf-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px 56px;
 }
 
-.sf a,
-.sf-cols a {
+/* One short row of links: seven on the main site, five on the courses page. */
+.sf-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+}
+
+.sf-links a {
+  padding: 10px 0;
   color: #c9ccff;
+  font-size: 15px;
+  font-weight: 600;
   text-decoration: none;
 }
 
-.sf a:hover,
-.sf-cols a:hover {
+.sf-links a:hover {
   color: #ffffff;
   text-decoration: underline;
   text-underline-offset: 4px;
-}
-
-.sf-cols h3 {
-  margin: 0 0 12px;
-  color: #ffffff;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0;
-}
-
-.sf-cols ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.sf-cols li a {
-  display: inline-block;
-  padding: 6px 0;
 }
 
 .sf-about strong {
@@ -267,20 +258,17 @@ footer.sf {
   font-size: 14px;
 }
 
-.site-footer .sf-cols {
-  grid-template-columns: repeat(3, 1fr);
-  margin: 0 0 40px;
-  padding-top: 32px;
-  font-size: 15px;
+.site-footer .sf-links {
+  justify-content: center;
+  margin: 0 0 24px;
 }
 
-@media (max-width: 900px) {
-  .sf-cols {
+@media (max-width: 640px) {
+  .sf-links,
+  .site-footer .sf-links {
+    display: grid;
     grid-template-columns: 1fr 1fr;
-  }
-
-  .sf-about {
-    grid-column: 1 / -1;
+    width: 100%;
   }
 }
 
@@ -887,10 +875,6 @@ section:has(> .ig) {
 
 /* Two cards per row on phones, so long lists of people stay quick to scroll */
 @media (max-width: 640px) {
-  .site-footer .sf-cols {
-    grid-template-columns: 1fr 1fr;
-  }
-
   .team-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;

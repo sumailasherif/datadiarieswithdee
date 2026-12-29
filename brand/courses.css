@@ -191,7 +191,7 @@ strong { color: var(--em-ink); }
 .final img { width: 100%; height: auto; border-radius: 24px; }
 .final h2 { margin-bottom: 14px; color: #ffffff; }
 footer.sf { border-top: 1px solid rgba(217, 165, 141, 0.28); background: var(--em-ink); color: var(--em-sand); }
-.sf a, .sf-cols a { color: var(--em-clay); }
+.sf-links a { color: var(--em-clay); }
 .sf-base { border-top-color: rgba(217, 165, 141, 0.28); }
 
 /* ---------- Smaller screens ---------- */
