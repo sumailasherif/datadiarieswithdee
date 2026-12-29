@@ -164,10 +164,6 @@ export function renderRoadMap(content, ctx) {
       ${renderBar("Two sides", "Two-Dimensional Thinking", `
         <p>Every lesson teaches two things at the same time. People who learn only the first one are easy to replace.</p>
         ${renderFlipCards(content.dimensions.map(([title, text]) => ({ title, html: escapeHtml(text) })))}`)}
-      ${renderBar("Step by step", "Lesson-by-Lesson Flow", `
-        <ol class="rm-flow">
-          ${stops.map((s) => `<li><span class="rm-flow-sign">${escapeHtml(s.sign)}</span><span><strong>${escapeHtml(s.title)}</strong>${escapeHtml(s.goal)}</span></li>`).join("")}
-        </ol>`)}
     </div>
 
     <section class="wl-block rm" aria-labelledby="rm-title">

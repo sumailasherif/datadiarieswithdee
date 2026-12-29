@@ -288,11 +288,6 @@
 
 /* ---------- Road map ---------- */
 
-.rm-flow { display: flex; flex-direction: column; }
-.rm-flow li { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 4px 18px; padding: 12px 0; border-bottom: 1px solid var(--lms-border); font-size: 15.5px; line-height: 1.5; }
-.rm-flow li:last-child { border-bottom: 0; }
-.rm-flow-sign { color: var(--lms-link); font-weight: 700; }
-.rm-flow strong { display: block; color: var(--lms-ink); }
 
 .rm-map { position: relative; }
 .rm-road { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -414,7 +409,6 @@ html:has(.rm-pop[open]) { overflow: hidden; scrollbar-gutter: stable; }
   .wl-banner { min-height: 116px; padding-right: 92px; }
   .wl-banner::before, .wl-banner::after { width: 88px; height: 88px; border-width: 11px; }
   .wl-banner::after { right: 16px; }
-  .rm-flow li { grid-template-columns: minmax(0, 1fr); }
 
   /* The road runs straight down, with the words beside each stop. */
   .wl-page .rm-stops { grid-template-columns: minmax(0, 1fr); row-gap: 22px; }
