@@ -214,6 +214,27 @@ html:has(dialog:modal) {
     translate: 0 125%;
   }
 
+  /* ---------- Menu words roll up on hover. The second copy of each letter is its own shadow. ---------- */
+  .dd-roll {
+    display: inline-block;
+    overflow: clip;
+    font-style: normal;
+    white-space: pre;
+  }
+
+  .dd-roll > i {
+    display: inline-block;
+    font-style: normal;
+    white-space: pre;
+    text-shadow: 0 1lh currentColor;
+    transition: translate 380ms var(--ease-out);
+    transition-delay: calc(var(--dd-i) * 16ms);
+  }
+
+  :is(a, button):hover > .dd-roll.is-ready > i {
+    translate: 0 -1lh;
+  }
+
   /* ---------- Stacking cards. motion.js adds .dd-stack only when every card fits the screen. ---------- */
   .dd-stack {
     display: flex;

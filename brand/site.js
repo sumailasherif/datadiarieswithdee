@@ -5,28 +5,6 @@
 
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* Videos load from YouTube only when the visitor presses play. Without this script
-     the card is an ordinary link to the video. */
-  function setUpVideos() {
-    document.querySelectorAll('[data-video]').forEach(function (link) {
-      link.addEventListener('click', function (e) {
-        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
-        e.preventDefault();
-        var holder = document.createElement('div');
-        holder.className = 'vid-frame';
-        var player = document.createElement('iframe');
-        player.src = 'https://www.youtube-nocookie.com/embed/' + link.dataset.video + '?autoplay=1&rel=0';
-        player.title = link.getAttribute('aria-label').replace('Play video: ', '');
-        player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-        player.allowFullscreen = true;
-        player.referrerPolicy = 'strict-origin-when-cross-origin';
-        holder.appendChild(player);
-        link.replaceWith(holder);
-        player.focus();
-      });
-    });
-  }
-
   function setUpMenu() {
     var header = document.querySelector('.sh');
     if (!header) return;
@@ -139,7 +117,6 @@
     setUpMenu();
     document.querySelectorAll('.ig').forEach(setUpGallery);
     setUpImageCards();
-    setUpVideos();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();

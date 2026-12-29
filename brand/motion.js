@@ -1,5 +1,5 @@
 /* Shared motion runtime for the main site and all Emberlern courses. No dependencies.
-   Styles and timing tokens: /brand/brand.css. Exposes window.DDMotion { celebrate, toast, shake }. */
+   Styles and timing tokens: /brand/brand.css. Exposes window.DDMotion { celebrate, toast, shake, glide }. */
 (function () {
   'use strict';
 
@@ -86,7 +86,38 @@
     })(start);
   }
 
-  window.DDMotion = { celebrate: celebrate, toast: toast, shake: shake };
+  /* ---------- Filters: cards glide to their new places instead of jumping ---------- */
+
+  // change() shows and hides the cards. Positions are read before and after it, so any filter can use this.
+  function glide(cards, change) {
+    if (calm || !cards.length) { change(); return; }
+    var grid = cards[0].parentElement;
+    function places() {
+      var home = grid.getBoundingClientRect();
+      return cards.map(function (card) {
+        if (card.hidden) return null;
+        var box = card.getBoundingClientRect();
+        return { x: box.left - home.left, y: box.top - home.top };
+      });
+    }
+    var before = places();
+    cards.forEach(function (card) { if (card.ddGlide) card.ddGlide.cancel(); });
+    change();
+    places().forEach(function (now, i) {
+      if (!now) return;
+      var was = before[i], from;
+      if (was) {
+        if (Math.abs(was.x - now.x) < 1 && Math.abs(was.y - now.y) < 1) return;
+        from = { translate: (was.x - now.x) + 'px ' + (was.y - now.y) + 'px' };
+      } else {
+        from = { opacity: 0, scale: 0.94 };
+      }
+      cards[i].ddGlide = cards[i].animate([from, was ? { translate: '0px 0px' } : { opacity: 1, scale: 1 }],
+        { duration: was ? 520 : 380, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+    });
+  }
+
+  window.DDMotion = { celebrate: celebrate, toast: toast, shake: shake, glide: glide };
 
   /* ---------- Entrances and counters ---------- */
 
@@ -196,6 +227,40 @@
         btn.classList.remove('is-tracking');
         btn.style.removeProperty('--dd-x');
         btn.style.removeProperty('--dd-y');
+      });
+    });
+  }
+
+  /* ---------- Pointer: menu words roll up letter by letter ---------- */
+
+  // Words are split on first hover, so links added later by auth.js work too.
+  function setUpTextRoll() {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    document.querySelectorAll('.sh-links, .nav-links').forEach(function (menu) {
+      menu.addEventListener('pointerover', function (e) {
+        var link = e.target.closest('.sh-links > a, .nav-links > li > a, .nav-more-btn');
+        if (!link || link.querySelector('.dd-roll')) return;
+        var node = link.firstChild;
+        if (!node || node.nodeType !== 3 || !node.textContent.trim()) return;
+        var text = node.textContent.trim();
+        var range = document.createRange();
+        range.selectNodeContents(node);
+        // <i>, not <span>: the Community button styles its own arrow through "span".
+        var roll = document.createElement('i');
+        roll.className = 'dd-roll';
+        roll.setAttribute('aria-hidden', 'true');
+        roll.style.width = range.getBoundingClientRect().width + 'px';
+        Array.from(text).forEach(function (letter, i) {
+          var part = document.createElement('i');
+          part.textContent = letter;
+          part.style.setProperty('--dd-i', i);
+          roll.append(part);
+        });
+        // Screen readers get the whole word, not single letters.
+        if (!link.hasAttribute('aria-label')) link.setAttribute('aria-label', text);
+        node.replaceWith(roll);
+        roll.getBoundingClientRect(); // start from the resting position
+        roll.classList.add('is-ready');
       });
     });
   }
@@ -449,6 +514,7 @@
     setUpGlide();
     setUpCourseTransition();
     setUpMagnetic();
+    setUpTextRoll();
     setUpStacks();
     setUpSteps();
     setUpShine();
