@@ -259,3 +259,18 @@ main .hero-page { padding: 136px var(--gutter) clamp(40px, 5vw, 60px); backgroun
 @media (min-width: 961px) {
   .tr-mod:nth-child(3n)::after { display: none; }
 }
+
+/* Phones: a small photo beside the words, so several modules fit on one screen. */
+@media (max-width: 600px) {
+  .tr-route { gap: 22px; }
+  .tr-mod:has(> .tr-shot) { display: grid; grid-template-columns: 104px minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 14px; padding: 14px; }
+  .tr-mod > .tr-shot { grid-row: 1 / 4; margin: 0; }
+  .tr-mod > .tr-shot ~ * { grid-column: 2; }
+  .tr-mod .tr-shot img { height: 100%; min-height: 112px; aspect-ratio: auto; }
+  .tr-mod .tr-shot svg { display: none; }
+  .tr-mod h3 { margin-bottom: 4px; }
+  .tr-mod p { font-size: 0.95rem; line-height: 1.5; }
+  .tr-card .tr-photo, .tr-cal, .tr-fig { height: 150px; margin-bottom: 14px; }
+  .step-card { padding: 16px; }
+  .step-card > img { margin-bottom: 14px; aspect-ratio: 2 / 1; }
+}

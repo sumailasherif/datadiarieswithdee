@@ -225,3 +225,38 @@ footer.sf { position: relative; overflow: hidden; padding: 0; background: var(--
   .sf .sf-links { display: flex; }
   .sf-folds { bottom: 80px; width: 220px; }
 }
+
+/* Phones: shorter cards, so a whole course fits on one screen. */
+@media (max-width: 560px) {
+  .welcome { padding: 100px var(--gutter) 36px; }
+  .welcome .wrap { gap: 28px; }
+  .welcome p { font-size: 1rem; }
+  .welcome .actions { gap: 10px; margin-top: 22px; }
+  .welcome .actions .btn { flex: 1 1 auto; padding: 0 14px; font-size: 0.92rem; }
+  .welcome-photo img { aspect-ratio: 16 / 9; border-radius: 18px; }
+  .tiles { grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 12px; padding-top: 20px; }
+  .tile b { font-size: 1.35rem; }
+  .tile span { display: block; max-width: 11ch; font-size: 0.8rem; line-height: 1.35; }
+
+  .course-grid { gap: 16px; }
+  .course-card { padding: 10px; border-radius: 20px; }
+  .course-thumb { aspect-ratio: 2 / 1; }
+  .art { width: 26%; }
+  .course-body { gap: 7px; padding: 12px 6px 4px; }
+  .course-body h3 { font-size: 1.2rem; }
+  .course-body > p { font-size: 0.95rem; line-height: 1.5; }
+  .meta { gap: 4px 14px; padding: 2px 0; font-size: 0.84rem; }
+  .meta .ico { width: 16px; height: 16px; }
+  .course-foot { padding-top: 10px; }
+  .course-foot .btn { flex: 1; padding: 0 12px; }
+
+  /* The number or icon sits beside its text. */
+  .steps-grid { gap: 12px; margin-top: 22px; }
+  .step-card, .how .feat { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; align-items: start; padding: 18px; }
+  .step-card > .step-num, .how .feat > .fi { grid-row: 1 / span 2; margin: 0; }
+  .step-card > :not(.step-num), .how .feat > :not(.fi) { grid-column: 2; margin-block: 0; }
+
+  .teams-photo { aspect-ratio: 2 / 1; }
+  .teams-body { padding: 24px 20px; }
+  .teams-formats { gap: 8px; margin-bottom: 22px; }
+}

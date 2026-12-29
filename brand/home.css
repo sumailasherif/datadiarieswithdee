@@ -770,3 +770,17 @@ footer.site-footer {
 }
 nav .nav-cta, .mobile-menu .nav-cta { background: #ffffff !important; color: #162f82 !important; box-shadow: none; }
 nav .nav-cta:hover, .mobile-menu .nav-cta:hover { background: #c9ccff !important; color: #060a3d !important; }
+
+/* Phones: less empty space, smaller photos, numbers in pairs. */
+@media (max-width: 640px) {
+  .story-photo-card { min-height: 300px; }
+  .story-photo-scrim { background: linear-gradient(180deg, rgba(6, 10, 61, 0.1) 0%, rgba(6, 10, 61, 0.86) 45%, #060a3d 100%); }
+  .track-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; }
+  .service-media, .service-card.featured .service-media { height: 150px; min-height: 0; aspect-ratio: auto; }
+  .faq-collage { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto; gap: 8px; padding: 8px; }
+  .faq-photo { height: auto; min-height: 0; aspect-ratio: 1; }
+  #testimonials .testi-grid { gap: 14px; }
+  #testimonials figure { padding: 18px 18px 16px; }
+  #testimonials .testi-mark { height: 30px; font-size: 44px; }
+  #testimonials blockquote { margin-bottom: 14px; font-size: 15.5px; line-height: 1.55; }
+}

@@ -175,11 +175,15 @@ export function renderRoadMap(content, ctx) {
         <ol class="rm-stops">
           ${stops
             .map((s, i) => {
-              // Four stops a row on wide screens. Every second row runs right to left, so the road never jumps.
-              const row = Math.floor(i / 4);
-              const col = row % 2 ? 4 - (i % 4) : (i % 4) + 1;
+              // Four stops a row, three on phones. Every second row runs right to left, so the road never jumps.
+              const place = (perRow) => {
+                const row = Math.floor(i / perRow);
+                return [row + 1, row % 2 ? perRow - (i % perRow) : (i % perRow) + 1];
+              };
+              const [row, col] = place(4);
+              const [phoneRow, phoneCol] = place(3);
               return `
-                <li style="--row:${row + 1};--col:${col}">
+                <li style="--row:${row};--col:${col};--phone-row:${phoneRow};--phone-col:${phoneCol}">
                   <button type="button" class="rm-stop" data-rm-stop="${i}" data-status="${escapeHtml(s.status)}" aria-haspopup="dialog" data-active="${i === activeIndex}" aria-label="${escapeHtml(`${s.code}: ${s.title}. ${s.sign}. ${s.status}.`)}">
                     ${platform(s)}
                     <span class="rm-label"><span class="rm-sign">${escapeHtml(s.sign)}</span><strong>${escapeHtml(s.title)}</strong></span>
@@ -204,13 +208,16 @@ export function paintRoadMap(root) {
     const r = el.getBoundingClientRect();
     return { x: r.left - box.left + r.width / 2, y: r.top - box.top + r.height * 0.72 };
   });
+  // Phones: smaller platforms, and the turns may use the page margin so they clear the words.
+  const isPhone = window.matchMedia("(max-width: 620px)").matches;
+  const drop = isPhone ? 20 : 44;
+  const margin = isPhone ? -5 : 8;
   const legs = centres.slice(1).map((to, i) => {
     const from = centres[i];
     if (Math.abs(to.y - from.y) < 40) return `L${(from.x + to.x) / 2} ${Math.min(from.y, to.y) - Math.abs(to.x - from.x) / 4} L${to.x} ${to.y}`;
-    if (centres.every((c) => Math.abs(c.x - centres[0].x) < 4)) return `L${to.x} ${to.y}`; // phones: one straight road
     const side = from.x > box.width / 2 ? 1 : -1;
-    const edge = from.x + side * Math.min(92, side > 0 ? box.width - from.x - 8 : from.x - 8);
-    return `L${edge} ${from.y + 44} L${edge} ${to.y - 44} L${to.x} ${to.y}`;
+    const edge = from.x + side * Math.min(92, side > 0 ? box.width - from.x - margin : from.x - margin);
+    return `L${edge} ${from.y + drop} L${edge} ${to.y - drop} L${to.x} ${to.y}`;
   });
   const d = `M${centres[0].x} ${centres[0].y} ${legs.join(" ")}`;
   const road = map.querySelector(".rm-road");

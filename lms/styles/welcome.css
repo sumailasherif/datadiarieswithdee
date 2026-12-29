@@ -409,26 +409,54 @@ html:has(.rm-pop[open]) { overflow: hidden; scrollbar-gutter: stable; }
   .wl-banner { min-height: 116px; padding-right: 92px; }
   .wl-banner::before, .wl-banner::after { width: 88px; height: 88px; border-width: 11px; }
   .wl-banner::after { right: 16px; }
+}
 
-  /* The road runs straight down, with the words beside each stop. */
-  .wl-page .rm-stops { grid-template-columns: minmax(0, 1fr); row-gap: 22px; }
-  .rm-stops li { grid-row: auto; grid-column: auto; }
-  .rm-stop { flex-direction: row; gap: 18px; padding: 0; text-align: left; }
-  .rm-plat { flex: none; width: 104px; }
-  .rm-label { align-items: flex-start; max-width: none; padding-top: 22px; }
-  .rm-label strong { font-size: 16px; }
-  .rm-marker::before { top: -32px; left: -62px; width: 124px; height: 64px; }
+/* The whole road fits on one phone screen: three small stops a row. */
+@media (max-width: 620px) {
+  .wl-page .rm-stops { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 16px; }
+  .rm-stops li { grid-row: var(--phone-row); grid-column: var(--phone-col); }
+  .rm-stop { gap: 6px; padding: 0; }
+  .rm-plat { width: 66px; }
+  .rm-label { gap: 4px; max-width: 106px; }
+  .rm-label strong { font-size: 13px; line-height: 1.25; }
+  .rm-sign { padding: 2px 6px; font-size: 11.5px; letter-spacing: -0.01em; }
+  .rm-marker::before { top: -21px; left: -42px; width: 84px; height: 42px; }
+  .rm-road-edge { stroke-width: 7; }
+  .rm-road-line { stroke-width: 2; }
+  .rm-road-done { stroke-width: 3; }
+  /* The pop-up leaves the page visible behind it. */
+  .rm-pop { width: calc(100vw - 32px); max-height: min(560px, 76dvh); border-radius: 18px; }
 }
 
 @media (max-width: 480px) {
-  .wl-stat { flex-direction: column; align-items: flex-start; }
+  /* The icon sits beside its text, so a card is only as tall as its words. */
+  .wl-stat { align-items: flex-start; gap: 14px; }
+  .wl-stat-icon { width: 44px; height: 44px; }
+  .wl-stat-icon .wl-icon { width: 22px; height: 22px; }
+  .wl-cards.wl-cards { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .wl-cards li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; align-items: start; padding: 16px; }
+  .wl-cards li > :first-child { grid-row: 1 / span 2; margin: 0; }
+  .wl-cards li > :not(:first-child) { grid-column: 2; }
   .wl-page .rm-pop-list { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .rm-pop-head { padding: 12px; gap: 8px; }
-  .rm-pop-foot { padding: 12px; }
-  .rm-pop-foot .lms-btn { padding-inline: 12px; font-size: 14.5px; white-space: nowrap; }
+  .rm-pop-gem { width: 40px; height: 40px; }
+  .rm-pop-close { width: 44px; height: 44px; }
+  .wl-page .rm-pop-head h2 { font-size: 1.1rem; }
+  .rm-pop-intro { gap: 8px; padding-block: 16px; font-size: 16px; }
+  .wl-page .rm-pop-band { padding-block: 6px; font-size: 1rem; }
+  .wl-page .rm-pop-list { padding-block: 16px; }
+  .rm-pop-foot { gap: 6px; padding: 10px; }
+  .rm-pop-foot .lms-btn { min-width: 0; min-height: 44px; padding-inline: 10px; font-size: 13.5px; white-space: nowrap; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .wl-page *, .wl-page *::before, .wl-page *::after { animation: none !important; transition: none !important; }
   .rm-pop::backdrop { animation: none; transition: none; }
+}
+
+/* The smallest phones: smaller signs and buttons. */
+@media (max-width: 379px) {
+  .rm-sign { font-size: 10.5px; letter-spacing: -0.03em; }
+  .rm-label strong { font-size: 12px; }
+  .rm-pop-foot .lms-btn { padding-inline: 8px; font-size: 12.5px; }
 }
