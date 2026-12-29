@@ -376,7 +376,7 @@
     <div class="aside-main">
       <div class="aside-kicker">Emberlern &middot; Learner Portal</div>
       <h1>Your practical Data &amp; AI learning hub</h1>
-      <p>Track your progress across Excel, SQL, Python, Power BI, AI Operations, and Cybersecurity. First 3 modules of every track are free.</p>
+      <p>Track your progress across Excel, SQL, Python, Power BI, AI Operations, and Cybersecurity. Every course is free.</p>
       <div class="aside-photo">
         <img src="/IMAGES/gallery-1.jpg" alt="Data Diaries With Dee graduates holding certificates">
         <div class="aside-photo-cap">Hands-on cohorts, real workplace datasets, and community mentorship across Africa.</div>
@@ -431,7 +431,7 @@
 
           <div class="row-foot">
             <button type="button" class="text-link" id="forgot">Forgot your password?</button>
-            <a href="/courses.html" class="text-link">Preview free modules &rarr;</a>
+            <a href="/courses.html" class="text-link">Browse free courses &rarr;</a>
           </div>
         </div>
 
@@ -513,7 +513,7 @@ document.addEventListener('DOMContentLoaded', function () {
         say('Could not connect to Google Sign-In right now. Please try email sign-in.', 'err');
       });
     } else {
-      say('Google Sign-In is ready on the frontend — enable Google OAuth in Supabase to activate it. You can sign in with email or preview free modules right away.', 'info');
+      say('Google Sign-In is ready on the frontend — enable Google OAuth in Supabase to activate it. You can sign in with email or start the first modules right away.', 'info');
     }
   };
 
@@ -537,7 +537,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   DD.ready.then(function () {
     if (!DD.client) {
-      say('Sign-in service is currently offline. You can still preview free modules.', 'err');
+      say('Sign-in service is currently offline. You can still open the first three modules.', 'err');
       return;
     }
     if (/type=recovery/.test(location.hash)) {

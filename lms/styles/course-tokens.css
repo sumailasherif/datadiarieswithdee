@@ -831,7 +831,7 @@ body.savanna-lms #dd-bar .row {
 
 .lms-reminder-lead {
   font-weight: 800;
-  color: #047857;
+  color: var(--lms-ink);
 }
 
 .lms-kw-chip {
@@ -2410,6 +2410,9 @@ body.savanna-lms #dd-bar .row {
   border: 1px solid var(--lms-border-strong);
   color: var(--lms-ink);
   white-space: nowrap;
+  flex: none;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .lms-task-score-pill[data-complete="true"] {
@@ -3592,6 +3595,7 @@ body.savanna-lms #dd-bar .row {
 
 /* Table text lines up with the box edges */
 .lf-case :is(td, th):first-child {
+  min-width: 5.5em; /* keeps short labels such as "Branch A" on one line */
   padding-left: 0;
 }
 
@@ -4301,6 +4305,7 @@ body.savanna-lms #dd-bar .row {
 
 .ms-content .lms-task-title {
   margin: 0;
+  font-size: 16px;
 }
 
 /* The checkpoint card already offers the same "complete and unlock" button. */

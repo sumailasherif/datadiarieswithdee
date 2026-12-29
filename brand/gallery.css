@@ -36,7 +36,6 @@ body {
 .gp-hint,
 .gp-canvas,
 .gp-label,
-#gp-live,
 #gp-pause {
   display: none;
 }
@@ -72,103 +71,80 @@ body {
   outline-offset: 3px;
 }
 
-/* ---------- Live sessions ---------- */
-.gp-live {
-  margin: 36px calc(-1 * clamp(16px, 4vw, 40px)) 0;
-  padding: clamp(44px, 5vw, 68px) clamp(16px, 4vw, 40px) clamp(40px, 5vw, 60px);
+/* ---------- Grid: light, like "Our impact" on the home page. The cards are styled in site.css ---------- */
+html:not(.is-space) body {
   background: #f4f5ff;
   color: #060a3d;
-  scroll-margin-top: -20px;
 }
 
-.gp-live > h2,
-.gp-live > p {
-  max-width: 1180px;
+html:not(.is-space) .gp {
+  background: url("/brand/africa.svg") 50% 50% / auto min(88vh, 1000px) no-repeat fixed;
+}
+
+html:not(.is-space) .gp :focus-visible {
+  outline-color: #5b7be0;
+}
+
+html:not(.is-space) .gp-head {
+  text-align: center;
+}
+
+.gp-all {
+  max-width: 1572px;
   margin: 0 auto;
 }
 
-.gp-live > h2,
-.gp-h2 {
-  font-size: clamp(26px, 3vw, 38px);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
+.gp-all .im-blurb {
+  width: fit-content;
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: #f4f5ff;
 }
 
-.gp-live > p {
-  margin-top: 12px;
-  color: #4b5085;
-  font-size: 17px;
-}
-
-.gp-live .ig-item:focus-visible,
-.gp-live .ig-btn:focus-visible {
-  outline-color: #162f82;
-}
-
-.gp-h2 {
-  max-width: 1180px;
-  margin: clamp(48px, 6vw, 72px) auto 0;
-}
-
-/* ---------- Grid ---------- */
 .gp-grid {
-  columns: 4 250px;
-  column-gap: 20px;
-  max-width: 1180px;
-  margin: 36px auto 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  margin: 20px 0 0;
   padding: 0;
   list-style: none;
 }
 
-.gp-grid li {
-  break-inside: avoid;
-  margin-bottom: 28px;
+@media (max-width: 1479px) {
+  .gp-grid {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 1099px) {
+  .gp-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 799px) {
+  .gp-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 559px) {
+  html:not(.is-space) .gp {
+    background-image: none;
+  }
+
+  .gp-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .gp-item {
-  display: block;
   width: 100%;
   padding: 0;
   border: 0;
-  background: none;
-  color: inherit;
   font: inherit;
   text-align: left;
   cursor: pointer;
-}
-
-.gp-item img {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin-bottom: 12px;
-  border-radius: 14px;
-}
-
-.gp-item span {
-  display: block;
-}
-
-.gp-tag {
-  color: #c9ccff;
-  font: 500 13px/1.6 "JetBrains Mono", "Courier New", monospace;
-}
-
-.gp-title {
-  font-size: 17px;
-  font-weight: 700;
-  line-height: 1.35;
-}
-
-.gp-item:hover .gp-title {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.gp-meta {
-  color: #c9ccff;
-  font-size: 15px;
 }
 
 /* ---------- Floating view ---------- */
@@ -181,9 +157,7 @@ body {
   padding: 0;
 }
 
-.is-space .gp-live,
-.is-space .gp-h2,
-.is-space .gp-grid,
+.is-space .gp-all,
 .is-space .sf {
   display: none;
 }
@@ -231,7 +205,6 @@ body {
   line-height: 1.5;
 }
 
-.is-space #gp-live,
 .is-space #gp-pause {
   display: block;
 }
@@ -277,23 +250,6 @@ body {
 
   .gp-tools button {
     flex: 1;
-  }
-
-  #gp-live {
-    flex-basis: 100%;
-  }
-
-  .gp-grid {
-    columns: 2;
-    column-gap: 14px;
-  }
-
-  .gp-title {
-    font-size: 15px;
-  }
-
-  .gp-meta {
-    font-size: 14px;
   }
 }
 
@@ -377,3 +333,8 @@ body {
   from { opacity: 0; scale: 0.96; }
 }
 .is-space #gp-pause[hidden] { display: none; }
+
+/* Room under the footer for the floating button */
+html:not(.is-space) .sf {
+  padding-bottom: 104px;
+}

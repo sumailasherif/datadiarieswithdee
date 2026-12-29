@@ -25,9 +25,8 @@
      the track moves by exactly one set, so the visitor never reaches an end. */
   function setUpGallery(gallery) {
     var track = gallery.querySelector('.ig-track');
-    var originals = Array.from(track.children);
-    var total = originals.length;
     var counter = gallery.querySelector('.ig-controls span');
+    var originals, total, all, loops;
 
     function copy(item) {
       var clone = item.cloneNode(true);
@@ -35,23 +34,37 @@
       clone.tabIndex = -1;
       return clone;
     }
-    track.prepend.apply(track, originals.map(copy));
-    track.append.apply(track, originals.map(copy));
-    var all = Array.from(track.children);
+    /* Shows these items. A set that fits on the screen stays still, so no card is seen twice. */
+    function fill(items) {
+      originals = items;
+      total = items.length;
+      track.replaceChildren.apply(track, items);
+      gallery.classList.remove('is-still');
+      loops = total > 1 && items[total - 1].offsetLeft + items[total - 1].offsetWidth > track.clientWidth;
+      gallery.classList.toggle('is-still', !loops);
+      if (loops) {
+        track.prepend.apply(track, items.map(copy));
+        track.append.apply(track, items.map(copy));
+      }
+      all = Array.from(track.children);
+      if (loops) jump(offsetFor(total));
+      showCount();
+    }
 
     function setWidth() { return originals[0].offsetLeft - all[0].offsetLeft; }
-    function offsetFor(i) { return all[i].offsetLeft + all[i].offsetWidth / 2 - track.clientWidth / 2; }
+    function offsetFor(i) { return all[i].offsetLeft - parseFloat(getComputedStyle(track).paddingLeft); }
     function current() {
       var step = all[1].offsetLeft - all[0].offsetLeft;
       return Math.max(0, Math.min(all.length - 1, Math.round((track.scrollLeft - offsetFor(0)) / step)));
     }
     function jump(left) { track.scrollTo({ left: left, behavior: 'instant' }); }
     function recentre() {
+      if (!loops) return;
       var i = current();
       if (i < total) jump(track.scrollLeft + setWidth());
       else if (i >= total * 2) jump(track.scrollLeft - setWidth());
     }
-    function showCount() { if (track.clientWidth) counter.textContent = (current() % total) + 1 + ' of ' + total; }
+    function showCount() { if (loops && track.clientWidth) counter.textContent = (current() % total) + 1 + ' of ' + total; }
     function go(step) {
       recentre();
       track.scrollTo({ left: offsetFor(current() + step), behavior: calm ? 'instant' : 'smooth' });
@@ -67,6 +80,7 @@
 
     var idle;
     track.addEventListener('scroll', function () {
+      if (!loops) return;
       showCount();
       clearTimeout(idle);
       idle = setTimeout(function () { if (!dragging) recentre(); }, 160);
@@ -75,7 +89,7 @@
     /* Mouse drag. Touch and trackpads already scroll natively. */
     var dragging = false, moved = false, startX = 0, startLeft = 0;
     track.addEventListener('pointerdown', function (e) {
-      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      if (!loops || e.pointerType !== 'mouse' || e.button !== 0) return;
       dragging = true; moved = false; startX = e.clientX; startLeft = track.scrollLeft;
     });
     window.addEventListener('pointermove', function (e) {
@@ -98,9 +112,57 @@
       if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
     }, true);
 
-    jump(offsetFor(total));
-    showCount();
-    window.addEventListener('resize', function () { if (track.clientWidth) jump(offsetFor(total + (current() % total))); });
+    fill(Array.from(track.children));
+    var width = track.clientWidth;
+    window.addEventListener('resize', function () {
+      if (!track.clientWidth || track.clientWidth === width) return;
+      width = track.clientWidth;
+      var at = loops ? current() % total : 0;
+      fill(originals);
+      if (loops) jump(offsetFor(total + at));
+    });
+    return fill;
+  }
+
+  /* "Our impact": buttons that show one kind of work at a time, in a carousel or a grid.
+     Menu links such as /#mentorship open the matching set. */
+  var LINKS = { workshops: 'webinars', 'live-sessions': 'webinars', speaking: 'events', gallery: 'all', impact: 'all' };
+  function setUpImpact(box) {
+    var buttons = Array.from(box.querySelectorAll('[data-show]'));
+    var small = box.querySelector('.im-tabs--small');
+    var blurb = box.querySelector('.im-blurb');
+    var items = Array.from(box.querySelectorAll('[data-group]'));
+    var carousel = box.querySelector('.ig');
+    var fill = carousel && setUpGallery(carousel);
+
+    function show(name) {
+      var people = name === 'mentors' || name === 'mentees';
+      buttons.forEach(function (b) {
+        var on = b.dataset.show === name || (people && b.dataset.show === 'mentorship');
+        b.setAttribute('aria-pressed', String(on));
+        if (on && b.dataset.blurb) blurb.textContent = b.dataset.blurb;
+      });
+      small.hidden = !people && name !== 'mentorship';
+      var chosen = items.filter(function (i) { return name === 'all' || i.dataset.group.split(' ').includes(name); });
+      if (fill) fill(chosen);
+      else items.forEach(function (i) { i.parentElement.hidden = !chosen.includes(i); });
+    }
+    function follow(hash) {
+      var name = hash.slice(1);
+      name = LINKS[name] || name;
+      if (buttons.some(function (b) { return b.dataset.show === name; })) show(name);
+    }
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-show]');
+      if (b) show(b.dataset.show);
+    });
+    // A link to the set that is already in the address does not fire "hashchange", so clicks count too.
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest('a[href*="#"]');
+      if (link && link.pathname === location.pathname) follow(link.hash);
+    });
+    window.addEventListener('hashchange', function () { follow(location.hash); });
+    follow(location.hash);
   }
 
   function setUpImageCards() {
@@ -115,7 +177,8 @@
 
   function start() {
     setUpMenu();
-    document.querySelectorAll('.ig').forEach(setUpGallery);
+    document.querySelectorAll('[data-impact]').forEach(setUpImpact);
+    document.querySelectorAll('.ig').forEach(function (g) { if (!g.closest('[data-impact]')) setUpGallery(g); });
     setUpImageCards();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);

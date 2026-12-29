@@ -369,7 +369,7 @@ function initUniversalSavannaModule() {
                 ? `<div class="lms-next-preview">
                      <div class="lms-next-preview-meta">
                        <span class="lms-next-preview-eyebrow">Up Next in ${escapeHtml(modMeta.code)}</span>
-                       <span class="lms-next-preview-title">${escapeHtml(nextLesson.title)}</span>
+                       <span class="lms-next-preview-title">${escapeHtml(nextLesson.isCheck ? "Knowledge Check" : nextLesson.title)}</span>
                      </div>
                      <button type="button" class="lms-btn lms-btn-primary" data-pager-action="next">Continue →</button>
                    </div>`

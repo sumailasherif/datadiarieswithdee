@@ -10,17 +10,16 @@
   var ctx = canvas.getContext && canvas.getContext('2d');
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Session flyers first, then photos. The carousel's repeated copies are left out.
-  var photos = Array.from(document.querySelectorAll('.ig-item:not([aria-hidden]), .gp-item')).map(function (button) {
+  var photos = Array.from(document.querySelectorAll('.gp-item')).map(function (button) {
     var img = button.querySelector('img');
     return {
       button: button,
       src: img.getAttribute('src'),
       alt: img.alt,
       ratio: img.getAttribute('width') / img.getAttribute('height'),
-      tag: button.querySelector('.gp-tag, .ig-tag').textContent,
-      title: button.querySelector('.gp-title, .ig-title').textContent,
-      meta: button.querySelector('.gp-meta, .ig-meta').textContent
+      tag: button.dataset.tag,
+      title: button.dataset.title,
+      meta: button.dataset.meta
     };
   });
 
@@ -36,31 +35,31 @@
     if (!dialog.open) dialog.showModal();
   }
   document.querySelector('.gp').addEventListener('click', function (e) {
-    var button = e.target.closest('.gp-item, .ig-item');
+    var button = e.target.closest('.gp-item');
     if (!button) return;
     var src = button.querySelector('img').getAttribute('src');
     show(photos.findIndex(function (p) { return p.src === src; }));
   });
-  $('gp-prev').addEventListener('click', function () { show(shown - 1); });
-  $('gp-next').addEventListener('click', function () { show(shown + 1); });
+  // In the grid, the arrows stay inside the chosen set.
+  function step(by) {
+    var i = shown;
+    do { i = (i + by + photos.length) % photos.length; }
+    while (i !== shown && !root.classList.contains('is-space') && photos[i].button.parentElement.hidden);
+    show(i);
+  }
+  $('gp-prev').addEventListener('click', function () { step(-1); });
+  $('gp-next').addEventListener('click', function () { step(1); });
   $('gp-close').addEventListener('click', function () { dialog.close(); });
   dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
   dialog.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowLeft') show(shown - 1);
-    if (e.key === 'ArrowRight') show(shown + 1);
+    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'ArrowRight') step(1);
   });
 
   if (!ctx) { viewBtn.hidden = true; return; }
 
-  // Floating view: photos and flyers take turns, so flyers never bunch together.
-  var isFlyer = function (i) { return photos[i].button.matches('.ig-item'); };
+  // The cards already take turns between the four kinds of work.
   var order = photos.map(function (_, i) { return i; });
-  var flyers = order.filter(isFlyer), others = order.filter(function (i) { return !isFlyer(i); });
-  order = [];
-  for (var n = 0; n < Math.max(flyers.length, others.length); n++) {
-    if (n < others.length) order.push(others[n]);
-    if (n < flyers.length) order.push(flyers[n]);
-  }
 
   /* ---------- Pictures, prepared once with rounded corners in two sizes ---------- */
   function rounded(img, ratio, longest) {
@@ -286,17 +285,11 @@
     if (on) { loadPictures(); resize(); }
     if (on && !running) { running = true; last = performance.now(); requestAnimationFrame(frame); }
     running = on;
-    if (!on) window.dispatchEvent(new Event('resize')); // the carousel measures itself once it is visible
   }
-  function openLive() {
-    if (running) setSpace(false);
-    $('live-sessions').scrollIntoView();
-  }
-  $('gp-live').addEventListener('click', function () {
-    if (location.hash === '#live-sessions') openLive();
-    else location.hash = 'live-sessions';
-  });
-  window.addEventListener('hashchange', function () { if (location.hash === '#live-sessions') openLive(); });
+  // Links such as /gallery#webinars open the grid. The choice itself is made in site.js.
+  var SETS = ['#live-sessions', '#events', '#webinars', '#training', '#mentorship', '#mentors', '#mentees'];
+  function wantsGrid() { return SETS.includes(location.hash); }
+  window.addEventListener('hashchange', function () { if (running && wantsGrid()) setSpace(false); });
   viewBtn.addEventListener('click', function () { setSpace(!running); });
   pauseBtn.addEventListener('click', function () {
     paused = !paused;
@@ -306,8 +299,7 @@
   if (window.matchMedia('(pointer: coarse)').matches) $('gp-hint').textContent = 'Drag to look around. Pinch to move closer. Tap a picture to open it.';
   window.addEventListener('resize', function () { if (running) resize(); });
 
-  setSpace(!calm && location.hash !== '#live-sessions');
-  if (location.hash === '#live-sessions') openLive();
+  setSpace(!calm && !wantsGrid());
 
   // Used by the site checks.
   window.ddGallery = { at: at, goal: goal, cubes: cubes, visible: visible };
