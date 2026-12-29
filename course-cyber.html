@@ -1,9 +1,9 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Course overview | Cyber Security Fundamentals</title>
+<title>Cyber Security Fundamentals</title>
 <link rel="icon" type="image/png" sizes="192x192" href="/brand/icon-192.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/brand/icon-180.png">
@@ -17,16 +17,15 @@
   :root{
     --paper:#F2EDF0;
     --surface:#FBF8FA;
-    --sunk:#EAE3E8;
     --ink:#191420;
     --body:#2E2733;
     --muted:#6B6273;
     --faint:#8F869A;
     --ember:#B0522F;
-    --ember-wash:rgba(176,82,47,.08);
-    --ember-edge:rgba(176,82,47,.26);
+    --ember-wash:rgba(176,82,47,.09);
+    --ember-edge:rgba(176,82,47,.28);
     --dusk:#635070;
-    --dusk-wash:rgba(99,80,112,.09);
+    --dusk-wash:rgba(99,80,112,.10);
     --line:rgba(25,20,32,.13);
     --line-soft:rgba(25,20,32,.07);
 
@@ -34,41 +33,39 @@
     --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
     --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
 
-    --read:70ch;
-    --pad:clamp(20px,5vw,44px);
+    --col:1180px;
+    --pad:clamp(20px,5vw,56px);
   }
 
   @media (prefers-color-scheme:dark){
     :root:not([data-theme="light"]){
       --paper:#100C13;
-      --surface:#1A1421;
-      --sunk:#080609;
+      --surface:#191320;
       --ink:#F6F0F3;
       --body:#E2D9E1;
       --muted:#A79CB0;
       --faint:#847A8D;
       --ember:#E4906F;
-      --ember-wash:rgba(228,144,111,.10);
-      --ember-edge:rgba(228,144,111,.28);
+      --ember-wash:rgba(228,144,111,.11);
+      --ember-edge:rgba(228,144,111,.30);
       --dusk:#B197BC;
-      --dusk-wash:rgba(177,151,188,.11);
+      --dusk-wash:rgba(177,151,188,.12);
       --line:rgba(246,240,243,.16);
       --line-soft:rgba(246,240,243,.08);
     }
   }
   :root[data-theme="dark"]{
     --paper:#100C13;
-    --surface:#1A1421;
-    --sunk:#080609;
+    --surface:#191320;
     --ink:#F6F0F3;
     --body:#E2D9E1;
     --muted:#A79CB0;
     --faint:#847A8D;
     --ember:#E4906F;
-    --ember-wash:rgba(228,144,111,.10);
-    --ember-edge:rgba(228,144,111,.28);
+    --ember-wash:rgba(228,144,111,.11);
+    --ember-edge:rgba(228,144,111,.30);
     --dusk:#B197BC;
-    --dusk-wash:rgba(177,151,188,.11);
+    --dusk-wash:rgba(177,151,188,.12);
     --line:rgba(246,240,243,.16);
     --line-soft:rgba(246,240,243,.08);
   }
@@ -80,223 +77,263 @@
     background:var(--paper);
     color:var(--body);
     font-family:var(--sans);
-    font-size:17px;
-    line-height:1.68;
+    font-size:16.5px;
+    line-height:1.62;
     -webkit-font-smoothing:antialiased;
   }
   ::selection{background:var(--ember);color:var(--paper)}
   :focus-visible{outline:2px solid var(--ember);outline-offset:3px;border-radius:4px}
 
-  h1,h2,h3{margin:0;font-family:var(--display);font-weight:400;color:var(--ink);text-wrap:balance}
-  p{margin:0}
+  .wrap{width:100%;max-width:var(--col);margin-inline:auto;padding-inline:var(--pad)}
 
-  .col{width:100%;max-width:var(--read);margin-inline:auto;padding-inline:var(--pad)}
-  .wide{width:100%;max-width:calc(var(--read) + 200px);margin-inline:auto;padding-inline:var(--pad)}
+  h1,h2,h3,h4{margin:0;font-family:var(--display);font-weight:400;color:var(--ink);text-wrap:balance}
+  p{margin:0}
 
   .label{
     font-family:var(--mono);font-size:.68rem;letter-spacing:.17em;
     text-transform:uppercase;color:var(--faint);
   }
 
-  /* ---------- head ---------- */
+  /* ---------- masthead ---------- */
 
-  .head{
+  .masthead{
     border-bottom:1px solid var(--line);
-    padding-block:clamp(34px,6vw,64px) clamp(26px,4vw,40px);
+    padding-block:clamp(36px,6vw,68px) clamp(28px,4vw,44px);
     background:
-      radial-gradient(100% 90% at 88% 0%,var(--dusk-wash),transparent 60%),
-      radial-gradient(85% 85% at 2% 12%,var(--ember-wash),transparent 58%);
+      radial-gradient(110% 90% at 90% 0%,var(--dusk-wash),transparent 60%),
+      radial-gradient(90% 85% at 2% 10%,var(--ember-wash),transparent 58%);
   }
-  .crumbs{display:flex;flex-wrap:wrap;gap:9px 16px;align-items:baseline;padding-bottom:clamp(18px,3vw,28px)}
-  .crumbs .sep{color:var(--line)}
+  .mast-top{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:baseline;padding-bottom:clamp(20px,3vw,32px)}
+  .mast-top .sep{color:var(--line)}
 
   h1{
-    font-size:clamp(2.1rem,5.6vw,3.5rem);
-    line-height:1.04;letter-spacing:-.03em;
+    font-size:clamp(2.3rem,6.2vw,4.2rem);
+    line-height:1.02;letter-spacing:-.03em;
     font-variation-settings:"SOFT" 20,"WONK" 1;
-    max-width:16ch;
+    max-width:15ch;
   }
-  .standfirst{margin-top:18px;color:var(--muted);font-size:1.05rem;max-width:60ch}
+  h1 em{font-style:italic;color:var(--ember)}
 
-  .toc{
-    margin-top:clamp(24px,4vw,34px);padding-top:20px;
-    border-top:1px solid var(--line-soft);
-    display:flex;flex-direction:column;gap:0;
-  }
-  .toc a{
-    display:grid;grid-template-columns:46px minmax(0,1fr) auto;
-    gap:0 16px;align-items:baseline;
-    padding:9px 4px;border-bottom:1px solid var(--line-soft);
-    color:var(--body);text-decoration:none;font-size:.95rem;
-  }
-  .toc a:last-child{border-bottom:0}
-  .toc a:hover{color:var(--ember)}
-  .toc a i{font-style:normal;font-family:var(--mono);font-size:.72rem;color:var(--ember);font-variant-numeric:tabular-nums}
-  .toc a u{
-    text-decoration:none;font-family:var(--mono);font-size:.68rem;
-    color:var(--faint);letter-spacing:.06em;
+  .promise{
+    margin-top:clamp(18px,3vw,28px);
+    font-size:clamp(1.02rem,1.5vw,1.2rem);
+    color:var(--muted);max-width:58ch;line-height:1.58;
   }
 
-  /* ---------- lesson ---------- */
-
-  .lesson{padding-block:clamp(40px,6vw,68px);border-bottom:1px solid var(--line)}
-
-  .lesson-head{display:flex;flex-direction:column;gap:12px;padding-bottom:clamp(20px,3vw,28px)}
-  .lesson-num{
-    display:flex;align-items:baseline;gap:14px;
+  .spec{
+    margin-top:clamp(26px,4vw,38px);
+    padding-top:20px;border-top:1px solid var(--line-soft);
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px 28px;
   }
-  .lesson-num b{
-    font-family:var(--mono);font-weight:500;font-size:.92rem;color:var(--ember);
+  .spec div{display:flex;flex-direction:column;gap:3px}
+  .spec b{
+    font-family:var(--display);font-weight:600;font-size:1.35rem;
+    color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.2;
+  }
+
+  /* ---------- sections ---------- */
+
+  .section{padding-block:clamp(44px,6vw,76px);border-bottom:1px solid var(--line)}
+  .grid{
+    display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);
+    gap:clamp(16px,4vw,52px);align-items:start;
+  }
+  .rail{padding-top:.5em}
+  .section h2{font-size:clamp(1.5rem,3vw,2.05rem);line-height:1.14;letter-spacing:-.02em;max-width:22ch}
+  .prose{display:flex;flex-direction:column;gap:15px;max-width:62ch;margin-top:16px}
+  .prose p{color:var(--body)}
+  .prose strong{font-weight:600;color:var(--ink)}
+
+  .dl-grid{
+    margin-top:clamp(24px,3vw,32px);
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:16px;max-width:62ch;
+  }
+  .dl-card{
+    display:flex;flex-direction:column;gap:12px;
+    border:1px solid var(--line);border-radius:var(--r-lg,14px);
+    background:var(--card);padding:20px 22px;
+  }
+  .dl-card .dl-kind{
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ember);
+  }
+  .dl-card h3{font-size:1.08rem;letter-spacing:-.01em}
+  .dl-card p{font-size:.9rem;color:var(--muted);flex:1}
+  .dl-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    height:42px;padding:0 20px;border-radius:999px;
+    border:1px solid var(--ember);background:var(--ember);color:#160C08;
+    font-size:.88rem;font-weight:500;letter-spacing:-.01em;cursor:pointer;
+    font-family:inherit;transition:background .2s ease,transform .2s ease;
+  }
+  .dl-btn:hover{background:#EE9679;transform:translateY(-1px)}
+  .dl-btn:disabled{opacity:.55;cursor:default;transform:none}
+  .dl-status{font-family:var(--mono);font-size:.74rem;color:var(--faint);min-height:1.2em}
+  .dl-status.ok{color:var(--ember)}
+
+  .pullquote{
+    font-family:var(--display);font-size:clamp(1.15rem,2vw,1.42rem);
+    line-height:1.32;letter-spacing:-.015em;color:var(--ink);
+    
+    font-variation-settings:"SOFT" 14;
+    max-width:34ch;
+  }
+
+  /* ---------- module ledger ---------- */
+
+  .ledger{margin-top:clamp(28px,4vw,42px);border-top:1px solid var(--ink)}
+
+  .mod{border-bottom:1px solid var(--line-soft)}
+  .mod > summary{
+    list-style:none;cursor:pointer;
+    display:grid;
+    grid-template-columns:46px minmax(0,1fr) auto 14px;
+    gap:0 18px;align-items:baseline;
+    padding:17px 6px;
+    transition:background .2s ease;
+  }
+  .mod > summary::-webkit-details-marker{display:none}
+  .mod > summary:hover{background:var(--ember-wash)}
+  .mnum{
+    font-family:var(--mono);font-size:.78rem;color:var(--ember);
     font-variant-numeric:tabular-nums;letter-spacing:.04em;
   }
-  .lesson h2{
-    font-size:clamp(1.55rem,3.4vw,2.25rem);
-    line-height:1.14;letter-spacing:-.025em;
-    font-variation-settings:"SOFT" 16;
-    max-width:24ch;
+  .mtitle{
+    font-family:var(--display);font-size:clamp(1.02rem,1.7vw,1.22rem);
+    color:var(--ink);letter-spacing:-.015em;line-height:1.3;
+  }
+  .mmeta{
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;
+    color:var(--faint);text-transform:uppercase;white-space:nowrap;
+  }
+  .caret{
+    width:8px;height:8px;align-self:center;
+    border-right:1.5px solid var(--faint);border-bottom:1.5px solid var(--faint);
+    transform:rotate(45deg);transition:transform .25s ease;
+  }
+  .mod[open] .caret{transform:rotate(-135deg)}
+
+  .mbody{padding:2px 6px 24px 64px;display:flex;flex-direction:column;gap:0}
+  .lsn{
+    display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 16px;
+    padding:9px 0;border-top:1px solid var(--line-soft);
+    font-size:.95rem;color:var(--body);
+  }
+  .lsn:first-child{border-top:0}
+  .lsn i{
+    font-style:normal;font-family:var(--mono);font-size:.7rem;
+    color:var(--faint);font-variant-numeric:tabular-nums;padding-top:.22em;
+  }
+  .drill{
+    display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;
+    align-items:start;margin-top:16px;
+    background:var(--ember-wash);border:1px solid var(--ember-edge);
+    border-radius:10px;padding:13px 15px;font-size:.92rem;color:var(--body);
+  }
+  .drill b{
+    font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ember);font-weight:500;padding-top:.28em;
   }
 
-  .flow{display:flex;flex-direction:column;gap:18px}
-  .flow p{color:var(--body)}
-  .flow strong{font-weight:600;color:var(--ink)}
-  .flow em{font-style:italic}
+  .mod.capstone > summary{background:var(--dusk-wash)}
+  .mod.capstone .mnum{color:var(--dusk)}
+  .mod.capstone .drill{background:var(--dusk-wash);border-color:var(--line)}
+  .mod.capstone .drill b{color:var(--dusk)}
 
-  .flow h3{
-    font-family:var(--sans);font-size:1.02rem;font-weight:600;
-    color:var(--ink);letter-spacing:-.005em;margin-top:10px;
+  /* ---------- module one, written ---------- */
+
+  .written{padding-block:clamp(44px,6vw,76px);border-bottom:1px solid var(--line)}
+  .written-head{border-bottom:2px solid var(--ink);padding-bottom:14px}
+  .written-head h2{max-width:26ch}
+  .written-head .sub{margin-top:10px;color:var(--muted);max-width:60ch;font-size:1rem}
+
+  .lesson{
+    display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);
+    gap:clamp(12px,4vw,52px);
+    padding-block:clamp(26px,3.5vw,38px);
+    border-bottom:1px solid var(--line-soft);
   }
+  .lesson-rail{display:flex;flex-direction:column;gap:7px;padding-top:.35em}
+  .lesson-rail .n{
+    font-family:var(--mono);font-size:1.1rem;color:var(--ember);
+    font-variant-numeric:tabular-nums;letter-spacing:.02em;
+  }
+  .lesson-rail .run{font-family:var(--mono);font-size:.68rem;color:var(--faint);letter-spacing:.08em}
 
-  /* ---------- example blocks ---------- */
+  .lesson h3{
+    font-size:clamp(1.22rem,2.2vw,1.56rem);line-height:1.24;letter-spacing:-.02em;
+    font-variation-settings:"SOFT" 14;max-width:26ch;
+  }
+  .lesson .copy{display:flex;flex-direction:column;gap:14px;margin-top:14px;max-width:62ch}
+  .lesson .copy p{color:var(--body)}
+  .lesson .copy strong{font-weight:600;color:var(--ink)}
+  .lesson .copy em{font-style:italic}
 
-  .ex{
-    border:1px solid var(--line);
-    border-radius:12px;
+  .beats{
+    margin:4px 0 0;padding:16px 18px;
+    list-style:none;
     background:var(--surface);
-    padding:0;
-    overflow:hidden;
+    border:1px solid var(--line-soft);
+    border-radius:10px;
+    display:flex;flex-direction:column;gap:9px;
+    font-size:.94rem;color:var(--body);
+    max-width:62ch;
   }
-  .ex > .ex-h{
+  .beats li{position:relative;padding-left:18px}
+  .beats li::before{
+    content:"";position:absolute;left:0;top:.62em;
+    width:5px;height:5px;border-radius:50%;background:var(--ember);
+  }
+  .beats .head{
     font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;
-    color:var(--faint);
-    padding:11px 18px;border-bottom:1px solid var(--line-soft);
-    background:var(--sunk);
+    color:var(--faint);display:block;
   }
-  .ex > .ex-b{padding:16px 18px;display:flex;flex-direction:column;gap:11px;font-size:.96rem}
-  .ex .who{
-    font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ember);
-  }
-  .ex .bad .who{color:var(--dusk)}
-  .ex .quote{color:var(--body)}
-  .ex .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--line-soft)}
-  .ex .split > div{background:var(--surface);padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+  .beats .head{padding-left:0}
+  .beats .head::before{display:none}
 
-  .post{
-    font-family:var(--mono);font-size:.88rem;line-height:1.6;
-    color:var(--body);white-space:pre-wrap;
-  }
-
-  .list{
-    display:flex;flex-direction:column;gap:11px;
-    margin:0;padding:0;list-style:none;
-  }
-  .list li{position:relative;padding-left:20px}
-  .list li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--ember)}
-
-  .numlist{display:flex;flex-direction:column;gap:14px;margin:0;padding:0;list-style:none;counter-reset:n}
-  .numlist li{position:relative;padding-left:42px;counter-increment:n}
-  .numlist li::before{
-    content:counter(n,decimal-leading-zero);
-    position:absolute;left:0;top:.22em;
-    font-family:var(--mono);font-size:.72rem;color:var(--ember);font-variant-numeric:tabular-nums;
-  }
-
-  .rungs{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
-  .rung{
-    display:grid;grid-template-columns:minmax(0,1fr);
-    gap:6px;padding:16px 0;border-bottom:1px solid var(--line-soft);
-  }
-  .rung .r-top{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
-  .rung .r-n{font-family:var(--mono);font-size:.7rem;color:var(--ember);letter-spacing:.1em;text-transform:uppercase}
-  .rung .r-t{font-family:var(--display);font-size:1.1rem;color:var(--ink);letter-spacing:-.015em}
-  .rung .r-w{margin-left:auto;font-family:var(--mono);font-size:.68rem;color:var(--faint);white-space:nowrap}
-  .rung .r-test{font-size:.95rem;color:var(--muted)}
-  .rung .r-test b{color:var(--ink);font-weight:600}
-
-  .pull{
-    font-family:var(--display);
-    font-size:clamp(1.18rem,2.2vw,1.5rem);
-    line-height:1.3;letter-spacing:-.018em;color:var(--ink);
-    font-variation-settings:"SOFT" 14;
+  .task{
+    margin-top:16px;max-width:62ch;
     
-    max-width:32ch;
+    display:flex;flex-direction:column;gap:5px;
   }
-
-  .aside{
-    background:var(--dusk-wash);
-    border:1px solid var(--line);
-    border-radius:12px;
-    padding:16px 18px;
-    display:flex;flex-direction:column;gap:8px;
-    font-size:.96rem;
-  }
-  .aside span{
+  .task span{
     font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--dusk);
   }
-  .aside p{color:var(--body)}
+  .task p{font-size:.95rem;color:var(--muted)}
 
-  .doit{
-    margin-top:8px;
-    border:1px solid var(--ember-edge);
-    background:var(--ember-wash);
-    border-radius:12px;
-    padding:16px 18px;
-    display:flex;flex-direction:column;gap:8px;
-  }
-  .doit span{
-    font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ember);
-  }
-  .doit p{font-size:.97rem;color:var(--body)}
+  /* ---------- open decisions ---------- */
 
-  .keep{
-    display:flex;flex-direction:column;gap:10px;
-    padding-top:18px;border-top:1px solid var(--line);
-  }
-  .keep .k-h{font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--faint)}
-  .keep ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:.95rem}
-  .keep li{position:relative;padding-left:26px}
-  .keep li::before{content:"";position:absolute;left:0;top:.72em;width:14px;height:1px;background:var(--ember)}
+  .decisions{display:flex;flex-direction:column;gap:20px;max-width:64ch;margin-top:18px}
+  .dec{display:flex;flex-direction:column;gap:5px;}
+  .dec h4{font-family:var(--sans);font-size:1rem;font-weight:600;letter-spacing:-.005em}
+  .dec p{color:var(--muted);font-size:.96rem}
 
-  /* ---------- drill ---------- */
+  /* ---------- sources ---------- */
 
-  .drill-sec{padding-block:clamp(40px,6vw,68px);background:var(--sunk);border-bottom:1px solid var(--line)}
-  .posts{display:flex;flex-direction:column;gap:14px}
-  .job{
-    border:1px solid var(--line);border-radius:12px;background:var(--paper);
-    overflow:hidden;
+  .sources{padding-block:clamp(36px,5vw,56px)}
+  .src-list{display:flex;flex-direction:column;gap:10px;max-width:70ch;margin-top:16px}
+  .src-list a{
+    color:var(--body);font-size:.93rem;text-decoration:none;
+    border-bottom:1px solid var(--line);padding-bottom:9px;
   }
-  .job .j-h{
-    display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;
-    padding:11px 16px;border-bottom:1px solid var(--line-soft);
-    font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);
+  .src-list a:hover{color:var(--ember);border-bottom-color:var(--ember-edge)}
+  .src-list a span{
+    font-family:var(--mono);font-size:.68rem;color:var(--faint);
+    letter-spacing:.06em;display:block;margin-top:2px;
   }
-  .job .j-h b{color:var(--ember);font-weight:500}
-  .job .j-b{padding:14px 16px;font-size:.95rem;color:var(--body)}
-  .job .j-b .rate{
-    display:block;margin-top:8px;font-family:var(--mono);font-size:.76rem;color:var(--muted);letter-spacing:.03em;
-  }
-
-  footer{padding-block:clamp(34px,5vw,52px)}
   .colophon{
-    padding-top:18px;border-top:1px solid var(--line);
+    margin-top:32px;padding-top:18px;border-top:1px solid var(--line);
     font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;color:var(--faint);
     text-transform:uppercase;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;
   }
 
-  @media (max-width:640px){
-    body{font-size:16.5px}
-    .toc a{grid-template-columns:38px minmax(0,1fr);gap:0 12px}
-    .toc a u{grid-column:2;padding-top:2px}
-    .rung .r-w{margin-left:0}
+  @media (max-width:820px){
+    .grid,.lesson{grid-template-columns:minmax(0,1fr)}
+    .rail,.lesson-rail{padding-top:0}
+    .lesson-rail{flex-direction:row;align-items:baseline;gap:12px}
+    .mbody{padding-left:8px}
+    .mod > summary{grid-template-columns:38px minmax(0,1fr) 14px;gap:0 12px}
+    .mmeta{grid-column:2;padding-top:4px}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -304,14 +341,250 @@
 </head>
 <body data-course="course-cyber">
 <div style="background:#12100E;border-bottom:1px solid rgba(255,255,255,.1);padding:11px 24px;font-family:ui-monospace,'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em"><a href="courses.html" style="color:#E8734A;text-decoration:none">&larr; Emberlern</a><span style="color:rgba(255,255,255,.25);margin:0 10px">/</span><a href="index.html" style="color:rgba(255,255,255,.55);text-decoration:none">The Data Diaries With Dee</a></div>
-<header class="head"><div class="wide"><div class="crumbs"><span class="label">Emberlern</span><span class="sep">/</span><span class="label">Course</span></div>
-<h1>Cyber Security Fundamentals</h1>
-<p class="standfirst">"I keep hearing about hacks and scams and I do not know where to start." A beginner course built on real situations: your phone, your money, your small business. 8 modules plus a capstone. No technical background needed. The whole course is free. Modules 1 to 3 open without an account; sign in with a free account for the rest.</p>
-<p class="mast-start"><a href="/course-cyber-welcome">Start with the Welcome module</a></p></div></header>
-<section class="lesson"><div class="col"><div class="lesson-head"><h2>What is inside</h2></div><div class="ex" style="margin-bottom:12px"><div class="ex-h" style="padding:12px 16px"><b>Module 01</b> · Why attackers want what you have <span class="label" style="float:right">Open</span></div><div class="ex-b"><span>Threat thinking, the five ways in, your personal threat model</span><span><a class="mod-open" style="color:#B0522F;font-weight:600" href="course-cyber-module-01.html">Open module 01 &rarr;</a></span></div></div><div class="ex" style="margin-bottom:12px"><div class="ex-h" style="padding:12px 16px"><b>Module 02</b> · Passwords, passkeys and two-step login <span class="label" style="float:right">Open</span></div><div class="ex-b"><span>Password managers, MFA, recovery options, SIM-swap risk</span><span><span class="label">Outline - lessons to be written</span></span></div></div><div class="ex" style="margin-bottom:12px"><div class="ex-h" style="padding:12px 16px"><b>Module 03</b> · Phishing and social engineering <span class="label" style="float:right">Open</span></div><div class="ex-b"><span>Spotting fake messages, calls and links; the pause-and-verify habit</span><span><span class="label">Outline - lessons to be written</span></span></div></div><div class="ex" style="margin-bottom:12px"><div class="ex-h" style="padding:12px 16px"><b>Module 04</b> · Phones, laptops and Wi-Fi <span class="label" style="float:right">Free account</span></div><div class="ex-b"><span>Updates, screen locks, app permissions, safe public networks</span><span><span class="label">Outline - lessons to be written</span></span></div></div><div class="ex" style="margin-bottom:12px"><div class="ex-h" style="padding:12px 16px"><b>Module 05</b> · Mobile money, banking and online fraud <span class="label" style="float:right">Free account</span></div><div class="ex-b"><span>Common scams in Ghana, confirming payments, what to do when you are scammed</span><span><span class="label">Outline - lessons to be written</span></span></div></div><div class="ex" style="margin-bottom:12px"><div class="ex-h" style="padding:12px 16px"><b>Module 06</b> · Protecting data and privacy <span class="label" style="float:right">Free account</span></div><div class="ex-b"><span>Backups, sharing settings, what the Data Protection Act, 2012 (Act 843) asks of organisations</span><span><span class="label">Outline - lessons to be written</span></span></div></div><div class="ex" style="margin-bottom:12px"><div class="ex-h" style="padding:12px 16px"><b>Module 07</b> · When something goes wrong <span class="label" style="float:right">Free account</span></div><div class="ex-b"><span>Incident response basics: contain, recover, report, learn</span><span><span class="label">Outline - lessons to be written</span></span></div></div><div class="ex" style="margin-bottom:12px"><div class="ex-h" style="padding:12px 16px"><b>Module 08</b> · Securing a small business <span class="label" style="float:right">Free account</span></div><div class="ex-b"><span>Staff habits, shared accounts, simple policies, basic logging</span><span><span class="label">Outline - lessons to be written</span></span></div></div>
-<div class="ex"><div class="ex-h" style="padding:12px 16px"><b>Capstone</b> · Security check-up for a small business</div><div class="ex-b"><span>Audit a real or realistic small business, rank the risks and write a one-page action plan.</span><span><a class="mod-open" style="color:#B0522F;font-weight:600" href="course-cyber-capstone.html">Open capstone &rarr;</a></span></div></div>
-<h3 style="margin-top:28px">How it works</h3><ul class="list"><li>Every module ends with a drill built on a real situation, not a quiz.</li><li>Mark modules complete and submit drill answers from your free account.</li><li>Everything is taught with examples from Ghana and West Africa where possible.</li></ul>
-<p style="margin-top:22px"><a class="mod-open" style="color:#B0522F;font-weight:600" href="/account">My courses &rarr;</a></p></div></section><footer><div class="col"><div class="colophon"><span>Cyber Security Fundamentals</span><span>DRAFT - for review</span></div></div></footer>
+<header class="masthead">
+  <div class="wrap">
+    <div class="mast-top">
+      <span class="label">Cyber Security</span>
+      <span class="sep">/</span>
+      <span class="label">Course overview</span>
+    </div>
+    <h1>Cyber Security <em>Fundamentals</em></h1>
+    <p class="promise">Eight modules that help you protect your phone, your money and a small business. You need no technical background, only the devices and accounts you already use.</p>
+
+    <div class="spec">
+      <div><span class="label">Modules</span><b>8 + capstone</b></div>
+      <div><span class="label">Lessons</span><b>32</b></div>
+      <div><span class="label">Run time</span><b>~6h</b></div>
+      <div><span class="label">Prerequisites</span><b>None</b></div>
+      <div><span class="label">Cost</span><b>Free</b></div>
+    </div>
+    <p class="mast-start"><a href="/course-cyber-welcome">Start with the Welcome module</a></p>
+  </div>
+</header>
+
+<section class="section">
+  <div class="wrap grid">
+    <div class="rail"><span class="label">About this course</span></div>
+    <div>
+      <h2>Start with real situations</h2>
+      <div class="prose">
+        <p>Many people hear about hacks and scams and do not know where to begin. This course begins with things you already own: <mark>your phone, your money and your work</mark>.</p><p>You will not learn to break into systems. You will learn how attackers think, which habits stop most of them and what to do when something goes wrong.</p><p>The examples come from Ghana and West Africa where possible, including mobile money, SIM swaps and the Data Protection Act. You will meet Ama, a student, Kofi, a freelancer, and Efua, who owns a small shop.</p><p>Each module ends with a practical task instead of an exam. By the end, you will have a check-up and a one-page action plan for a small business.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap grid">
+    <div class="rail"><span class="label">Full outline</span></div>
+    <div>
+      <h2>Eight modules, 32 lessons and nine practical projects</h2>
+      <p class="prose" style="margin-top:14px">Every module ends with a drill based on a real situation. Modules 1 to 3 open without an account. A free account opens the rest. Open a module to see its lessons.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="ledger">
+
+      <details class="mod" open>
+        <summary>
+          <span class="mnum">01</span>
+          <span class="mtitle">Why attackers want what you have</span>
+          <span class="mmeta">4 lessons · 44m</span>
+          <span class="caret"></span>
+        </summary>
+        <div class="mbody">
+          <div class="lsn"><i>1.1</i><span>Nobody is "too small to hack"</span></div>
+          <div class="lsn"><i>1.2</i><span>The attacker's economy: what your accounts are worth</span></div>
+          <div class="lsn"><i>1.3</i><span>The five ways in</span></div>
+          <div class="lsn"><i>1.4</i><span>Your personal threat model in fifteen minutes</span></div>
+          <p class="drill"><b>Drill</b><span>Map your own digital life: list your ten most important accounts, how each one is recovered and your top three fixes.</span></p>
+          <p style="margin-top:12px"><a class="mod-open" style="color:#96523a;font-weight:600" href="/course-cyber-module-01">Open module 01</a></p>
+        </div>
+      </details>
+
+      <details class="mod">
+        <summary>
+          <span class="mnum">02</span>
+          <span class="mtitle">Passwords, passkeys and two-step login</span>
+          <span class="mmeta">4 lessons · 46m</span>
+          <span class="caret"></span>
+        </summary>
+        <div class="mbody">
+          <div class="lsn"><i>2.1</i><span>Long, different and never reused</span></div>
+          <div class="lsn"><i>2.2</i><span>Let a password manager remember them</span></div>
+          <div class="lsn"><i>2.3</i><span>Two-step login and passkeys</span></div>
+          <div class="lsn"><i>2.4</i><span>Recovery options and SIM swaps</span></div>
+          <p class="drill"><b>Drill</b><span>Secure your three most important accounts, test the recovery options and write down what you changed, without writing down a single password.</span></p>
+          <p style="margin-top:12px"><a class="mod-open" style="color:#96523a;font-weight:600" href="/course-cyber-module-02">Open module 02</a></p>
+        </div>
+      </details>
+
+      <details class="mod">
+        <summary>
+          <span class="mnum">03</span>
+          <span class="mtitle">Phishing and social engineering</span>
+          <span class="mmeta">4 lessons · 43m</span>
+          <span class="caret"></span>
+        </summary>
+        <div class="mbody">
+          <div class="lsn"><i>3.1</i><span>How a trick works</span></div>
+          <div class="lsn"><i>3.2</i><span>Check the sender, the link and the request</span></div>
+          <div class="lsn"><i>3.3</i><span>Calls, voice notes and people you know</span></div>
+          <div class="lsn"><i>3.4</i><span>The pause-and-verify habit</span></div>
+          <p class="drill"><b>Drill</b><span>Examine six messages, decide which are safe and explain how you would check each one.</span></p>
+          <p style="margin-top:12px"><a class="mod-open" style="color:#96523a;font-weight:600" href="/course-cyber-module-03">Open module 03</a></p>
+        </div>
+      </details>
+
+      <details class="mod">
+        <summary>
+          <span class="mnum">04</span>
+          <span class="mtitle">Phones, laptops and Wi-Fi</span>
+          <span class="mmeta">4 lessons · 45m</span>
+          <span class="caret"></span>
+        </summary>
+        <div class="mbody">
+          <div class="lsn"><i>4.1</i><span>Updates: the cheapest protection you have</span></div>
+          <div class="lsn"><i>4.2</i><span>Screen locks, and a phone that goes missing</span></div>
+          <div class="lsn"><i>4.3</i><span>Apps and what they may see</span></div>
+          <div class="lsn"><i>4.4</i><span>Public Wi-Fi and your own Wi-Fi</span></div>
+          <p class="drill"><b>Drill</b><span>Give one phone and one laptop a full check-up, fix what you find and record the results.</span></p>
+          <p style="margin-top:12px"><a class="mod-open" style="color:#96523a;font-weight:600" href="/course-cyber-module-04">Open module 04</a></p>
+        </div>
+      </details>
+
+      <details class="mod">
+        <summary>
+          <span class="mnum">05</span>
+          <span class="mtitle">Mobile money, banking and online fraud</span>
+          <span class="mmeta">4 lessons · 46m</span>
+          <span class="caret"></span>
+        </summary>
+        <div class="mbody">
+          <div class="lsn"><i>5.1</i><span>Scams that are common in Ghana</span></div>
+          <div class="lsn"><i>5.2</i><span>Confirm a payment before the goods leave</span></div>
+          <div class="lsn"><i>5.3</i><span>Protect your wallet, cards and bank account</span></div>
+          <div class="lsn"><i>5.4</i><span>If you are scammed: the first hour</span></div>
+          <p class="drill"><b>Drill</b><span>Write a payment-checking routine for a real or realistic seller, test it on five situations and prepare a first-hour plan.</span></p>
+          <p style="margin-top:12px"><a class="mod-open" style="color:#96523a;font-weight:600" href="/course-cyber-module-05">Open module 05</a></p>
+        </div>
+      </details>
+
+      <details class="mod">
+        <summary>
+          <span class="mnum">06</span>
+          <span class="mtitle">Protecting data and privacy</span>
+          <span class="mmeta">4 lessons · 46m</span>
+          <span class="caret"></span>
+        </summary>
+        <div class="mbody">
+          <div class="lsn"><i>6.1</i><span>Know what you hold</span></div>
+          <div class="lsn"><i>6.2</i><span>Backups you can trust</span></div>
+          <div class="lsn"><i>6.3</i><span>Sharing settings: who can see this?</span></div>
+          <div class="lsn"><i>6.4</i><span>What the Data Protection Act asks of organisations</span></div>
+          <p class="drill"><b>Drill</b><span>Make a data list for a small organisation, fix one sharing problem, test one backup and write a plain privacy notice.</span></p>
+          <p style="margin-top:12px"><a class="mod-open" style="color:#96523a;font-weight:600" href="/course-cyber-module-06">Open module 06</a></p>
+        </div>
+      </details>
+
+      <details class="mod">
+        <summary>
+          <span class="mnum">07</span>
+          <span class="mtitle">When something goes wrong</span>
+          <span class="mmeta">4 lessons · 44m</span>
+          <span class="caret"></span>
+        </summary>
+        <div class="mbody">
+          <div class="lsn"><i>7.1</i><span>Notice it early</span></div>
+          <div class="lsn"><i>7.2</i><span>Contain it: stop the harm spreading</span></div>
+          <div class="lsn"><i>7.3</i><span>Recover: return to normal safely</span></div>
+          <div class="lsn"><i>7.4</i><span>Report it, and learn from it</span></div>
+          <p class="drill"><b>Drill</b><span>Work through a realistic incident at a small business, hour by hour, and write the incident record.</span></p>
+          <p style="margin-top:12px"><a class="mod-open" style="color:#96523a;font-weight:600" href="/course-cyber-module-07">Open module 07</a></p>
+        </div>
+      </details>
+
+      <details class="mod">
+        <summary>
+          <span class="mnum">08</span>
+          <span class="mtitle">Securing a small business</span>
+          <span class="mmeta">4 lessons · 45m</span>
+          <span class="caret"></span>
+        </summary>
+        <div class="mbody">
+          <div class="lsn"><i>8.1</i><span>Habits: joining, working and leaving</span></div>
+          <div class="lsn"><i>8.2</i><span>Shared accounts without shared chaos</span></div>
+          <div class="lsn"><i>8.3</i><span>A one-page policy that people will read</span></div>
+          <div class="lsn"><i>8.4</i><span>Keep a simple record and check it monthly</span></div>
+          <p class="drill"><b>Drill</b><span>Create a starter security pack for a small business: an access list, a one-page policy and a monthly check.</span></p>
+          <p style="margin-top:12px"><a class="mod-open" style="color:#96523a;font-weight:600" href="/course-cyber-module-08">Open module 08</a></p>
+        </div>
+      </details>
+
+      <details class="mod capstone">
+        <summary>
+          <span class="mnum">C</span>
+          <span class="mtitle">Capstone: security check-up for a small business</span>
+          <span class="mmeta">about 3 hours</span>
+          <span class="caret"></span>
+        </summary>
+        <div class="mbody">
+          <p class="drill"><b>Brief</b><span>Audit a real or realistic small business, rank the risks and write a one-page action plan that the owner could start on Monday.</span></p>
+          <p style="margin-top:12px"><a class="mod-open" style="color:#96523a;font-weight:600" href="/course-cyber-capstone">Open the capstone</a></p>
+        </div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<section class="written">
+  <div class="wrap">
+    <div class="written-head">
+      <span class="label">A closer look at module one</span>
+      <h2 style="margin-top:12px">Why attackers want what you have</h2>
+      <p class="sub">Four lessons, about 45 minutes. This summary shows what each lesson covers.</p>
+    </div>
+
+    <article class="lesson">
+      <div class="lesson-rail"><span class="n">1.1</span><span class="run">9 min</span></div>
+      <div>
+        <h3>Nobody is "too small to hack"</h3>
+        <div class="copy"><p>Most attackers do not choose their victims one by one. They send the same message to thousands of people and wait for someone to respond.</p><p>Your bank balance is only part of the risk. Someone who controls your email or phone number can pretend to be you.</p></div>
+        <ul class="beats"><li class="head">Covered in this lesson</li><li>What an attacker can do with your phone number, inbox and contacts</li><li>Why email and your phone number come first</li></ul>
+      </div>
+    </article>
+
+    <article class="lesson">
+      <div class="lesson-rail"><span class="n">1.2</span><span class="run">11 min</span></div>
+      <div>
+        <h3>The attacker's economy: what your accounts are worth</h3>
+        <div class="copy"><p>Attackers look for the cheapest way to make money. Persuading a tired person takes one believable phone call. Breaking strong protection takes skill and time.</p></div>
+        <ul class="beats"><li class="head">Covered in this lesson</li><li>Four ways a stolen account is used</li><li>Why everyday habits make you harder to attack</li></ul>
+      </div>
+    </article>
+
+    <article class="lesson">
+      <div class="lesson-rail"><span class="n">1.3</span><span class="run">12 min</span></div>
+      <div>
+        <h3>The five ways in</h3>
+        <div class="copy"><p>Most personal and small business incidents begin in one of five ways: tricked, reused, unpatched, exposed or inside. Later modules cover each one.</p></div>
+        <ul class="beats"><li class="head">Covered in this lesson</li><li>The five ways, with an example of each</li><li>How naming the way in helps you to choose the fix</li></ul>
+      </div>
+    </article>
+
+    <article class="lesson">
+      <div class="lesson-rail"><span class="n">1.4</span><span class="run">12 min</span></div>
+      <div>
+        <h3>Your personal threat model in fifteen minutes</h3>
+        <div class="copy"><p>A threat model is a short list of what you need to protect and what could go wrong. You will write your own by answering three questions.</p></div>
+        <ul class="beats"><li class="head">Covered in this lesson</li><li>Three people with three different threat models</li><li>How to decide what to fix this week</li></ul>
+      </div>
+    </article>
+  </div>
+</section>
+
 <script src="/auth.js" defer></script>
 </body>
 </html>

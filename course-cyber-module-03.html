@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phishing and social engineering | Cyber Security Fundamentals</title>
+<link rel="icon" type="image/png" sizes="192x192" href="/brand/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/brand/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#202943">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<style>
+  :root{
+    --paper:#F2EDF0;
+    --surface:#FBF8FA;
+    --sunk:#EAE3E8;
+    --ink:#191420;
+    --body:#2E2733;
+    --muted:#6B6273;
+    --faint:#8F869A;
+    --ember:#B0522F;
+    --ember-wash:rgba(176,82,47,.08);
+    --ember-edge:rgba(176,82,47,.26);
+    --dusk:#635070;
+    --dusk-wash:rgba(99,80,112,.09);
+    --line:rgba(25,20,32,.13);
+    --line-soft:rgba(25,20,32,.07);
+
+    --display:"Fraunces",Georgia,"Times New Roman",serif;
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+
+    --read:70ch;
+    --pad:clamp(20px,5vw,44px);
+  }
+
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --paper:#100C13;
+      --surface:#1A1421;
+      --sunk:#080609;
+      --ink:#F6F0F3;
+      --body:#E2D9E1;
+      --muted:#A79CB0;
+      --faint:#847A8D;
+      --ember:#E4906F;
+      --ember-wash:rgba(228,144,111,.10);
+      --ember-edge:rgba(228,144,111,.28);
+      --dusk:#B197BC;
+      --dusk-wash:rgba(177,151,188,.11);
+      --line:rgba(246,240,243,.16);
+      --line-soft:rgba(246,240,243,.08);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#100C13;
+    --surface:#1A1421;
+    --sunk:#080609;
+    --ink:#F6F0F3;
+    --body:#E2D9E1;
+    --muted:#A79CB0;
+    --faint:#847A8D;
+    --ember:#E4906F;
+    --ember-wash:rgba(228,144,111,.10);
+    --ember-edge:rgba(228,144,111,.28);
+    --dusk:#B197BC;
+    --dusk-wash:rgba(177,151,188,.11);
+    --line:rgba(246,240,243,.16);
+    --line-soft:rgba(246,240,243,.08);
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--body);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.68;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--ember);color:var(--paper)}
+  :focus-visible{outline:2px solid var(--ember);outline-offset:3px;border-radius:4px}
+
+  h1,h2,h3{margin:0;font-family:var(--display);font-weight:400;color:var(--ink);text-wrap:balance}
+  p{margin:0}
+
+  .col{width:100%;max-width:var(--read);margin-inline:auto;padding-inline:var(--pad)}
+  .wide{width:100%;max-width:calc(var(--read) + 200px);margin-inline:auto;padding-inline:var(--pad)}
+
+  .label{
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.17em;
+    text-transform:uppercase;color:var(--faint);
+  }
+
+  /* ---------- head ---------- */
+
+  .head{
+    border-bottom:1px solid var(--line);
+    padding-block:clamp(34px,6vw,64px) clamp(26px,4vw,40px);
+    background:
+      radial-gradient(100% 90% at 88% 0%,var(--dusk-wash),transparent 60%),
+      radial-gradient(85% 85% at 2% 12%,var(--ember-wash),transparent 58%);
+  }
+  .crumbs{display:flex;flex-wrap:wrap;gap:9px 16px;align-items:baseline;padding-bottom:clamp(18px,3vw,28px)}
+  .crumbs .sep{color:var(--line)}
+
+  h1{
+    font-size:clamp(2.1rem,5.6vw,3.5rem);
+    line-height:1.04;letter-spacing:-.03em;
+    font-variation-settings:"SOFT" 20,"WONK" 1;
+    max-width:16ch;
+  }
+  .standfirst{margin-top:18px;color:var(--muted);font-size:1.05rem;max-width:60ch}
+
+  .toc{
+    margin-top:clamp(24px,4vw,34px);padding-top:20px;
+    border-top:1px solid var(--line-soft);
+    display:flex;flex-direction:column;gap:0;
+  }
+  .toc a{
+    display:grid;grid-template-columns:46px minmax(0,1fr) auto;
+    gap:0 16px;align-items:baseline;
+    padding:9px 4px;border-bottom:1px solid var(--line-soft);
+    color:var(--body);text-decoration:none;font-size:.95rem;
+  }
+  .toc a:last-child{border-bottom:0}
+  .toc a:hover{color:var(--ember)}
+  .toc a i{font-style:normal;font-family:var(--mono);font-size:.72rem;color:var(--ember);font-variant-numeric:tabular-nums}
+  .toc a u{
+    text-decoration:none;font-family:var(--mono);font-size:.68rem;
+    color:var(--faint);letter-spacing:.06em;
+  }
+
+  /* ---------- lesson ---------- */
+
+  .lesson{padding-block:clamp(40px,6vw,68px);border-bottom:1px solid var(--line)}
+
+  .lesson-head{display:flex;flex-direction:column;gap:12px;padding-bottom:clamp(20px,3vw,28px)}
+  .lesson-num{
+    display:flex;align-items:baseline;gap:14px;
+  }
+  .lesson-num b{
+    font-family:var(--mono);font-weight:500;font-size:.92rem;color:var(--ember);
+    font-variant-numeric:tabular-nums;letter-spacing:.04em;
+  }
+  .lesson h2{
+    font-size:clamp(1.55rem,3.4vw,2.25rem);
+    line-height:1.14;letter-spacing:-.025em;
+    font-variation-settings:"SOFT" 16;
+    max-width:24ch;
+  }
+
+  .flow{display:flex;flex-direction:column;gap:18px}
+  .flow p{color:var(--body)}
+  .flow strong{font-weight:600;color:var(--ink)}
+  .flow em{font-style:italic}
+
+  .flow h3{
+    font-family:var(--sans);font-size:1.02rem;font-weight:600;
+    color:var(--ink);letter-spacing:-.005em;margin-top:10px;
+  }
+
+  /* ---------- example blocks ---------- */
+
+  .ex{
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:var(--surface);
+    padding:0;
+    overflow:hidden;
+  }
+  .ex > .ex-h{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;
+    color:var(--faint);
+    padding:11px 18px;border-bottom:1px solid var(--line-soft);
+    background:var(--sunk);
+  }
+  .ex > .ex-b{padding:16px 18px;display:flex;flex-direction:column;gap:11px;font-size:.96rem}
+  .ex .who{
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ember);
+  }
+  .ex .bad .who{color:var(--dusk)}
+  .ex .quote{color:var(--body)}
+  .ex .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--line-soft)}
+  .ex .split > div{background:var(--surface);padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+
+  .post{
+    font-family:var(--mono);font-size:.88rem;line-height:1.6;
+    color:var(--body);white-space:pre-wrap;
+  }
+
+  .list{
+    display:flex;flex-direction:column;gap:11px;
+    margin:0;padding:0;list-style:none;
+  }
+  .list li{position:relative;padding-left:20px}
+  .list li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--ember)}
+
+  .numlist{display:flex;flex-direction:column;gap:14px;margin:0;padding:0;list-style:none;counter-reset:n}
+  .numlist li{position:relative;padding-left:42px;counter-increment:n}
+  .numlist li::before{
+    content:counter(n,decimal-leading-zero);
+    position:absolute;left:0;top:.22em;
+    font-family:var(--mono);font-size:.72rem;color:var(--ember);font-variant-numeric:tabular-nums;
+  }
+
+  .rungs{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+  .rung{
+    display:grid;grid-template-columns:minmax(0,1fr);
+    gap:6px;padding:16px 0;border-bottom:1px solid var(--line-soft);
+  }
+  .rung .r-top{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+  .rung .r-n{font-family:var(--mono);font-size:.7rem;color:var(--ember);letter-spacing:.1em;text-transform:uppercase}
+  .rung .r-t{font-family:var(--display);font-size:1.1rem;color:var(--ink);letter-spacing:-.015em}
+  .rung .r-w{margin-left:auto;font-family:var(--mono);font-size:.68rem;color:var(--faint);white-space:nowrap}
+  .rung .r-test{font-size:.95rem;color:var(--muted)}
+  .rung .r-test b{color:var(--ink);font-weight:600}
+
+  .pull{
+    font-family:var(--display);
+    font-size:clamp(1.18rem,2.2vw,1.5rem);
+    line-height:1.3;letter-spacing:-.018em;color:var(--ink);
+    font-variation-settings:"SOFT" 14;
+    
+    max-width:32ch;
+  }
+
+  .aside{
+    background:var(--dusk-wash);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:16px 18px;
+    display:flex;flex-direction:column;gap:8px;
+    font-size:.96rem;
+  }
+  .aside span{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--dusk);
+  }
+  .aside p{color:var(--body)}
+
+  .doit{
+    margin-top:8px;
+    border:1px solid var(--ember-edge);
+    background:var(--ember-wash);
+    border-radius:12px;
+    padding:16px 18px;
+    display:flex;flex-direction:column;gap:8px;
+  }
+  .doit span{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ember);
+  }
+  .doit p{font-size:.97rem;color:var(--body)}
+
+  .keep{
+    display:flex;flex-direction:column;gap:10px;
+    padding-top:18px;border-top:1px solid var(--line);
+  }
+  .keep .k-h{font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--faint)}
+  .keep ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:.95rem}
+  .keep li{position:relative;padding-left:26px}
+  .keep li::before{content:"";position:absolute;left:0;top:.72em;width:14px;height:1px;background:var(--ember)}
+
+  /* ---------- drill ---------- */
+
+  .drill-sec{padding-block:clamp(40px,6vw,68px);background:var(--sunk);border-bottom:1px solid var(--line)}
+  .posts{display:flex;flex-direction:column;gap:14px}
+  .job{
+    border:1px solid var(--line);border-radius:12px;background:var(--paper);
+    overflow:hidden;
+  }
+  .job .j-h{
+    display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;
+    padding:11px 16px;border-bottom:1px solid var(--line-soft);
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);
+  }
+  .job .j-h b{color:var(--ember);font-weight:500}
+  .job .j-b{padding:14px 16px;font-size:.95rem;color:var(--body)}
+  .job .j-b .rate{
+    display:block;margin-top:8px;font-family:var(--mono);font-size:.76rem;color:var(--muted);letter-spacing:.03em;
+  }
+
+  footer{padding-block:clamp(34px,5vw,52px)}
+  .colophon{
+    padding-top:18px;border-top:1px solid var(--line);
+    font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;color:var(--faint);
+    text-transform:uppercase;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;
+  }
+
+  @media (max-width:640px){
+    body{font-size:16.5px}
+    .toc a{grid-template-columns:38px minmax(0,1fr);gap:0 12px}
+    .toc a u{grid-column:2;padding-top:2px}
+    .rung .r-w{margin-left:0}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap">
+<link rel="stylesheet" href="/lms/styles/course-tokens.css">
+</head>
+<body class="savanna-lms" data-custom-lms="true">
+<div style="background:#12100E;border-bottom:1px solid rgba(255,255,255,.1);padding:11px 24px;font-family:ui-monospace,'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em"><a href="courses.html" style="color:#E8734A;text-decoration:none">&larr; Emberlern</a><span style="color:rgba(255,255,255,.25);margin:0 10px">/</span><a href="index.html" style="color:rgba(255,255,255,.55);text-decoration:none">The Data Diaries With Dee</a></div>
+<header class="head">
+  <div class="wide">
+    <div class="crumbs">
+      <span class="label">Cyber Security Fundamentals</span>
+      <span class="sep">/</span>
+      <span class="label">Module 03</span>
+    </div>
+    <h1>Phishing and social engineering</h1>
+    <p class="standfirst">Four lessons, about 45 minutes. You will learn how tricks work, how to check a message, link or call, and one habit that protects you even when a trick is new.</p>
+
+    <nav class="toc">
+      <a href="#l1"><i>3.1</i><span>How a trick works</span><u>10 min</u></a>
+      <a href="#l2"><i>3.2</i><span>Check the sender, the link and the request</span><u>12 min</u></a>
+      <a href="#l3"><i>3.3</i><span>Calls, voice notes and people you know</span><u>11 min</u></a>
+      <a href="#l4"><i>3.4</i><span>The pause-and-verify habit</span><u>10 min</u></a>
+      <a href="#drill"><i>D</i><span>Drill: six messages: safe, unsafe or unsure</span><u>45 min</u></a>
+    </nav>
+  </div>
+</header>
+
+<section class="lesson" id="l1">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 3.1</b><span class="label">10 minutes</span></div>
+      <h2>How a trick works</h2>
+    </div>
+
+    <div class="flow">
+      <p>Phishing is a message that <mark>pretends to come from someone you trust</mark> so that you will click, pay or share something. The wider name is social engineering, which means attacking the person instead of the device.</p>
+
+      <figure class="lf-fig" data-fig="cards"><figcaption>Four feelings that attackers use</figcaption><ul><li><strong>Fear</strong><span>"Your account will be blocked today."</span></li><li><strong>Hurry</strong><span>"You have ten minutes to confirm."</span></li><li><strong>Hope</strong><span>"You have won a promotion" or "You got the job."</span></li><li><strong>Helpfulness</strong><span>"Please, I am stuck and need your help."</span></li></ul></figure>
+
+      <h3>Why clever people fall for it</h3>
+
+      <p>These messages do not test intelligence. They arrive when you are tired, busy or worried, and they fit something in your life. A message about a delivery works well on a person who is waiting for a parcel.</p>
+
+      <h3>Bad spelling is no longer a reliable clue</h3>
+
+      <p>Writing tools now help attackers produce clean, polite English, and other languages too. Do not decide that a message is safe because it is well written. Look at <mark>what it asks you to do</mark>.</p>
+
+      <div class="ex" data-open><div class="ex-h">One day, one message, two people</div><div class="ex-b"><p>Ama and Kofi both receive this message: "Your parcel is held. Pay GHS 12 to release it."</p><ul>
+          <li>Ama is not expecting anything, so she deletes it.</li>
+          <li>Kofi ordered a keyboard last week. He has the card details half typed before he notices that the web address is not the delivery company's.</li>
+          <li>The message was the same. Only the timing was different.</li></ul></div></div>
+
+      <div class="doit"><span>Do this now</span><p>Find one suspicious message on your phone. Which of the four feelings does it use? Take a screenshot for the milestone, and do not tap any link in it.</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>A trick uses <mark>a feeling</mark> to make you act before you think.</li>
+          <li>Good spelling does not make a message safe.</li>
+          <li>Pay attention to <mark>what you are asked to do</mark>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l2">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 3.2</b><span class="label">12 minutes</span></div>
+      <h2>Check the sender, the link and the request</h2>
+    </div>
+
+    <div class="flow">
+      <p>You can check most messages in under a minute. Look at <mark>three things, in order</mark>.</p>
+
+      <ol class="numlist" data-steps>
+          <li><strong>The sender.</strong> Look at the full email address or number, not just the display name. Anyone can type "MTN Support" as a name.</li>
+          <li><strong>The link.</strong> Press and hold it on a phone, or hover over it on a laptop, to see the real address before you open it.</li>
+          <li><strong>The request.</strong> Does it ask for a password, a code, money, or a file you did not expect? If so, check it another way, even when the first two look fine.</li>
+        </ol>
+
+      <h3>How to read a web address</h3>
+
+      <p>Find the first single slash after the name. The part just before it is the real owner, so read from right to left. In <code>mybank.com.secure-login.net/help</code>, the owner is <mark>secure-login.net</mark>. The words "mybank.com" are only decoration.</p>
+
+      <figure class="lf-fig" data-fig="compare"><figcaption>Which address belongs to the bank?</figcaption><ul><li><strong>mybank.com.verify-user.net</strong><span>The owner is verify-user.net. Anyone can put a bank's name at the front.</span></li><li><strong>login.mybank.com</strong><span>The owner is mybank.com. The word "login" is a section of the bank's own site.</span></li></ul></figure>
+
+      <div class="aside"><span>The padlock does not mean honest</span><p>The padlock in a browser means that the connection is private. It does not tell you <mark>who is at the other end</mark>. Fake sites have padlocks too.</p></div>
+
+      <h3>Attachments and QR codes</h3>
+
+      <p>Be careful with files you did not expect, especially if they ask you to "enable content" or install something. A QR code is simply a link that you cannot read, so check the address that appears before you open it.</p>
+
+      <div class="doit"><span>Do this now</span><p>Press and hold a link in a message you trust. Practise finding the real owner of the address.</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Check <mark>the sender, the link and the request</mark>.</li>
+          <li>The owner of a site is the part <mark>just before the first single slash</mark>.</li>
+          <li>A padlock means private. It does not mean honest.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l3">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 3.3</b><span class="label">11 minutes</span></div>
+      <h2>Calls, voice notes and people you know</h2>
+    </div>
+
+    <div class="flow">
+      <p>Not every trick is a message with a link. Some arrive as <mark>a friendly voice or a familiar name</mark>, and these are harder to doubt.</p>
+
+      <figure class="lf-fig" data-fig="cards"><figcaption>Tricks that sound like people</figcaption><ul><li><strong>The helpful caller</strong><span>"I am calling from your network. Read me the code so that I can fix your line."</span></li><li><strong>The friend in trouble</strong><span>A friend's WhatsApp asks for money. Their account may have been stolen.</span></li><li><strong>The boss in a hurry</strong><span>"I am in a meeting. Send this payment now and I will explain later."</span></li><li><strong>The copied voice</strong><span>Software can now copy a voice from a short recording.</span></li></ul></figure>
+
+      <h3>Caller ID is not proof</h3>
+
+      <p>The name or number on your screen can be faked. If a caller says they are from your bank, end the call. Then dial the number printed on your card or on the bank's official website. An honest caller will not mind.</p>
+
+      <h3>Agree on a family or team question</h3>
+
+      <p>Choose a question that only your family or colleagues could answer, and that is not on social media. If a voice asks for urgent money, ask the question. This takes ten seconds and works even against a copied voice.</p>
+
+      <div class="ex" data-open><div class="ex-h">Efua's "supplier"</div><div class="ex-b"><p>Efua gets a WhatsApp message with her supplier's name and photo: "We changed our mobile money number. Please use this one for today's order."</p><ul>
+          <li>She does not reply in the same chat. She calls the number she has used for two years.</li>
+          <li>The supplier has not changed anything. Someone copied the photo from a public page.</li>
+          <li>Efua now has a rule: <mark>new payment details are always confirmed by a call to the old number</mark>.</li></ul></div></div>
+
+      <div class="doit"><span>Do this now</span><p>Agree on a check question with one person who might ask you for money in an emergency. Do it face to face or on a call.</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>A familiar name, photo or voice is <mark>not proof</mark>.</li>
+          <li>End the call and <mark>ring back on a number you already have</mark>.</li>
+          <li>Confirm new payment details every time.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l4">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 3.4</b><span class="label">10 minutes</span></div>
+      <h2>The pause-and-verify habit</h2>
+    </div>
+
+    <div class="flow">
+      <p>You cannot learn every trick, because new ones appear all the time. You can learn <mark>one habit</mark> that works against nearly all of them.</p>
+
+      <figure class="lf-fig" data-fig="steps"><figcaption>Pause and verify</figcaption><ol><li><strong>Pause</strong><span>Put the phone down for a moment. A real problem will still be there in five minutes.</span></li><li><strong>Name it</strong><span>Say what is being asked: "This person wants my code."</span></li><li><strong>Verify</strong><span>Contact the person or company in a different way that you already trust.</span></li><li><strong>Decide</strong><span>Act only after the second route agrees.</span></li></ol></figure>
+
+      <h3>The second route is the important part</h3>
+
+      <p>Do not use the phone number, link or email inside the message itself, because the attacker put it there. Open the app yourself, type the address or call a number you already had.</p>
+
+      <h3>If you have already clicked</h3>
+
+      <p>It happens to careful people. Being quick matters more than being embarrassed.</p>
+
+      <ul class="list">
+          <li><strong>You only opened a page:</strong> close it. Do not download or type anything.</li>
+          <li><strong>You typed a password:</strong> change it now, on the real site, and anywhere else you used it.</li>
+          <li><strong>You shared a code or sent money:</strong> contact the bank, network or app at once. Module 5 gives the full steps.</li>
+          <li><strong>It was a work account:</strong> tell your manager straight away.</li>
+        </ul>
+
+      <div class="aside"><span>Never punish someone for reporting</span><p>If people are shouted at for clicking, they will hide the next mistake. <mark>Thank the person who tells you</mark>, and you will hear about problems while they are still small.</p></div>
+
+      <div class="doit"><span>Do this now</span><p>Write your own pause sentence, such as "I will call you back in five minutes." Say it aloud twice, so that it comes easily when you are under pressure.</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li><mark>Pause, name it, verify, decide.</mark></li>
+          <li>Always verify by <mark>a route you already trust</mark>.</li>
+          <li>If you made a mistake, act quickly and tell someone.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="drill-sec" id="drill">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Module 3 drill</b><span class="label">about 45 minutes</span></div>
+      <h2>Six messages: safe, unsafe or unsure</h2>
+    </div>
+
+    <div class="flow">
+      <p>Collect <mark>six real or realistic messages</mark>. Use a mixture of texts, emails, WhatsApp messages and calls. At least two should be genuine. Hide names, numbers and other private details, and do not open any suspicious link.</p>
+
+      <ol class="numlist">
+          <li>Describe each message in one or two lines, or add a screenshot with private details covered.</li>
+          <li>Name the feeling it uses: fear, hurry, hope, helpfulness or none.</li>
+          <li>Check the sender, the link and the request. Write what you found for each.</li>
+          <li>Give your verdict: safe, unsafe or unsure.</li>
+          <li>Say how you would verify it by a second route that you already trust.</li>
+          <li>Write a three-line warning about the most convincing one, in words that an older relative would understand.</li>
+        </ol>
+
+      <h3>Check your work</h3>
+
+      <ul class="list">
+          <li>Your reasons are about the <mark>sender, link and request</mark>, not only spelling.</li>
+          <li>Every second route avoids the contact details inside the message.</li>
+          <li>"Unsure" is an honest answer when you explain how you would find out.</li>
+        </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="col">
+    <div class="colophon">
+      <span>Module 03 of 08 · Cyber Security Fundamentals</span>
+      <span>December 2026</span>
+    </div>
+  </div>
+</footer>
+<script type="module" src="/lms/runtime/course-savanna-shell.js"></script>
+<script src="/auth.js" defer></script>
+</body>
+</html>

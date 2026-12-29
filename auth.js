@@ -23,7 +23,7 @@
     //   03 -> How to Be a Top-Notch Data Analyst (/course-03-module-01 .. -10, /course-03-capstone)
     //   01 -> The Assistant They Can't Replace (/course-01, /course-01-module-01 .. -10, /course-01-capstone)
     //   02 -> The Ticket That Doesn't Come Back (/course-02, /course-02-module-02 .. -10, /course-02-capstone)
-    //   cyber -> Cyber Security Fundamentals (/course-cyber, /course-cyber-module-01, /course-cyber-capstone)
+    //   cyber -> Cyber Security Fundamentals (/course-cyber, /course-cyber-module-01 .. -08, /course-cyber-capstone)
     COURSES: {
       '03':    { title: 'How to Be a Top-Notch Data Analyst', modules: 10, url: '/course-03' },
       '01':    { title: "The Assistant They Can't Replace",   modules: 10, url: '/course-01' },
@@ -36,7 +36,7 @@
       '02': ['/course-02', '/course-02-module-02', '/course-02-module-03', '/course-02-module-04', '/course-02-module-05', '/course-02-module-06', '/course-02-module-07', '/course-02-module-08', '/course-02-module-09', '/course-02-module-10', '/course-02-capstone'],
       '03': ['/course-03', '/course-03-module-01', '/course-03-module-02', '/course-03-module-03', '/course-03-module-04', '/course-03-module-05', '/course-03-module-06', '/course-03-module-07', '/course-03-module-08', '/course-03-module-09', '/course-03-module-10', '/course-03-capstone'],
       '04': ['/course-04', '/course-04-module-01', '/course-04-capstone'],
-      'cyber': ['/course-cyber', '/course-cyber-module-01', '/course-cyber-capstone']
+      'cyber': ['/course-cyber', '/course-cyber-module-01', '/course-cyber-module-02', '/course-cyber-module-03', '/course-cyber-module-04', '/course-cyber-module-05', '/course-cyber-module-06', '/course-cyber-module-07', '/course-cyber-module-08', '/course-cyber-capstone']
     },
     COURSE_ALIASES: { '04': '02' }
   };
@@ -507,6 +507,8 @@
     }
     var ul = document.querySelector('ul.nav-links'), nav = document.querySelector('.nav-links');
     if (document.getElementById('dd-nav')) return;
+    // Visitors who are not signed in get no "Sign in" in the home menu bar. Signed-in learners get "My courses".
+    if (ul && !DD.user) return;
     if (ul) { var li = el('li'); var a = el('a', { id: 'dd-nav', href: DD.user ? '/account' : '/login' }, label); li.appendChild(a); ul.insertBefore(li, ul.lastElementChild); return; }
     if (nav) { nav.appendChild(el('a', { id: 'dd-nav', href: DD.user ? '/account' : '/login' }, label)); return; }
     if (!/\/(login|account|certificate)$/.test(path)) document.body.appendChild(el('a', { id: 'dd-nav', class: 'dd-pill', href: DD.user ? '/account' : '/login' }, label));

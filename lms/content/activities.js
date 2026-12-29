@@ -340,4 +340,74 @@ export const ACTIVITIES = {
       "Who would you ==call==, and is their number saved anywhere else?",
     ]],
   ],
+  "course-cyber-module-02": [
+    ["The one that opens the rest", "Think about your accounts. Do not write any password.", [
+      "Which account could ==reset most of the others==?",
+      "What is its ==second step== today: none, text, app or passkey?",
+    ]],
+    ["Locked out", "Imagine that your phone falls into the sea tonight.", [
+      "How would you ==get back into your email==?",
+      "Where are your ==backup codes==?",
+    ]],
+  ],
+  "course-cyber-module-03": [
+    ["The feeling test", "Think of the last message that made you act quickly.", [
+      "Which ==feeling== did it use: fear, hurry, hope or helpfulness?",
+      "Was it honest? ==How do you know?==",
+    ]],
+    ["Your pause sentence", "Prepare it now, while nobody is putting pressure on you.", [
+      "Write ==one polite sentence== that ends a suspicious call.",
+      "Say it aloud. Would you ==really use it== with an older person?",
+    ]],
+  ],
+  "course-cyber-module-04": [
+    ["Three apps too many", "Open your phone and scroll through your apps.", [
+      "Name ==three apps== you have not used this year.",
+      "Which ==permission== surprised you the most?",
+    ]],
+    ["The trotro test", "Your phone is taken on a busy bus.", [
+      "What could the thief see ==without unlocking it==?",
+      "Whose phone would you borrow, and ==which number do you know by heart==?",
+    ]],
+  ],
+  "course-cyber-module-05": [
+    ["Words at the till", "A regular customer shows you a screenshot and says, \"Trust me.\"", [
+      "Write a ==kind sentence== that still says no.",
+      "What will you check ==on your own phone==?",
+    ]],
+    ["Tell one person", "Choose a relative who uses mobile money.", [
+      "Which ==scam story== would be most likely to work on them?",
+      "Explain it to them in ==two sentences==.",
+    ]],
+  ],
+  "course-cyber-module-06": [
+    ["Look at the corners", "Open the last photo you shared online.", [
+      "What is in the ==background==?",
+      "Could a stranger learn ==where you live or work== from it?",
+    ]],
+    ["The oldest file", "Find the oldest document in your downloads.", [
+      "Does it contain ==someone else's details==?",
+      "Do you still have ==a reason to keep it==?",
+    ]],
+  ],
+  "course-cyber-module-07": [
+    ["Close the tap", "Your WhatsApp is sending strange messages to your friends.", [
+      "What is the ==first thing== you would do?",
+      "How would you ==warn people== without using WhatsApp?",
+    ]],
+    ["Kind words first", "A colleague tells you that they clicked a bad link.", [
+      "Write the ==first sentence== you would say.",
+      "What would make them ==glad they told you==?",
+    ]],
+  ],
+  "course-cyber-module-08": [
+    ["Still inside", "Think of a group, page or tool you no longer belong to.", [
+      "Can you ==still open it==?",
+      "Who should ==remove you==, and will you tell them today?",
+    ]],
+    ["Can you check it?", "Read this rule: \"Staff should keep phones safe.\"", [
+      "Rewrite it so that ==you could check it==.",
+      "Who would check, and ==how often==?",
+    ]],
+  ],
 };

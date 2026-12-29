@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Securing a small business | Cyber Security Fundamentals</title>
+<link rel="icon" type="image/png" sizes="192x192" href="/brand/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/brand/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#202943">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<style>
+  :root{
+    --paper:#F2EDF0;
+    --surface:#FBF8FA;
+    --sunk:#EAE3E8;
+    --ink:#191420;
+    --body:#2E2733;
+    --muted:#6B6273;
+    --faint:#8F869A;
+    --ember:#B0522F;
+    --ember-wash:rgba(176,82,47,.08);
+    --ember-edge:rgba(176,82,47,.26);
+    --dusk:#635070;
+    --dusk-wash:rgba(99,80,112,.09);
+    --line:rgba(25,20,32,.13);
+    --line-soft:rgba(25,20,32,.07);
+
+    --display:"Fraunces",Georgia,"Times New Roman",serif;
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+
+    --read:70ch;
+    --pad:clamp(20px,5vw,44px);
+  }
+
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --paper:#100C13;
+      --surface:#1A1421;
+      --sunk:#080609;
+      --ink:#F6F0F3;
+      --body:#E2D9E1;
+      --muted:#A79CB0;
+      --faint:#847A8D;
+      --ember:#E4906F;
+      --ember-wash:rgba(228,144,111,.10);
+      --ember-edge:rgba(228,144,111,.28);
+      --dusk:#B197BC;
+      --dusk-wash:rgba(177,151,188,.11);
+      --line:rgba(246,240,243,.16);
+      --line-soft:rgba(246,240,243,.08);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#100C13;
+    --surface:#1A1421;
+    --sunk:#080609;
+    --ink:#F6F0F3;
+    --body:#E2D9E1;
+    --muted:#A79CB0;
+    --faint:#847A8D;
+    --ember:#E4906F;
+    --ember-wash:rgba(228,144,111,.10);
+    --ember-edge:rgba(228,144,111,.28);
+    --dusk:#B197BC;
+    --dusk-wash:rgba(177,151,188,.11);
+    --line:rgba(246,240,243,.16);
+    --line-soft:rgba(246,240,243,.08);
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--body);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.68;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--ember);color:var(--paper)}
+  :focus-visible{outline:2px solid var(--ember);outline-offset:3px;border-radius:4px}
+
+  h1,h2,h3{margin:0;font-family:var(--display);font-weight:400;color:var(--ink);text-wrap:balance}
+  p{margin:0}
+
+  .col{width:100%;max-width:var(--read);margin-inline:auto;padding-inline:var(--pad)}
+  .wide{width:100%;max-width:calc(var(--read) + 200px);margin-inline:auto;padding-inline:var(--pad)}
+
+  .label{
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.17em;
+    text-transform:uppercase;color:var(--faint);
+  }
+
+  /* ---------- head ---------- */
+
+  .head{
+    border-bottom:1px solid var(--line);
+    padding-block:clamp(34px,6vw,64px) clamp(26px,4vw,40px);
+    background:
+      radial-gradient(100% 90% at 88% 0%,var(--dusk-wash),transparent 60%),
+      radial-gradient(85% 85% at 2% 12%,var(--ember-wash),transparent 58%);
+  }
+  .crumbs{display:flex;flex-wrap:wrap;gap:9px 16px;align-items:baseline;padding-bottom:clamp(18px,3vw,28px)}
+  .crumbs .sep{color:var(--line)}
+
+  h1{
+    font-size:clamp(2.1rem,5.6vw,3.5rem);
+    line-height:1.04;letter-spacing:-.03em;
+    font-variation-settings:"SOFT" 20,"WONK" 1;
+    max-width:16ch;
+  }
+  .standfirst{margin-top:18px;color:var(--muted);font-size:1.05rem;max-width:60ch}
+
+  .toc{
+    margin-top:clamp(24px,4vw,34px);padding-top:20px;
+    border-top:1px solid var(--line-soft);
+    display:flex;flex-direction:column;gap:0;
+  }
+  .toc a{
+    display:grid;grid-template-columns:46px minmax(0,1fr) auto;
+    gap:0 16px;align-items:baseline;
+    padding:9px 4px;border-bottom:1px solid var(--line-soft);
+    color:var(--body);text-decoration:none;font-size:.95rem;
+  }
+  .toc a:last-child{border-bottom:0}
+  .toc a:hover{color:var(--ember)}
+  .toc a i{font-style:normal;font-family:var(--mono);font-size:.72rem;color:var(--ember);font-variant-numeric:tabular-nums}
+  .toc a u{
+    text-decoration:none;font-family:var(--mono);font-size:.68rem;
+    color:var(--faint);letter-spacing:.06em;
+  }
+
+  /* ---------- lesson ---------- */
+
+  .lesson{padding-block:clamp(40px,6vw,68px);border-bottom:1px solid var(--line)}
+
+  .lesson-head{display:flex;flex-direction:column;gap:12px;padding-bottom:clamp(20px,3vw,28px)}
+  .lesson-num{
+    display:flex;align-items:baseline;gap:14px;
+  }
+  .lesson-num b{
+    font-family:var(--mono);font-weight:500;font-size:.92rem;color:var(--ember);
+    font-variant-numeric:tabular-nums;letter-spacing:.04em;
+  }
+  .lesson h2{
+    font-size:clamp(1.55rem,3.4vw,2.25rem);
+    line-height:1.14;letter-spacing:-.025em;
+    font-variation-settings:"SOFT" 16;
+    max-width:24ch;
+  }
+
+  .flow{display:flex;flex-direction:column;gap:18px}
+  .flow p{color:var(--body)}
+  .flow strong{font-weight:600;color:var(--ink)}
+  .flow em{font-style:italic}
+
+  .flow h3{
+    font-family:var(--sans);font-size:1.02rem;font-weight:600;
+    color:var(--ink);letter-spacing:-.005em;margin-top:10px;
+  }
+
+  /* ---------- example blocks ---------- */
+
+  .ex{
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:var(--surface);
+    padding:0;
+    overflow:hidden;
+  }
+  .ex > .ex-h{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;
+    color:var(--faint);
+    padding:11px 18px;border-bottom:1px solid var(--line-soft);
+    background:var(--sunk);
+  }
+  .ex > .ex-b{padding:16px 18px;display:flex;flex-direction:column;gap:11px;font-size:.96rem}
+  .ex .who{
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ember);
+  }
+  .ex .bad .who{color:var(--dusk)}
+  .ex .quote{color:var(--body)}
+  .ex .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--line-soft)}
+  .ex .split > div{background:var(--surface);padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+
+  .post{
+    font-family:var(--mono);font-size:.88rem;line-height:1.6;
+    color:var(--body);white-space:pre-wrap;
+  }
+
+  .list{
+    display:flex;flex-direction:column;gap:11px;
+    margin:0;padding:0;list-style:none;
+  }
+  .list li{position:relative;padding-left:20px}
+  .list li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--ember)}
+
+  .numlist{display:flex;flex-direction:column;gap:14px;margin:0;padding:0;list-style:none;counter-reset:n}
+  .numlist li{position:relative;padding-left:42px;counter-increment:n}
+  .numlist li::before{
+    content:counter(n,decimal-leading-zero);
+    position:absolute;left:0;top:.22em;
+    font-family:var(--mono);font-size:.72rem;color:var(--ember);font-variant-numeric:tabular-nums;
+  }
+
+  .rungs{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+  .rung{
+    display:grid;grid-template-columns:minmax(0,1fr);
+    gap:6px;padding:16px 0;border-bottom:1px solid var(--line-soft);
+  }
+  .rung .r-top{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+  .rung .r-n{font-family:var(--mono);font-size:.7rem;color:var(--ember);letter-spacing:.1em;text-transform:uppercase}
+  .rung .r-t{font-family:var(--display);font-size:1.1rem;color:var(--ink);letter-spacing:-.015em}
+  .rung .r-w{margin-left:auto;font-family:var(--mono);font-size:.68rem;color:var(--faint);white-space:nowrap}
+  .rung .r-test{font-size:.95rem;color:var(--muted)}
+  .rung .r-test b{color:var(--ink);font-weight:600}
+
+  .pull{
+    font-family:var(--display);
+    font-size:clamp(1.18rem,2.2vw,1.5rem);
+    line-height:1.3;letter-spacing:-.018em;color:var(--ink);
+    font-variation-settings:"SOFT" 14;
+    
+    max-width:32ch;
+  }
+
+  .aside{
+    background:var(--dusk-wash);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:16px 18px;
+    display:flex;flex-direction:column;gap:8px;
+    font-size:.96rem;
+  }
+  .aside span{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--dusk);
+  }
+  .aside p{color:var(--body)}
+
+  .doit{
+    margin-top:8px;
+    border:1px solid var(--ember-edge);
+    background:var(--ember-wash);
+    border-radius:12px;
+    padding:16px 18px;
+    display:flex;flex-direction:column;gap:8px;
+  }
+  .doit span{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ember);
+  }
+  .doit p{font-size:.97rem;color:var(--body)}
+
+  .keep{
+    display:flex;flex-direction:column;gap:10px;
+    padding-top:18px;border-top:1px solid var(--line);
+  }
+  .keep .k-h{font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--faint)}
+  .keep ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:.95rem}
+  .keep li{position:relative;padding-left:26px}
+  .keep li::before{content:"";position:absolute;left:0;top:.72em;width:14px;height:1px;background:var(--ember)}
+
+  /* ---------- drill ---------- */
+
+  .drill-sec{padding-block:clamp(40px,6vw,68px);background:var(--sunk);border-bottom:1px solid var(--line)}
+  .posts{display:flex;flex-direction:column;gap:14px}
+  .job{
+    border:1px solid var(--line);border-radius:12px;background:var(--paper);
+    overflow:hidden;
+  }
+  .job .j-h{
+    display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;
+    padding:11px 16px;border-bottom:1px solid var(--line-soft);
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);
+  }
+  .job .j-h b{color:var(--ember);font-weight:500}
+  .job .j-b{padding:14px 16px;font-size:.95rem;color:var(--body)}
+  .job .j-b .rate{
+    display:block;margin-top:8px;font-family:var(--mono);font-size:.76rem;color:var(--muted);letter-spacing:.03em;
+  }
+
+  footer{padding-block:clamp(34px,5vw,52px)}
+  .colophon{
+    padding-top:18px;border-top:1px solid var(--line);
+    font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;color:var(--faint);
+    text-transform:uppercase;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;
+  }
+
+  @media (max-width:640px){
+    body{font-size:16.5px}
+    .toc a{grid-template-columns:38px minmax(0,1fr);gap:0 12px}
+    .toc a u{grid-column:2;padding-top:2px}
+    .rung .r-w{margin-left:0}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap">
+<link rel="stylesheet" href="/lms/styles/course-tokens.css">
+</head>
+<body class="savanna-lms" data-custom-lms="true">
+<div style="background:#12100E;border-bottom:1px solid rgba(255,255,255,.1);padding:11px 24px;font-family:ui-monospace,'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em"><a href="courses.html" style="color:#E8734A;text-decoration:none">&larr; Emberlern</a><span style="color:rgba(255,255,255,.25);margin:0 10px">/</span><a href="index.html" style="color:rgba(255,255,255,.55);text-decoration:none">The Data Diaries With Dee</a></div>
+<header class="head">
+  <div class="wide">
+    <div class="crumbs">
+      <span class="label">Cyber Security Fundamentals</span>
+      <span class="sep">/</span>
+      <span class="label">Module 08</span>
+    </div>
+    <h1>Securing a small business</h1>
+    <p class="standfirst">Four lessons, about 45 minutes. You will turn everything so far into a few simple rules that a busy team will really follow.</p>
+
+    <nav class="toc">
+      <a href="#l1"><i>8.1</i><span>Habits: joining, working and leaving</span><u>11 min</u></a>
+      <a href="#l2"><i>8.2</i><span>Shared accounts without shared chaos</span><u>11 min</u></a>
+      <a href="#l3"><i>8.3</i><span>A one-page policy that people will read</span><u>11 min</u></a>
+      <a href="#l4"><i>8.4</i><span>Keep a simple record and check it monthly</span><u>12 min</u></a>
+      <a href="#drill"><i>D</i><span>Drill: a starter security pack</span><u>60 min</u></a>
+    </nav>
+  </div>
+</header>
+
+<section class="lesson" id="l1">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 8.1</b><span class="label">11 minutes</span></div>
+      <h2>Habits: joining, working and leaving</h2>
+    </div>
+
+    <div class="flow">
+      <p>Small businesses rarely have a security team. They have <mark>a few people who are busy</mark>. Good security at this size is a small number of habits that everyone understands.</p>
+
+      <figure class="lf-fig" data-fig="steps"><figcaption>The life of one staff member</figcaption><ol><li><strong>Joins</strong><span>Gets only the access that the job needs, and a fifteen-minute introduction</span></li><li><strong>Changes role</strong><span>New access is added, and old access is removed</span></li><li><strong>Leaves</strong><span>All access ends the same day, even when the parting is friendly</span></li></ol></figure>
+
+      <h3>The leaving list</h3>
+
+      <p>Most small businesses forget this part. Remove the person from email, social media pages, WhatsApp groups, shared folders and mobile money. Collect keys, phones and laptops. <mark>Change every PIN and password that they knew.</mark> Do it for everyone, so that it is never personal.</p>
+
+      <h3>Make the safe way the easy way</h3>
+
+      <p>If the rule is difficult, people will go around it. A password manager for the team is easier than a rule about long passwords. A sign beside the till that says "Check our own balance first" works better than a long document.</p>
+
+      <div class="ex" data-open><div class="ex-h">Efua closes the gap</div><div class="ex-b"><p>In the Welcome module, Efua's former assistant could still open the till phone, because nobody had changed the PIN.</p><ul>
+          <li>Efua writes a leaving list with seven lines and keeps it with the employment papers.</li>
+          <li>When another assistant leaves in June, the list takes twelve minutes.</li>
+          <li>Nobody feels accused, because <mark>the list is the same for everyone</mark>.</li></ul></div></div>
+
+      <div class="doit"><span>Do this now</span><p>Think of a job, club or group that you have left. Can you still open anything there? Tell them, and ask to be removed.</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Give <mark>only the access the job needs</mark>.</li>
+          <li>Remove access <mark>the same day</mark> that someone leaves.</li>
+          <li>Make the safe way the easiest way.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l2">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 8.2</b><span class="label">11 minutes</span></div>
+      <h2>Shared accounts without shared chaos</h2>
+    </div>
+
+    <div class="flow">
+      <p>A shared login is convenient until something goes wrong. Then <mark>nobody can say who did what</mark>, and one departure means a new password for everyone.</p>
+
+      <figure class="lf-fig" data-fig="compare"><figcaption>One login or many?</figcaption><ul><li><strong>One shared login</strong><span>No record of who acted. Everyone has full power. The password travels by WhatsApp.</span></li><li><strong>A login for each person</strong><span>You can see who did what, limit what each person can do, and remove one person without disturbing the others.</span></li></ul></figure>
+
+      <h3>Many tools already allow this</h3>
+
+      <p>Facebook pages, Google Workspace, shop platforms and accounting tools let you add people with <mark>different roles</mark>. Keep the owner role for one or two people. Give the others only what they need. Do not use one person's private account for the business page, because the page may leave with them.</p>
+
+      <h3>When you really must share</h3>
+
+      <p>Some things have only one login, such as a till phone or an old system. steps:</p>
+
+      <ul class="list">
+          <li><strong>Store the password safely.</strong> Use a team password manager, never a chat.</li>
+          <li><strong>Limit who has it.</strong> Keep the list of names up to date.</li>
+          <li><strong>Write down who uses it and when.</strong> A notebook beside the till is enough.</li>
+          <li><strong>Change it.</strong> Do this whenever anyone on the list leaves.</li>
+        </ul>
+
+      <h3>Two people for large payments</h3>
+
+      <p>Ask for a second person to approve any payment above an amount you choose, and any change to a supplier's account number. This stops both mistakes and tricks. <mark>The rule applies to the owner too.</mark></p>
+
+      <div class="doit"><span>Do this now</span><p>List every login that your business, club or family shares. Mark one that could become separate logins this week.</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Give each person <mark>their own login</mark> wherever the tool allows it.</li>
+          <li>Keep the <mark>owner role</mark> for one or two people.</li>
+          <li>Two people should agree to large payments and changed account numbers.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l3">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 8.3</b><span class="label">11 minutes</span></div>
+      <h2>A one-page policy that people will read</h2>
+    </div>
+
+    <div class="flow">
+      <p>A policy is <mark>a written agreement about how we work</mark>. A long one that nobody reads protects nobody. One page is enough for a small team.</p>
+
+      <figure class="lf-fig" data-fig="cards"><figcaption>What belongs on the page</figcaption><ul><li><strong>Passwords and access</strong><span>"Each person has their own login. Two-step login is on for email and money."</span></li><li><strong>Payments</strong><span>"We check our own balance before goods leave. Two people approve payments above GHS 2,000."</span></li><li><strong>Customer information</strong><span>"We collect only what we need, and never send lists in a chat."</span></li><li><strong>Devices</strong><span>"Phones and laptops are locked and updated. Tell Efua at once if one is lost."</span></li><li><strong>Problems</strong><span>"Report anything strange immediately. Nobody is punished for reporting."</span></li></ul></figure>
+
+      <h3>Write rules that can be checked</h3>
+
+      <p>"Be careful with passwords" cannot be checked. "Two-step login is on for the shop email" can. For every line, ask, <mark>how would I know that this is true?</mark></p>
+
+      <div class="ex"><div class="ex-h">The same rule, written twice</div><div class="split"><div><span class="who">Too vague</span><p>"Staff should take appropriate measures to safeguard devices."</p></div><div class="bad"><span class="who">Clear</span><p>"Set a six-digit lock on any phone used for work. Efua checks on the first Monday of the month."</p></div></div></div>
+
+      <h3>Share it with people, not only by email</h3>
+
+      <p>Read it together for ten minutes, and ask what would be difficult on a busy day. Change the rules that will not work. Put a name and a review date at the bottom. A policy with <mark>no owner</mark> is soon out of date.</p>
+
+      <div class="doit"><span>Do this now</span><p>Write one rule for a small business that can be checked. Read it to someone and ask them what they would do differently tomorrow.</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li><mark>One page</mark>, in plain words, is enough.</li>
+          <li>Write rules that <mark>can be checked</mark>.</li>
+          <li>Give the page an owner and a review date.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l4">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 8.4</b><span class="label">12 minutes</span></div>
+      <h2>Keep a simple record and check it monthly</h2>
+    </div>
+
+    <div class="flow">
+      <p>Logging means <mark>keeping a record of what happened</mark>. Large companies use special software. A small business can start with the records its tools already keep, and one notebook.</p>
+
+      <figure class="lf-fig" data-fig="cards"><figcaption>Four records worth keeping</figcaption><ul><li><strong>Who has access</strong><span>Names, accounts and roles. Update it when someone joins or leaves.</span></li><li><strong>Logins</strong><span>Your email and social accounts already list devices and places.</span></li><li><strong>Payments</strong><span>Wallet and bank statements, compared with your sales</span></li><li><strong>Odd events</strong><span>A short note with the date, what happened and what you did</span></li></ul></figure>
+
+      <h3>The monthly check</h3>
+
+      <ol class="numlist" data-steps>
+          <li><strong>Read the access list.</strong> Does everyone on it still work here?</li>
+          <li><strong>Look at recent logins.</strong> Check email, social pages and money apps.</li>
+          <li><strong>Compare statements with sales.</strong> Ask about anything that does not match.</li>
+          <li><strong>Restore one file.</strong> Take it from the backup.</li>
+          <li><strong>Install updates.</strong> Include every device, and the router.</li>
+          <li><strong>Choose one thing to improve.</strong> Finish it before next month.</li>
+        </ol>
+
+      <h3>Protect the record too</h3>
+
+      <p>Do not write passwords or PINs in it. Tell staff what you record and why. You are checking <mark>the business's accounts, not people's private lives</mark>.</p>
+
+      <div class="ex" data-open><div class="ex-h">Efua's first Monday</div><div class="ex-b"><p>Efua does the check with a cup of tea on the first Monday of each month. It takes twenty-five minutes.</p><ul>
+          <li>In March she finds a login to the shop's page from a phone that nobody recognises. She signs it out and changes the password.</li>
+          <li>In April everything is normal, and she writes that down too.</li>
+          <li>Without the check, the March login could have stayed open all year.</li></ul></div></div>
+
+      <div class="doit"><span>Do this now</span><p>Put a repeating "security check" in your calendar for the first Monday of each month. Set it for 30 minutes.</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Start with <mark>the records your tools already keep</mark>.</li>
+          <li>Do a <mark>monthly check</mark> at a fixed time.</li>
+          <li>Never write passwords in the record, and be open with staff about what you check.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="drill-sec" id="drill">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Module 8 drill</b><span class="label">about 60 minutes</span></div>
+      <h2>A starter security pack</h2>
+    </div>
+
+    <div class="flow">
+      <p>Create a pack that a <mark>small business could start using on Monday</mark>. Use a real one with the owner's permission, or a realistic invented one. You will use this work again in the capstone.</p>
+
+      <ol class="numlist">
+          <li>Describe the business in three lines: what it does, who works there and what it uses.</li>
+          <li>Make an access list with at least eight rows: the account or device, who has access, their role and whether they still need it.</li>
+          <li>Write the joining and leaving lists, with ten lines or fewer in each.</li>
+          <li>Write the one-page policy. Include at least five rules that can be checked.</li>
+          <li>Make the monthly check and say who does it, when and where the record is kept.</li>
+          <li>Test it. Read the policy to someone who might follow it, and change one thing because of what they say.</li>
+        </ol>
+
+      <h3>Check your work</h3>
+
+      <ul class="list">
+          <li>Every rule passes the question "How would I know that this is true?"</li>
+          <li>The leaving list covers <mark>phones, pages, groups, money and keys</mark>.</li>
+          <li>No real passwords, PINs or customer details appear anywhere.</li>
+        </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="col">
+    <div class="colophon">
+      <span>Module 08 of 08 · Cyber Security Fundamentals</span>
+      <span>December 2026</span>
+    </div>
+  </div>
+</footer>
+<script type="module" src="/lms/runtime/course-savanna-shell.js"></script>
+<script src="/auth.js" defer></script>
+</body>
+</html>

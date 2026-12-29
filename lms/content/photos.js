@@ -36,6 +36,13 @@ export const PHOTOS = {
   "course-03-module-10": ["03-10", "A tidy desk with a large monitor and plants"],
   "course-03-capstone": ["03-capstone", "A team reviewing charts and reports around a table, seen from above"],
   "course-cyber-module-01": ["cyber-01", "A padlock and a bank card on a laptop keyboard"],
+  "course-cyber-module-02": ["cyber-02", "Hands typing beside a sign-in page that asks for a second code"],
+  "course-cyber-module-03": ["cyber-03", "A person reading a message on a phone"],
+  "course-cyber-module-04": ["cyber-04", "A phone showing its apps, lying on a printed chart"],
+  "course-cyber-module-05": ["cyber-05", "A customer paying on a card machine"],
+  "course-cyber-module-06": ["cyber-06", "The word Secure on a chalkboard, surrounded by padlocks and keys"],
+  "course-cyber-module-07": ["cyber-07", "A man concentrating on his laptop"],
+  "course-cyber-module-08": ["cyber-08", "A café window with an open sign"],
   "course-cyber-capstone": ["cyber-capstone", "A laptop showing a sign-in screen on a desk"],
 };
 
@@ -185,6 +192,34 @@ export const LESSON_PHOTOS = {
   },
   "course-cyber-module-01": {
     l3: ["cyber-01-l3", "A person typing a username and password on a laptop"],
+  },
+  "course-cyber-module-02": {
+    l2: ["cyber-02-l2", "The numbered dial of a combination lock"],
+    l4: ["cyber-02-l4", "A worn metal keypad on a wall"],
+  },
+  "course-cyber-module-03": {
+    l2: ["cyber-03-l2", "A man in a suit checking his phone outdoors"],
+    l4: ["cyber-03-l4", "A person holding a phone above an open laptop"],
+  },
+  "course-cyber-module-04": {
+    l2: ["cyber-04-l2", "A seated man holding his phone in both hands"],
+    l4: ["cyber-04-l4", "A man working on a laptop in a café"],
+  },
+  "course-cyber-module-05": {
+    l2: ["cyber-05-l2", "A hand holding a phone and a fan of banknotes"],
+    l4: ["cyber-05-l4", "Hands counting banknotes"],
+  },
+  "course-cyber-module-06": {
+    l2: ["cyber-06-l2", "A person writing a security to-do list beside a laptop"],
+    l4: ["cyber-06-l4", "A security camera on the wall of a building"],
+  },
+  "course-cyber-module-07": {
+    l2: ["cyber-07-l2", "A hand turning a key in a door"],
+    l4: ["cyber-07-l4", "Bank cards lying on a laptop"],
+  },
+  "course-cyber-module-08": {
+    l2: ["cyber-08-l2", "A hand holding a key beside a lock"],
+    l4: ["cyber-08-l4", "A shop worker putting a card into a card reader"],
   },
 };
 

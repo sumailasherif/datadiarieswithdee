@@ -108,6 +108,27 @@ The small `goal-` pictures on milestone pages are 4:3 and 480 pixels wide.
 | 03-09-l6 | https://burst.shopify.com/photos/crowd-participating-at-event |
 | 03-10-l3 | https://burst.shopify.com/photos/woman-codes |
 | cyber-01-l3 | https://burst.shopify.com/photos/typing-username-and-password |
+| cyber-02 | https://burst.shopify.com/photos/two-factor-authentication-verification-code |
+| cyber-02-l2 | https://burst.shopify.com/photos/combination-lock-numbers-dial |
+| cyber-02-l4 | https://burst.shopify.com/photos/apartment-pin-pad |
+| cyber-03 | https://burst.shopify.com/photos/hands-holding-a-phone |
+| cyber-03-l2 | https://burst.shopify.com/photos/business-man-checks-mobile |
+| cyber-03-l4 | https://burst.shopify.com/photos/person-holds-cell-phone-with-both-hands-over-a-laptop |
+| cyber-04 | https://burst.shopify.com/photos/apps-for-life |
+| cyber-04-l2 | https://burst.shopify.com/photos/man-texting-iphone |
+| cyber-04-l4 | https://burst.shopify.com/photos/man-in-coffee-shop-sits-in-front-on-their-laptop-on-a-brown-couch |
+| cyber-05 | https://burst.shopify.com/photos/card-reader-payment |
+| cyber-05-l2 | https://burst.shopify.com/photos/cash-smartphone |
+| cyber-05-l4 | https://burst.shopify.com/photos/counting-money |
+| cyber-06 | https://burst.shopify.com/photos/secure-on-chalkboard-with-locks |
+| cyber-06-l2 | https://burst.shopify.com/photos/security-todo-list-in-notebook |
+| cyber-06-l4 | https://burst.shopify.com/photos/security-camera-on-patterned-building |
+| cyber-07 | https://burst.shopify.com/photos/man-in-glasses-types-on-a-laptop-beside-iced-coffee |
+| cyber-07-l2 | https://burst.shopify.com/photos/hand-using-key-in-door |
+| cyber-07-l4 | https://burst.shopify.com/photos/online-shopping-credit-cards |
+| cyber-08 | https://burst.shopify.com/photos/open-sign-in-rustic-cafe |
+| cyber-08-l2 | https://burst.shopify.com/photos/key-to-padlock-in-hand |
+| cyber-08-l4 | https://burst.shopify.com/photos/pos-card-reader |
 | goal-arrows | https://commons.wikimedia.org/wiki/File:U.S._Air_Force_Staff_Sgt._Charles_Leverette_marks_where_arrows_have_hit_a_target_while_scoring_the_archery_portion_of_the_Warrior_Games_at_the_U.S._Olympic_Training_Center_in_Colorado_May_12,_2010_100512-F-KR851-006.jpg (Public domain) |
 | goal-dart | https://commons.wikimedia.org/wiki/File:Harrows_Bristle_Board_Bullseye.JPG (Public domain) |
 | goal-summit | https://burst.shopify.com/photos/hiker-climbing-mountains |

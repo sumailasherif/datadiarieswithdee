@@ -11,7 +11,7 @@
 
 ## Course Design & Multi-Course Rollout Policy (Mandatory)
 - **Every LMS UI, layout, component, or feature change MUST run across ALL courses** (`course-01`, `course-02`, `course-03`, `course-04`, and `course-cyber`). Never ship a course UI upgrade only to a single course or single module.
-- **Shared Runtime & Tokens:** Put shared LMS components, progress/unlock helpers, milestone panels, references accordions, and styling in `lms/runtime/course-sync.js`, `lms/runtime/course-savanna-shell.js`, and `lms/styles/course-tokens.css` so all 36 course/module/capstone pages stay in sync.
+- **Shared Runtime & Tokens:** Put shared LMS components, progress/unlock helpers, milestone panels, references accordions, and styling in `lms/runtime/course-sync.js`, `lms/runtime/course-savanna-shell.js`, and `lms/styles/course-tokens.css` so all course, module and capstone pages stay in sync.
 - **One Emberlern Palette, Course Marker Only:** All courses share the Emberlern palette from the brand kit. A course's own hue appears only as a thin marker (the line under the header) through `--course-accent`, set per `body[data-course="<courseId>"]` in both `lms/styles/course-tokens.css` and `theme.css`. Never use it for buttons, progress bars, links or backgrounds, and never diverge layout or features:
   - `course-01` (Executive Operations): `#b45309`
   - `course-02` (Customer Operations): `#1d4ed8`

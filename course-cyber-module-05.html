@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mobile money, banking and online fraud | Cyber Security Fundamentals</title>
+<link rel="icon" type="image/png" sizes="192x192" href="/brand/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/brand/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#202943">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<style>
+  :root{
+    --paper:#F2EDF0;
+    --surface:#FBF8FA;
+    --sunk:#EAE3E8;
+    --ink:#191420;
+    --body:#2E2733;
+    --muted:#6B6273;
+    --faint:#8F869A;
+    --ember:#B0522F;
+    --ember-wash:rgba(176,82,47,.08);
+    --ember-edge:rgba(176,82,47,.26);
+    --dusk:#635070;
+    --dusk-wash:rgba(99,80,112,.09);
+    --line:rgba(25,20,32,.13);
+    --line-soft:rgba(25,20,32,.07);
+
+    --display:"Fraunces",Georgia,"Times New Roman",serif;
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+
+    --read:70ch;
+    --pad:clamp(20px,5vw,44px);
+  }
+
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --paper:#100C13;
+      --surface:#1A1421;
+      --sunk:#080609;
+      --ink:#F6F0F3;
+      --body:#E2D9E1;
+      --muted:#A79CB0;
+      --faint:#847A8D;
+      --ember:#E4906F;
+      --ember-wash:rgba(228,144,111,.10);
+      --ember-edge:rgba(228,144,111,.28);
+      --dusk:#B197BC;
+      --dusk-wash:rgba(177,151,188,.11);
+      --line:rgba(246,240,243,.16);
+      --line-soft:rgba(246,240,243,.08);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#100C13;
+    --surface:#1A1421;
+    --sunk:#080609;
+    --ink:#F6F0F3;
+    --body:#E2D9E1;
+    --muted:#A79CB0;
+    --faint:#847A8D;
+    --ember:#E4906F;
+    --ember-wash:rgba(228,144,111,.10);
+    --ember-edge:rgba(228,144,111,.28);
+    --dusk:#B197BC;
+    --dusk-wash:rgba(177,151,188,.11);
+    --line:rgba(246,240,243,.16);
+    --line-soft:rgba(246,240,243,.08);
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--body);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.68;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--ember);color:var(--paper)}
+  :focus-visible{outline:2px solid var(--ember);outline-offset:3px;border-radius:4px}
+
+  h1,h2,h3{margin:0;font-family:var(--display);font-weight:400;color:var(--ink);text-wrap:balance}
+  p{margin:0}
+
+  .col{width:100%;max-width:var(--read);margin-inline:auto;padding-inline:var(--pad)}
+  .wide{width:100%;max-width:calc(var(--read) + 200px);margin-inline:auto;padding-inline:var(--pad)}
+
+  .label{
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.17em;
+    text-transform:uppercase;color:var(--faint);
+  }
+
+  /* ---------- head ---------- */
+
+  .head{
+    border-bottom:1px solid var(--line);
+    padding-block:clamp(34px,6vw,64px) clamp(26px,4vw,40px);
+    background:
+      radial-gradient(100% 90% at 88% 0%,var(--dusk-wash),transparent 60%),
+      radial-gradient(85% 85% at 2% 12%,var(--ember-wash),transparent 58%);
+  }
+  .crumbs{display:flex;flex-wrap:wrap;gap:9px 16px;align-items:baseline;padding-bottom:clamp(18px,3vw,28px)}
+  .crumbs .sep{color:var(--line)}
+
+  h1{
+    font-size:clamp(2.1rem,5.6vw,3.5rem);
+    line-height:1.04;letter-spacing:-.03em;
+    font-variation-settings:"SOFT" 20,"WONK" 1;
+    max-width:16ch;
+  }
+  .standfirst{margin-top:18px;color:var(--muted);font-size:1.05rem;max-width:60ch}
+
+  .toc{
+    margin-top:clamp(24px,4vw,34px);padding-top:20px;
+    border-top:1px solid var(--line-soft);
+    display:flex;flex-direction:column;gap:0;
+  }
+  .toc a{
+    display:grid;grid-template-columns:46px minmax(0,1fr) auto;
+    gap:0 16px;align-items:baseline;
+    padding:9px 4px;border-bottom:1px solid var(--line-soft);
+    color:var(--body);text-decoration:none;font-size:.95rem;
+  }
+  .toc a:last-child{border-bottom:0}
+  .toc a:hover{color:var(--ember)}
+  .toc a i{font-style:normal;font-family:var(--mono);font-size:.72rem;color:var(--ember);font-variant-numeric:tabular-nums}
+  .toc a u{
+    text-decoration:none;font-family:var(--mono);font-size:.68rem;
+    color:var(--faint);letter-spacing:.06em;
+  }
+
+  /* ---------- lesson ---------- */
+
+  .lesson{padding-block:clamp(40px,6vw,68px);border-bottom:1px solid var(--line)}
+
+  .lesson-head{display:flex;flex-direction:column;gap:12px;padding-bottom:clamp(20px,3vw,28px)}
+  .lesson-num{
+    display:flex;align-items:baseline;gap:14px;
+  }
+  .lesson-num b{
+    font-family:var(--mono);font-weight:500;font-size:.92rem;color:var(--ember);
+    font-variant-numeric:tabular-nums;letter-spacing:.04em;
+  }
+  .lesson h2{
+    font-size:clamp(1.55rem,3.4vw,2.25rem);
+    line-height:1.14;letter-spacing:-.025em;
+    font-variation-settings:"SOFT" 16;
+    max-width:24ch;
+  }
+
+  .flow{display:flex;flex-direction:column;gap:18px}
+  .flow p{color:var(--body)}
+  .flow strong{font-weight:600;color:var(--ink)}
+  .flow em{font-style:italic}
+
+  .flow h3{
+    font-family:var(--sans);font-size:1.02rem;font-weight:600;
+    color:var(--ink);letter-spacing:-.005em;margin-top:10px;
+  }
+
+  /* ---------- example blocks ---------- */
+
+  .ex{
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:var(--surface);
+    padding:0;
+    overflow:hidden;
+  }
+  .ex > .ex-h{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;
+    color:var(--faint);
+    padding:11px 18px;border-bottom:1px solid var(--line-soft);
+    background:var(--sunk);
+  }
+  .ex > .ex-b{padding:16px 18px;display:flex;flex-direction:column;gap:11px;font-size:.96rem}
+  .ex .who{
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ember);
+  }
+  .ex .bad .who{color:var(--dusk)}
+  .ex .quote{color:var(--body)}
+  .ex .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--line-soft)}
+  .ex .split > div{background:var(--surface);padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+
+  .post{
+    font-family:var(--mono);font-size:.88rem;line-height:1.6;
+    color:var(--body);white-space:pre-wrap;
+  }
+
+  .list{
+    display:flex;flex-direction:column;gap:11px;
+    margin:0;padding:0;list-style:none;
+  }
+  .list li{position:relative;padding-left:20px}
+  .list li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--ember)}
+
+  .numlist{display:flex;flex-direction:column;gap:14px;margin:0;padding:0;list-style:none;counter-reset:n}
+  .numlist li{position:relative;padding-left:42px;counter-increment:n}
+  .numlist li::before{
+    content:counter(n,decimal-leading-zero);
+    position:absolute;left:0;top:.22em;
+    font-family:var(--mono);font-size:.72rem;color:var(--ember);font-variant-numeric:tabular-nums;
+  }
+
+  .rungs{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+  .rung{
+    display:grid;grid-template-columns:minmax(0,1fr);
+    gap:6px;padding:16px 0;border-bottom:1px solid var(--line-soft);
+  }
+  .rung .r-top{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+  .rung .r-n{font-family:var(--mono);font-size:.7rem;color:var(--ember);letter-spacing:.1em;text-transform:uppercase}
+  .rung .r-t{font-family:var(--display);font-size:1.1rem;color:var(--ink);letter-spacing:-.015em}
+  .rung .r-w{margin-left:auto;font-family:var(--mono);font-size:.68rem;color:var(--faint);white-space:nowrap}
+  .rung .r-test{font-size:.95rem;color:var(--muted)}
+  .rung .r-test b{color:var(--ink);font-weight:600}
+
+  .pull{
+    font-family:var(--display);
+    font-size:clamp(1.18rem,2.2vw,1.5rem);
+    line-height:1.3;letter-spacing:-.018em;color:var(--ink);
+    font-variation-settings:"SOFT" 14;
+    
+    max-width:32ch;
+  }
+
+  .aside{
+    background:var(--dusk-wash);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:16px 18px;
+    display:flex;flex-direction:column;gap:8px;
+    font-size:.96rem;
+  }
+  .aside span{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--dusk);
+  }
+  .aside p{color:var(--body)}
+
+  .doit{
+    margin-top:8px;
+    border:1px solid var(--ember-edge);
+    background:var(--ember-wash);
+    border-radius:12px;
+    padding:16px 18px;
+    display:flex;flex-direction:column;gap:8px;
+  }
+  .doit span{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ember);
+  }
+  .doit p{font-size:.97rem;color:var(--body)}
+
+  .keep{
+    display:flex;flex-direction:column;gap:10px;
+    padding-top:18px;border-top:1px solid var(--line);
+  }
+  .keep .k-h{font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--faint)}
+  .keep ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:.95rem}
+  .keep li{position:relative;padding-left:26px}
+  .keep li::before{content:"";position:absolute;left:0;top:.72em;width:14px;height:1px;background:var(--ember)}
+
+  /* ---------- drill ---------- */
+
+  .drill-sec{padding-block:clamp(40px,6vw,68px);background:var(--sunk);border-bottom:1px solid var(--line)}
+  .posts{display:flex;flex-direction:column;gap:14px}
+  .job{
+    border:1px solid var(--line);border-radius:12px;background:var(--paper);
+    overflow:hidden;
+  }
+  .job .j-h{
+    display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;
+    padding:11px 16px;border-bottom:1px solid var(--line-soft);
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);
+  }
+  .job .j-h b{color:var(--ember);font-weight:500}
+  .job .j-b{padding:14px 16px;font-size:.95rem;color:var(--body)}
+  .job .j-b .rate{
+    display:block;margin-top:8px;font-family:var(--mono);font-size:.76rem;color:var(--muted);letter-spacing:.03em;
+  }
+
+  footer{padding-block:clamp(34px,5vw,52px)}
+  .colophon{
+    padding-top:18px;border-top:1px solid var(--line);
+    font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;color:var(--faint);
+    text-transform:uppercase;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;
+  }
+
+  @media (max-width:640px){
+    body{font-size:16.5px}
+    .toc a{grid-template-columns:38px minmax(0,1fr);gap:0 12px}
+    .toc a u{grid-column:2;padding-top:2px}
+    .rung .r-w{margin-left:0}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap">
+<link rel="stylesheet" href="/lms/styles/course-tokens.css">
+</head>
+<body class="savanna-lms" data-custom-lms="true">
+<div style="background:#12100E;border-bottom:1px solid rgba(255,255,255,.1);padding:11px 24px;font-family:ui-monospace,'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em"><a href="courses.html" style="color:#E8734A;text-decoration:none">&larr; Emberlern</a><span style="color:rgba(255,255,255,.25);margin:0 10px">/</span><a href="index.html" style="color:rgba(255,255,255,.55);text-decoration:none">The Data Diaries With Dee</a></div>
+<header class="head">
+  <div class="wide">
+    <div class="crumbs">
+      <span class="label">Cyber Security Fundamentals</span>
+      <span class="sep">/</span>
+      <span class="label">Module 05</span>
+    </div>
+    <h1>Mobile money, banking and online fraud</h1>
+    <p class="standfirst">Four lessons, about 45 minutes. You will recognise the scams that are common in Ghana, confirm a payment properly and know what to do in the first hour if money is taken.</p>
+
+    <nav class="toc">
+      <a href="#l1"><i>5.1</i><span>Scams that are common in Ghana</span><u>12 min</u></a>
+      <a href="#l2"><i>5.2</i><span>Confirm a payment before the goods leave</span><u>11 min</u></a>
+      <a href="#l3"><i>5.3</i><span>Protect your wallet, cards and bank account</span><u>11 min</u></a>
+      <a href="#l4"><i>5.4</i><span>If you are scammed: the first hour</span><u>12 min</u></a>
+      <a href="#drill"><i>D</i><span>Drill: a payment routine and a first-hour plan</span><u>50 min</u></a>
+    </nav>
+  </div>
+</header>
+
+<section class="lesson" id="l1">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 5.1</b><span class="label">12 minutes</span></div>
+      <h2>Scams that are common in Ghana</h2>
+    </div>
+
+    <div class="flow">
+      <p>Fraud is the most common online crime reported in the country. Ghana's Cyber Security Authority recorded <mark>3,876 incidents from January to July 2026</mark>, and about <mark>47%</mark> of them were online fraud, according to the <a href="https://gna.org.gh/2026/09/online-fraud-accounts-for-47-of-ghanas-cyber-incidents-csa/" target="_blank" rel="noopener">Ghana News Agency</a>.</p>
+
+      <figure class="lf-fig" data-fig="cards"><figcaption>Six stories to recognise</figcaption><ul><li><strong>"I sent it by mistake"</strong><span>You receive a message that looks like a deposit, then a call begging you to send the money back.</span></li><li><strong>The promotion</strong><span>"You have won. Pay a small fee or share your PIN to receive the prize."</span></li><li><strong>The blocked wallet</strong><span>A "network agent" says your account will close unless you follow their steps.</span></li><li><strong>The online seller</strong><span>Low prices and full payment before delivery. Then the page disappears.</span></li><li><strong>The job or visa fee</strong><span>An offer that arrives quickly and asks for a "processing fee".</span></li><li><strong>The sure investment</strong><span>High profit, no risk, and a reward for bringing friends.</span></li></ul></figure>
+
+      <h3>What they share</h3>
+
+      <p>The story changes, but the ending is the same. You are asked to <mark>send money, share a secret or press buttons that a stranger dictates</mark>. If a call or chat arrives at one of those three, stop.</p>
+
+      <h3>The wrong-transfer trick in detail</h3>
+
+      <p>The message may be an ordinary text that was written to look like one from your provider. Your balance has not changed. If money really did arrive by mistake, do not send it back yourself. Tell the caller to contact the provider, which has a process for returning it.</p>
+
+      <div class="ex" data-open><div class="ex-h">Yaw checks first</div><div class="ex-b"><p>Yaw's phone buzzes: "You have received GHS 450.00." A worried man calls and asks him to return it.</p><ul>
+          <li>Yaw says, "Let me check," and ends the call.</li>
+          <li>He opens his wallet himself. The balance is the same as in the morning.</li>
+          <li>The text came from an ordinary phone number. There was never a deposit.</li></ul></div></div>
+
+      <div class="doit"><span>Do this now</span><p>Choose the story that would be most likely to work on someone in your family. Tell them about it today, in two sentences.</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Every scam ends in <mark>money, a secret or dictated buttons</mark>.</li>
+          <li>For a "mistaken" transfer, <mark>check your balance yourself</mark> and let the provider handle it.</li>
+          <li>"Pay first to receive" is a warning sign.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l2">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 5.2</b><span class="label">11 minutes</span></div>
+      <h2>Confirm a payment before the goods leave</h2>
+    </div>
+
+    <div class="flow">
+      <p>If you sell anything, someone may try to pay you with <mark>a picture of a payment</mark>. Screenshots and text messages are easy to fake. Your own balance is much harder.</p>
+
+      <div class="ex"><div class="ex-h">Two kinds of proof</div><div class="split"><div><span class="who">Weak proof</span><p>A screenshot, a forwarded message, a text from an ordinary number, or the buyer showing you their phone</p></div><div class="bad"><span class="who">Strong proof</span><p>Your own wallet balance or statement, opened by you, on your phone, with the right amount, name and reference</p></div></div></div>
+
+      <ol class="numlist" data-steps>
+          <li><strong>Open your own app or menu.</strong> Never use a link or a phone that the buyer hands you.</li>
+          <li><strong>Check the amount, name and reference.</strong> GHS 50 and GHS 500 look alike when you are busy.</li>
+          <li><strong>Check that the balance went up.</strong> A message alone is not enough.</li>
+          <li><strong>Then hand over the goods.</strong> Say to every customer, "I just need to see it on my side."</li>
+        </ol>
+
+      <h3>When the network is slow</h3>
+
+      <p>Dishonest buyers like busy times and slow networks. Decide on your rule before the day comes. For example: the goods stay on the counter until the payment shows, and you take the buyer's number so that you can call them.</p>
+
+      <h3>When you are the buyer</h3>
+
+      <p>Pay on delivery when you can. Otherwise start with a small order. Look for a real address, a history of posts and reviews from people you can contact. Be careful when a seller insists on payment to a personal name that does not match the business.</p>
+
+      <div class="ex" data-open><div class="ex-h">Saturday at Efua's shop</div><div class="ex-b"><p>The shop is full. A customer shows a screenshot for GHS 320 and says he is late for a bus.</p><ul>
+          <li>Efua's assistant says, "One moment, I just need to see it on our side."</li>
+          <li>Nothing has arrived. The customer says he will be back, and does not return.</li>
+          <li>Because the shop has <mark>one rule for everyone</mark>, the assistant did not have to accuse anybody.</li></ul></div></div>
+
+      <div class="doit"><span>Do this now</span><p>Write your one-sentence rule for confirming payments. If you do not sell anything, write it for a seller you know.</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>A screenshot is <mark>not a payment</mark>.</li>
+          <li>Check <mark>your own balance, on your own phone</mark>.</li>
+          <li>Use the same rule for every customer, including friends.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l3">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 5.3</b><span class="label">11 minutes</span></div>
+      <h2>Protect your wallet, cards and bank account</h2>
+    </div>
+
+    <div class="flow">
+      <p>A few settings and habits protect most of your money. You can set them up <mark>once, in about fifteen minutes</mark>.</p>
+
+      <figure class="lf-fig" data-fig="cards"><figcaption>Your money habits</figcaption><ul><li><strong>Your PIN is yours alone</strong><span>Do not tell an agent, a relative or anyone on the phone. No real staff member needs it.</span></li><li><strong>Cover the keypad</strong><span>Do this at the agent, the ATM and the till.</span></li><li><strong>Type it yourself</strong><span>Do not hand your phone to an agent and call out the PIN.</span></li><li><strong>Limit what is exposed</strong><span>Keep daily money in the wallet and savings somewhere else.</span></li></ul></figure>
+
+      <h3>Choose a better PIN</h3>
+
+      <p>Avoid your birth year, 1234, 0000 and the last digits of your phone number. Use a different PIN for your phone, your wallet and your card. If one is seen, the others stay safe.</p>
+
+      <h3>Alerts are your early warning</h3>
+
+      <p>Turn on SMS, email or app alerts for every payment, and read them. Check your statement once a week. Look for <mark>small amounts you do not recognise</mark>, because thieves sometimes test an account before they take more.</p>
+
+      <h3>Shopping with a card</h3>
+
+      <p>Type card details only on sites you opened yourself. Do not send photos of a card in a chat. If your bank offers a virtual card or a spending limit, use it for online shopping.</p>
+
+      <div class="aside"><span>Dictated codes</span><p>A stranger may ask you to dial a code that starts with a star, "to stop the block" or "to receive the prize". It could approve a payment or forward your calls. <mark>Never dial a code that a caller dictates.</mark></p></div>
+
+      <div class="doit"><span>Do this now</span><p>Check three things now: is your wallet PIN different from your phone PIN, are payment alerts on, and do you know your daily limit?</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Nobody needs your PIN, <mark>including people who are helping you</mark>.</li>
+          <li>Use different PINs, and turn on <mark>alerts for every payment</mark>.</li>
+          <li>Do not dial codes that a stranger dictates.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l4">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 5.4</b><span class="label">12 minutes</span></div>
+      <h2>If you are scammed: the first hour</h2>
+    </div>
+
+    <div class="flow">
+      <p>Speed matters, because stolen money is moved on quickly. Do not spend the first hour arguing with the thief or feeling ashamed. <mark>Work through the list.</mark></p>
+
+      <figure class="lf-fig" data-fig="steps"><figcaption>The first hour</figcaption><ol><li><strong>Stop</strong><span>End the call. Do not send more money to "unlock" or "recover" the first payment.</span></li><li><strong>Call the provider</strong><span>Tell your mobile money provider or bank what happened. Ask them to block the account and try to hold the money.</span></li><li><strong>Change your secrets</strong><span>Change your PIN and the password of any account involved, on a device you trust.</span></li><li><strong>Save the evidence</strong><span>Keep messages, numbers, names, times, amounts and transaction IDs. Take screenshots.</span></li><li><strong>Report it</strong><span>Tell the Cyber Security Authority and the police.</span></li></ol></figure>
+
+      <h3>Who to contact in Ghana</h3>
+
+      <ul class="list">
+          <li><strong>Your provider first.</strong> On MTN, the *170# menu has a "Report Fraud" choice under My Wallet. Menus change, so check your provider's official site or app for its current steps. Do this before you need it.</li>
+          <li><strong>Cyber Security Authority.</strong> Call or text <mark>292</mark>, use WhatsApp on 050 160 3111, email report@csa.gov.gh or use the <a href="https://www.csa.gov.gh/report.php" target="_blank" rel="noopener">official report form</a>.</li>
+          <li><strong>The police.</strong> Go to the nearest station with your evidence, and ask for a record of your report. Your bank may want to see it.</li>
+        </ul>
+
+      <h3>Can the money come back?</h3>
+
+      <p>Sometimes, if it has not been spent or withdrawn. Nobody can promise it. Your report still helps, because it can block the number and protect the next person.</p>
+
+      <div class="aside"><span>The second scam</span><p>After a loss, someone may offer to "recover" your money for a fee. This is often the <mark>same group, or another thief</mark>. Real authorities do not ask for a fee to recover it.</p></div>
+
+      <div class="doit"><span>Do this now</span><p>Save your provider's fraud contact and the number 292 in your phone. Then write both on paper, in case the phone is the thing that is stolen.</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li><mark>Stop, call the provider, change secrets, save evidence, report.</mark></li>
+          <li>In Ghana, call or text <mark>292</mark> to reach the Cyber Security Authority.</li>
+          <li>Anyone who charges a fee to recover stolen money is a warning sign.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="drill-sec" id="drill">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Module 5 drill</b><span class="label">about 50 minutes</span></div>
+      <h2>A payment routine and a first-hour plan</h2>
+    </div>
+
+    <div class="flow">
+      <p>Choose a <mark>real or realistic seller</mark>: a shop, a food vendor, an online page or yourself. Write two short pages that they could use tomorrow. Do not include real account numbers or PINs.</p>
+
+      <ol class="numlist">
+          <li>Describe the seller in three lines: what they sell, how they are paid and when they are busiest.</li>
+          <li>Write the payment routine in five steps or fewer. A new assistant should be able to follow it.</li>
+          <li>Test it on five situations: a screenshot, a slow network, a regular customer who says "trust me", a "mistaken" transfer and a call from "the network".</li>
+          <li>Write the exact words the assistant should say to a customer in one of those situations. Keep it polite.</li>
+          <li>Make a first-hour plan with real official contacts that you have checked yourself. Say where you checked each one.</li>
+          <li>Show it to someone and note one thing that they did not understand. Improve it.</li>
+        </ol>
+
+      <h3>Check your work</h3>
+
+      <ul class="list">
+          <li>The routine depends on <mark>the seller's own balance</mark>, never on the buyer's phone.</li>
+          <li>Every contact comes from <mark>an official source</mark>.</li>
+          <li>The plan is short enough to pin beside the till.</li>
+        </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="col">
+    <div class="colophon">
+      <span>Module 05 of 08 · Cyber Security Fundamentals</span>
+      <span>December 2026</span>
+    </div>
+  </div>
+</footer>
+<script type="module" src="/lms/runtime/course-savanna-shell.js"></script>
+<script src="/auth.js" defer></script>
+</body>
+</html>

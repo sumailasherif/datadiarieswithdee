@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Passwords, passkeys and two-step login | Cyber Security Fundamentals</title>
+<link rel="icon" type="image/png" sizes="192x192" href="/brand/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/brand/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#202943">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<style>
+  :root{
+    --paper:#F2EDF0;
+    --surface:#FBF8FA;
+    --sunk:#EAE3E8;
+    --ink:#191420;
+    --body:#2E2733;
+    --muted:#6B6273;
+    --faint:#8F869A;
+    --ember:#B0522F;
+    --ember-wash:rgba(176,82,47,.08);
+    --ember-edge:rgba(176,82,47,.26);
+    --dusk:#635070;
+    --dusk-wash:rgba(99,80,112,.09);
+    --line:rgba(25,20,32,.13);
+    --line-soft:rgba(25,20,32,.07);
+
+    --display:"Fraunces",Georgia,"Times New Roman",serif;
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+
+    --read:70ch;
+    --pad:clamp(20px,5vw,44px);
+  }
+
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --paper:#100C13;
+      --surface:#1A1421;
+      --sunk:#080609;
+      --ink:#F6F0F3;
+      --body:#E2D9E1;
+      --muted:#A79CB0;
+      --faint:#847A8D;
+      --ember:#E4906F;
+      --ember-wash:rgba(228,144,111,.10);
+      --ember-edge:rgba(228,144,111,.28);
+      --dusk:#B197BC;
+      --dusk-wash:rgba(177,151,188,.11);
+      --line:rgba(246,240,243,.16);
+      --line-soft:rgba(246,240,243,.08);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#100C13;
+    --surface:#1A1421;
+    --sunk:#080609;
+    --ink:#F6F0F3;
+    --body:#E2D9E1;
+    --muted:#A79CB0;
+    --faint:#847A8D;
+    --ember:#E4906F;
+    --ember-wash:rgba(228,144,111,.10);
+    --ember-edge:rgba(228,144,111,.28);
+    --dusk:#B197BC;
+    --dusk-wash:rgba(177,151,188,.11);
+    --line:rgba(246,240,243,.16);
+    --line-soft:rgba(246,240,243,.08);
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--body);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.68;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--ember);color:var(--paper)}
+  :focus-visible{outline:2px solid var(--ember);outline-offset:3px;border-radius:4px}
+
+  h1,h2,h3{margin:0;font-family:var(--display);font-weight:400;color:var(--ink);text-wrap:balance}
+  p{margin:0}
+
+  .col{width:100%;max-width:var(--read);margin-inline:auto;padding-inline:var(--pad)}
+  .wide{width:100%;max-width:calc(var(--read) + 200px);margin-inline:auto;padding-inline:var(--pad)}
+
+  .label{
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.17em;
+    text-transform:uppercase;color:var(--faint);
+  }
+
+  /* ---------- head ---------- */
+
+  .head{
+    border-bottom:1px solid var(--line);
+    padding-block:clamp(34px,6vw,64px) clamp(26px,4vw,40px);
+    background:
+      radial-gradient(100% 90% at 88% 0%,var(--dusk-wash),transparent 60%),
+      radial-gradient(85% 85% at 2% 12%,var(--ember-wash),transparent 58%);
+  }
+  .crumbs{display:flex;flex-wrap:wrap;gap:9px 16px;align-items:baseline;padding-bottom:clamp(18px,3vw,28px)}
+  .crumbs .sep{color:var(--line)}
+
+  h1{
+    font-size:clamp(2.1rem,5.6vw,3.5rem);
+    line-height:1.04;letter-spacing:-.03em;
+    font-variation-settings:"SOFT" 20,"WONK" 1;
+    max-width:16ch;
+  }
+  .standfirst{margin-top:18px;color:var(--muted);font-size:1.05rem;max-width:60ch}
+
+  .toc{
+    margin-top:clamp(24px,4vw,34px);padding-top:20px;
+    border-top:1px solid var(--line-soft);
+    display:flex;flex-direction:column;gap:0;
+  }
+  .toc a{
+    display:grid;grid-template-columns:46px minmax(0,1fr) auto;
+    gap:0 16px;align-items:baseline;
+    padding:9px 4px;border-bottom:1px solid var(--line-soft);
+    color:var(--body);text-decoration:none;font-size:.95rem;
+  }
+  .toc a:last-child{border-bottom:0}
+  .toc a:hover{color:var(--ember)}
+  .toc a i{font-style:normal;font-family:var(--mono);font-size:.72rem;color:var(--ember);font-variant-numeric:tabular-nums}
+  .toc a u{
+    text-decoration:none;font-family:var(--mono);font-size:.68rem;
+    color:var(--faint);letter-spacing:.06em;
+  }
+
+  /* ---------- lesson ---------- */
+
+  .lesson{padding-block:clamp(40px,6vw,68px);border-bottom:1px solid var(--line)}
+
+  .lesson-head{display:flex;flex-direction:column;gap:12px;padding-bottom:clamp(20px,3vw,28px)}
+  .lesson-num{
+    display:flex;align-items:baseline;gap:14px;
+  }
+  .lesson-num b{
+    font-family:var(--mono);font-weight:500;font-size:.92rem;color:var(--ember);
+    font-variant-numeric:tabular-nums;letter-spacing:.04em;
+  }
+  .lesson h2{
+    font-size:clamp(1.55rem,3.4vw,2.25rem);
+    line-height:1.14;letter-spacing:-.025em;
+    font-variation-settings:"SOFT" 16;
+    max-width:24ch;
+  }
+
+  .flow{display:flex;flex-direction:column;gap:18px}
+  .flow p{color:var(--body)}
+  .flow strong{font-weight:600;color:var(--ink)}
+  .flow em{font-style:italic}
+
+  .flow h3{
+    font-family:var(--sans);font-size:1.02rem;font-weight:600;
+    color:var(--ink);letter-spacing:-.005em;margin-top:10px;
+  }
+
+  /* ---------- example blocks ---------- */
+
+  .ex{
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:var(--surface);
+    padding:0;
+    overflow:hidden;
+  }
+  .ex > .ex-h{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;
+    color:var(--faint);
+    padding:11px 18px;border-bottom:1px solid var(--line-soft);
+    background:var(--sunk);
+  }
+  .ex > .ex-b{padding:16px 18px;display:flex;flex-direction:column;gap:11px;font-size:.96rem}
+  .ex .who{
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ember);
+  }
+  .ex .bad .who{color:var(--dusk)}
+  .ex .quote{color:var(--body)}
+  .ex .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--line-soft)}
+  .ex .split > div{background:var(--surface);padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+
+  .post{
+    font-family:var(--mono);font-size:.88rem;line-height:1.6;
+    color:var(--body);white-space:pre-wrap;
+  }
+
+  .list{
+    display:flex;flex-direction:column;gap:11px;
+    margin:0;padding:0;list-style:none;
+  }
+  .list li{position:relative;padding-left:20px}
+  .list li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--ember)}
+
+  .numlist{display:flex;flex-direction:column;gap:14px;margin:0;padding:0;list-style:none;counter-reset:n}
+  .numlist li{position:relative;padding-left:42px;counter-increment:n}
+  .numlist li::before{
+    content:counter(n,decimal-leading-zero);
+    position:absolute;left:0;top:.22em;
+    font-family:var(--mono);font-size:.72rem;color:var(--ember);font-variant-numeric:tabular-nums;
+  }
+
+  .rungs{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+  .rung{
+    display:grid;grid-template-columns:minmax(0,1fr);
+    gap:6px;padding:16px 0;border-bottom:1px solid var(--line-soft);
+  }
+  .rung .r-top{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+  .rung .r-n{font-family:var(--mono);font-size:.7rem;color:var(--ember);letter-spacing:.1em;text-transform:uppercase}
+  .rung .r-t{font-family:var(--display);font-size:1.1rem;color:var(--ink);letter-spacing:-.015em}
+  .rung .r-w{margin-left:auto;font-family:var(--mono);font-size:.68rem;color:var(--faint);white-space:nowrap}
+  .rung .r-test{font-size:.95rem;color:var(--muted)}
+  .rung .r-test b{color:var(--ink);font-weight:600}
+
+  .pull{
+    font-family:var(--display);
+    font-size:clamp(1.18rem,2.2vw,1.5rem);
+    line-height:1.3;letter-spacing:-.018em;color:var(--ink);
+    font-variation-settings:"SOFT" 14;
+    
+    max-width:32ch;
+  }
+
+  .aside{
+    background:var(--dusk-wash);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:16px 18px;
+    display:flex;flex-direction:column;gap:8px;
+    font-size:.96rem;
+  }
+  .aside span{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--dusk);
+  }
+  .aside p{color:var(--body)}
+
+  .doit{
+    margin-top:8px;
+    border:1px solid var(--ember-edge);
+    background:var(--ember-wash);
+    border-radius:12px;
+    padding:16px 18px;
+    display:flex;flex-direction:column;gap:8px;
+  }
+  .doit span{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ember);
+  }
+  .doit p{font-size:.97rem;color:var(--body)}
+
+  .keep{
+    display:flex;flex-direction:column;gap:10px;
+    padding-top:18px;border-top:1px solid var(--line);
+  }
+  .keep .k-h{font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--faint)}
+  .keep ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:.95rem}
+  .keep li{position:relative;padding-left:26px}
+  .keep li::before{content:"";position:absolute;left:0;top:.72em;width:14px;height:1px;background:var(--ember)}
+
+  /* ---------- drill ---------- */
+
+  .drill-sec{padding-block:clamp(40px,6vw,68px);background:var(--sunk);border-bottom:1px solid var(--line)}
+  .posts{display:flex;flex-direction:column;gap:14px}
+  .job{
+    border:1px solid var(--line);border-radius:12px;background:var(--paper);
+    overflow:hidden;
+  }
+  .job .j-h{
+    display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;
+    padding:11px 16px;border-bottom:1px solid var(--line-soft);
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);
+  }
+  .job .j-h b{color:var(--ember);font-weight:500}
+  .job .j-b{padding:14px 16px;font-size:.95rem;color:var(--body)}
+  .job .j-b .rate{
+    display:block;margin-top:8px;font-family:var(--mono);font-size:.76rem;color:var(--muted);letter-spacing:.03em;
+  }
+
+  footer{padding-block:clamp(34px,5vw,52px)}
+  .colophon{
+    padding-top:18px;border-top:1px solid var(--line);
+    font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;color:var(--faint);
+    text-transform:uppercase;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;
+  }
+
+  @media (max-width:640px){
+    body{font-size:16.5px}
+    .toc a{grid-template-columns:38px minmax(0,1fr);gap:0 12px}
+    .toc a u{grid-column:2;padding-top:2px}
+    .rung .r-w{margin-left:0}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap">
+<link rel="stylesheet" href="/lms/styles/course-tokens.css">
+</head>
+<body class="savanna-lms" data-custom-lms="true">
+<div style="background:#12100E;border-bottom:1px solid rgba(255,255,255,.1);padding:11px 24px;font-family:ui-monospace,'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em"><a href="courses.html" style="color:#E8734A;text-decoration:none">&larr; Emberlern</a><span style="color:rgba(255,255,255,.25);margin:0 10px">/</span><a href="index.html" style="color:rgba(255,255,255,.55);text-decoration:none">The Data Diaries With Dee</a></div>
+<header class="head">
+  <div class="wide">
+    <div class="crumbs">
+      <span class="label">Cyber Security Fundamentals</span>
+      <span class="sep">/</span>
+      <span class="label">Module 02</span>
+    </div>
+    <h1>Passwords, passkeys and two-step login</h1>
+    <p class="standfirst">Four lessons, about 45 minutes. You will make your most important accounts much harder to steal, and make sure you can still get back in if you lose your phone.</p>
+
+    <nav class="toc">
+      <a href="#l1"><i>2.1</i><span>Long, different and never reused</span><u>11 min</u></a>
+      <a href="#l2"><i>2.2</i><span>Let a password manager remember them</span><u>11 min</u></a>
+      <a href="#l3"><i>2.3</i><span>Two-step login and passkeys</span><u>13 min</u></a>
+      <a href="#l4"><i>2.4</i><span>Recovery options and SIM swaps</span><u>11 min</u></a>
+      <a href="#drill"><i>D</i><span>Drill: secure your three most important accounts</span><u>45 min</u></a>
+    </nav>
+  </div>
+</header>
+
+<section class="lesson" id="l1">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 2.1</b><span class="label">11 minutes</span></div>
+      <h2>Long, different and never reused</h2>
+    </div>
+
+    <div class="flow">
+      <p>A password has two jobs. It must be <mark>hard to guess</mark> and it must <mark>not open anything else</mark>. Most people work on the first job and forget the second.</p>
+
+      <figure class="lf-fig" data-fig="compare"><figcaption>Which password is stronger?</figcaption><ul><li><strong>Kumasi@1</strong><span>Short, with a place name and a common pattern. It follows the old rules and is still easy to guess.</span></li><li><strong>river-ladle-tuesday-goat</strong><span>Four unrelated words. It is long, easy to type and hard to guess. Do not use this one, because it is printed here.</span></li></ul></figure>
+
+      <h3>Why reuse is the bigger problem</h3>
+
+      <p>When a website is broken into, its list of emails and passwords is often sold. Attackers then try the same pairs on email, social media and shopping sites. If you use one password everywhere, the smallest site you ever joined can open your inbox.</p>
+
+      <h3>What the current advice says</h3>
+
+      <p>The United States standards body, NIST, now tells services to ask for <mark>at least 15 characters</mark> when a password is the only protection. It also tells them to stop forcing regular changes and special characters. Change a password when you think it has leaked. You can read the <a href="https://pages.nist.gov/800-63-4/sp800-63b/authenticators" target="_blank" rel="noopener">NIST password guidance</a>.</p>
+
+      <div class="ex" data-open><div class="ex-h">Kofi and the old forum</div><div class="ex-b"><p>Kofi joined a design forum years ago with the same password he uses for his email. The forum was broken into. He never heard about it, but someone tried the password on his inbox and it worked.</p><ul>
+          <li>The forum account had no value. The inbox held every client invoice.</li>
+          <li>A different password for his email would have stopped the attack.</li></ul></div></div>
+
+      <div class="doit"><span>Do this now</span><p>Without writing any password down, count how many of your accounts share one. Start with your email. If its password is used anywhere else, change the email password today.</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li><mark>Length matters more</mark> than symbols.</li>
+          <li>Every important account needs <mark>its own password</mark>.</li>
+          <li>Change a password when it may have leaked, not because a month has passed.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l2">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 2.2</b><span class="label">11 minutes</span></div>
+      <h2>Let a password manager remember them</h2>
+    </div>
+
+    <div class="flow">
+      <p>Nobody can remember fifty different long passwords. A <mark>password manager</mark> is an app that creates them, stores them in a locked vault and fills them in for you. You remember one strong password.</p>
+
+      <figure class="lf-fig" data-fig="cards"><figcaption>Three places people keep passwords</figcaption><ul><li><strong>Memory</strong><span>Works for two or three. After that, people start to reuse them.</span></li><li><strong>A notebook at home</strong><span>Safe from online attackers, but it can be lost, and visitors can read it. Better than reusing passwords.</span></li><li><strong>A password manager</strong><span>Creates and stores a different password for every account, and locks them behind one.</span></li></ul></figure>
+
+      <h3>Choosing one</h3>
+
+      <p>Your phone or browser probably has one already, such as Google Password Manager or Apple Passwords. Separate apps also exist, and some are free. Choose one that is well known, still receives updates and supports two-step login.</p>
+
+      <h3>It also helps you spot fake sites</h3>
+
+      <p>A manager remembers the exact web address. If you land on a copy of your bank's page with a slightly different address, it will not offer to fill in the password. <mark>Treat that as a warning</mark> and check the address.</p>
+
+      <ol class="numlist" data-steps>
+          <li><strong>Pick one manager.</strong> Use the one in your phone or browser if you are unsure.</li>
+          <li><strong>Set a strong main password.</strong> Use four or more unrelated words that you have never used before.</li>
+          <li><strong>Turn on two-step login for the manager.</strong> The next lesson explains how this works.</li>
+          <li><strong>Move your top five accounts first.</strong> Add the others when you next sign in to them.</li>
+        </ol>
+
+      <div class="aside"><span>What if the manager itself is attacked?</span><p>No tool is perfect. A good manager encrypts your vault, so a thief also needs your main password. For most people this risk is much smaller than using one password everywhere.</p></div>
+
+      <div class="doit"><span>Do this now</span><p>Open the password settings on your phone. Check whether it already has a manager, and whether it warns you about reused or leaked passwords.</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Let the app <mark>create and remember</mark> passwords.</li>
+          <li>Protect it with one long password and two-step login.</li>
+          <li>If it refuses to fill in a password, <mark>check the web address</mark>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l3">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 2.3</b><span class="label">13 minutes</span></div>
+      <h2>Two-step login and passkeys</h2>
+    </div>
+
+    <div class="flow">
+      <p>A password can be stolen without you knowing. <mark>Two-step login</mark> asks for a second proof, such as a code or a tap on your phone, so a stolen password is not enough. It is also called two-factor authentication, or MFA.</p>
+
+      <figure class="lf-fig" data-fig="ladder"><figcaption>From good to best</figcaption><ol><li><strong>Code by text message</strong><span>Much better than nothing. It can be stolen in a SIM swap.</span></li><li><strong>Code from an app</strong><span>The code is made on your phone, so it does not depend on your SIM.</span></li><li><strong>Passkey or security key</strong><span>Works only on the real site, so a fake page cannot use it.</span></li></ol></figure>
+
+      <h3>What a passkey is</h3>
+
+      <p>A passkey replaces the password. Your phone or laptop holds a secret key, and you approve the login with your fingerprint, face or screen lock. You have nothing to type, so <mark>there is nothing for a fake page to steal</mark>. Use one wherever an account offers it.</p>
+
+      <h3>Where to turn it on first</h3>
+
+      <p>Start with your main email, because it can reset everything else. Then protect WhatsApp, your bank and your social accounts. In WhatsApp, look in Settings, then Account, for "Two-step verification". Menus change, so search the app's help page if yours looks different.</p>
+
+      <div class="ex"><div class="ex-h">Two requests for a code</div><div class="split"><div><span class="who">You asked for it</span><p>You are signing in, and the code arrives a few seconds later. Type it into the app or site you opened yourself.</p></div><div class="bad"><span class="who">You did not ask for it</span><p>A code arrives while you are cooking. Someone may already have your password. Do not share it or approve anything. Change the password.</p></div></div></div>
+
+      <div class="aside"><span>No honest person needs your code</span><p>A login code is for you to type. Bank staff, mobile money agents, "support" and even your own friends <mark>never need to hear it</mark>. If someone asks, end the conversation.</p></div>
+
+      <div class="doit"><span>Do this now</span><p>Turn on two-step login for your main email account now. If your account offers a passkey, add that too.</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Any second step is <mark>better than none</mark>.</li>
+          <li>An app is stronger than a text message, and a <mark>passkey is strongest</mark>.</li>
+          <li>Never read out a code or approve a login that you did not start.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="l4">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Lesson 2.4</b><span class="label">11 minutes</span></div>
+      <h2>Recovery options and SIM swaps</h2>
+    </div>
+
+    <div class="flow">
+      <p>Every account has a back door called <mark>account recovery</mark>. It helps you when you forget a password. It also helps anyone who controls your <mark>recovery email or phone number</mark>.</p>
+
+      <figure class="lf-fig" data-fig="steps"><figcaption>How a SIM swap works</figcaption><ol><li><strong>Collect</strong><span>The attacker learns your name, number and other details, often from social media or a call.</span></li><li><strong>Persuade</strong><span>They convince someone to move your number to a new SIM card.</span></li><li><strong>Receive</strong><span>Your phone loses signal, and your calls and codes now go to them.</span></li><li><strong>Reset</strong><span>They reset passwords for any account that trusts that number.</span></li></ol></figure>
+
+      <h3>Warning signs</h3>
+
+      <p>Your phone suddenly shows "No service" in a place where it normally works, and restarting does not help. You may also receive a message about a SIM change you did not ask for. Do not wait until the evening. Use another phone to call your network at once and ask for the number to be blocked.</p>
+
+      <h3>Make recovery safe</h3>
+
+      <p>Check that your recovery email is one you still use, and that it has two-step login too. Remove old phone numbers. Save the backup codes that your account gives you, on paper, somewhere safe at home. If you lose your phone, those codes can let you back in.</p>
+
+      <div class="ex" data-open><div class="ex-h">Ama loses signal</div><div class="ex-b"><p>Ama's phone shows "No service" at lunch. Her friends beside her, on the same network, have full signal.</p><ul>
+          <li>She borrows a phone and calls her network. They confirm a SIM change she did not request, and block the number.</li>
+          <li>She signs in to her email on a laptop with a backup code and changes the password.</li>
+          <li>Because her email uses an app for its second step, the attacker could not reset it by text message.</li></ul></div></div>
+
+      <div class="doit"><span>Do this now</span><p>Open the security page of your main email. Read the recovery phone and recovery email. Are both still yours? Download the backup codes and store them on paper.</p></div>
+
+      <div class="keep">
+        <div class="k-h">Keep this</div>
+        <ul>
+          <li>Recovery options are <mark>another way in</mark>, so protect them as well.</li>
+          <li>Sudden loss of signal can mean a SIM swap. <mark>Call your network at once</mark>.</li>
+          <li>Keep <mark>backup codes on paper</mark>, away from your phone.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="drill-sec" id="drill">
+  <div class="col">
+    <div class="lesson-head">
+      <div class="lesson-num"><b>Module 2 drill</b><span class="label">about 45 minutes</span></div>
+      <h2>Secure your three most important accounts</h2>
+    </div>
+
+    <div class="flow">
+      <p>Use the threat model you made in Module 1. Choose your three most important accounts and improve them. Your main email must be one of the three. <mark>Do not write any password, code or PIN in your answer.</mark></p>
+
+      <ol class="numlist">
+          <li>Name the three accounts and say in one line why each one matters.</li>
+          <li>Check the password on each. Is it long, and is it used anywhere else? Change any that fail.</li>
+          <li>Turn on the strongest second step that each account offers. Say which type you used.</li>
+          <li>Check the recovery email and phone number. Remove anything old, and save the backup codes on paper.</li>
+          <li>Write a short before-and-after table with one row for each account.</li>
+          <li>Answer this: if your phone were stolen tonight, how would you get back into your email?</li>
+        </ol>
+
+      <h3>Check your work</h3>
+
+      <ul class="list">
+          <li>Your main email has its own password and a second step.</li>
+          <li>Your recovery plan <mark>still works without your phone</mark>.</li>
+          <li>Your answer contains no real passwords, codes or full phone numbers.</li>
+        </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="col">
+    <div class="colophon">
+      <span>Module 02 of 08 · Cyber Security Fundamentals</span>
+      <span>December 2026</span>
+    </div>
+  </div>
+</footer>
+<script type="module" src="/lms/runtime/course-savanna-shell.js"></script>
+<script src="/auth.js" defer></script>
+</body>
+</html>

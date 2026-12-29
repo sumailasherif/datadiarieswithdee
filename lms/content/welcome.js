@@ -294,7 +294,7 @@ export default {
       headline: "You are about to learn how to protect your phone, your money and your work.",
       intro: [
         "Welcome. This is a beginner course, so there is ==no technical background needed==. You will use the accounts and devices you already have.",
-        "Module 01 and the capstone are ready now. The other modules are ==being written==, and the road map shows which ones are open.",
+        "There are ==eight modules and a capstone==. Modules 1 to 3 open without an account, and a free account opens the rest.",
       ],
       build: [
         ["A map of your digital life", "The accounts, devices and files that matter most to you."],
@@ -328,13 +328,13 @@ export default {
     ],
     stops: [
       ["course-cyber-module-01", 4, "Why attackers want what you have", "See your own accounts the way an attacker does.", ["Your threat model", "A ranked list of what to protect first"]],
-      [null, 0, "Passwords and two-step login", "Password managers, passkeys, recovery options and SIM-swap risk.", []],
-      [null, 0, "Phishing and social engineering", "Fake messages, calls and links, and the habit of checking first.", []],
-      [null, 0, "Phones, laptops and Wi-Fi", "Updates, screen locks, app permissions and public networks.", []],
-      [null, 0, "Mobile money and online fraud", "Common scams in Ghana, and how to confirm a payment.", []],
-      [null, 0, "Protecting data and privacy", "Backups, sharing settings and the Data Protection Act, 2012.", []],
-      [null, 0, "When something goes wrong", "Contain, recover, report and learn.", []],
-      [null, 0, "Securing a small business", "Staff habits, shared accounts and simple policies.", []],
+      ["course-cyber-module-02", 4, "Passwords and two-step login", "Password managers, passkeys, recovery options and SIM-swap risk.", ["Three secured accounts", "A recovery plan that works without your phone"]],
+      ["course-cyber-module-03", 4, "Phishing and social engineering", "Fake messages, calls and links, and the habit of checking first.", ["Six messages, checked and judged", "A short warning for a relative"]],
+      ["course-cyber-module-04", 4, "Phones, laptops and Wi-Fi", "Updates, screen locks, app permissions and public networks.", ["A device check-up report"]],
+      ["course-cyber-module-05", 4, "Mobile money and online fraud", "Common scams in Ghana, and how to confirm a payment.", ["A payment routine for a seller", "A first-hour plan"]],
+      ["course-cyber-module-06", 4, "Protecting data and privacy", "Backups, sharing settings and the Data Protection Act, 2012.", ["A data list", "A short privacy notice"]],
+      ["course-cyber-module-07", 4, "When something goes wrong", "Contain, recover, report and learn.", ["An incident record", "Two clear messages to customers"]],
+      ["course-cyber-module-08", 4, "Securing a small business", "Staff habits, shared accounts and simple policies.", ["An access list", "A one-page policy", "A monthly check"]],
       ["course-cyber-capstone", 0, "Security check-up for a small business", "Find the risks in a small business and plan the fixes.", ["At least eight rated risks", "A one-page action plan"]],
     ],
     toolkit: [
