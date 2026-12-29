@@ -281,3 +281,4 @@ The small `goal-` pictures on milestone pages are 4:3 and 480 pixels wide.
 | IMAGES/courses/cyber-screens (courses page cover, 3:2) | https://burst.shopify.com/photos/programmer-focused-on-code |
 | IMAGES/courses/technical-writing (courses page cover, 3:2) | https://burst.shopify.com/photos/write-notes-from-laptop |
 | IMAGES/courses/ai-in-health (courses page cover, 3:2) | https://burst.shopify.com/photos/male-dentist |
+| IMAGES/courses/virtual-assistant-laptop (courses page cover, 3:2, mirrored) | https://www.pexels.com/photo/8550498/ (Pexels License) |
