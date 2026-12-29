@@ -132,7 +132,7 @@ export function renderSubModules({ groups, openId, activeId, isDone, store }) {
     .map((g) => {
       const open = g.id === openId;
       const doneCount = g.lessons.filter(isDone).length;
-      const complete = g.check ? isCheckPassed(store, g.check.id) : doneCount === g.lessons.length;
+      const complete = g.check ? isDone(g.check) : doneCount === g.lessons.length;
       const listId = `${g.id}-list`;
       return `
         <div class="lms-subgroup" data-open="${open}" data-complete="${complete}">

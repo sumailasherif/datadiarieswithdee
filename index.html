@@ -1133,21 +1133,6 @@
     border-bottom: 1px solid #eae8e3;
   }
   .team-inner { max-width: 1120px; margin: 0 auto; }
-  .team-header-split {
-    display: grid;
-    grid-template-columns: minmax(0, 1.8fr) minmax(220px, 0.72fr);
-    gap: clamp(28px, 4vw, 64px);
-    align-items: center;
-  }
-  .team-eyebrow {
-    font-family: var(--font-sans);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: #5c6370;
-    margin-bottom: 14px;
-  }
   .team-editorial-title {
     font-family: 'Playfair Display', Georgia, serif;
     font-size: clamp(36px, 4.4vw, 56px);
@@ -1163,27 +1148,6 @@
     color: #4b5563;
     max-width: 540px;
   }
-  .team-motto-col {
-    border-left: 1px solid #cbc8c1;
-    padding-left: clamp(22px, 3vw, 38px);
-    padding-block: 6px;
-  }
-  .team-motto {
-    font-family: var(--font-sans);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    line-height: 2;
-    text-transform: uppercase;
-    color: #374151;
-    margin-bottom: 18px;
-  }
-  .team-motto-rule {
-    width: 48px;
-    height: 1.5px;
-    background: #9ca3af;
-  }
-
   .team-grid-band {
     background: #fcfcfb;
     padding: clamp(48px, 6vw, 72px) clamp(20px, 5vw, 60px);
@@ -1360,26 +1324,6 @@
   }
 
   /* Bottom editorial consistency / values strip */
-  .team-values-band {
-    background: linear-gradient(180deg, #f5f4f1 0%, #efeee9 100%);
-    padding: clamp(52px, 6vw, 76px) clamp(20px, 5vw, 60px);
-    border-top: 1px solid #e7e5df;
-    text-align: center;
-  }
-  .team-values-heading {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: clamp(26px, 3vw, 38px);
-    font-weight: 600;
-    line-height: 1.2;
-    color: #111827;
-    margin-bottom: 18px;
-  }
-  .team-values-rule {
-    width: 56px;
-    height: 1.5px;
-    background: #9ca3af;
-    margin: 0 auto 40px;
-  }
   .team-desc {
     font-size: 13px;
     line-height: 1.6;
@@ -1441,14 +1385,6 @@
     background: #eff6ff;
     transform: translateY(-2px);
   }
-  .team-values-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 40px clamp(28px, 6vw, 84px);
-    max-width: 720px;
-    margin: 0 auto 44px;
-    text-align: center;
-  }
   .team-role-card {
     background: rgba(255,255,255,0.78);
     border: 1px solid #e2e0da;
@@ -1496,58 +1432,6 @@
     color: var(--brand);
     font-weight: 800;
   }
-  .team-values-note {
-    font-size: 14px;
-    font-weight: 600;
-    color: #374151;
-    margin-bottom: 20px;
-  }
-  .team-value-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-  }
-  .team-value-icon {
-    width: 30px;
-    height: 30px;
-    color: #1f2937;
-    margin-bottom: 4px;
-  }
-  .team-value-icon svg {
-    width: 100%;
-    height: 100%;
-    stroke: currentColor;
-    fill: none;
-    stroke-width: 1.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-  .team-value-title {
-    font-family: var(--font-sans);
-    font-size: 14.5px;
-    font-weight: 700;
-    color: #111827;
-  }
-  .team-value-desc {
-    font-size: 13px;
-    line-height: 1.6;
-    color: #6b7280;
-    max-width: 210px;
-  }
-  .team-values-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 13.5px;
-    font-weight: 600;
-    color: #111827;
-    text-decoration: none;
-    border-bottom: 1.5px solid #111827;
-    padding-bottom: 2px;
-    transition: color 0.18s, border-color 0.18s;
-  }
-  .team-values-cta:hover { color: var(--brand); border-color: var(--brand); }
 
   /* Compact Courses Highlight Banner on Home (full catalog lives on courses.html) */
   .courses-banner-sec {
@@ -2617,10 +2501,7 @@
     .track-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .track-stat { padding-left: 0; border-left: none; }
     .bento-card.span-6 { grid-column: span 12; }
-    .team-header-split { grid-template-columns: 1fr; gap: 24px; }
-    .team-motto-col { border-left: none; border-top: 1px solid #cbc8c1; padding-left: 0; padding-top: 20px; }
     .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .team-values-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .services-grid { grid-template-columns: 1fr; }
     .format-grid { grid-template-columns: 1fr 1fr; }
     .skills-workbench { grid-template-columns: 1fr; }
@@ -2640,7 +2521,6 @@
     .testimonials-cards { grid-template-columns: 1fr; }
     .hero-stats { grid-template-columns: 1fr; }
     .team-grid { grid-template-columns: 1fr; }
-    .team-values-grid { grid-template-columns: 1fr; }
     .track-metrics { grid-template-columns: 1fr; }
     .skill-metrics { grid-template-columns: 1fr; }
     .format-grid { grid-template-columns: 1fr; }
@@ -3584,33 +3464,58 @@ summary.<span class="fn">to_excel</span>(<span class="num">"exec_ready.xlsx"</sp
 <section class="testimonials-sec" id="testimonials" aria-label="Testimonials">
   <div class="testimonials-inner">
     <div class="testimonials-head">
-      <h2 class="testimonials-watermark">What our community says</h2>
+      <h2 class="testimonials-watermark">What Our <b class="testi-accent">Community Says</b></h2>
+      <p class="testimonials-sub">From people we have trained and mentored</p>
     </div>
 
     <div class="testi-grid">
       <figure>
-        <blockquote>&ldquo;Our finance team was spending three hours every Monday on a report that now takes 20 minutes. The Excel training was worth every pesewa.&rdquo;</blockquote>
-        <figcaption><strong>Finance Manager</strong>Accra-based Organisation</figcaption>
-      </figure>
-      <figure>
-        <blockquote>&ldquo;You really inspire me. Thank you for the mentorship opportunity when I was at my lowest.&rdquo;</blockquote>
-        <figcaption><strong>Community Mentee</strong>The Data Diaries With Dee Cohort</figcaption>
-      </figure>
-      <figure>
+        <span class="testi-mark" aria-hidden="true">&ldquo;</span>
         <blockquote>&ldquo;I am an IT student with a passion for technology, data, and problem-solving. I am excited to be part of the Data Diaries with Dee community to learn new skills and grow.&rdquo;</blockquote>
-        <figcaption><strong>IT Student</strong>Data Diaries Community Member</figcaption>
+        <figcaption>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c3 2.5 9 2.5 12 0v-4.5"/></svg>
+          <span><strong>IT Student</strong>Data Diaries Community Member</span>
+        </figcaption>
       </figure>
       <figure>
+        <span class="testi-mark" aria-hidden="true">&ldquo;</span>
+        <blockquote>&ldquo;Our finance team was spending three hours every Monday on a report that now takes 20 minutes. The Excel training was worth every pesewa.&rdquo;</blockquote>
+        <figcaption>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>
+          <span><strong>Finance Manager</strong>Accra-based Organisation</span>
+        </figcaption>
+      </figure>
+      <figure>
+        <span class="testi-mark" aria-hidden="true">&ldquo;</span>
         <blockquote>&ldquo;Thank you. I never approached any problem in this way&mdash;it&rsquo;s really amazing advice. I am doing research for the first time this summer and I will surely apply this rule.&rdquo;</blockquote>
-        <figcaption><strong>Data &amp; Research Learner</strong>Summer Research Mentee</figcaption>
+        <figcaption>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>
+          <span><strong>Data &amp; Research Learner</strong>Summer Research Mentee</span>
+        </figcaption>
       </figure>
       <figure>
+        <span class="testi-mark" aria-hidden="true">&ldquo;</span>
         <blockquote>&ldquo;I&rsquo;m glad&mdash;I just love your consistency. Keep going, Dee.&rdquo;</blockquote>
-        <figcaption><strong>Community Member</strong>WhatsApp &amp; LinkedIn Network</figcaption>
+        <figcaption>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>
+          <span><strong>Community Member</strong>WhatsApp &amp; LinkedIn Network</span>
+        </figcaption>
       </figure>
       <figure>
+        <span class="testi-mark" aria-hidden="true">&ldquo;</span>
+        <blockquote>&ldquo;You really inspire me. Thank you for the mentorship opportunity when I was at my lowest.&rdquo;</blockquote>
+        <figcaption>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C5 15 3 12 3 8.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 9 1.5C21 12 19 15 12 20z"/></svg>
+          <span><strong>Community Mentee</strong>The Data Diaries With Dee Cohort</span>
+        </figcaption>
+      </figure>
+      <figure>
+        <span class="testi-mark" aria-hidden="true">&ldquo;</span>
         <blockquote>&ldquo;I really appreciate your efforts so far. You have done so much for me.&rdquo;</blockquote>
-        <figcaption><strong>Community Member</strong>Accra, Ghana</figcaption>
+        <figcaption>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>
+          <span><strong>Community Member</strong>Accra, Ghana</span>
+        </figcaption>
       </figure>
     </div>
   </div>
@@ -3621,17 +3526,8 @@ summary.<span class="fn">to_excel</span>(<span class="num">"exec_ready.xlsx"</sp
   <!-- Header band -->
   <div class="team-header-band">
     <div class="team-inner">
-      <div class="team-header-split">
-        <div>
-          <div class="team-eyebrow">The Team</div>
-          <h2 class="team-editorial-title">Meet Our Team</h2>
-          <p class="team-editorial-intro">We're a collaborative group of community leaders, content builders, creatives, educators, and developers united by one mission: making practical data, AI, and digital skills accessible across Africa.</p>
-        </div>
-        <div class="team-motto-col">
-          <div class="team-motto">Different<br>Expertise.<br>One Mission.</div>
-          <div class="team-motto-rule" aria-hidden="true"></div>
-        </div>
-      </div>
+      <h2 class="team-editorial-title">Meet Our Team</h2>
+      <p class="team-editorial-intro">Different skills. One mission.</p>
     </div>
   </div>
 
@@ -3751,48 +3647,6 @@ summary.<span class="fn">to_excel</span>(<span class="num">"exec_ready.xlsx"</sp
         </div>
         <a href="#contact" class="team-join-cta">Become a Contributor &rarr;</a>
       </div>
-    </div>
-  </div>
-
-  <!-- Editorial Consistency / Values Band -->
-  <div class="team-values-band">
-    <div class="team-inner">
-      <h2 class="team-values-heading">One community,<br>one way of working</h2>
-      <div class="team-values-rule" aria-hidden="true"></div>
-      <div class="team-values-grid">
-        <div class="team-value-item">
-          <div class="team-value-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          </div>
-          <div class="team-value-title">Community First</div>
-          <p class="team-value-desc">Open live sessions, peer accountability, and shared growth.</p>
-        </div>
-
-        <div class="team-value-item">
-          <div class="team-value-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
-          </div>
-          <div class="team-value-title">Builds Trust</div>
-          <p class="team-value-desc">Practitioners teaching from real workplace data and live projects.</p>
-        </div>
-
-        <div class="team-value-item">
-          <div class="team-value-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          </div>
-          <div class="team-value-title">Stronger Together</div>
-          <p class="team-value-desc">Analysts, builders, and mentors aligned under one clear mission.</p>
-        </div>
-
-        <div class="team-value-item">
-          <div class="team-value-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-          </div>
-          <div class="team-value-title">More Impact</div>
-          <p class="team-value-desc">Equipping learners and teams across Ghana and Africa to thrive.</p>
-        </div>
-      </div>
-      <a href="#contact" class="team-values-cta">Want to volunteer or join the team? Get in touch &rarr;</a>
     </div>
   </div>
 </section>

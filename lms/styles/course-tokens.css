@@ -4496,6 +4496,67 @@ body.savanna-lms #dd-bar .row {
   background: var(--lms-crimson);
 }
 
+/* The sidebar shows one module at a time until "Show all modules" is on. */
+.lms-show-all {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  margin: 6px 0 -10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--lms-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lms-show-all:focus-visible {
+  outline: 3px solid var(--lms-link);
+  outline-offset: 2px;
+}
+
+.lms-show-all-track {
+  flex: none;
+  width: 40px;
+  height: 22px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--lms-muted);
+}
+
+.lms-show-all-track::before {
+  content: "";
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: translate 180ms ease;
+}
+
+.lms-show-all[aria-checked="true"] .lms-show-all-track {
+  background: var(--lms-crimson);
+}
+
+.lms-show-all[aria-checked="true"] .lms-show-all-track::before {
+  translate: 18px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lms-show-all-track::before {
+    transition: none;
+  }
+}
+
+[data-show-all="false"] > .lms-other-module,
+[data-show-all="false"] ~ .lms-next-module-card[data-unlocked="false"] {
+  display: none;
+}
+
 .lms-other-module summary {
   display: flex;
   align-items: center;

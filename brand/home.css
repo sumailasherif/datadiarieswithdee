@@ -112,7 +112,7 @@ nav.scrolled {
 }
 
 .hero-desc {
-  color: rgba(201, 204, 255,0.82);
+  color: #d9dcf2;
 }
 
 .hero .btn-primary {
@@ -281,18 +281,6 @@ nav.scrolled {
   color: #4b5085;
 }
 
-.team-motto-col {
-  border-left: 1px solid #d9dcf2;
-}
-
-.team-motto {
-  color: #162f82;
-}
-
-.team-motto-rule {
-  background: #4b5085;
-}
-
 .team-grid-band {
   background: #f4f5ff;
 }
@@ -326,20 +314,6 @@ nav.scrolled {
 
 .team-role {
   color: #4b5085;
-}
-
-.team-values-band {
-  background: #f4f5ff;
-  border-top: 1px solid #d9dcf2;
-}
-
-.team-values-heading {
-  font-family: "Plus Jakarta Sans", Arial, sans-serif;
-  color: #060a3d;
-}
-
-.team-values-rule {
-  background: #4b5085;
 }
 
 .team-desc {
@@ -377,27 +351,6 @@ nav.scrolled {
 
 .team-role-card li {
   color: #4b5085;
-}
-
-.team-values-note {
-  color: #162f82;
-}
-
-.team-value-icon {
-  color: #060a3d;
-}
-
-.team-value-title {
-  color: #060a3d;
-}
-
-.team-value-desc {
-  color: #4b5085;
-}
-
-.team-values-cta {
-  color: #060a3d;
-  border-bottom: 1.5px solid #060a3d;
 }
 
 .courses-banner {
@@ -761,13 +714,6 @@ footer.site-footer {
   border-color: #c9ccff;
 }
 
-@media (max-width: 960px) {
-  .team-motto-col {
-    border-top: 1px solid #d9dcf2;
-  }
-
-}
-
 .course-card::after, .bento-card.dark::before, .facilitated-card::after {
   background: none;
 }
@@ -790,16 +736,37 @@ footer.site-footer {
   --glow: #162f82 !important;
 }
 
-.hero-shell, .hero { background: #060a3d; }
+/* Deep Blue rather than Midnight, so the opening feels lighter. The menu bar stays Midnight. */
+.hero-shell, .hero { background: #162f82; }
 .hero h1, .hero h1 em { font-family: var(--font-sans); font-style: normal; }
 .hero h1 { font-size: clamp(36px, 4.6vw, 56px); font-weight: 800; line-height: 1.08; letter-spacing: -0.03em; }
 
-.track-strip-top h3, .team-editorial-title, .team-name, .team-values-heading, .team-join-copy h3 {
+.track-strip-top h3, .team-editorial-title, .team-name, .team-join-copy h3 {
   font-weight: 700;
   letter-spacing: -0.03em;
 }
 
 /* Buttons on dark are white with Deep Blue text */
 .team-section .team-editorial-title { font-weight: 800; }
+
+/* Team: one centred column, close spacing, text large enough to read at a glance */
+.team-section .team-header-band { padding-block: clamp(48px, 5vw, 68px) 0; border-bottom: 0; text-align: center; }
+.team-section .team-editorial-title { margin-bottom: 10px; }
+.team-section .team-editorial-intro { max-width: none; color: #162f82; font-size: clamp(20px, 2vw, 25px); font-weight: 600; line-height: 1.4; letter-spacing: -0.02em; }
+.team-section .team-grid-band { padding-block: clamp(32px, 3.4vw, 44px) clamp(44px, 5vw, 60px); }
+.team-section .team-grid { row-gap: 32px; }
+.team-section .team-portrait { margin-bottom: 14px; }
+.team-section .team-meta-row { margin-bottom: 4px; }
+.team-section .team-role { color: #4b5085; font-size: 16px; line-height: 1.4; letter-spacing: 0; text-transform: none; }
+.team-section .team-role-chevron { width: 16px; height: 16px; }
+.team-section .team-desc { font-size: 15.5px; }
+.team-section .team-join-card { margin-top: 40px; }
+.team-section .team-join-eyebrow { font: 600 15px/1.5 "Plus Jakarta Sans", Arial, sans-serif; letter-spacing: 0; text-transform: none; }
+.team-section .team-join-copy p { font-size: 16.5px; }
+.team-section .team-join-cta { font-size: 15.5px; }
+@media (max-width: 640px) {
+  .team-section .team-grid { gap: 26px 14px; }
+  .team-section .team-role { font-size: 15px; }
+}
 nav .nav-cta, .mobile-menu .nav-cta { background: #ffffff !important; color: #162f82 !important; box-shadow: none; }
 nav .nav-cta:hover, .mobile-menu .nav-cta:hover { background: #c9ccff !important; color: #060a3d !important; }

@@ -105,6 +105,7 @@
     '#dd-gate{max-width:520px;margin:12vh auto;padding:32px;border:1px solid rgba(32,41,67,.18);border-radius:16px;background:#ffffff;color:var(--brand-ink,#202943);font:16px/1.6 "Plus Jakarta Sans",Inter,system-ui,sans-serif;text-align:center;box-shadow:0 20px 50px -24px rgba(7,16,51,.25)}' +
     '#dd-gate h2{font:800 1.55rem "Plus Jakarta Sans",Inter,system-ui,sans-serif;color:var(--brand-ink,#202943);margin:0 0 10px}' +
     '.dd-btn{display:inline-block;border:0;border-radius:10px;background:var(--brand-action,#a96347);color:#fff;padding:11px 20px;font:700 14.5px "Plus Jakarta Sans",Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none}' +
+    '.dd-btn[hidden]{display:none}' +
     '.dd-btn.alt{background:transparent;color:var(--brand-action,#a96347);border:1px solid var(--brand-action,#a96347)}' +
     '#dd-bar{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:var(--brand-ink,#202943);color:#ffffff;font:14px/1.4 "Plus Jakarta Sans",Inter,system-ui,sans-serif;padding:10px 16px;box-shadow:0 -4px 20px rgba(4,10,30,.35);border-top:1px solid rgba(255,255,255,.18)}' +
     '#dd-bar .row{max-width:860px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}' +
@@ -176,6 +177,30 @@
   };
   DD.safeNext = safeNext;
   DD.myProgress = function () { return DD.client.from('progress').select('course,unit,completed_at'); };
+  // Saves this page's module as done. "Mark as complete" (lms/runtime/course-outline.js) calls it.
+  // Gives { skipped: true } when there is no account to save to.
+  var welcome = path.match(/\/course-([a-z0-9]+)-welcome$/);
+  var unitHere = page || (welcome ? { course: CONFIG.COURSE_ALIASES[welcome[1]] || welcome[1], unit: 'welcome' } : null);
+  DD.saveModuleDone = function () {
+    if (!unitHere || !DD.client || !DD.user) return Promise.resolve({ skipped: true });
+    var tooSlow = new Promise(function (resolve) {
+      setTimeout(function () { resolve({ error: { message: 'The connection is too slow.' } }); }, 10000);
+    });
+    var save = DD.client.from('progress')
+      .upsert({ user_id: DD.user.id, course: unitHere.course, unit: unitHere.unit }, { onConflict: 'user_id,course,unit' })
+      .then(function (r) { return r; }, function (e) { return { error: e }; });
+    return Promise.race([save, tooSlow]).then(function (r) {
+      window.dispatchEvent(new CustomEvent('dd:progress-saved', { detail: { ok: !r.error } }));
+      return r;
+    });
+  };
+  // Has this page's module been marked complete in this browser? Same key as lms/runtime/course-sync.js.
+  function isDoneHere() {
+    try {
+      var saved = JSON.parse(localStorage.getItem('ddd_lms_course_v2:' + (demo ? 'demo:' : '') + 'course-' + rawCourse));
+      return saved.completedModules.indexOf(path.slice(1)) !== -1;
+    } catch (e) { return false; }
+  }
   DD.mySubmissions = function () {
     var list = function (fields) { return DD.client.from('submissions').select(fields).order('updated_at', { ascending: false }); };
     var basic = 'course,unit,content,updated_at';
@@ -514,8 +539,8 @@
       msg.appendChild(el('a', { href: '/login?next=' + encodeURIComponent(location.pathname) }, 'Sign in free'));
       return;
     }
-    var done = false;
-    var doneBtn = el('button', { class: 'dd-btn', type: 'button' }, isCap ? 'Mark capstone complete' : 'Mark module complete');
+    // "Mark as complete" on the page saves the module. This button is only for one that did not reach the account.
+    var doneBtn = el('button', { class: 'dd-btn', type: 'button', hidden: '' }, 'Save to my account');
     var subBtn = el('button', { class: 'dd-btn alt', type: 'button', style: 'margin-left:8px' }, isCap ? 'Submit capstone' : 'Submit drill answer');
     btns.appendChild(doneBtn); btns.appendChild(subBtn);
     msg.textContent = 'Signed in as ' + DD.user.email;
@@ -525,18 +550,24 @@
     var note = el('span', { style: 'margin-left:10px' });
     panel.appendChild(ta); panel.appendChild(save); panel.appendChild(note); bar.appendChild(panel);
 
-    function paint() { doneBtn.textContent = done ? '\u2713 Completed (tap to undo)' : (isCap ? 'Mark capstone complete' : 'Mark module complete'); }
+    function paint(saved) {
+      doneBtn.hidden = saved || !isDoneHere();
+      msg.textContent = saved ? '\u2713 ' + (isCap ? 'Capstone' : 'Module') + ' saved to your account'
+        : doneBtn.hidden ? 'Signed in as ' + DD.user.email : 'Finished here, but not saved to your account yet';
+    }
+    window.addEventListener('dd:progress-saved', function (e) { paint(e.detail.ok); });
     DD.client.from('progress').select('unit').eq('course', page.course).eq('unit', page.unit).then(function (r) {
-      done = !!(r.data && r.data.length); paint();
+      if (!r.error) paint(r.data.length > 0);
     });
     DD.client.from('submissions').select('content').eq('course', page.course).eq('unit', page.unit).then(function (r) {
       if (r.data && r.data.length) ta.value = r.data[0].content;
     });
     doneBtn.onclick = function () {
       doneBtn.disabled = true;
-      var q = done ? DD.client.from('progress').delete().eq('course', page.course).eq('unit', page.unit)
-                   : DD.client.from('progress').upsert({ user_id: DD.user.id, course: page.course, unit: page.unit }, { onConflict: 'user_id,course,unit' });
-      q.then(function (r) { doneBtn.disabled = false; if (!r.error) { done = !done; paint(); } else { msg.textContent = 'Could not save: ' + r.error.message; } });
+      DD.saveModuleDone().then(function (r) {
+        doneBtn.disabled = false;
+        if (r.error) msg.textContent = 'Could not save. Check your connection and try again.';
+      });
     };
     subBtn.onclick = function () { panel.classList.toggle('open'); };
     save.onclick = function () {

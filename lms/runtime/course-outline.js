@@ -1,7 +1,8 @@
 /* ==========================================================================
    The course outline in the sidebar, shared by every course page:
-   course title and progress, then every module in order. The module the learner
-   is in shows its lessons (`currentHtml`); the others open to show their sub-modules.
+   course title and progress, then only the module the learner is in, with its
+   lessons (`currentHtml`). "Show all modules" adds the others, which open to show
+   their sub-modules. The choice is remembered on this device for every course.
    ========================================================================== */
 
 import {
@@ -15,6 +16,28 @@ import {
 import { getSubs } from "./sub-modules.js";
 
 const openIds = new Set();
+
+const SHOW_ALL_KEY = "ddd_lms_show_all_modules";
+let showAll = false;
+try {
+  showAll = window.localStorage.getItem(SHOW_ALL_KEY) === "true";
+} catch {
+  // storage is blocked: the switch still works until the page closes
+}
+
+/* The switch changes the sidebar in place, so the page is not redrawn. */
+document.addEventListener("click", (event) => {
+  const button = event.target.closest?.("[data-show-all-toggle]");
+  if (!button) return;
+  showAll = !showAll;
+  button.setAttribute("aria-checked", String(showAll));
+  document.querySelector("[data-outline-modules]").dataset.showAll = String(showAll);
+  try {
+    window.localStorage.setItem(SHOW_ALL_KEY, String(showAll));
+  } catch {
+    // see above
+  }
+});
 
 export function renderCourseOutline({ courseId, moduleId, store, currentHtml }) {
   const config = getCourseConfig(courseId);
@@ -53,8 +76,42 @@ export function renderCourseOutline({ courseId, moduleId, store, currentHtml }) 
       <strong>${escapeHtml(config.courseTitle)}</strong>
       <span class="lms-tabular">${summary.completedModulesCount} of ${summary.totalModules} modules done · ${summary.coursePercent}%</span>
       <span class="lms-outline-bar"><span style="width:${summary.coursePercent}%"></span></span>
+      <button type="button" class="lms-show-all" role="switch" aria-checked="${showAll}" data-show-all-toggle>
+        <span>Show all modules</span><span class="lms-show-all-track" aria-hidden="true"></span>
+      </button>
     </div>
-    ${modules.map((mod) => (mod.id === moduleId ? `<div data-current-module>${currentHtml}</div>` : other(mod))).join("")}`;
+    <div data-outline-modules data-show-all="${showAll}">${modules.map((mod) => (mod.id === moduleId ? `<div data-current-module>${currentHtml}</div>` : other(mod))).join("")}</div>`;
+}
+
+/* After "Mark as complete" on a module's last page: save it to the learner's account, then open the next
+   module, so the sidebar moves on to it. Waits long enough to see the celebration. Any click or key press
+   in that time keeps the learner here. If the account did not get it, they stay and can try again. */
+export function saveAndOpenNext(nextModule) {
+  const saving = Promise.resolve(window.DD?.ready)
+    .then(() => window.DD?.saveModuleDone?.())
+    .catch((error) => ({ error }))
+    .then((result) => {
+      if (result?.error) window.DDMotion?.toast("Not saved to your account yet. Check your connection, then choose “Save to my account” below.");
+      return !result?.error;
+    });
+  if (!nextModule) return;
+  // Leaving now would lose a chosen file or an answer that is still being written.
+  if (document.querySelector('[data-submission-action="submit"], #dd-panel.open')) {
+    window.DDMotion?.toast(`Submit your work first, then start ${nextModule.code}.`);
+    return;
+  }
+  let staying = false;
+  const stay = () => {
+    staying = true;
+    window.removeEventListener("click", stay, true);
+    window.removeEventListener("keydown", stay, true);
+  };
+  window.addEventListener("click", stay, true);
+  window.addEventListener("keydown", stay, true);
+  const celebration = new Promise((resolve) => setTimeout(resolve, 1800));
+  Promise.all([saving, celebration]).then(([saved]) => {
+    if (saved && !staying) window.location.assign(nextModule.href);
+  });
 }
 
 /* The page is redrawn after most clicks, so this keeps the sidebar where the learner left it.
@@ -68,13 +125,21 @@ export function rememberOutline(root) {
     const current = root.querySelector("[data-current-module]");
     if (!sidebar || !current) return;
     // The first time, start at the module the learner is in.
-    const isFirst = current.previousElementSibling?.classList.contains("lms-outline-head");
+    const isFirst = !showAll || !current.previousElementSibling;
     sidebar.scrollTop = before ? top : isFirst ? 0 : current.offsetTop - sidebar.offsetTop - 8;
   };
 }
 
 /* Shown instead of the lessons when the module before this one is not finished. */
-export function renderLockedGate({ courseId, modMeta, prevModule }) {
+export function renderLockedGate({ courseId, modMeta, prevModule, account = "" }) {
+  if (account === "checking") {
+    return `<section class="lms-locked-gate" role="status"><h1>Checking your progress…</h1><p>This takes a moment.</p></section>`;
+  }
+  if (account === "failed") {
+    return `<section class="lms-locked-gate" role="status"><h1>We could not check your progress</h1>
+      <p>Your account did not answer. Check your connection and try again.</p>
+      <div class="lms-locked-actions"><a class="lms-btn lms-btn-primary" href="">Try again</a></div></section>`;
+  }
   const config = getCourseConfig(courseId);
   const before = prevModule || config.modules[0];
   const text = before.isWelcome

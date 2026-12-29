@@ -19,7 +19,9 @@ import {
   isModuleCompleted,
   isModuleUnlocked,
   isWelcomeModule,
+  addAccountProgress,
   loadCourseStore,
+  mayBeSignedIn,
   celebrateModuleComplete,
   markModuleCompletedAndUnlockNext,
   renderAppIconRail,
@@ -48,7 +50,7 @@ import {
 } from "./sub-modules.js";
 import { getActivitiesLesson, renderActivitiesPage } from "./activities-page.js";
 import { createSubmission } from "./submission.js";
-import { rememberOutline, renderCourseOutline, renderLockedGate } from "./course-outline.js";
+import { saveAndOpenNext, rememberOutline, renderCourseOutline, renderLockedGate } from "./course-outline.js";
 import { getWelcomeLessons, getWelcomeSubs, listenForWelcome, paintRoadMap, renderWelcomePage } from "./welcome-page.js";
 import { LESSON_PHOTOS, PHOTOS, placePhoto, renderPhoto } from "../content/photos.js";
 
@@ -157,12 +159,14 @@ function initUniversalSavannaModule() {
 
   function getCompletedLessonIds() {
     const ids = Array.isArray(store.completedLessonsByModule[moduleId]) ? store.completedLessonsByModule[moduleId] : [];
+    // Finished on another device, so this browser has no list of lessons.
+    if (!ids.length && isModuleCompleted(store, moduleId)) return lessonIds;
     // Anyone who finished the module before activities were added stays at 100%.
     return activitiesLesson && isModuleCompleted(store, moduleId) ? [...new Set([...ids, activitiesLesson.id])] : ids;
   }
 
   const isDone = (lesson) =>
-    lesson.isCheck ? isCheckPassed(store, lesson.id) : getCompletedLessonIds().includes(lesson.id);
+    lesson.isCheck ? isCheckPassed(store, lesson.id) || isModuleCompleted(store, moduleId) : getCompletedLessonIds().includes(lesson.id);
 
   function setCompletedLessonIds(ids) {
     store.completedLessonsByModule[moduleId] = [...new Set(ids)];
@@ -185,6 +189,8 @@ function initUniversalSavannaModule() {
     openReferencesByLessonId: {},
     mobileMenuOpen: false,
   };
+
+  let accountCheck = mayBeSignedIn() ? "checking" : "";
 
   const submission = lessons.some((l) => l.isDrill)
     ? createSubmission({
@@ -286,7 +292,7 @@ function initUniversalSavannaModule() {
     const activeRailId = isCapstone ? "projects" : lesson.isDrill ? "planning" : "courses";
 
     const mainContentHtml = !unlocked
-      ? renderLockedGate({ courseId, modMeta, prevModule })
+      ? renderLockedGate({ courseId, modMeta, prevModule, account: accountCheck })
       : `
         ${anchorSentinels}
         <article class="lms-reading-column"${isMilestone ? " data-milestone" : ""} data-active-lesson="${escapeHtml(lesson.anchor)}">
@@ -610,6 +616,11 @@ function initUniversalSavannaModule() {
         } else {
           setCompletedLessonIds([...done, current.id]);
           window.DDMotion?.celebrate({ small: true, x: event.clientX || undefined, y: event.clientY || undefined });
+          const upNext = lessons[idx + 1];
+          if (upNext) {
+            navigateToLesson(upNext.id, upNext.anchor, true);
+            return;
+          }
         }
         render();
         return;
@@ -625,7 +636,10 @@ function initUniversalSavannaModule() {
         }
         markModuleCompletedAndUnlockNext(store, moduleId, lessonIds, courseId);
         render();
-        if (firstTime) celebrateModuleComplete(modMeta, nextModule);
+        if (firstTime) {
+          celebrateModuleComplete(modMeta, nextModule);
+          saveAndOpenNext(nextModule);
+        }
         return;
       }
 
@@ -691,6 +705,11 @@ function initUniversalSavannaModule() {
   }
 
   render();
+  addAccountProgress(courseId, () => store, render).then((outcome) => {
+    if (!accountCheck && !outcome) return;
+    accountCheck = outcome || "";
+    if (!isModuleUnlocked(store, moduleId, courseId)) render();
+  });
 }
 
 if (document.readyState === "loading") {

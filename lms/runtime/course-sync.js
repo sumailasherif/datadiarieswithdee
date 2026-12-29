@@ -408,6 +408,52 @@ export function celebrateModuleComplete(modMeta, nextModule) {
   );
 }
 
+/* auth.js may load after this file, so look for it now, then at each stage of page loading. */
+export const getAccount = () =>
+  new Promise((resolve) => {
+    const start = (isLastTry) => {
+      if (window.DD) window.DD.ready.then(resolve);
+      else if (isLastTry) resolve(null);
+    };
+    document.addEventListener("DOMContentLoaded", () => start(false), { once: true });
+    if (document.readyState !== "complete") window.addEventListener("load", () => start(true), { once: true });
+    start(document.readyState === "complete");
+  });
+
+/* True when this browser holds a sign-in, before the accounts service has answered. */
+export function mayBeSignedIn() {
+  try {
+    return Object.keys(window.localStorage).some((key) => /^sb-.+-auth-token$/.test(key));
+  } catch {
+    return false;
+  }
+}
+
+/* The name a module has in the account's progress table, see auth.js. */
+const accountUnitOf = (moduleId) => moduleId.match(/(module-\d+|capstone|welcome)$/)?.[1];
+
+/* Adds the modules saved to the learner's account to this browser, so they open on every device.
+   It only ever adds. `getStore` gives the page's store; `redraw` runs when something changed.
+   Gives "failed" when the account did not answer. */
+export async function addAccountProgress(courseId, getStore, redraw) {
+  const account = await getAccount();
+  if (!account?.client || !account.user) return;
+  const result = await account.myProgress().then((r) => r, (error) => ({ error }));
+  if (result.error) return "failed";
+  const { COURSE_ALIASES: aliases = {} } = account.config;
+  const nameOf = (course) => aliases[course] || course;
+  const course = nameOf(courseId.replace("course-", ""));
+  const units = new Set(result.data.filter((row) => nameOf(row.course) === course).map((row) => row.unit));
+  const store = getStore();
+  const added = getSequence(courseId)
+    .map((mod) => mod.id)
+    .filter((id) => units.has(accountUnitOf(id)) && !store.completedModules.includes(id));
+  if (!added.length) return;
+  store.completedModules.push(...added);
+  saveCourseStore(store, courseId);
+  redraw();
+}
+
 export function getCourseSummary(store, courseId = "course-03") {
   const cfg = getCourseConfig(courseId);
   const seq = cfg.modules;

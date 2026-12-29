@@ -1,5 +1,5 @@
-/* Home page hero background: six scenes drawn in characters on one grid.
-   Raw data into a chart, Africa from Accra, a growing network, diary into data, a spreadsheet, code.
+/* Home page hero background: three scenes built from small glass tiles, each holding a character.
+   A growing chart, Africa from Accra, and a network of people. No loose numbers.
    Each scene holds for a few seconds, then its characters scramble into the next.
    Hidden on phones by CSS. Visitors who turn off animations see one still chart. */
 (function () {
@@ -28,17 +28,14 @@
     var n = Math.sin(a * 127.1 + b * 311.7) * 43758.5453;
     return n - Math.floor(n);
   }
-  function digit(c, r, t) { return String(Math.floor(rand(c + Math.floor(t), r) * 10)); }
-
-  function Buffer() { this.ch = new Array(cols * rows); this.v = new Float32Array(cols * rows); }
-  Buffer.prototype.put = function (c, r, ch, v) {
+  function Buffer() { this.ch = new Array(cols * rows); this.v = new Float32Array(cols * rows); this.glass = new Uint8Array(cols * rows); }
+  // glass: 1 sets the character in a glass tile
+  Buffer.prototype.put = function (c, r, ch, v, glass) {
     c = Math.round(c); r = Math.round(r);
     if (c < 0 || r < 0 || c >= cols || r >= rows) return;
     this.ch[r * cols + c] = ch;
     this.v[r * cols + c] = v;
-  };
-  Buffer.prototype.text = function (c, r, words, v) {
-    for (var i = 0; i < words.length; i++) if (words[i] !== ' ') this.put(c + i, r, words[i], v);
+    this.glass[r * cols + c] = glass || 0;
   };
   Buffer.prototype.line = function (c1, r1, c2, r2, ch, v, part) {
     var steps = Math.max(Math.abs(c2 - c1), Math.abs(r2 - r1), 1);
@@ -48,6 +45,7 @@
   };
   // Every scene sits on the same faint waves, which ties them together.
   Buffer.prototype.waves = function (t) {
+    this.glass.fill(0);
     for (var r = 0; r < rows; r++) {
       for (var c = 0; c < cols; c++) {
         var x = c / cols, y = r / rows;
@@ -58,20 +56,15 @@
     }
   };
 
-  /* ---------- 1. Raw data settles into a chart ---------- */
+  /* ---------- 1. Bars rise into a chart ---------- */
   var BARS = [0.2, 0.3, 0.25, 0.42, 0.38, 0.54, 0.62, 0.76, 0.9];
   function chart(b, s, t) {
     var grow = 1 - Math.pow(1 - clamp((s - 1) / 3.6), 3);
-    for (var r = 0; r < rows; r++) {
-      for (var c = 0; c < cols; c++) {
-        if (rand(c, r) < 0.42 * (1 - grow) + 0.05) b.put(c, r, digit(c, r, t * 3 + rand(r, c) * 9), 0.3 + rand(r, c) * 0.35);
-      }
-    }
     var base = area.r - 2, step = (area.c - 3) / BARS.length, points = [];
     BARS.forEach(function (size, i) {
       var top = base - size * (area.r - 7) * grow, left = Math.round(2 + i * step), wide = Math.max(2, Math.round(step) - 2);
       for (var r = base; r > top; r--) {
-        for (var c = left; c < left + wide; c++) b.put(c, r, r - 1 <= top ? '%' : '#', r - 1 <= top ? 0.95 : 0.62);
+        for (var c = left; c < left + wide; c++) b.put(c, r, r - 1 <= top ? '%' : '#', r - 1 <= top ? 1 : 0.72, 1);
       }
       points.push([left + wide / 2 - 0.5, top - 3]);
     });
@@ -79,7 +72,7 @@
     var drawn = clamp((s - 3) / 2.6) * (points.length - 1);
     for (var i = 0; i < drawn; i++) {
       b.line(points[i][0], points[i][1], points[i + 1][0], points[i + 1][1], '*', 1, Math.min(1, drawn - i));
-      b.put(points[i][0], points[i][1], '@', 1);
+      b.put(points[i][0], points[i][1], '@', 1, 1);
     }
   }
 
@@ -117,7 +110,7 @@
         // The land appears outwards from Accra
         if (Math.hypot(c - home[0], r - home[1]) > s * 14) continue;
         var edge = land === 2;
-        b.put(c, r, edge ? '#' : (rand(c, r) > 0.5 ? '+' : '='), edge ? 0.78 : 0.4);
+        b.put(c, r, edge ? '#' : (rand(c, r) > 0.5 ? '+' : '='), edge ? 1 : 0.6, 1);
       }
     }
     CITIES.forEach(function (place, i) {
@@ -125,13 +118,13 @@
       if (!part) return;
       b.line(home[0], home[1], city[0], city[1], '\u00b7', 0.95, part);
       if (part < 1) return;
-      b.put(city[0], city[1], 'O', 1);
+      b.put(city[0], city[1], 'O', 1.5, 1);
       var trip = (t * 0.45 + i * 0.37) % 1;
       b.put(home[0] + (city[0] - home[0]) * trip, home[1] + (city[1] - home[1]) * trip, '*', 1);
     });
     var pulse = (t * 0.8) % 1 * 4;
     for (var a = 0; a < 12; a++) b.put(home[0] + Math.cos(a * Math.PI / 6) * pulse, home[1] + Math.sin(a * Math.PI / 6) * pulse, '+', 2 - pulse / 2.5);
-    for (var g = -1; g <= 1; g++) b.put(home[0] + g, home[1], g ? '#' : '@', 2.4);  // over 1 stays bright behind the text
+    for (var g = -1; g <= 1; g++) b.put(home[0] + g, home[1], g ? '#' : '@', 2.4, 1);  // over 1 stays bright behind the text
   }
 
   /* ---------- 3. People who meet, connect and grow ---------- */
@@ -151,73 +144,13 @@
       }
     });
     people.forEach(function (p, i) {
-      b.put(p[0], p[1], '@', 1);
-      if (i % 3) return;
-      b.put(p[0] - 1, p[1], '(', 0.9);
-      b.put(p[0] + 1, p[1], ')', 0.9);
+      // Every third person is a larger group of four tiles
+      var size = i % 3 ? 1 : 2, left = Math.round(p[0]), top = Math.round(p[1]);
+      for (var k = 0; k < size * size; k++) b.put(left + k % size, top + Math.floor(k / size), '@', 1, 1);
     });
   }
 
-  /* ---------- 4. Handwritten diary lines turn into rows of data ---------- */
-  function diary(b, s) {
-    var pen = s * cols / 2.6, turned = (s - 4) * cols / 2.6;
-    for (var line = 0; line * 4 + 3 < rows; line++) {
-      var r = line * 4 + 3, end = cols - 3 - Math.floor(rand(line, 3) * cols * 0.2);
-      b.line(2, r + 1, cols - 3, r + 1, '_', 0.24);
-      for (var c = 3; c < end; c++) {
-        var reach = c + line * 5;
-        if (reach < turned) {
-          // Columns of six: four digits, a gap and a divider
-          var col = c % 6;
-          if (col < 4) b.put(c, r, digit(c, line, 0), Math.floor(c / 6) % 4 === 1 ? 0.95 : 0.62);
-          else if (col === 5) b.put(c, r, '|', 0.35);
-        } else if (reach < pen && rand(Math.floor(c / 5 + rand(line, 9)), line) > 0.14) {
-          var loop = Math.sin(c * 1.9 + line * 2.3);
-          b.put(c, r - (loop > 0.55 ? 1 : 0), loop > 0.55 ? 'l' : 'eu~nm'[Math.floor(rand(c, line) * 5)], 0.68);
-        }
-      }
-    }
-  }
-
-  /* ---------- 5. A spreadsheet fills in ---------- */
-  function sheet(b, s, t) {
-    var wide = 8, tall = 3;
-    for (var r = 0; r < rows; r++) {
-      for (var c = 0; c < cols; c++) {
-        var v = c % wide === 0, across = r % tall === 0;
-        if (v || across) b.put(c, r, v && across ? '+' : v ? '|' : '-', 0.3);
-      }
-    }
-    for (var y = 0; y * tall + 1 < rows; y++) {
-      for (var x = 0; x * wide + 1 < cols; x++) {
-        var left = x * wide, row = y * tall + 1;
-        if (!y && x) { b.text(left + 4, row, String.fromCharCode(64 + (x - 1) % 26 + 1), 0.95); continue; }
-        if (!x) { if (y) b.text(3, row, String(y), 0.8); continue; }
-        if (s < 0.8 + rand(x, y) * 3.6) continue;
-        var chosen = s > 4.4 && rand(x + Math.floor(t / 1.4) * 5, y) > 0.86;
-        var sum = x % 5 === 3 && y % 4 === 3;
-        b.text(left + 2, row, sum ? '=SUM()' : String(Math.floor(100 + rand(y, x) * 9800)), chosen || sum ? 1 : 0.55);
-        if (chosen) { b.line(left, row - 1, left + wide, row - 1, '=', 0.9); b.line(left, row + 2, left + wide, row + 2, '=', 0.9); }
-      }
-    }
-  }
-
-  /* ---------- 6. The code we teach drifts past ---------- */
-  var CODE = ['SELECT region, SUM(sales) FROM orders GROUP BY region;', '=XLOOKUP(A2, Staff!A:A, Staff!C:C)', 'import pandas as pd',
-    'df = pd.read_csv("sales.csv")', '=SUMIFS(D:D, B:B, "Accra")', 'Total Sales = SUM(Orders[Amount])', 'df.groupby("month")["amount"].sum()',
-    'WHERE order_date >= "2025-01-01"', '=IFERROR(B2/C2, 0)', 'df.dropna().describe()', 'LEFT JOIN customers ON orders.customer_id = customers.id'];
-  function code(b, s, t) {
-    for (var r = 1, k = 0; r < rows; r += 2, k++) {
-      var words = CODE[k % CODE.length] + '      ' + CODE[(k * 3 + 4) % CODE.length] + '      ' + CODE[(k * 7 + 2) % CODE.length] + '      ';
-      var move = t * (1.6 + rand(k, 2) * 2.2) * (k % 2 ? 1 : -1) + k * 17;
-      for (var c = 0; c < cols; c++) {
-        var ch = words[((Math.floor(c + move) % words.length) + words.length) % words.length];
-        if (ch !== ' ') b.put(c, r, ch, k % 4 === 1 ? 0.95 : 0.52);
-      }
-    }
-  }
-
-  var SCENES = [chart, africa, network, diary, sheet, code];
+  var SCENES = [chart, africa, network];
   function fill(buffer, index, s, t) {
     buffer.waves(t);
     SCENES[index % SCENES.length](buffer, s, t);
@@ -225,13 +158,32 @@
 
   // Each character is drawn once per colour, then stamped, which is far quicker than drawing text.
   var stamps = {}, dpr = 1;
-  function stamp(ch, bright) {
-    var key = ch + (bright ? 1 : 0);
+  function stamp(ch, bright, glass) {
+    var key = ch + (bright ? 1 : 0) + (glass ? 'g' : '');
     if (stamps[key]) return stamps[key];
     var tile = document.createElement('canvas'), pen = tile.getContext('2d');
     tile.width = tile.height = CELL * dpr;
     pen.scale(dpr, dpr);
-    pen.font = '600 12px "JetBrains Mono", ui-monospace, monospace';
+    if (glass) {
+      // Light falls from the top left: a clear sheen, a soft body and a bright upper edge.
+      var body = pen.createLinearGradient(0, 0, CELL, CELL);
+      body.addColorStop(0, 'rgba(255, 255, 255, ' + (bright ? 0.62 : 0.42) + ')');
+      body.addColorStop(0.45, 'rgba(201, 204, 255, ' + (bright ? 0.3 : 0.18) + ')');
+      body.addColorStop(1, 'rgba(201, 204, 255, ' + (bright ? 0.44 : 0.28) + ')');
+      var edge = pen.createLinearGradient(0, 0, CELL, CELL);
+      edge.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
+      edge.addColorStop(0.5, 'rgba(255, 255, 255, 0.18)');
+      edge.addColorStop(1, 'rgba(255, 255, 255, 0.45)');
+      pen.beginPath();
+      pen.roundRect(1, 1, CELL - 2, CELL - 2, 3.5);
+      pen.fillStyle = body;
+      pen.fill();
+      pen.strokeStyle = edge;
+      pen.lineWidth = 0.8;
+      pen.stroke();
+      pen.globalAlpha = 0.6;
+    }
+    pen.font = '600 ' + (glass ? 9 : 12) + 'px "JetBrains Mono", ui-monospace, monospace';
     pen.textAlign = 'center';
     pen.textBaseline = 'middle';
     pen.fillStyle = bright ? '#f4f5ff' : '#c9ccff';
@@ -272,19 +224,19 @@
     ctx.clearRect(0, 0, w, h);
     for (var r = 0; r < rows; r++) {
       for (var c = 0; c < cols; c++) {
-        var i = r * cols + c, ch = now.ch[i], v = now.v[i];
+        var i = r * cols + c, ch = now.ch[i], v = now.v[i], glass = now.glass[i];
         if (changing) {
           var turn = c / cols * 0.6 + rand(c, r) * 0.4;
-          if (sweep < turn) { ch = next.ch[i]; v = next.v[i]; }
-          else if (sweep < turn + 0.18) { ch = '#%*+=:01'[Math.floor(rand(c + Math.floor(t * 14), r) * 8)]; v = 0.5; }
+          if (sweep < turn) { ch = next.ch[i]; v = next.v[i]; glass = next.glass[i]; }
+          else if (sweep < turn + 0.18) { ch = '#%*+=:'[Math.floor(rand(c + Math.floor(t * 14), r) * 6)]; v = 0.5; }
         }
         if (ch === ' ') continue;
         var x = c * CELL + CELL / 2, y = r * CELL + CELL / 2;
         var near = 1 - Math.hypot(x - mouse.x, y - mouse.y) / 150;
         if (near > 0) v = Math.min(1, v + near * 0.4);
         var behind = x > copy.left && x < copy.right && y > copy.top && y < copy.bottom;
-        ctx.globalAlpha = Math.min(1, v * (behind ? 0.3 : 0.72));
-        ctx.drawImage(stamp(ch, v > 0.85), c * CELL, r * CELL, CELL, CELL);
+        ctx.globalAlpha = Math.min(1, v * (behind ? 0.26 : 0.85));
+        ctx.drawImage(stamp(ch, v > 0.85, glass), c * CELL, r * CELL, CELL, CELL);
       }
     }
   }

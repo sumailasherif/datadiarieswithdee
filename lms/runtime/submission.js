@@ -6,7 +6,7 @@
    writing notes is never interrupted.
    ========================================================================== */
 
-import { escapeHtml, formatFileSize } from "./course-sync.js";
+import { escapeHtml, formatFileSize, getAccount } from "./course-sync.js";
 
 const MAX_BYTES = 5 * 1024 * 1024;
 const FILE_TYPES = ["pdf", "doc", "docx", "xlsx", "csv", "sql", "ipynb", "zip"];
@@ -14,18 +14,6 @@ const TYPE_LABEL = "PDF, Word, XLSX, CSV, SQL, notebook or ZIP. Up to 5 MB.";
 
 const formatDate = (iso) =>
   new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
-
-/* auth.js may load after this file, so look for it now, then at each stage of page loading. */
-const getAccount = () =>
-  new Promise((resolve) => {
-    const start = (isLastTry) => {
-      if (window.DD) window.DD.ready.then(resolve);
-      else if (isLastTry) resolve(null);
-    };
-    document.addEventListener("DOMContentLoaded", () => start(false), { once: true });
-    if (document.readyState !== "complete") window.addEventListener("load", () => start(true), { once: true });
-    start(document.readyState === "complete");
-  });
 
 const explain = (problem) =>
   !problem?.message || /fetch|network/i.test(problem.message) ? "The connection was lost." : problem.message.replace(/\.?$/, ".");

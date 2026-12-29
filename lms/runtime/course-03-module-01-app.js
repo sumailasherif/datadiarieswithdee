@@ -17,7 +17,9 @@ import {
   getStorageKey,
   isModuleCompleted,
   isModuleUnlocked,
+  addAccountProgress,
   loadCourseStore,
+  mayBeSignedIn,
   markModuleCompletedAndUnlockNext,
   renderAppIconRail,
   renderLessonHeader,
@@ -29,7 +31,7 @@ import {
 } from "./course-sync.js";
 import { layoutProse, renderFlipCards, withNames } from "./lesson-layout.js";
 import { layoutMilestone, rememberOpenBars, renderBar, renderMilestonePage } from "./milestone-page.js";
-import { rememberOutline, renderCourseOutline, renderLockedGate } from "./course-outline.js";
+import { saveAndOpenNext, rememberOutline, renderCourseOutline, renderLockedGate } from "./course-outline.js";
 import { LESSON_PHOTOS, PHOTOS, renderPhoto } from "../content/photos.js";
 import {
   buildSubModules,
@@ -733,7 +735,15 @@ function initCourseApp() {
   };
 
   const isDone = (lesson) =>
-    lesson.isCheck ? isCheckPassed(store, lesson.id) : state.completedLessonIds.includes(lesson.id);
+    lesson.isCheck ? isCheckPassed(store, lesson.id) || isModuleCompleted(store, MODULE_ID) : state.completedLessonIds.includes(lesson.id);
+
+  // Finished on another device, so this browser has no list of lessons.
+  function tickFinishedModule() {
+    if (state.completedLessonIds.some((id) => id !== ACTIVITIES_LESSON.id) || !isModuleCompleted(store, MODULE_ID)) return;
+    state.completedLessonIds = LESSONS.filter((l) => !l.isCheck).map((l) => l.id);
+  }
+
+  let accountCheck = mayBeSignedIn() ? "checking" : "";
 
   function getLessonTaskChecks(lesson) {
     return state.taskChecksByLessonId[lesson.id] || [];
@@ -1278,7 +1288,7 @@ function initCourseApp() {
 
         <main class="lms-main">
           ${anchorSentinels}
-          ${!isModuleUnlocked(store, MODULE_ID) ? renderLockedGate({ courseId: "course-03", modMeta: MOD_META, prevModule: PREV_MODULE }) : `<article class="lms-reading-column"${isMilestone ? " data-milestone" : ""} data-active-lesson="${lesson.anchor}">
+          ${!isModuleUnlocked(store, MODULE_ID) ? renderLockedGate({ courseId: "course-03", modMeta: MOD_META, prevModule: PREV_MODULE, account: accountCheck }) : `<article class="lms-reading-column"${isMilestone ? " data-milestone" : ""} data-active-lesson="${lesson.anchor}">
             ${
               isMilestone
                 ? renderMilestonePage({
@@ -1454,6 +1464,10 @@ function initCourseApp() {
         } else {
           state.completedLessonIds.push(current.id);
           window.DDMotion?.celebrate({ small: true, x: event.clientX || undefined, y: event.clientY || undefined });
+          if (current.nextLesson && !current.nextLesson.href) {
+            navigateToLesson(current.nextLesson.id, current.nextLesson.anchor, true);
+            return;
+          }
         }
         persist();
         render();
@@ -1472,7 +1486,10 @@ function initCourseApp() {
         state.completedLessonIds = [...new Set([...state.completedLessonIds, ...allIds])];
         markModuleCompletedAndUnlockNext(store, MODULE_ID, allIds);
         render();
-        if (firstTime) celebrateModuleComplete(getModuleMeta(MODULE_ID), NEXT_MODULE);
+        if (firstTime) {
+          celebrateModuleComplete(getModuleMeta(MODULE_ID), NEXT_MODULE);
+          saveAndOpenNext(NEXT_MODULE);
+        }
         return;
       }
 
@@ -1552,8 +1569,18 @@ function initCourseApp() {
     window.history.replaceState(null, "", initialLesson.anchor);
   }
 
+  tickFinishedModule();
   persist();
   render();
+  addAccountProgress("course-03", () => store, () => {
+    tickFinishedModule();
+    persist();
+    render();
+  }).then((outcome) => {
+    if (!accountCheck && !outcome) return;
+    accountCheck = outcome || "";
+    if (!isModuleUnlocked(store, MODULE_ID)) render();
+  });
 }
 
 if (document.readyState === "loading") {

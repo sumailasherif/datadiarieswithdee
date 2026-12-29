@@ -122,9 +122,9 @@
   /* ---------- Entrances and counters ---------- */
 
   var ENTER = {
-    wipe: '.story-photo-card, .service-media, .faq-photo, .course-thumb, .card .cover',
+    wipe: '.story-photo-card, .service-media, .tr-photo, .faq-photo, .course-thumb, .card .cover',
     slide: '.mod, .q, .ex, .lesson-rail, .src-list a',
-    settle: '.dl-card, .feat, .vision-tile, .track-stat',
+    settle: '.dl-card, .feat, .tr-mod, .tr-draw, .tr-card, .vision-tile, .track-stat',
     rise: '.qa-block, .dec, .bar-row'
   };
   var COUNT = '.track-stat strong, .proof-big-stat, .tile b, .spec b';
