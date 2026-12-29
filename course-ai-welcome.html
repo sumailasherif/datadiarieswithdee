@@ -3,6 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Fast start: hides the plain page until the course design is drawn, and loads its files together. Same on every course page. -->
+<script>document.documentElement.classList.add("lms-wait");setTimeout(function(){document.documentElement.classList.remove("lms-wait")},8000)</script>
+<link rel="preload" href="/brand/brand.css" as="style">
+<link rel="preload" href="/brand/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/brand/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="/lms/runtime/course-savanna-shell.js">
+<link rel="modulepreload" href="/lms/runtime/course-sync.js">
+<link rel="modulepreload" href="/lms/runtime/lesson-layout.js">
+<link rel="modulepreload" href="/lms/runtime/milestone-page.js">
+<link rel="modulepreload" href="/lms/content/photos.js">
+<link rel="modulepreload" href="/lms/runtime/sub-modules.js">
+<link rel="modulepreload" href="/lms/content/course-01.js">
+<link rel="modulepreload" href="/lms/content/course-02.js">
+<link rel="modulepreload" href="/lms/content/course-03.js">
+<link rel="modulepreload" href="/lms/content/course-04.js">
+<link rel="modulepreload" href="/lms/content/course-cyber.js">
+<link rel="modulepreload" href="/lms/content/course-writing.js">
+<link rel="modulepreload" href="/lms/content/course-health.js">
+<link rel="modulepreload" href="/lms/content/course-ai.js">
+<link rel="modulepreload" href="/lms/runtime/activities-page.js">
+<link rel="modulepreload" href="/lms/content/activities.js">
+<link rel="modulepreload" href="/lms/runtime/submission.js">
+<link rel="modulepreload" href="/lms/runtime/badges.js">
+<link rel="modulepreload" href="/lms/content/badges.js">
+<link rel="modulepreload" href="/lms/runtime/course-outline.js">
+<link rel="modulepreload" href="/lms/runtime/welcome-page.js">
+<link rel="modulepreload" href="/lms/content/welcome.js">
+<link rel="modulepreload" href="/lms/runtime/road-map.js">
 <title>Welcome to AI for Business Operations · Data Diaries With Dee</title>
 <meta name="description" content="Start here: what you will learn and make in AI for Business Operations, how the course works, and the full road map. Free course.">
 <link rel="canonical" href="https://datadiarieswithdee.vercel.app/course-ai-welcome">

@@ -108,6 +108,36 @@ body.savanna-lms :focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
+/* ---------- While the page loads ----------
+   Course pages also hold their lessons as plain HTML. The small script in each page's <head> adds "lms-wait",
+   so learners see the outline of the course page, never the plain version. rememberOutline() removes it. */
+
+.lms-wait body.savanna-lms > * { display: none !important; }
+
+.lms-wait body.savanna-lms::before,
+.lms-wait body.savanna-lms::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+.lms-wait body.savanna-lms::before {
+  z-index: 1;
+  right: 0;
+  height: var(--lms-header-h);
+  background: var(--lms-ink);
+}
+
+@media (min-width: 1025px) {
+  .lms-wait body.savanna-lms::after {
+    bottom: 0;
+    width: var(--lms-sidebar-w);
+    border-right: 1px solid var(--lms-border);
+    background: var(--lms-surface-subtle);
+  }
+}
+
 /* ---------- Sticky Top Header ---------- */
 
 .lms-topbar {

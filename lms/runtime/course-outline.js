@@ -85,9 +85,23 @@ export function renderCourseOutline({ courseId, moduleId, store, currentHtml }) 
     <div data-outline-modules data-show-all="${showAll}">${modules.map((mod) => (mod.id === moduleId ? `<div data-current-module>${currentHtml}</div>` : other(mod))).join("")}</div>`;
 }
 
+/* Fetches a page before the learner opens it, so it appears almost at once. */
+const fetched = new Set();
+export function prefetchPage(href) {
+  if (!href || fetched.has(href) || navigator.connection?.saveData) return;
+  fetched.add(href);
+  document.head.append(Object.assign(document.createElement("link"), { rel: "prefetch", href }));
+}
+const prefetchLink = (event) => {
+  const link = event.target.closest?.('a[href^="/course-"]');
+  if (link && link.pathname !== window.location.pathname) prefetchPage(link.pathname);
+};
+["pointerover", "touchstart", "focusin"].forEach((type) => document.addEventListener(type, prefetchLink, { passive: true }));
+
 /* After "Mark as complete" on a module's last page: save it to the learner's account and show the badge.
    "Continue" on the badge opens the next module. If the account did not get it, they stay and can try again. */
 export function finishModule({ modMeta, nextModule, courseId }) {
+  prefetchPage(nextModule?.href);
   const tooSlow = new Promise((resolve) => setTimeout(resolve, 6000, { error: "slow" }));
   const saving = Promise.race([Promise.resolve(window.DD?.ready).then(() => window.DD?.saveModuleDone?.()), tooSlow]).catch((error) => ({ error }));
   // Leaving now would lose a chosen file or an answer that is still being written.
@@ -107,6 +121,7 @@ export function rememberOutline(root) {
   const top = before?.scrollTop;
   root.querySelectorAll("[data-other-module]").forEach((d) => (d.open ? openIds.add(d.dataset.otherModule) : openIds.delete(d.dataset.otherModule)));
   return () => {
+    document.documentElement.classList.remove("lms-wait"); // the page is drawn, so show it
     greet(root);
     const sidebar = root.querySelector(".lms-sidebar");
     const current = root.querySelector("[data-current-module]");
