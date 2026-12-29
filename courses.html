@@ -43,13 +43,13 @@
     <a class="sh-brand" href="/courses"><img src="/brand/icon-192.png" alt="" width="34" height="34"><span>Emberlern<small>by Data Diaries With Dee</small></span></a>
     <button class="sh-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
     <div class="sh-links top-actions" id="site-menu" role="navigation" aria-label="Main">
+      <a href="/">Home</a>
       <a href="#courses">Courses</a>
       <a href="#how">How it works</a>
       <a href="#teams">For teams</a>
       <a href="#faq">FAQ</a>
-      <a href="/">Main site</a>
-      <a class="btn-signin" href="/login">Sign in</a>
-      <a class="sh-cta" href="/account">My courses</a>
+      <!-- auth.js turns this into "My courses" for a signed-in learner -->
+      <a class="sh-cta btn-signin" href="/login?new">Get started</a>
     </div>
   </div>
 </header>

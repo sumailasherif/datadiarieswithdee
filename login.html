@@ -485,6 +485,7 @@ document.addEventListener('DOMContentLoaded', function () {
     $('t-in').setAttribute('aria-selected', m === 'in' ? 'true' : 'false');
     $('t-up').setAttribute('aria-selected', m === 'up' ? 'true' : 'false');
     $('title').textContent = m === 'in' ? 'Welcome back' : 'Create your free account';
+    $('lead').textContent = (m === 'in' ? 'Sign in to save' : 'Save') + ' your progress, submit drills, and unlock every module.';
     $('go').textContent = m === 'in' ? 'Sign in' : 'Create free account';
     $('g-label').textContent = m === 'in' ? 'Continue with Google' : 'Sign up with Google';
     $('pw').autocomplete = m === 'in' ? 'current-password' : 'new-password';
@@ -493,6 +494,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
   $('t-in').onclick = function () { setMode('in'); };
   $('t-up').onclick = function () { setMode('up'); };
+  // "Get started" on the courses page opens /login?new
+  if (new URLSearchParams(location.search).has('new')) setMode('up');
 
   // Google Sign-In button (Supabase Google OAuth)
   $('g').onclick = function () {
