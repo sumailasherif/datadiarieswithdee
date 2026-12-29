@@ -142,16 +142,7 @@ strong { color: var(--em-ink); }
 .teach { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
 .teach > img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; border-radius: 24px; }
 .teach h2 { margin-bottom: 16px; }
-.bars { display: grid; gap: 16px; margin: 32px 0 20px; }
-.bar-row { display: grid; grid-template-columns: 84px 1fr 48px; align-items: center; gap: 16px; color: var(--em-ink); font-weight: 700; }
-.bar-row i { height: 16px; overflow: hidden; border-radius: 99px; background: var(--em-sand); }
-.bar-row i::after { content: ""; display: block; width: var(--w); height: 100%; border-radius: 99px; background: var(--em-terracotta); }
-.bar-row b { text-align: right; font-variant-numeric: tabular-nums; }
 .note { font-size: 0.92rem; }
-@media (prefers-reduced-motion: no-preference) {
-  .bar-row i::after { transition: width 1100ms 200ms var(--ease-out); }
-  .bar-row.dd-enter:not(.is-in) i::after { width: 0; }
-}
 
 /* ---------- Teams ---------- */
 #teams { background: #ffffff; }
@@ -172,6 +163,8 @@ strong { color: var(--em-ink); }
 .q[open] .caret { rotate: 225deg; }
 .q .a { max-width: 70ch; padding: 0 4px 20px; }
 .q .a a { color: var(--em-terracotta-dark); }
+
+.formats-sec + #teams { padding-top: 0; }
 
 /* ---------- Footer: terracotta, with the folded shapes from the certificate ---------- */
 footer.sf { position: relative; overflow: hidden; padding: 0; background: var(--em-terracotta-dark); color: #ffffff; }
