@@ -1,647 +1,365 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-brand="emberlern">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Courses | Data Diaries With Dee &amp; Emberlern</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Courses | Emberlern by Data Diaries With Dee</title>
+<meta name="description" content="Practical courses in data analytics, AI for business operations, virtual assistance, customer support and cyber security. Start with free modules, no card needed.">
 <link rel="icon" type="image/png" sizes="192x192" href="/brand/icon-192.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/brand/icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#162f82">
-<meta name="description" content="Explore practical Data Analytics, AI for Business Operations, Virtual Assistance, Customer Support, and Cybersecurity courses from Data Diaries With Dee on Emberlern. First 3 modules free.">
-<link rel="preload" href="/brand/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-  :root {
-    --ink:          #090e24;
-    --ink-2:        #1e2544;
-    --body:         #475467;
-    --muted:        #667085;
-    --navy:         #060a24;
-    --navy-mid:     #0d143a;
-    --brand:        #1b23e6;
-    --brand-hover:  #141bc2;
-    --brand-soft:   #eef0ff;
-    --brand-tint:   #a5abff;
-    --sky:          #4f6bff;
-    --white:        #ffffff;
-    --surface:      #f6f8ff;
-    --border:       #e4e7f5;
-    --border-strong:#cfd5ee;
-    --radius-sm:    10px;
-    --radius-md:    16px;
-    --radius-lg:    24px;
-    --shadow-xs:    0 1px 2px rgba(9,14,36,0.05);
-    --shadow-sm:    0 6px 24px rgba(9,14,36,0.06);
-    --shadow-md:    0 16px 40px rgba(27,35,230,0.10);
-    --font-sans:    'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-mono:    'JetBrains Mono', ui-monospace, monospace;
-    --max-w:        1180px;
-  }
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
-  body { font-family: var(--font-sans); background: var(--white); color: var(--ink); line-height: 1.6; overflow-x: hidden; }
-
-  /* ─── NAV ─────────────────────────────────────────────── */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
-    padding: 0 clamp(20px, 4vw, 56px); height: 72px;
-    display: flex; align-items: center; justify-content: space-between;
-    background: rgba(6,10,36,0.92); backdrop-filter: blur(20px);
-    border-bottom: 1px solid rgba(255,255,255,0.08);
-  }
-  .nav-brand {
-    display: inline-flex; align-items: center; gap: 10px;
-    font-size: 17px; font-weight: 800; letter-spacing: -0.02em;
-    color: var(--white); text-decoration: none;
-  }
-  .nav-brand img { width: 30px; height: 30px; border-radius: 8px; display: block; }
-  .nav-brand em { font-style: normal; color: var(--brand-tint); font-weight: 600; }
-  .nav-brand-badge {
-    font-family: var(--font-mono); font-size: 10px; font-weight: 600;
-    letter-spacing: 0.08em; text-transform: uppercase;
-    padding: 3px 8px; border-radius: 999px;
-    background: rgba(165,171,255,0.16); color: #bfdbfe;
-    border: 1px solid rgba(165,171,255,0.28);
-  }
-  .nav-left { display: flex; align-items: center; gap: 14px; }
-  .nav-back {
-    font-size: 12.5px; font-weight: 600; color: rgba(219,234,254,0.72);
-    text-decoration: none; padding: 6px 11px; border-radius: 999px;
-    border: 1px solid rgba(255,255,255,0.12); transition: color 0.2s, background 0.2s, border-color 0.2s;
-  }
-  .nav-back:hover { color: var(--white); background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.26); }
-  .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
-  .nav-links a {
-    display: inline-flex; align-items: center; padding: 8px 13px; border-radius: 999px;
-    font-size: 13.5px; font-weight: 500; color: rgba(255,255,255,0.84);
-    text-decoration: none; transition: color 0.2s, background 0.2s;
-  }
-  .nav-links a:hover, .nav-links a.active { color: var(--white); background: rgba(255,255,255,0.11); }
-  .nav-actions { display: flex; align-items: center; gap: 8px; }
-  .nav-signin {
-    display: inline-flex; align-items: center; padding: 8px 14px; border-radius: 999px;
-    font-size: 13.5px; font-weight: 600; color: rgba(255,255,255,0.88);
-    border: 1px solid rgba(255,255,255,0.2); text-decoration: none;
-    transition: background 0.2s, border-color 0.2s;
-  }
-  .nav-signin:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.45); }
-  .nav-cta {
-    display: inline-flex; align-items: center; border-radius: 999px;
-    font-size: 13.5px; text-decoration: none;
-    background: var(--brand) !important; color: var(--white) !important;
-    padding: 9px 18px !important; font-weight: 600 !important;
-    box-shadow: 0 6px 20px rgba(27,35,230,0.4); transition: background 0.2s;
-  }
-  .nav-cta:hover { background: var(--sky) !important; }
-  .hamburger {
-    display: none; flex-direction: column; gap: 5px; cursor: pointer;
-    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
-    border-radius: 8px; padding: 9px;
-  }
-  .hamburger span { display: block; width: 20px; height: 2px; background: var(--white); border-radius: 2px; }
-  .mobile-menu {
-    display: none; position: fixed; top: 72px; left: 0; right: 0; z-index: 190;
-    background: rgba(6,10,36,0.98); padding: 16px 24px 28px; flex-direction: column;
-    border-bottom: 1px solid rgba(255,255,255,0.1);
-  }
-  .mobile-menu.open { display: flex; }
-  .mobile-menu a {
-    font-size: 15px; font-weight: 500; color: rgba(255,255,255,0.86);
-    text-decoration: none; padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,0.07);
-  }
-  .mobile-menu a:last-child { border-bottom: none; margin-top: 12px; text-align: center; border-radius: 999px; }
-
-  /* ─── BUTTONS ─────────────────────────────────────────── */
-  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
-  .btn-primary {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    background: var(--white); color: #091840; padding: 14px 28px; border-radius: 999px;
-    font-size: 14.5px; font-weight: 700; text-decoration: none;
-    box-shadow: 0 12px 32px rgba(4,12,40,0.3); transition: background 0.2s, transform 0.2s;
-  }
-  .btn-primary:hover { background: #e8f0ff; color: var(--brand); transform: translateY(-2px); }
-  .btn-brand {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    background: var(--brand); color: var(--white); padding: 13px 26px; border-radius: 999px;
-    font-size: 14px; font-weight: 700; text-decoration: none;
-    box-shadow: 0 8px 24px rgba(27,35,230,0.24); transition: background 0.2s, transform 0.2s;
-  }
-  .btn-brand:hover { background: var(--brand-hover); transform: translateY(-2px); }
-  .btn-ghost {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    border: 1.5px solid rgba(255,255,255,0.3); color: var(--white);
-    background: rgba(255,255,255,0.06); padding: 13px 24px; border-radius: 999px;
-    font-size: 14px; font-weight: 600; text-decoration: none; transition: background 0.2s, border-color 0.2s;
-  }
-  .btn-ghost:hover { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.6); }
-
-  /* ─── COURSES HERO ────────────────────────────────────── */
-  .courses-hero {
-    padding: 136px clamp(20px, 5vw, 60px) 84px;
-    background: linear-gradient(135deg, #050d2b 0%, #0b1c54 55%, #153694 100%);
-    color: var(--white);
-    position: relative; overflow: hidden;
-  }
-  .courses-hero::before {
-    content: ''; position: absolute; inset: 0; pointer-events: none;
-    background: radial-gradient(ellipse 55% 55% at 82% 25%, rgba(96,165,250,0.28) 0%, transparent 65%);
-  }
-  .wrap { max-width: var(--max-w); margin: 0 auto; position: relative; z-index: 1; }
-  .courses-hero h1 {
-    font-size: clamp(34px, 4.4vw, 56px); font-weight: 800; line-height: 1.08;
-    letter-spacing: -0.03em; max-width: 780px; margin-bottom: 18px;
-  }
-  .courses-hero h1 em { font-style: normal; color: #bfdbfe; }
-  .courses-hero p.lead {
-    font-size: 17px; color: rgba(226,238,255,0.82); line-height: 1.72;
-    max-width: 640px; margin-bottom: 32px;
-  }
-  .hero-metrics {
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px;
-    margin-top: 44px; padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.12);
-  }
-  .hm-item strong { display: block; font-size: 24px; font-weight: 800; color: var(--white); }
-  .hm-item span { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(219,234,254,0.72); }
-
-  /* ─── COURSES CATALOG ─────────────────────────────────── */
-  .catalog-sec {
-    padding: clamp(68px, 8vw, 104px) clamp(20px, 5vw, 60px);
-    background: var(--surface);
-  }
-  .sec-kicker {
-    display: inline-block; font-family: var(--font-mono); font-size: 11px; font-weight: 600;
-    letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand);
-    background: var(--brand-soft); padding: 6px 14px; border-radius: 999px; margin-bottom: 14px;
-  }
-  h2 { font-size: clamp(26px, 3.2vw, 40px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 12px; color: var(--ink); }
-  .sec-sub { font-size: 16px; color: var(--body); max-width: 620px; margin-bottom: 40px; line-height: 1.7; }
-  .course-grid {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px;
-  }
-  .course-card {
-    background: var(--white); border: 1px solid var(--border); border-radius: 18px;
-    padding: 16px 16px 20px; display: flex; flex-direction: column; gap: 12px;
-    box-shadow: var(--shadow-xs); transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-  }
-  .course-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--border-strong); }
-  .course-thumb {
-    position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px;
-    overflow: hidden; background: var(--navy);
-  }
-  .course-thumb img {
-    width: 100%; height: 100%; object-fit: cover; display: block;
-    transition: transform 0.35s ease;
-  }
-  .course-card:hover .course-thumb img { transform: scale(1.04); }
-  .course-mode-badge {
-    position: absolute; top: 10px; right: 10px;
-    font-family: var(--font-sans); font-size: 11px; font-weight: 700;
-    color: var(--white); background: rgba(6,10,36,0.82); backdrop-filter: blur(8px);
-    border: 1px solid rgba(255,255,255,0.22); border-radius: 999px; padding: 4px 11px;
-  }
-  .course-meta-row {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-    font-size: 12.5px; font-weight: 600; color: var(--muted); padding: 0 2px;
-  }
-  .course-meta-row span { display: inline-flex; align-items: center; gap: 5px; }
-  .course-name { font-size: 18.5px; font-weight: 800; line-height: 1.28; letter-spacing: -0.02em; color: var(--ink); padding: 0 2px; }
-  .course-desc { font-size: 13.5px; color: var(--body); line-height: 1.62; flex: 1; padding: 0 2px; }
-  .course-access-row {
-    display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 0 2px;
-  }
-  .badge-free {
-    font-family: var(--font-mono); font-size: 10px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
-    padding: 3px 9px; border-radius: 999px; background: var(--brand-soft); color: var(--brand); border: 1px solid var(--border-strong);
-  }
-  .badge-lock {
-    font-family: var(--font-mono); font-size: 10px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
-    padding: 3px 9px; border-radius: 999px; background: var(--surface); color: var(--ink-2); border: 1px solid var(--border);
-  }
-  .course-actions {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px;
-  }
-  .btn-card-outline {
-    display: inline-flex; align-items: center; justify-content: center;
-    padding: 10px 14px; border-radius: 999px; font-size: 13px; font-weight: 700;
-    color: var(--brand); background: var(--white); border: 1.5px solid var(--brand);
-    text-decoration: none; transition: background 0.18s, color 0.18s;
-  }
-  .btn-card-outline:hover { background: var(--brand-soft); }
-  .btn-card-solid {
-    display: inline-flex; align-items: center; justify-content: center;
-    padding: 10px 14px; border-radius: 999px; font-size: 13px; font-weight: 700;
-    color: var(--white); background: var(--brand); border: 1.5px solid var(--brand);
-    text-decoration: none; box-shadow: 0 6px 16px rgba(27,35,230,0.22);
-    transition: background 0.18s, transform 0.18s;
-  }
-  .btn-card-solid:hover { background: var(--brand-hover); transform: translateY(-1px); }
-
-  /* ─── PRICING & COURSE FAQ ────────────────────────────── */
-  .pricing-sec {
-    padding: clamp(64px, 7vw, 96px) clamp(20px, 5vw, 60px);
-    background: var(--surface); border-top: 1px solid var(--border);
-  }
-  .pricing-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
-  .price-card {
-    background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-md);
-    padding: 32px 28px; display: flex; flex-direction: column; gap: 14px; box-shadow: var(--shadow-xs);
-  }
-  .price-card.pro {
-    background: linear-gradient(145deg, #070e2e 0%, #112266 100%);
-    border-color: rgba(147,197,253,0.24); color: var(--white);
-  }
-  .price-tier {
-    font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
-    color: var(--brand);
-  }
-  .price-card.pro .price-tier { color: #93c5fd; }
-  .price-val { font-size: clamp(26px, 3vw, 34px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
-  .price-desc { font-size: 14.5px; color: var(--body); line-height: 1.65; }
-  .price-card.pro .price-desc { color: rgba(226,238,255,0.82); }
-  .price-list { list-style: none; display: flex; flex-direction: column; gap: 9px; margin: 6px 0 10px; flex: 1; }
-  .price-list li { font-size: 14px; color: var(--ink-2); display: flex; align-items: flex-start; gap: 9px; }
-  .price-list li::before { content: "\2713"; color: var(--brand); font-weight: 800; flex-shrink: 0; }
-  .price-card.pro .price-list li { color: rgba(255,255,255,0.9); }
-  .price-card.pro .price-list li::before { color: #93c5fd; }
-
-  .cfaq-sec {
-    padding: clamp(64px, 7vw, 96px) clamp(20px, 5vw, 60px);
-    background: var(--white); border-top: 1px solid var(--border);
-  }
-  .cfaq-list { max-width: 820px; display: flex; flex-direction: column; }
-  .cfaq-item { border-bottom: 1px solid var(--border); padding: 18px 2px; }
-  .cfaq-item:first-child { border-top: 1px solid var(--border); }
-  .cfaq-item summary {
-    cursor: pointer; font-weight: 700; font-size: 15.5px; color: var(--ink);
-    list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  }
-  .cfaq-item summary::-webkit-details-marker { display: none; }
-  .cfaq-item summary::after {
-    content: "+"; width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
-    background: var(--brand-soft); color: var(--brand); display: grid; place-items: center; font-size: 17px;
-  }
-  .cfaq-item[open] summary::after { content: "\2212"; background: var(--brand); color: var(--white); }
-  .cfaq-item p { margin-top: 10px; font-size: 14.5px; line-height: 1.7; color: var(--body); }
-
-  /* ─── HOW IT WORKS + FORMATS ──────────────────────────── */
-  .formats-sec {
-    padding: clamp(64px, 7vw, 96px) clamp(20px, 5vw, 60px);
-    background: var(--white); border-top: 1px solid var(--border);
-  }
-  .steps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-bottom: 64px; }
-  .step-card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 28px;
-  }
-  .step-num {
-    display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px;
-    background: var(--brand); color: var(--white); font-family: var(--font-mono); font-size: 13px; font-weight: 700; margin-bottom: 14px;
-  }
-  .step-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
-  .step-card p { font-size: 14.5px; color: var(--body); line-height: 1.65; }
-  .format-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-  .fmt-card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 26px 22px;
-  }
-  .fmt-name { font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
-  .fmt-desc { font-size: 14px; color: var(--body); line-height: 1.65; }
-
-  /* ─── PORTAL CTA BAND ─────────────────────────────────── */
-  .portal-band {
-    padding: clamp(64px, 7vw, 92px) clamp(20px, 5vw, 60px);
-    background: linear-gradient(135deg, #060e2e 0%, #17278f 100%);
-    color: var(--white); text-align: center;
-  }
-  .portal-band h2 { color: var(--white); max-width: 680px; margin: 0 auto 14px; }
-  .portal-band p { font-size: 16px; color: rgba(226,238,255,0.8); max-width: 560px; margin: 0 auto 30px; }
-  .portal-band .cta-row { justify-content: center; }
-
-  /* ─── FOOTER ──────────────────────────────────────────── */
-  footer {
-    background: #05081f; color: rgba(255,255,255,0.62);
-    padding: 36px clamp(20px, 5vw, 60px); text-align: center; font-size: 13.5px;
-    border-top: 1px solid rgba(255,255,255,0.08);
-  }
-  footer a { color: #a5b4fc; text-decoration: none; font-weight: 600; }
-  footer a:hover { text-decoration: underline; }
-
-  @media (max-width: 960px) {
-    .nav-links, .nav-actions, .nav-back { display: none; }
-    .hamburger { display: flex; }
-    .course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .hero-metrics { grid-template-columns: repeat(2, 1fr); }
-    .steps-grid { grid-template-columns: 1fr; }
-    .pricing-grid { grid-template-columns: 1fr; }
-    .format-grid { grid-template-columns: 1fr 1fr; }
-  }
-  @media (max-width: 640px) {
-    .course-grid { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 540px) {
-    .format-grid { grid-template-columns: 1fr; }
-    .cta-row { flex-direction: column; align-items: stretch; }
-    .btn-primary, .btn-ghost, .btn-brand { width: 100%; }
-  }
-</style>
-<link rel="stylesheet" href="/brand/brand.css">
-<link rel="stylesheet" href="/brand/courses.css">
-<script src="/brand/motion.js" defer></script>
+<meta name="theme-color" content="#202943">
 <link rel="canonical" href="https://datadiarieswithdee.vercel.app/courses">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Courses | Data Diaries With Dee">
+<meta property="og:title" content="Courses | Emberlern by Data Diaries With Dee">
 <meta property="og:description" content="Practical courses in data analytics, virtual assistance, customer support and cyber security. Start free.">
 <meta property="og:url" content="https://datadiarieswithdee.vercel.app/courses">
 <meta property="og:image" content="https://datadiarieswithdee.vercel.app/brand/icon-512.png">
+<link rel="preload" href="/brand/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/brand/brand.css">
 <link rel="stylesheet" href="/brand/site.css">
+<link rel="stylesheet" href="/brand/courses.css">
+<script src="/brand/motion.js" defer></script>
 <script src="/brand/site.js" defer></script>
 </head>
 <body>
 
-<nav aria-label="Academy Navigation">
-  <div class="nav-left">
-    <a href="courses.html" class="nav-brand">
-      <img src="/brand/icon-192.png" alt="" width="30" height="30">
-      <span>Data Diaries <em>With</em> Dee</span>
-      <span class="nav-brand-badge">Academy</span>
-    </a>
-    <a href="index.html" class="nav-back">&larr; Main Site</a>
-  </div>
-  <ul class="nav-links">
-    <li><a href="#catalog" class="active">Tracks</a></li>
-    <li><a href="#how-it-works">How It Works</a></li>
-    <li><a href="#pricing">Access &amp; Pricing</a></li>
-    <li><a href="#course-faq">Course FAQ</a></li>
-  </ul>
-  <div class="nav-actions top-actions">
-    <a href="login.html" class="nav-signin btn-signin">Sign in</a>
-    <a href="emberlern.html" class="nav-cta">Learning Portal &rarr;</a>
-  </div>
-  <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H14a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h5.5"/></symbol>
+  </defs>
+</svg>
 
-<div class="mobile-menu" id="mobile-menu">
-  <a href="index.html">&larr; Back to Main Site</a>
-  <a href="#catalog">Course Tracks</a>
-  <a href="#how-it-works">How It Works</a>
-  <a href="#pricing">Access &amp; Pricing</a>
-  <a href="#course-faq">Course FAQ</a>
-  <a href="login.html">Sign in / My Courses</a>
-  <a href="emberlern.html" class="nav-cta">Open Learning Portal &rarr;</a>
-</div>
-
-<section class="courses-hero">
-  <div class="wrap">
-    <h1>Top courses, built around what young people are <em>actually stuck on</em></h1>
-    <p class="lead">
-      Emberlern starts from the pain point, not the syllabus. Each track answers a real challenge we hear from learners every week — with hands-on drills and capstones, not videos you nod along to. The opening modules are free, no card needed.
-    </p>
-    <div class="cta-row">
-      <a href="emberlern.html" class="btn-primary">Enter Learning Portal &rarr;</a>
-      <a href="#catalog" class="btn-ghost">Browse All Courses</a>
-    </div>
-    <div class="hero-metrics">
-      <div class="hm-item"><strong>4 open courses</strong><span>Data, support, VA &amp; cyber</span></div>
-      <div class="hm-item"><strong>Free start</strong><span>Opening modules, no card</span></div>
-      <div class="hm-item"><strong>Real Work</strong><span>Drills &amp; capstones</span></div>
-      <div class="hm-item"><strong>Practical</strong><span>Built from real roles</span></div>
+<header class="sh">
+  <div class="sh-in">
+    <a class="sh-brand" href="/courses"><img src="/brand/icon-192.png" alt="" width="34" height="34"><span>Emberlern<small>by Data Diaries With Dee</small></span></a>
+    <button class="sh-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+    <div class="sh-links top-actions" id="site-menu" role="navigation" aria-label="Main">
+      <a href="#courses">Courses</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="/">Main site</a>
+      <a class="btn-signin" href="/login">Sign in</a>
+      <a class="sh-cta" href="/account">My courses</a>
     </div>
   </div>
-</section>
+</header>
 
-<section class="catalog-sec" id="catalog">
-  <div class="wrap">
-    <div class="sec-kicker">Course Catalog</div>
-    <h2>Choose a track and start learning today</h2>
-    <p class="sec-sub">Start with the open modules, then create a free learner account inside the Emberlern portal to unlock the full track and save your capstone progress.</p>
+<main id="top">
 
-    <div class="course-grid">
-      <article class="course-card">
-        <div class="course-thumb">
-          <img src="/brand/covers/analyst.svg" alt="How to Be a Top-Notch Data Analyst" loading="lazy">
-          <span class="course-mode-badge">Self-paced</span>
+  <section class="welcome">
+    <div class="wrap">
+      <div>
+        <h1><span>Anyone can watch a tutorial.</span> You came here to get good.</h1>
+        <p>Emberlern starts from what learners are stuck on and what employers ask for. You learn by doing the work, with a real drill at the end of every module.</p>
+        <div class="actions">
+          <a class="btn btn-white" href="#courses">Browse the courses</a>
+          <a class="btn btn-ghost-w" href="#how">How it works</a>
         </div>
-        <div class="course-meta-row">
-          <span>10 Modules &middot; 58 Lessons</span>
-          <span>~10 hrs + projects</span>
-        </div>
-        <h3 class="course-name">Data Analytics</h3>
-        <p class="course-desc">Excel, SQL, Power BI and Python taught in the exact order employers hire for &mdash; built from 328 real analyst job descriptions.</p>
-        <div class="course-access-row">
-          <span class="badge-free">Modules 1&ndash;3 Free</span>
-          <span class="badge-lock">&#128274; 4&ndash;10 + Capstone</span>
-        </div>
-        <div class="course-actions">
-          <a class="btn-card-outline" href="course-03.html">View Details</a>
-          <a class="btn-card-solid" href="course-03-module-01.html">Start Free</a>
-        </div>
-      </article>
-
-      <article class="course-card">
-        <div class="course-thumb">
-          <img src="/brand/covers/ai.svg" alt="AI for Business Operations" loading="lazy">
-          <span class="course-mode-badge">Cohort</span>
-        </div>
-        <div class="course-meta-row">
-          <span>8 Modules &middot; 42 Lessons</span>
-          <span>~7.5 hrs</span>
-        </div>
-        <h3 class="course-name">AI for Business Operations</h3>
-        <p class="course-desc">Learn how to pick the right workflow, measure a baseline, place human review where risk lives, and prove real time &amp; cost savings.</p>
-        <div class="course-access-row">
-          <span class="badge-free">Not open yet</span>
-        </div>
-        <div class="course-actions">
-          <a class="btn-card-solid" href="index.html#contact">Ask about this course</a>
-        </div>
-      </article>
-
-      <article class="course-card">
-        <div class="course-thumb">
-          <img src="/brand/covers/va.svg" alt="The Assistant They Can't Replace" loading="lazy">
-          <span class="course-mode-badge">Self-paced</span>
-        </div>
-        <div class="course-meta-row">
-          <span>10 Modules &middot; 50 Lessons</span>
-          <span>~10 hrs</span>
-        </div>
-        <h3 class="course-name">Virtual Assistance</h3>
-        <p class="course-desc">Built for what AI hasn&rsquo;t automated: executive inbox, calendar, research, and running a high-trust remote VA business end to end.</p>
-        <div class="course-access-row">
-          <span class="badge-free">Modules 1&ndash;3 Free</span>
-          <span class="badge-lock">&#128274; 4&ndash;10 + Capstone</span>
-        </div>
-        <div class="course-actions">
-          <a class="btn-card-outline" href="course-01.html">View Details</a>
-          <a class="btn-card-solid" href="course-01-module-01.html">Start Free</a>
-        </div>
-      </article>
-
-      <article class="course-card">
-        <div class="course-thumb">
-          <img src="/brand/covers/cs.svg" alt="The Ticket That Doesn't Come Back" loading="lazy">
-          <span class="course-mode-badge">Self-paced</span>
-        </div>
-        <div class="course-meta-row">
-          <span>10 Modules &middot; 50 Lessons</span>
-          <span>~10 hrs</span>
-        </div>
-        <h3 class="course-name">Customer Support Ops</h3>
-        <p class="course-desc">Master the judgement AI can&rsquo;t fake: reading policy, de-escalating real complaints, and resolving tickets permanently the first time.</p>
-        <div class="course-access-row">
-          <span class="badge-free">Modules 1&ndash;3 Free</span>
-          <span class="badge-lock">&#128274; 4&ndash;10 + Capstone</span>
-        </div>
-        <div class="course-actions">
-          <a class="btn-card-outline" href="course-02.html">View Details</a>
-          <a class="btn-card-solid" href="course-04-module-01.html">Start Free</a>
-        </div>
-      </article>
-
-      <article class="course-card">
-        <div class="course-thumb">
-          <img src="/brand/covers/cyber.svg" alt="Cyber Security Fundamentals" loading="lazy">
-          <span class="course-mode-badge">Self-paced</span>
-        </div>
-        <div class="course-meta-row">
-          <span>8 Modules &middot; Hands-on Drills</span>
-          <span>Beginner</span>
-        </div>
-        <h3 class="course-name">Cyber Security Fundamentals</h3>
-        <p class="course-desc">Practical digital safety, threat awareness, and foundational security habits built for analysts, remote teams, and professionals across Africa.</p>
-        <div class="course-access-row">
-          <span class="badge-free">Module 1 Free</span>
-          <span class="badge-lock">&#128274; Full Track + Capstone</span>
-        </div>
-        <div class="course-actions">
-          <a class="btn-card-outline" href="course-cyber.html">View Details</a>
-          <a class="btn-card-solid" href="course-cyber-module-01.html">Start Free</a>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="formats-sec" id="how-it-works">
-  <div class="wrap">
-    <div class="sec-kicker">How Learning Works</div>
-    <h2>From first lesson to portfolio-ready capstone</h2>
-    <p class="sec-sub">Whether you are learning solo on Emberlern or upskilling an entire corporate team, every path is designed for immediate workplace application.</p>
-
-    <div class="steps-grid">
-      <div class="step-card">
-        <div class="step-num">01</div>
-        <h3>Try 3 modules completely free</h3>
-        <p>Jump straight into any track without a credit card. Complete real exercises and experience the teaching style before creating an account.</p>
       </div>
-      <div class="step-card">
-        <div class="step-num">02</div>
-        <h3>Track progress in the portal</h3>
-        <p>Sign in to the Emberlern learning portal to mark modules complete, save your written drill submissions, and unlock Modules 4–10.</p>
-      </div>
-      <div class="step-card">
-        <div class="step-num">03</div>
-        <h3>Ship a real capstone</h3>
-        <p>Finish with a portfolio-ready project grounded in real business scenarios so you can demonstrate what you can do — not just list a certificate.</p>
+      <div class="welcome-photo"><img src="/IMAGES/courses/learner-1200.webp" srcset="/IMAGES/courses/learner-640.webp 640w, /IMAGES/courses/learner-1200.webp 1200w" sizes="(max-width:900px) 92vw, 540px" width="1200" height="800" alt="Smiling learner working on a laptop in a library" fetchpriority="high"></div>
+      <div class="tiles">
+        <div class="tile"><b>4</b><span>Courses open now</span></div>
+        <div class="tile"><b>158+</b><span>Lessons</span></div>
+        <div class="tile"><b>~30h</b><span>Of guided work</span></div>
+        <div class="tile"><b>3</b><span>Free modules to start, no card</span></div>
       </div>
     </div>
+  </section>
 
-    <div class="sec-kicker">Corporate &amp; Cohort Formats</div>
-    <h2>Training that works for your schedule</h2>
-    <p class="sec-sub">Need a live version of these programmes delivered for your organisation in Accra or online?</p>
-    <div class="format-grid">
-      <div class="fmt-card">
-        <div class="fmt-name">On-site</div>
-        <div class="fmt-desc">Our facilitators come to your office. Best for hands-on sessions and building team cohesion.</div>
+  <section class="sec" id="courses">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Choose a course and start today</h2>
+        <p>Each course stands on its own, so start with the one that fits the work you want to do. None of them assumes you have taken another.</p>
       </div>
-      <div class="fmt-card">
-        <div class="fmt-name">Virtual live</div>
-        <div class="fmt-desc">Live Zoom or Google Meet sessions. Ideal for remote and distributed teams.</div>
+      <div class="toolbar">
+        <div class="tabs" role="group" aria-label="Filter courses by category">
+          <button class="tab on" type="button" aria-pressed="true" data-cat="all">All <i>5</i></button>
+          <button class="tab" type="button" aria-pressed="false" data-cat="data">Data <i>1</i></button>
+          <button class="tab" type="button" aria-pressed="false" data-cat="ai">AI <i>1</i></button>
+          <button class="tab" type="button" aria-pressed="false" data-cat="client">Client services <i>2</i></button>
+          <button class="tab" type="button" aria-pressed="false" data-cat="security">Security <i>1</i></button>
+        </div>
+        <label class="search"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="courseSearch" placeholder="Search, e.g. Excel, AI, support" aria-label="Search courses"></label>
       </div>
-      <div class="fmt-card">
-        <div class="fmt-name">Intensive sprint</div>
-        <div class="fmt-desc">Full-day or multi-day focused training. Maximum progress with minimal disruption.</div>
+      <div class="course-grid" id="courseGrid">
+        <article class="course-card" data-cat="data">
+          <a class="course-thumb" href="course-03.html" tabindex="-1" aria-hidden="true">
+            <img src="/IMAGES/courses/data-analyst-1200.webp" srcset="/IMAGES/courses/data-analyst-640.webp 640w, /IMAGES/courses/data-analyst-1200.webp 1200w" sizes="(max-width:760px) 92vw, 700px" width="1200" height="800" alt="Analyst comparing printed charts beside a laptop" loading="lazy">
+            <span class="art"><img src="/brand/covers/analyst.svg" width="320" height="180" alt="" loading="lazy"></span>
+            <span class="flag">Most popular</span>
+          </a>
+          <div class="course-body">
+            <div class="cat"><span>Data analytics</span><span class="mode">Self-paced</span></div>
+            <h3>How to Be a <span class="nb">Top-Notch</span> Data Analyst</h3>
+            <p>Excel, SQL, Power BI and Python, taught in the order employers ask for them, inside the loop an analyst actually runs: question, data, answer, decision.</p>
+            <div class="meta"><span><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg>10 modules</span><span><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>58 lessons</span><span><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>~10h + projects</span><span><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Capstone</span></div>
+            <div class="course-foot">
+              <span class="free">Modules 1 to 3 free</span>
+              <a class="btn btn-sm" href="course-03.html" aria-label="View details: How to Be a Top-Notch Data Analyst">View details</a>
+              <a class="btn btn-primary btn-sm" href="course-03-module-01.html" aria-label="Start free: How to Be a Top-Notch Data Analyst">Start free</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="course-card" data-cat="ai">
+          <a class="course-thumb" href="index.html#contact" tabindex="-1" aria-hidden="true">
+            <img src="/IMAGES/courses/ai-operations-1200.webp" srcset="/IMAGES/courses/ai-operations-640.webp 640w, /IMAGES/courses/ai-operations-1200.webp 1200w" sizes="(max-width:760px) 92vw, 580px" width="1200" height="800" alt="Man mapping out a process with sticky notes on a board" loading="lazy">
+            <span class="art"><img src="/brand/covers/ai.svg" width="320" height="180" alt="" loading="lazy"></span>
+          </a>
+          <div class="course-body">
+            <div class="cat"><span>AI</span><span class="mode">Cohort</span></div>
+            <h3>AI for Business Operations</h3>
+            <p>Pick the right process, take a baseline, put the human where the risk is, and prove the saving. No coding required.</p>
+            <div class="meta"><span><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg>8 modules</span><span><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>42 lessons</span><span><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>~7h 30m</span><span><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Capstone</span></div>
+            <div class="course-foot">
+              <span class="free">Not open yet</span>
+              <a class="btn btn-primary btn-sm" href="index.html#contact">Ask about this course</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="course-card" data-cat="client">
+          <a class="course-thumb" href="course-01.html" tabindex="-1" aria-hidden="true">
+            <img src="/IMAGES/courses/virtual-assistant-1200.webp" srcset="/IMAGES/courses/virtual-assistant-640.webp 640w, /IMAGES/courses/virtual-assistant-1200.webp 1200w" sizes="(max-width:760px) 92vw, 580px" width="1200" height="800" alt="Woman planning in a notebook beside a laptop" loading="lazy">
+            <span class="art"><img src="/brand/covers/va.svg" width="320" height="180" alt="" loading="lazy"></span>
+          </a>
+          <div class="course-body">
+            <div class="cat"><span>Virtual assistance</span><span class="mode">Self-paced</span></div>
+            <h3>The Assistant They Can't Replace</h3>
+            <p>The inbox, the calendar, the files, research, and running it as a real business. Built around the work AI hasn't automated.</p>
+            <div class="meta"><span><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg>10 modules</span><span><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>50 lessons</span><span><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>~10h</span><span><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Capstone</span></div>
+            <div class="course-foot">
+              <span class="free">Modules 1 to 3 free</span>
+              <a class="btn btn-sm" href="course-01.html" aria-label="View details: The Assistant They Can't Replace">View details</a>
+              <a class="btn btn-primary btn-sm" href="course-01-module-01.html" aria-label="Start free: The Assistant They Can't Replace">Start free</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="course-card" data-cat="client">
+          <a class="course-thumb" href="course-02.html" tabindex="-1" aria-hidden="true">
+            <img src="/IMAGES/courses/customer-support-1200.webp" srcset="/IMAGES/courses/customer-support-640.webp 640w, /IMAGES/courses/customer-support-1200.webp 1200w" sizes="(max-width:760px) 92vw, 580px" width="1200" height="800" alt="Support agent with a headset working at a laptop" loading="lazy">
+            <span class="art"><img src="/brand/covers/cs.svg" width="320" height="180" alt="" loading="lazy"></span>
+          </a>
+          <div class="course-body">
+            <div class="cat"><span>Customer support</span><span class="mode">Self-paced</span></div>
+            <h3>The Ticket That Doesn't Come Back</h3>
+            <p>The judgement AI can't fake: reading a policy, de-escalating a real complaint, and knowing when to bend the rules and when not to.</p>
+            <div class="meta"><span><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg>10 modules</span><span><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>50 lessons</span><span><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>~10h</span><span><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Capstone</span></div>
+            <div class="course-foot">
+              <span class="free">Modules 1 to 3 free</span>
+              <a class="btn btn-sm" href="course-02.html" aria-label="View details: The Ticket That Doesn't Come Back">View details</a>
+              <a class="btn btn-primary btn-sm" href="course-04-module-01.html" aria-label="Start free: The Ticket That Doesn't Come Back">Start free</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="course-card" data-cat="security">
+          <a class="course-thumb is-art" href="course-cyber.html" tabindex="-1" aria-hidden="true">
+            <img src="/brand/covers/cyber.svg" width="320" height="180" alt="" loading="lazy">
+          </a>
+          <div class="course-body">
+            <div class="cat"><span>Cyber security</span><span class="mode">Self-paced</span></div>
+            <h3>Cyber Security Fundamentals</h3>
+            <p>Built on real situations: your phone, your money, your small business. No technical background needed. Module 1 is ready now and the rest are being written.</p>
+            <div class="meta"><span><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg>8 modules planned</span><span><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg>Beginner</span><span><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Capstone</span></div>
+            <div class="course-foot">
+              <span class="free">Module 1 free</span>
+              <a class="btn btn-sm" href="course-cyber.html" aria-label="View details: Cyber Security Fundamentals">View details</a>
+              <a class="btn btn-primary btn-sm" href="course-cyber-module-01.html" aria-label="Start free: Cyber Security Fundamentals">Start free</a>
+            </div>
+          </div>
+        </article>
       </div>
-      <div class="fmt-card">
-        <div class="fmt-name">Weekly sessions</div>
-        <div class="fmt-desc">Spread learning across weeks. Less disruption and more time to apply skills.</div>
+      <p class="empty" id="courseEmpty" role="status" hidden>No course matches that. Try "Excel", "AI" or "support", or choose All.</p>
+    </div>
+  </section>
+
+  <section class="sec formats-sec" id="how">
+    <div class="wrap">
+      <h2>From first lesson to finished capstone</h2>
+      <p class="sec-sub">Three steps, whether you are learning alone or with your team.</p>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <h3>Try the first modules free</h3>
+          <p>Open any course without a card or an account. Do the real exercises and see whether the teaching suits you.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <h3>Sign in to keep going</h3>
+          <p>A free account saves your progress, your drill answers and your files, and opens the later modules.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <h3>Finish a real capstone</h3>
+          <p>End with a project built on a real business situation, so you can show what you can do.</p>
+        </div>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="pricing-sec" id="pricing">
-  <div class="wrap">
-    <div class="sec-kicker">Access &amp; Pricing</div>
-    <h2>Start free, unlock the full track when ready</h2>
-    <p class="sec-sub">Every learner starts with real hands-on modules at zero cost. Upgrade when you are ready for Modules 4&ndash;10, capstone review, and certification.</p>
-    <div class="pricing-grid">
-      <div class="price-card">
-        <div class="price-tier">Free Preview</div>
-        <div class="price-val">$0</div>
-        <p class="price-desc">Experience the teaching style and real exercises before committing.</p>
-        <ul class="price-list">
-          <li>First 3 modules of each core track open immediately</li>
-          <li>Hands-on workplace drills and guided walkthroughs</li>
-          <li>Free learner account to save progress across devices</li>
-          <li>Access to the Data Diaries With Dee community</li>
-        </ul>
-        <a href="emberlern.html" class="btn-brand">Start Free in Portal &rarr;</a>
-      </div>
-      <div class="price-card pro">
-        <div class="price-tier">Full Track &amp; Cohort Access</div>
-        <div class="price-val">Full Unlock</div>
-        <p class="price-desc">Complete the full curriculum, ship a portfolio capstone, and earn your certificate.</p>
-        <ul class="price-list">
-          <li>All remaining modules (4&ndash;10) unlocked with lifetime access</li>
-          <li>Real-world Capstone Project submission &amp; structured rubric</li>
-          <li>Completion certificate + community mentorship cohort</li>
-          <li>Supports Mobile Money (MTN MoMo / Telecel) &amp; Card checkout</li>
-        </ul>
-        <a href="login.html" class="btn-primary">Create Account to Unlock &rarr;</a>
+    <div class="wrap">
+      <div class="sec-head"><h2>Built to be used, not just finished</h2></div>
+      <div class="how">
+        <article class="feat">
+          <span class="fi"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg></span>
+          <h3>A drill at the end of every module</h3>
+          <p>More than a quiz. A real task with a messy file: nine planted problems to find, eight business questions to answer in SQL, a dashboard to build and then defend.</p>
+        </article>
+        <article class="feat">
+          <span class="fi"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg></span>
+          <h3>One dataset, all the way through</h3>
+          <p>The file you clean in one module is the one you query and visualise in the next. You build one thing across the course, not ten disconnected exercises.</p>
+        </article>
+        <article class="feat">
+          <span class="fi"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg></span>
+          <h3>A checklist you keep</h3>
+          <p>Each module closes with a one-page reference: the steps, the shortcuts, the mistakes to watch for. Print it, pin it, use it at work.</p>
+        </article>
+        <article class="feat">
+          <span class="fi"><svg class="ico" aria-hidden="true"><use href="#i-route"/></svg></span>
+          <h3>Three paces, one spine</h3>
+          <p>Twelve weeks with primers if you're starting cold, six to eight self-paced if you're working, or an eight-week cohort using your own team's files. Nobody gets a cut-down version.</p>
+        </article>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="cfaq-sec" id="course-faq">
-  <div class="wrap">
-    <div class="sec-kicker">Course FAQ</div>
-    <h2>Common questions about the Academy</h2>
-    <p class="sec-sub">Everything you need to know before starting Module 1.</p>
-    <div class="cfaq-list">
-      <details class="cfaq-item" open>
-        <summary>How much of each course can I try for free?</summary>
-        <p>The first 3 modules of our core tracks are completely free with no card required. You can read the lessons, work through the practical drills, and decide if the track fits your goals before unlocking Modules 4&ndash;10 and the capstone.</p>
-      </details>
-      <details class="cfaq-item">
-        <summary>Do I need prior coding or data experience to start?</summary>
-        <p>No. Every track is designed from first principles for beginners and career switchers while remaining practical enough for working professionals.</p>
-      </details>
-      <details class="cfaq-item">
-        <summary>How is my progress and capstone work saved?</summary>
-        <p>Sign in with Email or Google inside the Emberlern portal to mark modules complete and submit drill/capstone answers. Your progress syncs automatically to your learner account.</p>
-      </details>
-      <details class="cfaq-item">
-        <summary>Can my company enrol a whole team?</summary>
-        <p>Yes. We run tailored cohorts and corporate workshops in Accra and online across Africa. Reach out via the main site contact form for team seats or custom facilitation.</p>
-      </details>
+  <section class="sec why-sec">
+    <div class="wrap teach">
+      <img src="/IMAGES/gallery-11.jpg" width="480" height="672" alt="Dee teaching a hands-on session with young learners" loading="lazy">
+      <div>
+        <h2>Why the analyst course runs in this order</h2>
+        <p>I teach the way I wish I'd been taught: <strong>one idea at a time, with a file open in front of you.</strong> The running order isn't my opinion. I took an analysis of 328 real data analyst job descriptions and taught the most-demanded skills first.</p>
+        <div class="bars" role="img" aria-label="Share of 328 analyst job ads asking for each skill: Excel 81%, SQL 60%, Power BI 43%, Python 41%.">
+          <div class="bar-row"><span>Excel</span><i style="--w:81%"></i><b>81%</b></div>
+          <div class="bar-row"><span>SQL</span><i style="--w:60%"></i><b>60%</b></div>
+          <div class="bar-row"><span>Power BI</span><i style="--w:43%"></i><b>43%</b></div>
+          <div class="bar-row"><span>Python</span><i style="--w:41%"></i><b>41%</b></div>
+        </div>
+        <p class="note">Share of 328 analyst job ads asking for each skill. Communication showed up in 27%, more than three times as often as data visualisation, which is why it gets a module of its own.</p>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="portal-band">
-  <div class="wrap">
-    <h2>Anyone can watch a tutorial. You came here to get good.</h2>
-    <p>Step straight into the Emberlern learning portal to start your first free modules, or talk to our team about custom training.</p>
-    <div class="cta-row">
-      <a href="emberlern.html" class="btn-primary">Go to Emberlern Learning Portal &rarr;</a>
-      <a href="index.html#contact" class="btn-ghost">Request Corporate Training</a>
+  <section class="sec" id="pricing">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Start free, unlock the full course when ready</h2>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3>Free preview</h3>
+          <div class="price-val">$0</div>
+          <ul class="price-list">
+            <li>First 3 modules of each core course, open immediately</li>
+            <li>Hands-on workplace drills and guided walkthroughs</li>
+            <li>Free learner account to save progress across devices</li>
+            <li>Access to the Data Diaries With Dee community</li>
+          </ul>
+          <a href="#courses" class="btn btn-primary">Choose a course</a>
+        </div>
+        <div class="price-card pro">
+          <h3>Full course and cohort access</h3>
+          <div class="price-val">Full unlock</div>
+          <ul class="price-list">
+            <li>All remaining modules with lifetime access</li>
+            <li>Capstone project submission and structured rubric</li>
+            <li>Completion certificate and community mentorship cohort</li>
+            <li>Mobile Money (MTN MoMo, Telecel) and card checkout</li>
+          </ul>
+          <a href="/login" class="btn btn-white">Create an account</a>
+        </div>
+      </div>
+      <div class="teams">
+        <div>
+          <h3>Training a team?</h3>
+          <p>We run these programmes live for organisations in Accra and online.</p>
+          <a class="btn" href="/corporate-data-training-ghana">See corporate training</a>
+        </div>
+        <dl>
+          <div><dt>On-site</dt><dd>Our facilitators come to your office.</dd></div>
+          <div><dt>Virtual live</dt><dd>Zoom or Google Meet, for remote teams.</dd></div>
+          <div><dt>Intensive sprint</dt><dd>One or more full days of focused training.</dd></div>
+          <div><dt>Weekly sessions</dt><dd>Spread over weeks, with time to apply it.</dd></div>
+        </dl>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <section class="sec faq-sec" id="faq">
+    <div class="wrap">
+      <h2>The things people ask before starting</h2>
+      <div class="faq">
+        <details class="q">
+          <summary>How much can I try for free?<span class="caret"></span></summary>
+          <div class="a">The first three modules of each core course are open with no card and no account. Read the lessons, do the drills, then decide. In Cyber Security, module 1 is ready now.</div>
+        </details>
+        <details class="q">
+          <summary>Do I need any experience to start?<span class="caret"></span></summary>
+          <div class="a">No. The analyst course assumes you can open a spreadsheet and type in a cell, and nothing beyond that. Every module opens with a short primer covering the knowledge it assumes, which you can skip if you already have it.</div>
+        </details>
+        <details class="q">
+          <summary>Why is Excel taught before SQL and Python?<span class="caret"></span></summary>
+          <div class="a">Because that is the order employers ask for them in. Across 328 analyst job descriptions, Excel appeared in 81%, SQL in 60%, Power BI in 43% and Python in 41%. If you stop halfway through the course you have still learned the two things you are most likely to be tested on.</div>
+        </details>
+        <details class="q">
+          <summary>What software do I need?<span class="caret"></span></summary>
+          <div class="a">For the analyst course: Excel or Google Sheets, Power BI Desktop, and Python. All three are free to use for the course, and the sample database is hosted, so there is nothing to install to follow the SQL modules.</div>
+        </details>
+        <details class="q">
+          <summary>How long does it take?<span class="caret"></span></summary>
+          <div class="a">It depends which track you take. Twelve weeks at three hours a week if you are starting cold, six to eight weeks self-paced if you already work with data, or a fixed eight-week cohort for teams. Same lessons in all three, different pacing and assessment.</div>
+        </details>
+        <details class="q">
+          <summary>Is the AI course only for technical people?<span class="caret"></span></summary>
+          <div class="a">No, and it involves no coding. It is aimed at whoever owns a process that is eating the week. The hard parts are choosing the right process, measuring a baseline before you build, and deciding where a human stays in the loop.</div>
+        </details>
+        <details class="q">
+          <summary>How are my progress and capstone saved?<span class="caret"></span></summary>
+          <div class="a">Sign in with email or Google to mark modules complete and submit your drill and capstone work. Your progress follows your account to any device.</div>
+        </details>
+        <details class="q">
+          <summary>Do I get feedback on the capstone?<span class="caret"></span></summary>
+          <div class="a">On the all-access and team plans, yes, marked against the published rubric. On a single course you get the rubric and the worked example, and you can mark it yourself.</div>
+        </details>
+        <details class="q">
+          <summary>Can my company enrol a whole team?<span class="caret"></span></summary>
+          <div class="a">Yes. We run tailored cohorts and corporate workshops in Accra and online across Africa. <a href="/#contact">Send us a message</a> about team seats or a custom programme.</div>
+        </details>
+        <details class="q">
+          <summary>What if it isn't for me?<span class="caret"></span></summary>
+          <div class="a">Email within 30 days and we will refund you, no forms and no questions. The first three modules are free, so try those before you buy and you probably will not need to.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <img src="/IMAGES/gallery-1.jpg" width="800" height="533" alt="Data analytics training graduates holding their certificates" loading="lazy">
+      <div>
+        <h2>The first three modules are free. Do the drill, then decide.</h2>
+        <p>Work through them, attempt the drill, and judge the teaching on the result rather than on this page.</p>
+        <div class="actions">
+          <a class="btn btn-white" href="course-03-module-01.html">Start data analytics</a>
+          <a class="btn btn-ghost-w" href="#courses">See all courses</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
 
 <footer class="sf">
   <div class="sf-in">
@@ -654,7 +372,7 @@
         <h3>Learn</h3>
         <ul>
           <li><a href="/courses">Courses</a></li>
-          <li><a href="/emberlern">Emberlern portal</a></li>
+          <li><a href="/account">My courses</a></li>
           <li><a href="/#workshops">Live training</a></li>
           <li><a href="/#mentorship">Mentorship</a></li>
         </ul>
@@ -695,14 +413,33 @@
 </footer>
 
 <script>
-  const ham = document.getElementById('hamburger');
-  const mob = document.getElementById('mobile-menu');
-  if (ham && mob) {
-    ham.addEventListener('click', () => {
-      const open = mob.classList.toggle('open');
-      ham.setAttribute('aria-expanded', open);
+  // Catalogue: category buttons and search
+  (function () {
+    var cards = Array.from(document.querySelectorAll('.course-card'));
+    var tabs = Array.from(document.querySelectorAll('.tab'));
+    var search = document.getElementById('courseSearch'), empty = document.getElementById('courseEmpty');
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var cat = 'all';
+    function apply() {
+      var q = search.value.trim().toLowerCase(), shown = 0;
+      cards.forEach(function (card) {
+        var was = card.hidden;
+        card.hidden = !((cat === 'all' || card.dataset.cat === cat) && card.textContent.toLowerCase().includes(q));
+        if (card.hidden) return;
+        shown++;
+        if (was && !calm) card.animate([{ opacity: 0, translate: '0 14px' }, { opacity: 1, translate: '0 0' }], { duration: 320, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+      });
+      empty.hidden = shown > 0;
+    }
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        cat = tab.dataset.cat;
+        tabs.forEach(function (t) { t.classList.toggle('on', t === tab); t.setAttribute('aria-pressed', t === tab); });
+        apply();
+      });
     });
-  }
+    search.addEventListener('input', apply);
+  })();
 </script>
 <script src="/auth.js" defer></script>
 </body>

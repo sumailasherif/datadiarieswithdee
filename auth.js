@@ -245,7 +245,7 @@
     var inner = el('div', { class: 'dd-fn-inner' });
 
     var left = el('div', { class: 'dd-fn-left' });
-    left.appendChild(el('a', { class: 'dd-fn-link', href: '/emberlern' }, '\u2190 Portal'));
+    left.appendChild(el('a', { class: 'dd-fn-link', href: '/courses' }, '\u2190 Portal'));
     left.appendChild(el('span', { class: 'dd-fn-title' }, courseMeta.title));
     left.appendChild(el('span', { class: 'dd-fn-badge' }, unitLabel));
     inner.appendChild(left);
@@ -452,7 +452,7 @@
       saveDone();
       if (current < sections.length - 1) { showStep(current + 1, true); }
       else if (routeIdx >= 0 && routeIdx < routes.length - 1) { location.href = routes[routeIdx + 1]; }
-      else { location.href = '/emberlern'; }
+      else { location.href = '/courses'; }
     };
 
     showStep(current, false);
@@ -495,7 +495,7 @@
     var next = encodeURIComponent(location.pathname + location.search);
     var a = el('a', { class: 'dd-btn', href: '/login?next=' + next }, 'Sign in or create account');
     var wrap = el('p', { style: 'margin-top:18px' }); wrap.appendChild(a); g.appendChild(wrap);
-    var b = el('p', { style: 'margin-top:14px;font-size:14px' }); b.appendChild(el('a', { href: '/emberlern' }, '\u2190 Back to courses')); g.appendChild(b);
+    var b = el('p', { style: 'margin-top:14px;font-size:14px' }); b.appendChild(el('a', { href: '/courses' }, '\u2190 Back to courses')); g.appendChild(b);
     document.body.appendChild(g);
   }
 

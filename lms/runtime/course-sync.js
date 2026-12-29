@@ -13,7 +13,7 @@ export const COURSES_CATALOG = {
     trackEyebrow: "Course 01 · Executive Operations Track",
     courseTitle: "The Assistant They Can't Replace",
     badgeLabel: "Free Preview",
-    portalHref: "/emberlern",
+    portalHref: "/courses",
     capstoneHref: "/course-01-capstone",
     themeLabel: "Warm Amber",
     references: [
@@ -50,7 +50,7 @@ export const COURSES_CATALOG = {
     trackEyebrow: "Course 02 · Customer Operations Track",
     courseTitle: "The Ticket That Doesn't Come Back",
     badgeLabel: "Free Preview",
-    portalHref: "/emberlern",
+    portalHref: "/courses",
     capstoneHref: "/course-02-capstone",
     themeLabel: "Royal Cobalt",
     references: [
@@ -86,7 +86,7 @@ export const COURSES_CATALOG = {
     trackEyebrow: "Course 03 · Data Analytics Track",
     courseTitle: "How to Be a Top-Notch Data Analyst",
     badgeLabel: "Free Preview",
-    portalHref: "/emberlern",
+    portalHref: "/courses",
     capstoneHref: "/course-03-capstone",
     themeLabel: "Savanna Crimson",
     references: [
@@ -123,7 +123,7 @@ export const COURSES_CATALOG = {
     trackEyebrow: "Course 04 · Customer Support Foundations",
     courseTitle: "The Ticket That Doesn't Come Back (Core)",
     badgeLabel: "Free Preview",
-    portalHref: "/emberlern",
+    portalHref: "/courses",
     capstoneHref: "/course-04-capstone",
     themeLabel: "Forest Teal",
     references: [
@@ -151,7 +151,7 @@ export const COURSES_CATALOG = {
     trackEyebrow: "Cyber Security · Foundations Track",
     courseTitle: "Cyber Security Fundamentals",
     badgeLabel: "Free Preview",
-    portalHref: "/emberlern",
+    portalHref: "/courses",
     capstoneHref: "/course-cyber-capstone",
     themeLabel: "Electric Violet",
     references: [
@@ -268,6 +268,10 @@ export function loadCourseStore(courseId = "course-03") {
         submissionsByModule:
           parsed.submissionsByModule && typeof parsed.submissionsByModule === "object"
             ? parsed.submissionsByModule
+            : {},
+        taskChecksByLessonId:
+          parsed.taskChecksByLessonId && typeof parsed.taskChecksByLessonId === "object"
+            ? parsed.taskChecksByLessonId
             : {},
         quizResults: parsed.quizResults && typeof parsed.quizResults === "object" ? parsed.quizResults : {},
         updatedAt: parsed.updatedAt || new Date().toISOString(),
@@ -389,7 +393,7 @@ export function escapeHtml(str) {
 
 function buildRailItems(courseId = "course-03") {
   const cfg = getCourseConfig(courseId);
-  const firstHref = cfg.modules[0] ? `${cfg.modules[0].href}#drill` : "/emberlern";
+  const firstHref = cfg.modules[0] ? `${cfg.modules[0].href}#drill` : "/courses";
   return [
     {
       id: "home",
@@ -401,7 +405,7 @@ function buildRailItems(courseId = "course-03") {
       id: "learning",
       label: "Access my learning",
       shortLabel: "Learning",
-      href: "/emberlern",
+      href: "/account",
       icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 8l10-5 10 5-10 5-10-5z"/><path d="M6 10.5V16c0 1.8 2.7 3 6 3s6-1.2 6-3v-5.5"/></svg>',
     },
     {
@@ -414,7 +418,7 @@ function buildRailItems(courseId = "course-03") {
     {
       id: "projects",
       label: "Projects",
-      href: cfg.capstoneHref || "/emberlern",
+      href: cfg.capstoneHref || "/courses",
       icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 7h6l2 2h10v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>',
     },
     {
@@ -495,7 +499,7 @@ export function renderLessonHeader({ place, title, intro = "", jumpLabel, target
 
 export function renderReminderCard(leadLabel, highlightedBody) {
   const formatted = escapeHtml(highlightedBody)
-    .replace(/\[\[([^\]]+)\]\]/g, '<span class="lms-kw-chip">$1</span>')
+    .replace(/\[\[([^\]]+)\]\]/g, '<mark>$1</mark>')
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
   return `
     <div class="lms-reminder-wrap">
@@ -1343,7 +1347,7 @@ export function buildModuleCheckpointData({
   nextModule = null,
   modCompleted = false,
   modPercent = 0,
-  portalHref = "/emberlern",
+  portalHref = "/courses",
 }) {
   const media = COURSE_CHECKPOINT_MEDIA[courseId] || COURSE_CHECKPOINT_MEDIA["course-03"];
   const code = (modMeta && modMeta.code) || "Module";

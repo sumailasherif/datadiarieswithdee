@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs><pattern id="d" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#fff" opacity=".16"/></pattern></defs><rect width="320" height="180" fill="#162f82"/><rect width="320" height="180" fill="url(#d)"/>
-      <circle cx="30" cy="14" r="70" fill="#4b5085" opacity=".28"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs><pattern id="d" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#fff" opacity=".16"/></pattern></defs><rect width="320" height="180" fill="#202943"/><rect width="320" height="180" fill="url(#d)"/>
+      <circle cx="30" cy="14" r="70" fill="#a96347" opacity=".28"/>
       <path d="M62 44h118a12 12 0 0 1 12 12v40a12 12 0 0 1-12 12H98l-22 18v-18H62a12 12 0 0 1-12-12V56a12 12 0 0 1 12-12z" fill="#fff"/>
-      <path d="M70 66h94M70 80h66" stroke="#c9ccff" stroke-width="6" stroke-linecap="round"/>
-      <path d="M158 84h100a12 12 0 0 1 12 12v32a12 12 0 0 1-12 12h-12v16l-20-16h-68a12 12 0 0 1-12-12V96a12 12 0 0 1 12-12z" fill="#4b5085" stroke="#fff" stroke-width="3"/>
-      <circle cx="208" cy="112" r="15" fill="#fff"/><path d="M200 112l6 6 11-12" fill="none" stroke="#162f82" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <path d="M70 66h94M70 80h66" stroke="#d9a58d" stroke-width="6" stroke-linecap="round"/>
+      <path d="M158 84h100a12 12 0 0 1 12 12v32a12 12 0 0 1-12 12h-12v16l-20-16h-68a12 12 0 0 1-12-12V96a12 12 0 0 1 12-12z" fill="#a96347" stroke="#fff" stroke-width="3"/>
+      <circle cx="208" cy="112" r="15" fill="#fff"/><path d="M200 112l6 6 11-12" fill="none" stroke="#202943" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>

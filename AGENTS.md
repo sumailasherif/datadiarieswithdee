@@ -24,15 +24,16 @@
 
 ## Brand Kit (Mandatory)
 - **Source of truth:** [Brand Guidelines v1.0](https://docs.google.com/document/d/1VqUmD88KNLf1D8-oSfCaMvxQh5WjbIcrjjY2ILigwkk/edit). Electric blue `#1b23e6` is retired. Do not use blue gradients or glows.
-- **Main site** (home, `courses.html`, about, FAQ, training pages): Deep Blue `#162f82`, Midnight `#060a3d`, white, Mist `#f4f5ff`, Periwinkle `#c9ccff`, Slate `#4b5085`, Line `#d9dcf2`.
-- **Emberlern** (portal, login, account, all course pages): Ink `#202943` for navigation and heroes, Paper `#f5f2ec` ground, Terracotta `#a96347` for buttons and progress, Dark Terracotta `#96523a` for links and small text, Clay `#d9a58d` accents on Ink, Stone Grey `#41495b`, Sand `#e5e1da` borders.
+- **Main site** (home, about, FAQ, training pages): Deep Blue `#162f82`, Midnight `#060a3d`, white, Mist `#f4f5ff`, Periwinkle `#c9ccff`, Slate `#4b5085`, Line `#d9dcf2`.
+- **Emberlern** (`courses.html`, login, account, all course pages): Ink `#202943` for navigation and heroes, Paper `#f5f2ec` ground, Terracotta `#a96347` for buttons and progress, Dark Terracotta `#96523a` for links and small text, Clay `#d9a58d` accents on Ink, Stone Grey `#41495b`, Sand `#e5e1da` borders.
 - **Type:** Plus Jakarta Sans for everything, JetBrains Mono for short labels and code. Both are self-hosted in `brand/fonts/`.
 - **Name:** "The Data Diaries With Dee" on first use, then "Data Diaries With Dee". Never "DataDiarieswithDee" or "Data With Dee" outside web addresses and handles.
 - **Shared files:** brand tokens and motion CSS live in `brand/brand.css`, behaviour in `brand/motion.js`. The other stylesheets in `brand/` apply the kit over each page's inline styles, so change colours there.
 - **Main site shared parts:** the header and footer styles, and the infinity gallery (`.ig`), live in `brand/site.css` and `brand/site.js`. Use the gallery for sets of pictures. It moves only when the visitor moves it. Do not add auto-scrolling marquees. The one exception is the home page hero photo, which changes every 5 seconds. Inside these pages use `<div role="navigation">`, not a second `<nav>`, because page styles pin every `<nav>` to the top.
 - **Smooth scroll:** `brand/motion.js` starts it (`setUpGlide`, library in `brand/lenis.min.js`) on every main and course page. Never load a second copy. Add `data-no-glide` to `<html>` on a page that must handle the wheel itself.
 - **Impact gallery page:** `gallery.html` holds the pictures: live session flyers in the carousel (`#live-sessions`), photos in the list below it; `brand/gallery.js` and `brand/gallery.css` show it as a floating space or a grid. To add a photo, add one `<li>`; to add a flyer, add one `.ig-item` there and on the home page. Always give the real `width` and `height`.
-- **Menu bar:** the floating rounded bar is styled once in `brand/site.css` for every main page. Emberlern and course pages keep their own headers.
+- **Courses page:** `courses.html` with `brand/courses.css` is the one landing page for every course. `emberlern.html` only forwards to it. Do not add a second catalogue.
+- **Menu bar:** the floating rounded bar is styled once in `brand/site.css` for every main page. The courses page uses the same bar in Ink (`brand/courses.css`). Login, account and course pages keep their own headers.
 - **No coloured edges:** never put a thick coloured line down the left side of a card, quote or list. Use spacing, a plain border or a background instead.
 - **Motion:** reuse the shared motion layer instead of adding one-off animations, and keep it off for `prefers-reduced-motion`.
 
