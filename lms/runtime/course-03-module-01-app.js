@@ -29,6 +29,8 @@ import {
 } from "./course-sync.js";
 import { layoutProse, renderFlipCards, withNames } from "./lesson-layout.js";
 import { layoutMilestone, rememberOpenBars, renderBar, renderMilestonePage } from "./milestone-page.js";
+import { rememberOutline, renderCourseOutline, renderLockedGate } from "./course-outline.js";
+import { LESSON_PHOTOS, PHOTOS, renderPhoto } from "../content/photos.js";
 import {
   buildSubModules,
   explainCompletionLock,
@@ -46,7 +48,7 @@ import { createSubmission } from "./submission.js";
 const MODULE_ID = "course-03-module-01";
 const TRACK = COURSE_03_TRACK;
 const MOD_META = getModuleMeta(MODULE_ID);
-const { nextModule: NEXT_MODULE } = getAdjacentModules(MODULE_ID);
+const { prevModule: PREV_MODULE, nextModule: NEXT_MODULE } = getAdjacentModules(MODULE_ID);
 
 const ACTIVITIES_LESSON = getActivitiesLesson(MODULE_ID);
 const ACTIVITIES_LINK = { id: ACTIVITIES_LESSON.id, anchor: ACTIVITIES_LESSON.anchor, title: ACTIVITIES_LESSON.title };
@@ -774,10 +776,12 @@ function initCourseApp() {
   function renderReadingPage(lesson) {
     return `
       ${renderBanner(lesson)}
+      ${lesson === LESSONS[0] ? renderPhoto(PHOTOS[MODULE_ID], { first: true }) : ""}
       ${renderTasks(lesson)}
       ${renderHookIntro(lesson)}
       ${renderVideoEmbed(lesson)}
       ${renderCaseStudy(lesson.caseStudy)}
+      ${renderPhoto(LESSON_PHOTOS[MODULE_ID][lesson.anchor.slice(1)])}
       ${renderPillars(lesson.pillars)}
       ${renderAside(lesson.asideNote)}
       ${renderOutcomes(lesson.outcomes)}
@@ -1186,7 +1190,7 @@ function initCourseApp() {
            </div>`
       : "";
 
-    return `
+    const currentHtml = `
       <div class="lms-module-group" data-open="${state.sidebarModuleOpen ? "true" : "false"}">
         <button type="button" class="lms-module-trigger" data-toggle-module="${CURRENT_MODULE.id}" aria-expanded="${state.sidebarModuleOpen ? "true" : "false"}">
           <span class="lms-module-trigger-meta">
@@ -1196,13 +1200,13 @@ function initCourseApp() {
           <span class="lms-module-chevron" aria-hidden="true"></span>
         </button>
         ${moduleBodyHtml}
-      </div>
-      ${nextCard}
-    `;
+      </div>`;
+    return `${renderCourseOutline({ courseId: "course-03", moduleId: MODULE_ID, store, currentHtml })}${nextCard}`;
   }
 
   function render() {
     const restoreOpenBars = rememberOpenBars(root);
+    const restoreOutline = rememberOutline(root);
     const lesson = LESSONS.find((l) => l.id === state.activeLessonId) || LESSONS[0];
     const metrics = getProgressMetrics();
 
@@ -1274,7 +1278,7 @@ function initCourseApp() {
 
         <main class="lms-main">
           ${anchorSentinels}
-          <article class="lms-reading-column"${isMilestone ? " data-milestone" : ""} data-active-lesson="${lesson.anchor}">
+          ${!isModuleUnlocked(store, MODULE_ID) ? renderLockedGate({ courseId: "course-03", modMeta: MOD_META, prevModule: PREV_MODULE }) : `<article class="lms-reading-column"${isMilestone ? " data-milestone" : ""} data-active-lesson="${lesson.anchor}">
             ${
               isMilestone
                 ? renderMilestonePage({
@@ -1314,11 +1318,12 @@ function initCourseApp() {
                 : ""
             }
             ${renderPager(lesson)}
-          </article>
+          </article>`}
         </main>
       </div>
     `;
     restoreOpenBars();
+    restoreOutline();
     submission.paint();
     if (!isModuleCompleted(store, MODULE_ID)) markCompletionLock(root, pendingChecks(SUB_GROUPS, store));
   }

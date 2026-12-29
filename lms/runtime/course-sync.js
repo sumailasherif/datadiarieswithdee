@@ -68,6 +68,8 @@ export const COURSES_CATALOG = {
       },
     ],
     modules: [
+      // Module 01 is shared with Course 04, so its page and its progress live there. See readSharedModule.
+      { id: "course-04-module-01", code: "Module 01", title: "What a Support Rep Is Paid to Do", href: "/course-04-module-01", xp: 550 },
       { id: "course-02-module-02", code: "Module 02", title: "The Ticket Queue", href: "/course-02-module-02", xp: 600 },
       { id: "course-02-module-03", code: "Module 03", title: "The Angry Customer", href: "/course-02-module-03", xp: 600 },
       { id: "course-02-module-04", code: "Module 04", title: "Choosing and Using Support Channels", href: "/course-02-module-04", xp: 600 },
@@ -196,6 +198,43 @@ export function applyCourseTheme(courseId = "course-03") {
   document.body.setAttribute("data-course", resolved);
 }
 
+/* Every course opens with a Welcome module at /<courseId>-welcome (words in lms/content/welcome.js).
+   It comes before Module 01 but is not one of the course's modules, so it never changes the module
+   count, the points or the certificate. */
+export const welcomeIdOf = (courseId) => `${courseId}-welcome`;
+export const isWelcomeModule = (moduleId) => /-welcome$/.test(String(moduleId || ""));
+
+export function getWelcomeMeta(courseId = "course-03") {
+  const id = welcomeIdOf(courseId);
+  return { id, code: "Welcome", title: "Start Here", href: `/${id}`, xp: 0, isWelcome: true };
+}
+
+const getSequence = (courseId) => [getWelcomeMeta(courseId), ...getCourseConfig(courseId).modules];
+
+/* Course 02 and Course 04 share Module 01 and the same Welcome. */
+const SHARED_WITH = { "course-02": "course-04", "course-04": "course-02" };
+const SHARED_MODULE_ID = "course-04-module-01";
+
+function readTwinStore(courseId) {
+  const twin = SHARED_WITH[courseId];
+  if (!twin) return null;
+  try {
+    return JSON.parse(window.localStorage.getItem(getStorageKey(twin)));
+  } catch {
+    return null; // nothing saved yet
+  }
+}
+
+function readSharedCompletions(courseId) {
+  const twin = SHARED_WITH[courseId];
+  const raw = readTwinStore(courseId);
+  const done = Array.isArray(raw?.completedModules) ? raw.completedModules : [];
+  return [
+    ...(done.includes(welcomeIdOf(twin)) ? [welcomeIdOf(courseId)] : []),
+    ...(done.includes(SHARED_MODULE_ID) ? [SHARED_MODULE_ID] : []),
+  ];
+}
+
 /* The demo pass (auth.js) opens every module and keeps its own progress, apart from real progress. */
 export function isDemo() {
   try {
@@ -210,30 +249,29 @@ export function getStorageKey(courseId = "course-03") {
 }
 
 export function getModuleIndex(moduleId, courseId = detectCourseIdFromModuleId(moduleId)) {
-  const cfg = getCourseConfig(courseId);
-  return cfg.modules.findIndex((m) => m.id === moduleId);
+  return getSequence(courseId).findIndex((m) => m.id === moduleId);
 }
 
 export function getModuleMeta(moduleId, courseId = detectCourseIdFromModuleId(moduleId)) {
-  const cfg = getCourseConfig(courseId);
-  return cfg.modules.find((m) => m.id === moduleId) || cfg.modules[0];
+  return getSequence(courseId).find((m) => m.id === moduleId) || getCourseConfig(courseId).modules[0];
 }
 
 export function getAdjacentModules(moduleId, courseId = detectCourseIdFromModuleId(moduleId)) {
-  const cfg = getCourseConfig(courseId);
-  const idx = cfg.modules.findIndex((m) => m.id === moduleId);
+  const seq = getSequence(courseId);
+  const idx = seq.findIndex((m) => m.id === moduleId);
+  // After the shared Module 01, the lessons continue in Course 02.
+  const sharedNext = moduleId === SHARED_MODULE_ID && courseId === "course-04" ? getCourseConfig("course-02").modules[1] : null;
   return {
     index: idx,
-    prevModule: idx > 0 ? cfg.modules[idx - 1] : null,
-    nextModule: idx >= 0 && idx < cfg.modules.length - 1 ? cfg.modules[idx + 1] : null,
+    prevModule: idx > 0 ? seq[idx - 1] : null,
+    nextModule: sharedNext || (idx >= 0 && idx < seq.length - 1 ? seq[idx + 1] : null),
   };
 }
 
 function defaultStore(courseId = "course-03") {
-  const firstMod = getCourseConfig(courseId).modules[0];
   return {
-    unlockedModules: firstMod ? [firstMod.id] : [],
-    completedModules: [],
+    unlockedModules: [],
+    completedModules: readSharedCompletions(courseId),
     completedLessonsByModule: {},
     notesByLessonId: {},
     lastVisitedByModule: {},
@@ -245,16 +283,16 @@ function defaultStore(courseId = "course-03") {
 
 export function loadCourseStore(courseId = "course-03") {
   const key = getStorageKey(courseId);
-  const firstMod = getCourseConfig(courseId).modules[0];
   try {
     const raw = window.localStorage.getItem(key);
     if (raw) {
       const parsed = JSON.parse(raw);
       const unlocked = Array.isArray(parsed.unlockedModules) ? parsed.unlockedModules : [];
-      if (firstMod && !unlocked.includes(firstMod.id)) unlocked.unshift(firstMod.id);
       return {
         unlockedModules: [...new Set(unlocked)],
-        completedModules: Array.isArray(parsed.completedModules) ? [...new Set(parsed.completedModules)] : [],
+        completedModules: [
+          ...new Set([...(Array.isArray(parsed.completedModules) ? parsed.completedModules : []), ...readSharedCompletions(courseId)]),
+        ],
         completedLessonsByModule:
           parsed.completedLessonsByModule && typeof parsed.completedLessonsByModule === "object"
             ? parsed.completedLessonsByModule
@@ -318,11 +356,21 @@ export function saveCourseStore(store, courseId = "course-03") {
 
 export function isModuleUnlocked(store, moduleId, courseId = detectCourseIdFromModuleId(moduleId)) {
   if (isDemo()) return true;
-  const cfg = getCourseConfig(courseId);
-  if (cfg.modules[0] && cfg.modules[0].id === moduleId) return true;
+  if (isWelcomeModule(moduleId)) return true;
   if (store.unlockedModules.includes(moduleId)) return true;
+  // Anyone who started the course before the Welcome module existed keeps their place.
+  // For the shared Module 01, starting either course counts.
+  if (getCourseConfig(courseId).modules[0]?.id === moduleId && (hasStartedCourse(store) || hasStartedCourse(readTwinStore(courseId)))) return true;
   const { prevModule } = getAdjacentModules(moduleId, courseId);
   return !!(prevModule && store.completedModules.includes(prevModule.id));
+}
+
+/* True once any lesson or module after the Welcome has been done. */
+export function hasStartedCourse(store) {
+  return (
+    (store?.completedModules || []).some((id) => !isWelcomeModule(id)) ||
+    Object.entries(store?.completedLessonsByModule || {}).some(([id, ids]) => !isWelcomeModule(id) && ids?.length > 0)
+  );
 }
 
 export function isModuleCompleted(store, moduleId) {
@@ -356,7 +404,7 @@ export function markModuleCompletedAndUnlockNext(
 export function celebrateModuleComplete(modMeta, nextModule) {
   window.DDMotion?.celebrate();
   window.DDMotion?.toast(
-    nextModule ? `${modMeta.code} complete. ${nextModule.code} is unlocked.` : `${modMeta.code} complete. You finished the course.`,
+    nextModule ? `${modMeta.isWelcome ? "Welcome module" : modMeta.code} complete. ${nextModule.code} is unlocked.` : `${modMeta.code} complete. You finished the course.`,
   );
 }
 

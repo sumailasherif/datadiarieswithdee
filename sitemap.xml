@@ -28,4 +28,20 @@
     <loc>https://datadiarieswithdee.vercel.app/gallery</loc>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://datadiarieswithdee.vercel.app/course-01-welcome</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://datadiarieswithdee.vercel.app/course-02-welcome</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://datadiarieswithdee.vercel.app/course-03-welcome</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://datadiarieswithdee.vercel.app/course-cyber-welcome</loc>
+    <priority>0.7</priority>
+  </url>
 </urlset>

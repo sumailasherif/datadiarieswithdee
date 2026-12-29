@@ -21,6 +21,8 @@
 
 - **Milestone pages and uploads:** `lms/runtime/milestone-page.js` draws every milestone and capstone; `lms/runtime/submission.js` handles the file box and the Submitted status. Files go to the private Supabase bucket `milestone-files` (section 4 of `supabase/schema.sql`). Show "Submitted" only after the account confirms it, and never show a score, because nothing is graded.
 - **Module activities:** the words live in `lms/content/activities.js`, 2 or 3 per module, five minutes or less each. Every new module needs an entry.
+- **Welcome modules:** every course starts with one (`course-XX-welcome.html`), drawn by `lms/runtime/welcome-page.js` and `lms/runtime/road-map.js`. The words live in `lms/content/welcome.js`. A new learner finishes it before Module 01 opens. It adds no points and is not counted in the course total. `course-02` and `course-04` share one Welcome and one Module 01.
+- **Lesson photos:** 3 or 4 per module: one at the top, one or two in later lessons (`LESSON_PHOTOS`, placed halfway down the text) and a small target or summit picture on the milestone. They are listed with their alt text in `lms/content/photos.js`, stored in `IMAGES/lessons/` as `-1200` and `-640` webp. Record the source of every new photo in `IMAGES/lessons/CREDITS.md`. Every new module needs a photo.
 
 ## Brand Kit (Mandatory)
 - **Source of truth:** [Brand Guidelines v1.0](https://docs.google.com/document/d/1VqUmD88KNLf1D8-oSfCaMvxQh5WjbIcrjjY2ILigwkk/edit). Electric blue `#1b23e6` is retired. Do not use blue gradients or glows.

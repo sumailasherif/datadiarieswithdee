@@ -46,8 +46,9 @@ function toQuestions(quiz) {
 
 /* Puts a Knowledge Check after the last lesson of each sub-module.
    Returns the new lesson list and the sidebar groups, or groups: null when the page has no sub-modules. */
-export function buildSubModules(moduleId, lessons, milestoneTitle) {
-  const subs = CONTENT[moduleId]?.subs;
+export const getSubs = (moduleId) => CONTENT[moduleId]?.subs || null;
+
+export function buildSubModules(moduleId, lessons, milestoneTitle, subs = getSubs(moduleId)) {
   if (!subs) return { lessons, groups: null };
   const byAnchor = new Map(lessons.map((l) => [l.anchor, l]));
   const placed = new Set();
@@ -98,6 +99,14 @@ export function explainCompletionLock(pending) {
   window.DDMotion?.toast(`Pass this Knowledge Check to finish the module: ${pending[0].subTitle}.`);
 }
 
+/* The small page icon on the left of every row: a sheet for lessons, a question mark for checks. */
+export const rowIcon = (isCheck) =>
+  `<svg class="lms-row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${
+    isCheck
+      ? '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.7-.9 1.4M12 16.5v.1"/>'
+      : '<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>'
+  }</svg>`;
+
 /* The collapsible list in the sidebar. Only the group in `openId` is open. */
 export function renderSubModules({ groups, openId, activeId, isDone, store }) {
   const row = (l) => {
@@ -109,9 +118,10 @@ export function renderSubModules({ groups, openId, activeId, isDone, store }) {
         <button type="button" class="lms-lesson-item"
           data-status="${active ? "active" : done ? "completed" : "upcoming"}" data-completed="${done}"
           data-select-lesson="${escapeHtml(l.id)}" data-select-anchor="${escapeHtml(l.anchor)}" ${active ? 'aria-current="page"' : ""}>
+          ${rowIcon(l.isCheck)}
           <span class="lms-lesson-state-icon" aria-hidden="true">${done ? "✓" : ""}</span>
           <span class="lms-lesson-item-text">
-            <span>${escapeHtml(l.isCheck ? "Knowledge Check" : l.title)}</span>
+            <span>${escapeHtml(l.isCheck ? "Knowledge Check" : l.menuTitle || l.title)}</span>
             <span class="lms-lesson-item-meta lms-tabular">${escapeHtml(meta.filter(Boolean).join(" · "))}</span>
             ${done ? '<span class="sm-sr">Completed</span>' : ""}
           </span>

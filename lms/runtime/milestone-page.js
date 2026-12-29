@@ -3,6 +3,7 @@
    Styles: "Milestone and capstone pages" in lms/styles/course-tokens.css.
    ========================================================================== */
 
+import { renderGoalPhoto } from "../content/photos.js";
 import { escapeHtml } from "./course-sync.js";
 import { layoutLesson, setFlipped } from "./lesson-layout.js";
 
@@ -94,6 +95,7 @@ export function renderMilestonePage({
     </ul>
 
     <section class="ms-card ms-nutshell" aria-labelledby="ms-nutshell-title">
+      ${showSubmission ? renderGoalPhoto(moduleId) : ""}
       <h2 id="ms-nutshell-title">In a nutshell…</h2>
       <ul>
         <li><span data-submission-count>0</span>/1 mandatory</li>

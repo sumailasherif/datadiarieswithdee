@@ -18,6 +18,7 @@ import {
   getStorageKey,
   isModuleCompleted,
   isModuleUnlocked,
+  isWelcomeModule,
   loadCourseStore,
   celebrateModuleComplete,
   markModuleCompletedAndUnlockNext,
@@ -43,9 +44,13 @@ import {
   renderKnowledgeCheck,
   renderRecapCards,
   renderSubModules,
+  rowIcon,
 } from "./sub-modules.js";
 import { getActivitiesLesson, renderActivitiesPage } from "./activities-page.js";
 import { createSubmission } from "./submission.js";
+import { rememberOutline, renderCourseOutline, renderLockedGate } from "./course-outline.js";
+import { getWelcomeLessons, getWelcomeSubs, listenForWelcome, paintRoadMap, renderWelcomePage } from "./welcome-page.js";
+import { LESSON_PHOTOS, PHOTOS, placePhoto, renderPhoto } from "../content/photos.js";
 
 function detectModuleId() {
   const path = window.location.pathname.replace(/\.html$/, "").replace(/^\/+/, "");
@@ -62,13 +67,14 @@ function initUniversalSavannaModule() {
   const { prevModule, nextModule } = getAdjacentModules(moduleId, courseId);
 
   const rawSections = Array.from(document.querySelectorAll("section.lesson, section.drill-sec"));
-  if (!rawSections.length) return;
+  const isWelcome = isWelcomeModule(moduleId); // its pages come from lms/content/welcome.js, not from the HTML
+  if (!rawSections.length && !isWelcome) return;
 
   const isCapstone = moduleId.endsWith("-capstone");
   const headerEl = document.querySelector("header.head");
   const standfirst = headerEl?.querySelector(".standfirst")?.textContent?.trim() || "";
 
-  const pageLessons = rawSections.map((sec, idx) => {
+  const pageLessons = isWelcome ? getWelcomeLessons(courseId) : rawSections.map((sec, idx) => {
     const rawId = sec.id || `l${idx + 1}`;
     const anchor = `#${rawId}`;
     const h2 = sec.querySelector("h2");
@@ -123,7 +129,12 @@ function initUniversalSavannaModule() {
     pageLessons.splice(milestoneIdx < 0 ? pageLessons.length : milestoneIdx, 0, activitiesLesson);
     pageLessons.forEach((l, idx) => (l.order = idx + 1));
   }
-  const { lessons, groups: subGroups } = buildSubModules(moduleId, pageLessons, `${modMeta.code} Activities and Milestone`);
+  const { lessons, groups: subGroups } = buildSubModules(
+    moduleId,
+    pageLessons,
+    `${modMeta.code} Activities and Milestone`,
+    isWelcome ? getWelcomeSubs(courseId) : undefined,
+  );
 
   // Hide legacy static chrome cleanly
   const topStrip = document.body.firstElementChild;
@@ -232,26 +243,6 @@ function initUniversalSavannaModule() {
     `;
   }
 
-  function renderLockedGate() {
-    const firstMod = courseConfig.modules[0];
-    return `
-      <section class="lms-locked-gate" role="region" aria-label="Module locked">
-        <span class="lms-locked-icon" aria-hidden="true">🔒</span>
-        <h1>${escapeHtml(modMeta.code)}: ${escapeHtml(modMeta.title)} is locked</h1>
-        <p>
-          Complete <strong>${escapeHtml(prevModule ? `${prevModule.code}: ${prevModule.title}` : "the previous module")}</strong>
-          to unlock this module. You need to pass all of its Knowledge Checks, then mark it complete.
-        </p>
-        <div class="lms-locked-actions">
-          <a class="lms-btn lms-btn-primary" href="${prevModule ? prevModule.href : firstMod.href}">
-            ← Go to ${escapeHtml(prevModule ? prevModule.code : firstMod.code)}
-          </a>
-          <a class="lms-btn" href="${courseConfig.portalHref}">Back to Portal</a>
-        </div>
-      </section>
-    `;
-  }
-
   function renderReadingPage(lesson) {
     return `
       ${renderLessonHeader({
@@ -263,16 +254,18 @@ function initUniversalSavannaModule() {
         targetId: `reflection-${lesson.id}`,
       })}
 
+      ${lesson === lessons[0] ? renderPhoto(PHOTOS[moduleId], { first: true }) : ""}
       ${lesson.video ? renderVideoEmbedCard(lesson.video) : ""}
 
       <section class="lms-editorial-body">
-        ${lesson.contentHtml}
+        ${placePhoto(lesson.contentHtml, LESSON_PHOTOS[moduleId]?.[lesson.rawId])}
       </section>
     `;
   }
 
   function render() {
     const restoreOpenBars = rememberOpenBars(root);
+    const restoreOutline = rememberOutline(root);
     store = loadCourseStore(courseId);
     const unlocked = isModuleUnlocked(store, moduleId, courseId);
     const modCompleted = isModuleCompleted(store, moduleId);
@@ -293,7 +286,7 @@ function initUniversalSavannaModule() {
     const activeRailId = isCapstone ? "projects" : lesson.isDrill ? "planning" : "courses";
 
     const mainContentHtml = !unlocked
-      ? renderLockedGate()
+      ? renderLockedGate({ courseId, modMeta, prevModule })
       : `
         ${anchorSentinels}
         <article class="lms-reading-column"${isMilestone ? " data-milestone" : ""} data-active-lesson="${escapeHtml(lesson.anchor)}">
@@ -311,18 +304,21 @@ function initUniversalSavannaModule() {
                   weight: isCapstone ? 230 : 150,
                   nextModule,
                   modCompleted,
-                  contentHtml: `${lesson.video ? renderVideoEmbedCard(lesson.video) : ""}${lesson.contentHtml}`,
+                  contentHtml: `${isCapstone && !prevLesson ? renderPhoto(PHOTOS[moduleId]) : ""}${lesson.video ? renderVideoEmbedCard(lesson.video) : ""}${lesson.contentHtml}`,
                   showSubmission: !nextLesson,
                 })
               : lesson.isActivities
                 ? renderActivitiesPage({ moduleId, modMeta })
+                : lesson.isWelcome
+                  ? renderWelcomePage(lesson, { courseId, store })
                 : lesson.isCheck
                   ? renderKnowledgeCheck(lesson, store)
                   : renderReadingPage(lesson)
           }
 
-          ${lesson.isCheck ? "" : `<section class="lms-reflection" aria-labelledby="reflection-${escapeHtml(lesson.id)}">
-            <h2 class="lms-reflection-title" id="reflection-${escapeHtml(lesson.id)}">${lesson.isActivities ? "Your notes" : "Ask Yourself · Lesson Notes"}</h2>
+          ${lesson.isCheck || (lesson.isWelcome && !lesson.ask) ? "" : `<section class="lms-reflection" aria-labelledby="reflection-${escapeHtml(lesson.id)}">
+            <h2 class="lms-reflection-title" id="reflection-${escapeHtml(lesson.id)}">${lesson.isActivities ? "Your notes" : lesson.ask ? "Ask Yourself" : "Ask Yourself · Lesson Notes"}</h2>
+            ${lesson.ask ? `<ul class="lms-reflection-list">${lesson.ask.map((q) => `<li>${escapeHtml(q)}</li>`).join("")}</ul>` : ""}
             <div class="lms-note-box">
               <label class="lms-note-label" for="note-${escapeHtml(lesson.id)}">
                 <span>${lesson.isActivities ? "Your answers" : "Your Key Takeaway"}</span>
@@ -337,7 +333,7 @@ function initUniversalSavannaModule() {
             </div>
           </section>`}
 
-          ${lesson.isActivities || lesson.isCheck ? "" : renderReferencesAccordion({
+          ${lesson.isActivities || lesson.isCheck || lesson.isWelcome ? "" : renderReferencesAccordion({
             lessonId: lesson.id,
             title: "References",
             items: [
@@ -348,7 +344,7 @@ function initUniversalSavannaModule() {
           })}
 
           ${
-            !nextLesson
+            !nextLesson && !isWelcome
               ? renderModuleCheckpointCard(
                   buildModuleCheckpointData({
                     courseId,
@@ -442,7 +438,7 @@ function initUniversalSavannaModule() {
               <div class="lms-track-eyebrow">
                 <a href="${courseConfig.portalHref}">← Portal</a>
                 <span>·</span>
-                <span>${escapeHtml(modMeta.code)} of ${metrics.totalModules}</span>
+                <span>${isWelcome ? "Welcome" : `${escapeHtml(modMeta.code)} of ${metrics.totalModules}`}</span>
               </div>
               <div class="lms-course-title-row">
                 <span class="lms-course-title">${escapeHtml(courseConfig.courseTitle)}</span>
@@ -485,12 +481,7 @@ function initUniversalSavannaModule() {
             <button type="button" class="lms-sidebar-close" data-close-mobile="true" aria-label="Close navigation">×</button>
           </div>
 
-          ${
-            prevModule
-              ? `<a class="lms-prev-module-link" href="${prevModule.href}">← ${escapeHtml(prevModule.code)}: ${escapeHtml(prevModule.title)}</a>`
-              : ""
-          }
-
+          ${renderCourseOutline({ courseId, moduleId, store, currentHtml: `
           <div class="lms-module-group" data-open="${state.sidebarModuleOpen ? "true" : "false"}">
             <button type="button" class="lms-module-trigger" data-toggle-module="true" aria-expanded="${state.sidebarModuleOpen ? "true" : "false"}">
               <span class="lms-module-trigger-meta">
@@ -519,6 +510,7 @@ function initUniversalSavannaModule() {
                               data-select-anchor="${escapeHtml(l.anchor)}"
                               ${status === "active" ? 'aria-current="page"' : ""}
                             >
+                              ${rowIcon(false)}
                               <span class="lms-lesson-state-icon" aria-hidden="true">${icon}</span>
                               <span class="lms-lesson-item-text">
                                 <span>${escapeHtml(l.title)}</span>
@@ -530,7 +522,7 @@ function initUniversalSavannaModule() {
                       .join("")}
                   </ul>`
             }
-          </div>
+          </div>` })}
 
           ${renderNextModuleCard(modCompleted)}
         </aside>
@@ -541,7 +533,9 @@ function initUniversalSavannaModule() {
       </div>
     `;
     restoreOpenBars();
+    restoreOutline();
     submission?.paint();
+    if (isWelcome) paintRoadMap(root);
     if (!modCompleted) markCompletionLock(root, pendingChecks(subGroups, store));
   }
 
@@ -656,6 +650,8 @@ function initUniversalSavannaModule() {
       }
     }
   });
+
+  if (isWelcome) listenForWelcome({ root, courseId, getStore: () => store });
 
   listenForChecks({
     root,
