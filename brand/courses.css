@@ -146,11 +146,20 @@ strong { color: var(--em-ink); }
 
 /* ---------- Teams ---------- */
 #teams { background: #ffffff; }
-.teams { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 32px clamp(32px, 6vw, 80px); }
-.teams p { margin: 8px 0 20px; }
-.teams dl { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; margin: 0; }
-.teams dt { color: var(--em-ink); font-weight: 700; }
-.teams dd { margin: 2px 0 0; }
+/* An Ink panel with a photo: the one dark block on the page, so the team offer stands apart from the free courses */
+.teams { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); overflow: hidden; border-radius: 28px; background: var(--em-ink); color: rgba(255, 255, 255, 0.8); }
+.teams-photo { position: relative; min-height: 100%; }
+.teams-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.teams-body { padding: clamp(32px, 5vw, 64px); }
+.teams-eyebrow { margin: 0 0 14px; color: var(--em-clay); font: 500 0.8rem "JetBrains Mono", monospace; letter-spacing: 0.08em; text-transform: uppercase; }
+.teams h2 { color: #ffffff; font-size: clamp(1.9rem, 3.4vw, 2.7rem); }
+.teams-lead { max-width: 54ch; margin: 16px 0 28px; font-size: 1.05rem; }
+.teams-formats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 32px; padding: 0; list-style: none; }
+.teams-formats li { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border: 1px solid rgba(217, 165, 141, 0.25); border-radius: 16px; background: rgba(255, 255, 255, 0.04); font-size: 0.93rem; line-height: 1.45; }
+.teams-formats .ico { flex: none; width: 22px; height: 22px; margin-top: 1px; color: var(--em-clay); }
+.teams-formats b { display: block; color: #ffffff; font-size: 1rem; }
+.teams-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; }
+.teams-note { flex-basis: 100%; margin-top: 4px; color: var(--em-sand); font-size: 0.88rem; }
 
 /* ---------- FAQ ---------- */
 .faq-sec .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: 28px clamp(32px, 6vw, 80px); align-items: start; }
@@ -188,6 +197,7 @@ footer.sf { position: relative; overflow: hidden; padding: 0; background: var(--
 @media (max-width: 900px) {
   .welcome { padding-top: 112px; }
   .welcome .wrap, .teams, .faq-sec .wrap { grid-template-columns: minmax(0, 1fr); }
+  .teams-photo { min-height: 0; aspect-ratio: 16 / 10; }
   .steps-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 760px) {
@@ -198,7 +208,8 @@ footer.sf { position: relative; overflow: hidden; padding: 0; background: var(--
 @media (max-width: 480px) {
   .free { flex-basis: 100%; }
   .course-foot .btn { flex: 1; }
-  .teams dl { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .teams-formats { grid-template-columns: minmax(0, 1fr); }
+  .teams-foot .btn { flex: 1 1 100%; }
 }
 @media (min-width: 901px) and (max-width: 1060px) {
   .sh-links { gap: 0; }

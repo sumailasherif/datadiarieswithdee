@@ -275,6 +275,7 @@ The small `goal-` pictures on milestone pages are 4:3 and 480 pixels wide.
 | support-health-b | https://burst.shopify.com/photos/hand-shake-on-yellow |
 | support-ai | https://burst.shopify.com/photos/team-whiteboard-brainstorm |
 | support-ai-b | https://burst.shopify.com/photos/students-at-coding-workshop |
+| IMAGES/courses/teams-trainer (courses page, team training panel, 4:5) | https://www.pexels.com/photo/9301156/ (Pexels License) |
 | IMAGES/courses/data-analyst-dashboard (courses page cover, 3:2, mirrored) | https://www.pexels.com/photo/woman-in-white-suit-discussing-stock-market-data-to-her-colleagues-8353802/ (Pexels License) |
 | IMAGES/courses/ai-operations-smile (courses page cover, 3:2) | https://burst.shopify.com/photos/laughing-friends-on-couch |
 | IMAGES/courses/virtual-assistant-smile (courses page cover, 3:2) | https://burst.shopify.com/photos/young-woman-portrait-natural-light |
@@ -287,8 +288,8 @@ The small `goal-` pictures on milestone pages are 4:3 and 480 pixels wide.
 
 | Photo | Source |
 | --- | --- |
-| corporate/presenter | https://www.pexels.com/photo/9301257/ |
-| corporate/team-laptop | https://www.pexels.com/photo/9301252/ |
+| corporate/training-room | https://www.pexels.com/photo/1181406/ |
+| corporate/team-meeting | https://www.pexels.com/photo/9301246/ |
 | corporate/excel | https://www.pexels.com/photo/7948060/ |
 | corporate/sql | https://www.pexels.com/photo/36706460/ |
 | corporate/python | https://www.pexels.com/photo/1181359/ |
@@ -302,7 +303,7 @@ The small `goal-` pictures on milestone pages are 4:3 and 480 pixels wide.
 | corporate/proposal | https://www.pexels.com/photo/8550496/ |
 | corporate/hands-on | https://www.pexels.com/photo/9301254/ |
 | corporate/together | https://www.pexels.com/photo/9301151/ |
-| corporate/on-site | https://www.pexels.com/photo/9301156/ |
+| corporate/whiteboard | https://www.pexels.com/photo/9301155/ |
 | corporate/virtual | https://www.pexels.com/photo/10405192/ |
 | corporate/questions | https://www.pexels.com/photo/3869649/ |
 | python/learning (Python training page cover) | https://www.pexels.com/photo/9301251/ |

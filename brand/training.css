@@ -194,8 +194,11 @@ main .hero-page { padding: 136px var(--gutter) clamp(40px, 5vw, 60px); backgroun
 .is-after .py-sheet th { background: #162f82; }
 
 /* ---------- Questions ---------- */
-.tr-faq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: 28px clamp(32px, 6vw, 80px); align-items: start; }
-.tr-faq .tr-photo { margin-top: 28px; aspect-ratio: 4 / 3; }
+.tr-faq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: 28px clamp(32px, 6vw, 80px); align-items: stretch; }
+/* The photo fills the left column, so it ends level with the last question */
+.tr-faq > div:first-child { display: flex; flex-direction: column; }
+.tr-faq .tr-photo { position: relative; flex: 1 1 auto; min-height: 200px; margin-top: 28px; }
+.tr-faq .tr-photo img { position: absolute; inset: 0; }
 .tr-faq .q { border-bottom: 1px solid #d9dcf2; }
 .tr-faq .q:first-child { border-top: 1px solid #d9dcf2; }
 .q summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 4px; color: #060a3d; font-size: 1.05rem; font-weight: 700; line-height: 1.45; list-style: none; cursor: pointer; }
@@ -242,6 +245,7 @@ main .hero-page { padding: 136px var(--gutter) clamp(40px, 5vw, 60px); backgroun
   .tr-hero .tr-photo { aspect-ratio: 3 / 2; }
   .tr-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tr-who .tr-photo { aspect-ratio: 4 / 3; }
+  .tr-faq .tr-photo { flex: none; aspect-ratio: 4 / 3; }
 }
 @media (max-width: 600px) {
   .tr-route, .steps-grid, .tr-gains, .tr-pair { grid-template-columns: minmax(0, 1fr); }
