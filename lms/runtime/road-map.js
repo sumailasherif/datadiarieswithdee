@@ -1,7 +1,8 @@
 /* ==========================================================================
    The interactive road map in every Welcome module.
    The stops come from lms/content/welcome.js. Each stop is a module; its sign
-   shows the lessons inside. Status and points come from the learner's progress.
+   shows the lessons inside. Choosing a stop opens a pop-up with its topics and
+   assessment (sub-modules come from lms/content/). Status and points come from the learner's progress.
    ========================================================================== */
 
 import {
@@ -12,6 +13,7 @@ import {
 } from "./course-sync.js";
 import { renderFlipCards } from "./lesson-layout.js";
 import { renderBar } from "./milestone-page.js";
+import { getSubs } from "./sub-modules.js";
 
 const FREE_MODULES = 3; // same as FREE_MODULES in auth.js
 const MILESTONE_POINTS = 150; // the weight shown on every milestone page
@@ -42,7 +44,8 @@ function toStops(content, { courseId, store }) {
       status,
       isCapstone,
       xp: meta?.xp || 0,
-      href: status === "Open now" || status === "Done" ? `/${id}` : "",
+      number,
+      href: status === "Open now" || status === "Done" ? meta?.href || `/${id}` : "",
     };
   });
 }
@@ -60,21 +63,64 @@ const platform = (stop) => `
     ${stop.status === "Done" ? '<g class="rm-done"><circle cx="86" cy="14" r="10"/><path d="m81.5 14 3.200 3.200 6-6.200"/></g>' : ""}
   </svg>`;
 
-function renderDetail(i) {
-  const stop = stops[i];
+const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
+const band = (title, items) => `
+  <h3 class="rm-pop-band">${title}</h3>
+  <ul class="rm-pop-list" data-count="${items.length}">
+    ${items.map(([name, note]) => `<li><strong>${escapeHtml(name)}</strong>${note ? `<span>${escapeHtml(note)}</span>` : ""}</li>`).join("")}
+  </ul>`;
+
+/* "Lessons 1.1–1.2", from the lesson ids l1, l2 of a sub-module. */
+function lessonRange(number, ids) {
+  const [first, last] = [ids[0], ids[ids.length - 1]].map((id) => `${number}.${id.slice(1)}`);
+  return first === last ? `Lesson ${first}` : `Lessons ${first}–${last}`;
+}
+
+function renderStop(stop) {
+  const subs = getSubs(stop.id) || [];
+  const questions = subs.reduce((sum, s) => sum + s.quiz.length, 0);
+  const makes = stop.make.map((m) => [m]);
+  let bands;
+  if (!stop.id) bands = '<p class="rm-pop-note">We are still writing this module. Its lessons and tasks will appear here when it is ready.</p>';
+  else if (stop.isCapstone) bands = band("What You Will Make", makes) + band("Assessment", [["Final project", "Uses what you learned in the whole course"]]);
+  else
+    bands =
+      band("Topics", subs.map((s) => [s.title, lessonRange(stop.number, s.lessons)])) +
+      band("What You Will Make", makes) +
+      band("Assessment", [
+        [plural(subs.length, "Knowledge Check"), `${questions} short questions in total`],
+        ["Milestone", "One practical task at the end"],
+      ]);
   return `
-    <div class="rm-detail-head">
-      <span class="rm-code">${escapeHtml(stop.code)} · ${escapeHtml(stop.sign === stop.code ? "Final project" : stop.sign)}</span>
-      <span class="rm-status" data-status="${escapeHtml(stop.status)}">${escapeHtml(stop.status)}</span>
+    <div class="rm-pop-intro">
+      <p><strong>${escapeHtml(stop.code)}</strong> <span class="rm-status" data-status="${escapeHtml(stop.status)}">${escapeHtml(stop.status)}</span></p>
+      <p>${escapeHtml(stop.goal)}</p>
     </div>
-    <h3>${escapeHtml(stop.title)}</h3>
-    <p>${escapeHtml(stop.goal)}</p>
-    ${stop.make.length ? `<p class="rm-make-label">You will make</p><ul class="rm-make">${stop.make.map((m) => `<li>${escapeHtml(m)}</li>`).join("")}</ul>` : ""}
-    <div class="rm-detail-foot">
-      <button type="button" class="lms-btn" data-rm-step="-1" ${i === 0 ? "disabled" : ""}>← Previous</button>
-      <span class="lms-tabular">${i + 1} of ${stops.length}</span>
-      <button type="button" class="lms-btn" data-rm-step="1" ${i === stops.length - 1 ? "disabled" : ""}>Next stop →</button>
-    </div>`;
+    ${bands}`;
+}
+
+const gem = (mark) => `<svg class="rm-pop-gem" viewBox="0 0 56 56" aria-hidden="true"><path d="M28 3 53 28 28 53 3 28z"/><text x="28" y="35" text-anchor="middle">${mark}</text></svg>`;
+
+/* view: the number of a stop, or "points" for how the course is assessed. */
+function renderPop(view) {
+  const stop = stops[view];
+  return `
+    <header class="rm-pop-head">
+      ${stop ? gem(stop.mark) : ""}
+      <h2 id="rm-pop-title">${escapeHtml(stop ? stop.title : "How You Finish the Course")}</h2>
+      <button type="button" class="rm-pop-close" data-rm-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="rm-pop-body" tabindex="0" role="region" aria-labelledby="rm-pop-title">${stop ? renderStop(stop) : `<div class="rm-pop-points">${renderBreakdown()}</div>`}</div>
+    ${
+      stop
+        ? `<footer class="rm-pop-foot">
+            <button type="button" class="lms-btn" data-rm-step="-1" ${view === 0 ? "disabled" : ""}>← Previous</button>
+            ${stop.href ? `<a class="lms-btn lms-btn-primary" href="${stop.href}">${stop.isCapstone ? "Open the capstone" : "Open this module"}</a>` : `<span class="lms-tabular">${view + 1} of ${stops.length}</span>`}
+            <button type="button" class="lms-btn" data-rm-step="1" ${view === stops.length - 1 ? "disabled" : ""}>Next →</button>
+          </footer>`
+        : ""
+    }`;
 }
 
 /* The points shown here are the same ones the course header adds up. */
@@ -95,7 +141,6 @@ function renderBreakdown() {
       </li>`;
   };
   return `
-    <h3>What counts towards finishing</h3>
     <ul class="rm-bars">
       ${row("Lessons and Knowledge Checks", lessons, "Pass every check with two thirds of the answers right.")}
       ${row("Milestones", milestones, `${modules.length} practical ${modules.length === 1 ? "task" : "tasks"}, one at the end of each module.`)}
@@ -127,7 +172,7 @@ export function renderRoadMap(content, ctx) {
 
     <section class="wl-block rm" aria-labelledby="rm-title">
       <h2 id="rm-title">Your Journey at a Glance</h2>
-      <p>Choose a stop to see what you will learn and make there.</p>
+      <p>Choose any stop to open it and see what is inside.</p>
       <div class="rm-map">
         <svg class="rm-road" aria-hidden="true"><path class="rm-road-edge"/><path class="rm-road-line"/><path class="rm-road-done"/></svg>
         <span class="rm-marker" aria-hidden="true"></span>
@@ -139,7 +184,7 @@ export function renderRoadMap(content, ctx) {
               const col = row % 2 ? 4 - (i % 4) : (i % 4) + 1;
               return `
                 <li style="--row:${row + 1};--col:${col}">
-                  <button type="button" class="rm-stop" data-rm-stop="${i}" data-status="${escapeHtml(s.status)}" aria-pressed="${i === activeIndex}" aria-label="${escapeHtml(`${s.code}: ${s.title}. ${s.sign}. ${s.status}.`)}">
+                  <button type="button" class="rm-stop" data-rm-stop="${i}" data-status="${escapeHtml(s.status)}" aria-haspopup="dialog" data-active="${i === activeIndex}" aria-label="${escapeHtml(`${s.code}: ${s.title}. ${s.sign}. ${s.status}.`)}">
                     ${platform(s)}
                     <span class="rm-label"><span class="rm-sign">${escapeHtml(s.sign)}</span><strong>${escapeHtml(s.title)}</strong></span>
                   </button>
@@ -148,10 +193,8 @@ export function renderRoadMap(content, ctx) {
             .join("")}
         </ol>
       </div>
-      <div class="rm-panel">
-        <div class="rm-detail" data-rm-detail aria-live="polite">${renderDetail(activeIndex)}</div>
-        <button type="button" class="rm-toggle" data-rm-toggle aria-pressed="false">Assessment breakdown</button>
-      </div>
+      <p class="rm-more"><button type="button" class="lms-btn" data-rm-points aria-haspopup="dialog">How your work is assessed</button></p>
+      <dialog class="rm-pop" aria-labelledby="rm-pop-title"></dialog>
     </section>`;
 }
 
@@ -190,40 +233,107 @@ export function paintRoadMap(root) {
   map.querySelector(".rm-marker").style.transform = `translate(${at.x}px, ${at.y}px)`;
 }
 
-function swapDetail(root, html) {
-  const detail = root.querySelector("[data-rm-detail]");
-  detail.innerHTML = html;
-  detail.classList.remove("is-new");
-  void detail.offsetWidth; // restarts the transition
-  detail.classList.add("is-new");
+/* ---------- The pop-up ---------- */
+
+const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+const isStill = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* The pop-up grows out of the thing that was chosen, and shrinks back into it. */
+function shrunkInto(pop, source) {
+  const from = source.getBoundingClientRect();
+  const to = pop.getBoundingClientRect();
+  const x = from.left + from.width / 2 - (to.left + to.width / 2);
+  const y = from.top + from.height / 2 - (to.top + to.height / 2);
+  return `translate(${x}px, ${y}px) scale(0.12)`;
+}
+
+/* Without this, a scrollbar flashes inside the window while it is still moving. */
+function hideScrollbarDuring(pop, animation, fits) {
+  const body = pop.querySelector(".rm-pop-body");
+  if (!fits) return;
+  body.style.overflowY = "hidden";
+  animation.finished.catch(() => {}).then(() => (body.style.overflowY = ""));
+}
+const contentFits = (pop) => {
+  const body = pop.querySelector(".rm-pop-body");
+  return body.scrollHeight <= body.clientHeight + 1;
+};
+
+function openPop(root, view, source) {
+  const pop = root.querySelector(".rm-pop");
+  pop.innerHTML = renderPop(view);
+  pop.oncancel = (event) => {
+    event.preventDefault(); // Escape plays the closing animation too
+    closePop(root);
+  };
+  pop.classList.remove("is-closing");
+  pop.showModal();
+  if (isStill()) return;
+  const fits = contentFits(pop);
+  const opening = pop.animate(
+    [
+      { transform: shrunkInto(pop, source), opacity: 0 },
+      { opacity: 1, offset: 0.35 },
+      { transform: "none", opacity: 1 },
+    ],
+    { duration: 480, easing: EASE },
+  );
+  hideScrollbarDuring(pop, opening, fits);
+  pop.querySelectorAll(".rm-pop-body > *").forEach((el, i) =>
+    el.animate([{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], { duration: 380, delay: 160 + i * 45, easing: EASE, fill: "backwards" }),
+  );
+}
+
+async function closePop(root) {
+  const pop = root.querySelector(".rm-pop");
+  if (!pop.open || pop.classList.contains("is-closing")) return;
+  const isPoints = !pop.querySelector("[data-rm-step]");
+  const source = root.querySelector(isPoints ? "[data-rm-points]" : `[data-rm-stop="${activeIndex}"]`);
+  // After "Next" the chosen stop may be off the screen, so bring it back into view first.
+  source.scrollIntoView({ block: "nearest", behavior: "instant" });
+  if (!isStill()) {
+    pop.classList.add("is-closing"); // fades the backdrop
+    await pop.animate([{ transform: "none", opacity: 1 }, { transform: shrunkInto(pop, source), opacity: 0 }], { duration: 260, easing: "cubic-bezier(0.5, 0, 0.75, 0)", fill: "forwards" }).finished;
+  }
+  pop.close();
+  pop.getAnimations().forEach((a) => a.cancel());
+  pop.classList.remove("is-closing");
+  source.focus({ preventScroll: true });
+}
+
+function choose(root, index) {
+  activeIndex = index;
+  root.querySelectorAll("[data-rm-stop]").forEach((b, i) => (b.dataset.active = String(i === index)));
+  paintRoadMap(root);
+}
+
+/* Previous and Next: the words slide across and the window changes height smoothly. */
+function stepPop(root, direction) {
+  const pop = root.querySelector(".rm-pop");
+  const before = pop.offsetHeight;
+  choose(root, activeIndex + direction);
+  pop.innerHTML = renderPop(activeIndex);
+  const same = pop.querySelector(`[data-rm-step="${direction}"]`);
+  (same.disabled ? pop.querySelector("[data-rm-step]:not([disabled])") : same).focus({ preventScroll: true });
+  if (isStill()) return;
+  const fits = contentFits(pop);
+  hideScrollbarDuring(pop, pop.animate([{ height: `${before}px` }, { height: `${pop.offsetHeight}px` }], { duration: 320, easing: EASE }), fits);
+  pop.querySelectorAll(".rm-pop-head h2, .rm-pop-gem, .rm-pop-body > *").forEach((el) =>
+    el.animate([{ opacity: 0, transform: `translateX(${direction * 36}px)` }, { opacity: 1, transform: "none" }], { duration: 320, easing: EASE }),
+  );
 }
 
 export function handleRoadMapClick(event, root) {
-  const stopButton = event.target.closest?.("[data-rm-stop]");
-  const step = event.target.closest?.("[data-rm-step]");
-  const toggle = event.target.closest?.("[data-rm-toggle]");
-  if (!stopButton && !step && !toggle) return false;
-  const button = root.querySelector("[data-rm-toggle]");
-
-  if (toggle) {
-    const showBreakdown = toggle.getAttribute("aria-pressed") !== "true";
-    toggle.setAttribute("aria-pressed", String(showBreakdown));
-    toggle.textContent = showBreakdown ? "Back to the stop" : "Assessment breakdown";
-    swapDetail(root, showBreakdown ? renderBreakdown() : renderDetail(activeIndex));
-    return true;
-  }
-
-  activeIndex = stopButton ? Number(stopButton.dataset.rmStop) : activeIndex + Number(step.dataset.rmStep);
-  root.querySelectorAll("[data-rm-stop]").forEach((b, i) => b.setAttribute("aria-pressed", String(i === activeIndex)));
-  button.setAttribute("aria-pressed", "false");
-  button.textContent = "Assessment breakdown";
-  swapDetail(root, renderDetail(activeIndex));
-  paintRoadMap(root);
-  if (step) {
-    const same = root.querySelector(`[data-rm-step="${step.dataset.rmStep}"]`);
-    (same.disabled ? root.querySelector("[data-rm-step]:not([disabled])") : same).focus({ preventScroll: true });
-  } else {
-    root.querySelector(".rm-panel").scrollIntoView({ block: "nearest", behavior: "smooth" });
-  }
+  const target = event.target;
+  const stop = target.closest?.("[data-rm-stop]");
+  const step = target.closest?.("[data-rm-step]");
+  const points = target.closest?.("[data-rm-points]");
+  if (stop) {
+    choose(root, Number(stop.dataset.rmStop));
+    openPop(root, activeIndex, stop);
+  } else if (step) stepPop(root, Number(step.dataset.rmStep));
+  else if (points) openPop(root, "points", points);
+  else if (target.closest?.("[data-rm-close]") || target.matches?.(".rm-pop")) closePop(root); // the cross, or outside the window
+  else return false;
   return true;
 }
