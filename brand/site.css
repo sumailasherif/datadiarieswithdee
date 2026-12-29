@@ -272,23 +272,6 @@ footer.sf {
   }
 }
 
-/* ---------- Footer pond: ripples drawn by site.js, behind the content ---------- */
-footer.sf,
-footer.site-footer {
-  --pond: 201 204 255;
-  position: relative;
-  isolation: isolate;
-}
-
-.pond {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
 /* ---------- Infinity gallery: loops forever, moves only when the visitor moves it ---------- */
 /* Full-width galleries are 100vw, which includes the scrollbar on desktop */
 section:has(> .ig) {

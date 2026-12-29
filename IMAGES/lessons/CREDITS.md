@@ -275,10 +275,49 @@ The small `goal-` pictures on milestone pages are 4:3 and 480 pixels wide.
 | support-health-b | https://burst.shopify.com/photos/hand-shake-on-yellow |
 | support-ai | https://burst.shopify.com/photos/team-whiteboard-brainstorm |
 | support-ai-b | https://burst.shopify.com/photos/students-at-coding-workshop |
-| IMAGES/courses/data-analyst-smile (courses page cover, 3:2) | https://burst.shopify.com/photos/learning-code-is-fun |
+| IMAGES/courses/data-analyst-dashboard (courses page cover, 3:2, mirrored) | https://www.pexels.com/photo/woman-in-white-suit-discussing-stock-market-data-to-her-colleagues-8353802/ (Pexels License) |
 | IMAGES/courses/ai-operations-smile (courses page cover, 3:2) | https://burst.shopify.com/photos/laughing-friends-on-couch |
 | IMAGES/courses/virtual-assistant-smile (courses page cover, 3:2) | https://burst.shopify.com/photos/young-woman-portrait-natural-light |
-| IMAGES/courses/cyber-screens (courses page cover, 3:2) | https://burst.shopify.com/photos/programmer-focused-on-code |
+| IMAGES/courses/cyber-analyst (courses page cover, 3:2) | https://www.pexels.com/photo/a-man-looking-at-a-computer-screen-with-data-6963944/ (Pexels License) |
 | IMAGES/courses/technical-writing (courses page cover, 3:2) | https://burst.shopify.com/photos/write-notes-from-laptop |
 | IMAGES/courses/ai-in-health (courses page cover, 3:2) | https://burst.shopify.com/photos/male-dentist |
-| IMAGES/courses/virtual-assistant-laptop (courses page cover, 3:2, mirrored) | https://www.pexels.com/photo/8550498/ (Pexels License) |
+| IMAGES/courses/virtual-assistant-desk (courses page cover, 3:2) | https://www.pexels.com/photo/a-woman-wearing-a-hijab-using-a-laptop-8154343/ (Pexels License) |
+
+## Corporate training page (IMAGES/corporate/, all Pexels License)
+
+| Photo | Source |
+| --- | --- |
+| corporate/presenter | https://www.pexels.com/photo/9301257/ |
+| corporate/team-laptop | https://www.pexels.com/photo/9301252/ |
+| corporate/excel | https://www.pexels.com/photo/7948060/ |
+| corporate/sql | https://www.pexels.com/photo/36706460/ |
+| corporate/python | https://www.pexels.com/photo/1181359/ |
+| corporate/power-bi | https://www.pexels.com/photo/577210/ |
+| corporate/dashboard | https://www.pexels.com/photo/7947999/ |
+| corporate/storytelling | https://www.pexels.com/photo/7446594/ |
+| corporate/literacy | https://www.pexels.com/photo/9301256/ |
+| corporate/before | https://www.pexels.com/photo/5060992/ |
+| corporate/after | https://www.pexels.com/photo/8550499/ |
+| corporate/call | https://www.pexels.com/photo/3727464/ |
+| corporate/proposal | https://www.pexels.com/photo/8550496/ |
+| corporate/hands-on | https://www.pexels.com/photo/9301254/ |
+| corporate/together | https://www.pexels.com/photo/9301151/ |
+| corporate/on-site | https://www.pexels.com/photo/9301156/ |
+| corporate/virtual | https://www.pexels.com/photo/10405192/ |
+| corporate/questions | https://www.pexels.com/photo/3869649/ |
+| python/learning (Python training page cover) | https://www.pexels.com/photo/9301251/ |
+| python/reports | https://www.pexels.com/photo/7567533/ |
+| python/basics | https://www.pexels.com/photo/1181244/ |
+| python/spreadsheets | https://www.pexels.com/photo/5716001/ |
+| python/cleaning | https://www.pexels.com/photo/7947663/ |
+| python/analysis | https://www.pexels.com/photo/590022/ |
+| python/reporting | https://www.pexels.com/photo/6476589/ |
+| python/automation | https://www.pexels.com/photo/18935831/ |
+| python/coaching | https://www.pexels.com/photo/1181472/ |
+| python/team | https://www.pexels.com/photo/1181622/ |
+| python/questions | https://www.pexels.com/photo/1181605/ |
+| python/contact | https://www.pexels.com/photo/7446591/ |
+| corporate/sprint | https://www.pexels.com/photo/7688336/ |
+| corporate/weekly | https://www.pexels.com/photo/1367276/ |
+| python/excel | https://www.pexels.com/photo/669615/ |
+| python/python | https://www.pexels.com/photo/6424590/ |

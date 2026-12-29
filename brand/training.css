@@ -55,8 +55,8 @@ main .hero-page { padding: 136px var(--gutter) clamp(40px, 5vw, 60px); backgroun
 .hero-page h1 em { color: #c9ccff; font-style: normal; }
 .hero-page .lead { max-width: 54ch; font-size: 1.08rem; }
 .tr-hero figure { position: relative; }
-.tr-hero .tr-photo { aspect-ratio: 3 / 2; }
-.tr-hero figcaption { margin-top: 12px; font-size: 0.9rem; }
+/* As tall as the words beside it */
+.tr-hero .tr-photo { aspect-ratio: 8 / 7; }
 
 .tr-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(40px, 5vw, 60px); border-top: 1px solid rgba(201, 204, 255, 0.28); }
 .tr-facts .tile { padding: 24px 20px 0 0; }
@@ -79,6 +79,10 @@ main .hero-page { padding: 136px var(--gutter) clamp(40px, 5vw, 60px); backgroun
 .tr-verb { color: #162f82; font-weight: 700; }
 .tr-mod h3 { margin: 2px 0 8px; }
 .tr-mod p a { color: #162f82; font-weight: 600; }
+/* A photo with the small diagram on its corner */
+.tr-shot { position: relative; margin-bottom: 18px; }
+.tr-shot img { width: 100%; height: auto; aspect-ratio: 3 / 2; border-radius: 13px; object-fit: cover; }
+.tr-mod .tr-shot svg { position: absolute; right: 10px; bottom: 10px; width: 104px; height: 62px; margin: 0; padding: 6px; border-radius: 10px; background: #ffffff; }
 /* Arrow to the next stage */
 .tr-mod:not(:last-child)::after {
   content: ""; position: absolute; z-index: 1; right: -21px; top: 50%; width: 11px; height: 11px;
@@ -87,6 +91,9 @@ main .hero-page { padding: 136px var(--gutter) clamp(40px, 5vw, 60px); backgroun
 .tr-base { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 8px 40px; align-items: center; margin-top: 28px; padding: 28px clamp(24px, 4vw, 40px); border-radius: 20px; background: #162f82; color: #d9dcf2; }
 .tr-base .tr-verb { color: #c9ccff; }
 .tr-base h3 { color: #ffffff; font-size: 1.4rem; }
+
+.tr-base > img { width: 100%; height: auto; aspect-ratio: 3 / 2; border-radius: 13px; object-fit: cover; }
+.tr-base:has(> img) { grid-template-columns: 240px minmax(0, 1fr) minmax(0, 1.4fr); padding: 20px clamp(20px, 3vw, 32px) 20px 20px; }
 
 /* Shared drawing styles */
 .d-line { fill: none; stroke: #162f82; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -97,6 +104,7 @@ main .hero-page { padding: 136px var(--gutter) clamp(40px, 5vw, 60px); backgroun
 /* ---------- Before and after ---------- */
 .tr-change { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .tr-draw { display: flex; flex-direction: column; padding: clamp(22px, 3vw, 34px); border: 1px solid #d9dcf2; border-radius: 24px; background: #ffffff; }
+.tr-draw > img { width: 100%; height: auto; margin-bottom: 22px; aspect-ratio: 2 / 1; border-radius: 14px; object-fit: cover; }
 .tr-draw svg { width: 100%; max-width: 430px; height: auto; margin: 14px auto 18px; }
 .tr-draw text { fill: #060a3d; font: 700 15px "Plus Jakarta Sans", Arial, sans-serif; }
 .tr-draw p { margin-top: auto; }
@@ -117,6 +125,7 @@ main .hero-page { padding: 136px var(--gutter) clamp(40px, 5vw, 60px); backgroun
 .step-card { position: relative; padding: 22px 24px; border: 1px solid #d9dcf2; border-radius: 18px; background: #ffffff; transition: background-color 420ms, border-color 420ms; }
 .step-card > * { transition: color 420ms, background-color 420ms; }
 .step-card h3 { margin-bottom: 4px; }
+.step-card > img { width: 100%; height: auto; margin-bottom: 18px; aspect-ratio: 3 / 2; border-radius: 11px; object-fit: cover; }
 .step-num { display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: 14px; border-radius: 10px; background: #162f82; color: #ffffff; font: 600 0.85rem "JetBrains Mono", monospace; }
 .dd-steps .step-card:not(.is-now, .is-done) .step-num { background: #d9dcf2; color: #162f82; }
 .dd-steps .step-card.is-now { border-color: #162f82; background: #162f82; color: #d9dcf2; }
@@ -124,6 +133,10 @@ main .hero-page { padding: 136px var(--gutter) clamp(40px, 5vw, 60px); backgroun
 .dd-steps .step-card.is-now .step-num { background: #ffffff; color: #162f82; }
 .is-pinned .steps-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 0; }
 .is-pinned .step-card { display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 20px; padding: 18px 24px; }
+.is-pinned .step-card:has(> img) { grid-template-columns: 36px minmax(0, 1fr) 126px; }
+.is-pinned .step-card > img { grid-area: 1 / 3 / 3 / 4; align-self: center; margin: 0; }
+.is-pinned .step-card > img ~ * { grid-column: 2; }
+.is-pinned .step-card > img ~ .step-num { grid-column: 1; }
 .is-pinned .step-num { grid-row: 1 / 3; margin-bottom: 0; }
 .is-pinned .step-card + .step-card::before {
   content: ""; position: absolute; left: 41px; bottom: calc(100% + 1px); width: 2px; height: 18px;
@@ -150,6 +163,12 @@ main .hero-page { padding: 136px var(--gutter) clamp(40px, 5vw, 60px); backgroun
 .tr-cal i.on { background: #c9ccff; }
 
 .tr-fig { width: 100%; padding: 14px; background: #060a3d; }
+/* The calendar or drawing as a small badge on a photo */
+.has-badge { position: relative; }
+.has-badge > :not(img) { position: absolute; right: 10px; bottom: 10px; width: 104px; height: 66px; margin: 0; padding: 9px; border-radius: 10px; }
+.has-badge .tr-cal { grid-template-rows: repeat(4, 1fr); gap: 3px; }
+.has-badge .tr-cal b { display: none; }
+.has-badge .tr-cal i { border-radius: 2px; }
 .tr-night .d-line { stroke: #c9ccff; }
 .tr-night .d-pale { fill: #162f82; stroke: #c9ccff; }
 .tr-card p a { color: #ffffff; font-weight: 600; }
@@ -176,6 +195,7 @@ main .hero-page { padding: 136px var(--gutter) clamp(40px, 5vw, 60px); backgroun
 
 /* ---------- Questions ---------- */
 .tr-faq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: 28px clamp(32px, 6vw, 80px); align-items: start; }
+.tr-faq .tr-photo { margin-top: 28px; aspect-ratio: 4 / 3; }
 .tr-faq .q { border-bottom: 1px solid #d9dcf2; }
 .tr-faq .q:first-child { border-top: 1px solid #d9dcf2; }
 .q summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 4px; color: #060a3d; font-size: 1.05rem; font-weight: 700; line-height: 1.45; list-style: none; cursor: pointer; }
@@ -209,6 +229,7 @@ main .hero-page { padding: 136px var(--gutter) clamp(40px, 5vw, 60px); backgroun
 
 /* ---------- Smaller screens ---------- */
 @media (max-width: 1080px) {
+  .tr-hero .tr-photo { aspect-ratio: 1; }
   .tr-formats { grid-template-columns: minmax(0, 1fr); }
   .tr-pair { height: auto; }
 }
@@ -217,6 +238,8 @@ main .hero-page { padding: 136px var(--gutter) clamp(40px, 5vw, 60px); backgroun
 }
 @media (max-width: 760px) {
   .tr-hero, .tr-who, .tr-change, .tr-faq, .tr-final, .tr-base { grid-template-columns: minmax(0, 1fr); }
+  .tr-base:has(> img) { grid-template-columns: minmax(0, 1fr); row-gap: 14px; padding: 20px; }
+  .tr-hero .tr-photo { aspect-ratio: 3 / 2; }
   .tr-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tr-who .tr-photo { aspect-ratio: 4 / 3; }
 }
