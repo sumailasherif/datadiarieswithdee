@@ -38,7 +38,7 @@ strong { color: var(--em-ink); }
 .sh-brand small { display: block; font-size: 11px; font-weight: 500; letter-spacing: 0; color: var(--em-sand); }
 .sh-links a.sh-cta { background: var(--em-terracotta); color: #ffffff; }
 .sh-links a.sh-cta:hover { background: var(--em-terracotta-dark); color: #ffffff; }
-.sh :focus-visible, .welcome :focus-visible, .final :focus-visible { outline-color: var(--em-clay); }
+.sh :focus-visible, .welcome :focus-visible { outline-color: var(--em-clay); }
 @media (min-width: 901px) {
   .sh-links { border: 0; background: none; box-shadow: none; }
 }
@@ -72,21 +72,10 @@ strong { color: var(--em-ink); }
 .tile span { font-size: 0.95rem; }
 
 /* ---------- Catalogue ---------- */
-.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-bottom: 28px; }
-.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-.tab { min-height: 44px; padding: 0 16px; border: 1px solid #cfc8bd; border-radius: 999px; background: transparent; color: var(--em-ink); font: inherit; font-size: 0.93rem; font-weight: 600; cursor: pointer; }
-.tab:hover { border-color: var(--em-ink); }
-.tab.on { border-color: var(--em-ink); background: var(--em-ink); color: #ffffff; }
-.tab i { margin-left: 4px; font: 500 0.8rem "JetBrains Mono", monospace; opacity: 0.8; }
-.search { position: relative; flex: 0 1 320px; }
-.search .ico { position: absolute; left: 16px; top: 50%; translate: 0 -50%; }
-.search input { width: 100%; height: 48px; padding: 0 16px 0 44px; border: 1px solid #cfc8bd; border-radius: 999px; background: #ffffff; color: var(--em-ink); font: inherit; }
-.search input::placeholder { color: var(--em-stone); opacity: 1; }
 
 .course-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .course-card { display: flex; flex-direction: column; padding: 14px; border: 1px solid var(--line); border-radius: 24px; background: #ffffff; transition: box-shadow 260ms, transform 260ms var(--ease-out); }
 .course-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -20px rgba(32, 41, 67, 0.4); }
-.course-card[hidden] { display: none !important; }
 .course-thumb { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 14px; background: var(--em-ink); }
 .course-thumb > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
 /* The course's own diagram, set into the corner of its photo */
@@ -103,7 +92,6 @@ strong { color: var(--em-ink); }
 .meta .ico { color: var(--em-terracotta); }
 .course-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 14px; border-top: 1px solid var(--line); }
 .free { margin-right: auto; color: var(--em-ink); font-size: 0.9rem; font-weight: 600; }
-.empty { padding: 40px; border: 1px dashed #cfc8bd; border-radius: 24px; text-align: center; }
 
 @media (min-width: 861px) {
   .course-card:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; }
@@ -185,14 +173,20 @@ strong { color: var(--em-ink); }
 .q .a { max-width: 70ch; padding: 0 4px 20px; }
 .q .a a { color: var(--em-terracotta-dark); }
 
-/* ---------- Closing call and footer ---------- */
-.final { padding: clamp(56px, 7vw, 88px) var(--gutter); background: var(--em-ink); color: var(--em-sand); }
-.final .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
-.final img { width: 100%; height: auto; border-radius: 24px; }
-.final h2 { margin-bottom: 14px; color: #ffffff; }
-footer.sf { border-top: 1px solid rgba(217, 165, 141, 0.28); background: var(--em-ink); color: var(--em-sand); }
-.sf-links a { color: var(--em-clay); }
-.sf-base { border-top-color: rgba(217, 165, 141, 0.28); }
+/* ---------- Footer: terracotta, with the folded shapes from the certificate ---------- */
+footer.sf { position: relative; overflow: hidden; padding: 0; background: var(--em-terracotta-dark); color: #ffffff; }
+.sf-folds { position: absolute; right: 0; bottom: 60px; width: clamp(240px, 32vw, 460px); height: auto; }
+.sf .sf-in { position: relative; max-width: calc(1180px + 2 * var(--gutter)); padding: clamp(56px, 7vw, 88px) var(--gutter); }
+.sf .sf-about strong { gap: 16px; margin-bottom: 18px; font-size: clamp(34px, 5vw, 56px); line-height: 1; letter-spacing: -0.04em; }
+.sf .sf-about img { border-radius: 14px; }
+.sf .sf-about small { display: block; margin-top: 8px; font-size: 15px; font-weight: 600; letter-spacing: 0; }
+.sf .sf-about p { max-width: 38ch; font-size: 18px; }
+.sf .sf-links { gap: 10px; margin-top: 32px; }
+.sf .sf-links a { padding: 11px 20px; border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 999px; color: #ffffff; transition: background 180ms ease, color 180ms ease; }
+.sf .sf-links a:hover { border-color: var(--em-paper); background: var(--em-paper); color: var(--em-ink); text-decoration: none; }
+.sf :focus-visible { outline-color: #ffffff; }
+.sf .sf-base { position: relative; display: block; margin: 0; padding: 20px var(--gutter); border: 0; background: var(--em-ink); color: var(--em-sand); }
+.sf .sf-base div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; max-width: 1180px; margin: 0 auto; }
 
 /* ---------- Smaller screens ---------- */
 @media (min-width: 901px) {
@@ -200,9 +194,8 @@ footer.sf { border-top: 1px solid rgba(217, 165, 141, 0.28); background: var(--e
 }
 @media (max-width: 900px) {
   .welcome { padding-top: 112px; }
-  .welcome .wrap, .final .wrap, .teams, .faq-sec .wrap { grid-template-columns: minmax(0, 1fr); }
+  .welcome .wrap, .teams, .faq-sec .wrap { grid-template-columns: minmax(0, 1fr); }
   .steps-grid { grid-template-columns: minmax(0, 1fr); }
-  .search { flex: 1 1 100%; }
 }
 @media (max-width: 760px) {
   .course-grid, .how:not(.dd-stack), .teach { grid-template-columns: minmax(0, 1fr); }
@@ -220,4 +213,11 @@ footer.sf { border-top: 1px solid rgba(217, 165, 141, 0.28); background: var(--e
 }
 @media (min-width: 861px) and (max-width: 1100px) {
   .course-card:first-child .free { flex-basis: 100%; }
+}
+
+/* Phones: the shapes move above the bottom line so they never sit behind the links. */
+@media (max-width: 760px) {
+  .sf .sf-in { padding-bottom: 170px; }
+  .sf .sf-links { display: flex; }
+  .sf-folds { bottom: 80px; width: 220px; }
 }

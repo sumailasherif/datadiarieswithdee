@@ -275,6 +275,9 @@ The small `goal-` pictures on milestone pages are 4:3 and 480 pixels wide.
 | support-health-b | https://burst.shopify.com/photos/hand-shake-on-yellow |
 | support-ai | https://burst.shopify.com/photos/team-whiteboard-brainstorm |
 | support-ai-b | https://burst.shopify.com/photos/students-at-coding-workshop |
-| IMAGES/courses/cyber-security (courses page cover, 3:2) | https://burst.shopify.com/photos/teen-texting-on-smartphone |
+| IMAGES/courses/data-analyst-smile (courses page cover, 3:2) | https://burst.shopify.com/photos/learning-code-is-fun |
+| IMAGES/courses/ai-operations-smile (courses page cover, 3:2) | https://burst.shopify.com/photos/laughing-friends-on-couch |
+| IMAGES/courses/virtual-assistant-smile (courses page cover, 3:2) | https://burst.shopify.com/photos/young-woman-portrait-natural-light |
+| IMAGES/courses/cyber-screens (courses page cover, 3:2) | https://burst.shopify.com/photos/programmer-focused-on-code |
 | IMAGES/courses/technical-writing (courses page cover, 3:2) | https://burst.shopify.com/photos/write-notes-from-laptop |
 | IMAGES/courses/ai-in-health (courses page cover, 3:2) | https://burst.shopify.com/photos/male-dentist |

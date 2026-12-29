@@ -20,7 +20,7 @@
 - **Page loading:** course pages hide their plain HTML with `lms-wait` until the course design is drawn (`rememberOutline` in `course-outline.js` removes it). If the scripts fail, the plain lesson shows after 8 seconds. `prefetchPage` fetches the next page when a learner points at a link or finishes a module. `vercel.json` lets browsers keep fonts for a year; pictures replaced under the same name can take about an hour to update.
 - **Sidebar:** shows only the current module. "Show all modules" brings the full list back.
 - **Mark as complete:** opens the next lesson or module, and saves finished modules to the learner's account (`finishModule`, `DD.saveModuleDone`). Account progress loads on every device (`addAccountProgress` in `course-sync.js`).
-- **Footers:** seven links at most on the main site, five on the courses page.
+- **Footers:** seven links at most on the main site, five on the courses page. The courses footer is terracotta with the folded shapes from the certificate (`brand/courses.css`); the "Every course is free" photo section above it was removed on request.
 - **Testimonials:** only comments about the community or the training, never ones addressed to Dee. Never invent comments.
 
 ## Notes for Next Session
