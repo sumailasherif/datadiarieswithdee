@@ -1,4 +1,4 @@
-/* Home page hero background: three scenes built from small glass tiles, each holding a character.
+/* Home page hero background: three scenes drawn in small glass characters.
    A growing chart, Africa from Accra, and a network of people. No loose numbers.
    Each scene holds for a few seconds, then its characters scramble into the next.
    Hidden on phones by CSS. Visitors who turn off animations see one still chart. */
@@ -29,7 +29,7 @@
     return n - Math.floor(n);
   }
   function Buffer() { this.ch = new Array(cols * rows); this.v = new Float32Array(cols * rows); this.glass = new Uint8Array(cols * rows); }
-  // glass: 1 sets the character in a glass tile
+  // glass: 1 gives the character a glass shine
   Buffer.prototype.put = function (c, r, ch, v, glass) {
     c = Math.round(c); r = Math.round(r);
     if (c < 0 || r < 0 || c >= cols || r >= rows) return;
@@ -144,9 +144,10 @@
       }
     });
     people.forEach(function (p, i) {
-      // Every third person is a larger group of four tiles
-      var size = i % 3 ? 1 : 2, left = Math.round(p[0]), top = Math.round(p[1]);
-      for (var k = 0; k < size * size; k++) b.put(left + k % size, top + Math.floor(k / size), '@', 1, 1);
+      b.put(p[0], p[1], '@', 1, 1);
+      if (i % 3) return;
+      b.put(p[0] - 1, p[1], '(', 0.9, 1);
+      b.put(p[0] + 1, p[1], ')', 0.9, 1);
     });
   }
 
@@ -164,29 +165,18 @@
     var tile = document.createElement('canvas'), pen = tile.getContext('2d');
     tile.width = tile.height = CELL * dpr;
     pen.scale(dpr, dpr);
-    if (glass) {
-      // Light falls from the top left: a clear sheen, a soft body and a bright upper edge.
-      var body = pen.createLinearGradient(0, 0, CELL, CELL);
-      body.addColorStop(0, 'rgba(255, 255, 255, ' + (bright ? 0.62 : 0.42) + ')');
-      body.addColorStop(0.45, 'rgba(201, 204, 255, ' + (bright ? 0.3 : 0.18) + ')');
-      body.addColorStop(1, 'rgba(201, 204, 255, ' + (bright ? 0.44 : 0.28) + ')');
-      var edge = pen.createLinearGradient(0, 0, CELL, CELL);
-      edge.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
-      edge.addColorStop(0.5, 'rgba(255, 255, 255, 0.18)');
-      edge.addColorStop(1, 'rgba(255, 255, 255, 0.45)');
-      pen.beginPath();
-      pen.roundRect(1, 1, CELL - 2, CELL - 2, 3.5);
-      pen.fillStyle = body;
-      pen.fill();
-      pen.strokeStyle = edge;
-      pen.lineWidth = 0.8;
-      pen.stroke();
-      pen.globalAlpha = 0.6;
-    }
-    pen.font = '600 ' + (glass ? 9 : 12) + 'px "JetBrains Mono", ui-monospace, monospace';
+    pen.font = '600 12px "JetBrains Mono", ui-monospace, monospace';
     pen.textAlign = 'center';
     pen.textBaseline = 'middle';
     pen.fillStyle = bright ? '#f4f5ff' : '#c9ccff';
+    if (glass) {
+      // Light falls from the top left: a white edge, a clear middle and a soft lower edge.
+      var shine = pen.createLinearGradient(3, 2, CELL - 3, CELL - 2);
+      shine.addColorStop(0.1, '#ffffff');
+      shine.addColorStop(0.55, 'rgba(201, 204, 255, ' + (bright ? 0.6 : 0.42) + ')');
+      shine.addColorStop(0.95, 'rgba(244, 245, 255, ' + (bright ? 0.95 : 0.75) + ')');
+      pen.fillStyle = shine;
+    }
     pen.fillText(ch, CELL / 2, CELL / 2);
     return (stamps[key] = tile);
   }
