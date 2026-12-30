@@ -51,7 +51,7 @@
 - **Menu bar:** one "Impact" link (`/#impact`) stands for live training, speaking, mentorship and the gallery. Do not list them separately in the menu. the floating rounded bar is styled once in `brand/site.css` for every main page. The courses page uses the same bar in Ink (`brand/courses.css`). Login, account and course pages keep their own headers.
 - **No coloured edges:** never put a thick coloured line down the left side of a card, quote or list. Use spacing, a plain border or a background instead.
 - **Text size:** nothing smaller than 13px, and 15px or more for sentences.
-- **Home courses banner:** every course is a picture tile (`.cb-course`) with its drawing from `brand/covers/blue/`. Add a tile when a course is added.
+- **Home courses banner:** every course is a picture tile (`.cb-course`) with its 3D picture from `IMAGES/courses/3d/` and the course name only: no hours, prices or "free". Add a tile when a course is added.
 - **Motion:** reuse the shared motion layer instead of adding one-off animations, and keep it off for `prefers-reduced-motion`.
 
 ## Project & Deployment Info
