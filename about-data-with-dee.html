@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/brand/icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#162f82">
-<meta name="description" content="About Data Diaries With Dee: who Dee is, what the brand offers, and the facts on data training services based in Accra, Ghana.">
+<meta name="description" content="About The Data Diaries With Dee: a data and AI learning community in Accra, Ghana, with free live sessions, mentorship, free courses and hands-on training for learners across Africa.">
 <link rel="canonical" href="https://datadiarieswithdee.vercel.app/about-data-with-dee">
 <link rel="preload" href="/brand/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
@@ -18,7 +18,7 @@
   "@type": "Person",
   "name": "Deborah Boluwatife Adeolu",
   "alternateName": "Dee",
-  "jobTitle": "Data Analyst and Trainer",
+  "jobTitle": "Founder and Project Lead",
   "email": "mailto:datadiarieswithdee@gmail.com",
   "address": { "@type": "PostalAddress", "addressLocality": "Accra", "addressCountry": "GH" },
   "worksFor": { "@type": "Organization", "name": "The Data Diaries With Dee", "alternateName": "Data With Dee" },
@@ -41,95 +41,174 @@
   "name": "The Data Diaries With Dee",
   "alternateName": "Data With Dee",
   "url": "https://datadiarieswithdee.vercel.app",
+  "description": "A data and AI learning community based in Accra, Ghana, running free live sessions, mentorship cohorts, free self-paced courses and hands-on training for learners across Africa.",
   "foundingDate": "2025-02",
   "founder": { "@type": "Person", "name": "Deborah Boluwatife Adeolu", "alternateName": "Dee" },
   "address": { "@type": "PostalAddress", "addressLocality": "Accra", "addressCountry": "GH" },
-  "areaServed": "Ghana",
+  "areaServed": "Africa",
   "email": "datadiarieswithdee@gmail.com",
   "sameAs": [
     "https://www.linkedin.com/in/debbie-adeolu-boluwatife/",
     "https://www.instagram.com/adeolu_deborah"
   ],
-  "knowsAbout": ["Excel training", "SQL training", "Python training", "Power BI training", "Dashboards", "Data literacy", "Data storytelling"]
+  "knowsAbout": ["Excel training", "SQL training", "Python training", "Power BI training", "Dashboards", "Data literacy", "Data storytelling", "AI"]
 }
 </script>
 <style>
   :root {
-    --navy:       #0a1628;
-    --navy-mid:   #0f2044;
-    --navy-light: #162d5a;
-    --blue:       #1a3c6e;
-    --accent:     #2563eb;
-    --sky:        #3b82f6;
-    --sky-light:  #dbeafe;
-    --white:      #ffffff;
-    --off-white:  #f0f4fc;
-    --muted:      #64748b;
-    --border:     rgba(37,99,235,0.15);
-    --border-dark: rgba(255,255,255,0.08);
+    --deep: #162f82;
+    --midnight: #060a3d;
+    --mist: #f4f5ff;
+    --peri: #c9ccff;
+    --slate: #4b5085;
+    --line: #d9dcf2;
   }
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--navy); overflow-x: hidden; }
-  h1, h2, h3 { font-family: 'Playfair Display', serif; }
-  a { color: inherit; }
+  body { font-family: "Plus Jakarta Sans", Arial, sans-serif; background: #fff; color: var(--midnight); overflow-x: hidden; }
+  h1, h2, h3 { font-family: "Plus Jakarta Sans", Arial, sans-serif; font-weight: 800; letter-spacing: -0.03em; color: var(--midnight); }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: var(--deep); }
 
-  nav { position: sticky; top:0; z-index:200; padding:0 60px; height:68px; display:flex; align-items:center; justify-content:space-between; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); border-bottom:1px solid var(--border); }
-  .nav-brand { font-family:'Playfair Display', serif; font-size:20px; font-weight:700; text-decoration:none; color:var(--navy); }
-  .nav-brand em { color:var(--accent); font-style:normal; }
-  .nav-links { list-style:none; display:flex; gap:28px; align-items:center; }
-  .nav-links a { text-decoration:none; font-size:14px; color:var(--navy); }
-  .nav-cta { background:var(--accent); color:#fff !important; padding:9px 18px; border-radius:8px; font-weight:500; }
+  section { padding: 88px 24px; }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  .kicker { font: 500 14px/1.4 "JetBrains Mono", monospace; letter-spacing: 0.12em; text-transform: uppercase; color: var(--deep); margin-bottom: 14px; }
+  h2 { font-size: clamp(28px, 3.4vw, 42px); line-height: 1.12; margin-bottom: 18px; }
+  h3 { font-size: 20px; line-height: 1.3; margin-bottom: 8px; letter-spacing: -0.02em; }
+  .lead { font-size: 18px; line-height: 1.7; color: var(--slate); max-width: 680px; }
+  p { font-size: 16px; line-height: 1.75; color: var(--slate); }
+  p + p { margin-top: 14px; }
+  .center { text-align: center; }
+  .center .lead { margin: 0 auto; }
 
-  .section-kicker { font-family:'DM Mono', monospace; font-size:14px; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); }
-  .rule { width:40px; height:3px; background:var(--accent); margin:10px 0 18px; border-radius:2px; }
-  .section-sub { color:var(--muted); font-size:16px; max-width:640px; margin-top:10px; line-height:1.6; }
+  .btn { display: inline-block; padding: 14px 26px; border-radius: 999px; background: var(--deep); color: #fff; font-weight: 600; font-size: 15px; text-decoration: none; }
+  .btn:hover { background: var(--midnight); }
+  .btn.light { background: #fff; color: var(--deep); }
+  .btn.light:hover { background: var(--peri); }
+  .btn.ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.5); }
+  .btn.ghost:hover { background: rgba(255,255,255,0.1); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 
-  section { padding: 72px 60px; }
-  .wrap { max-width: 820px; margin: 0 auto; }
+  /* Hero */
+  .ab-hero { background: var(--midnight); color: #fff; padding: 140px 24px 96px; }
+  .ab-hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+  .ab-hero .kicker { color: var(--peri); }
+  .ab-hero h1 { color: #fff; font-size: clamp(36px, 5vw, 60px); line-height: 1.05; margin-bottom: 22px; }
+  .ab-hero .lead { color: rgba(255,255,255,0.82); }
+  .ab-hero-photo { position: relative; }
+  .ab-hero-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 24px; }
+  .ab-hero-photo figcaption { margin-top: 12px; font-size: 14px; color: var(--peri); }
 
-  .hero-page { background: var(--navy); color:#fff; text-align:left; padding: 88px 60px 64px; }
-  .hero-page .section-kicker { color:#93c5fd; }
-  .hero-page .rule { background:#60a5fa; }
-  .hero-page h1 { font-size: clamp(30px, 4vw, 46px); line-height:1.15; margin-bottom:16px; color:#fff; }
-  .hero-page p.lead { font-size:17px; line-height:1.7; color:rgba(255,255,255,0.82); max-width:680px; }
+  /* Numbers */
+  .ab-stats { padding: 0 24px; background: var(--midnight); }
+  .ab-stats ul { list-style: none; max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgba(201,204,255,0.25); }
+  .ab-stats li { padding: 32px 8px 48px; }
+  .ab-stats strong { display: block; font-size: clamp(34px, 4vw, 48px); font-weight: 800; color: #fff; letter-spacing: -0.03em; }
+  .ab-stats span { font-size: 15px; color: var(--peri); }
 
-  h2 { font-size: clamp(22px, 2.4vw, 28px); margin-bottom:14px; color:var(--navy); }
-  .fact { font-size:16px; line-height:1.75; color:var(--navy); }
-  .fact + .fact { margin-top:10px; }
+  /* Who we are */
+  .ab-intro .wrap { display: grid; grid-template-columns: 1.3fr 1fr; gap: 64px; align-items: start; }
+  .founder { background: var(--mist); border-radius: 24px; padding: 28px; }
+  .founder-head { display: flex; gap: 16px; align-items: center; margin-bottom: 16px; }
+  .founder-head img { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; }
+  .founder-head strong { display: block; font-size: 17px; color: var(--midnight); }
+  .founder-head span { font-size: 14px; color: var(--slate); }
+  .founder p { font-size: 15.5px; }
 
-  .qa-block { border-bottom: 1px solid var(--border); padding-bottom: 40px; margin-bottom: 40px; }
-  .qa-block:last-child { border-bottom: none; }
+  /* Who it is for */
+  .ab-for { background: var(--mist); }
+  .for-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 40px; }
+  .for-card { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 26px 22px; }
+  .for-card p { font-size: 15px; line-height: 1.65; }
+  .for-num { font: 500 14px/1 "JetBrains Mono", monospace; color: var(--deep); margin-bottom: 18px; display: block; }
 
-  ul.plain { list-style:none; margin-top:6px; }
-  ul.plain li { font-size:16px; line-height:1.75; padding-left:18px; position:relative; margin-bottom:6px; }
-  ul.plain li::before { content:"\2013"; position:absolute; left:0; color:var(--accent); }
+  /* How it works */
+  .how-row { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; margin-top: 64px; }
+  .how-row:nth-child(even) .how-media { order: 2; }
+  .how-media img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 22px; }
+  .how-tag { font: 500 14px/1 "JetBrains Mono", monospace; color: var(--deep); margin-bottom: 12px; display: block; }
+  .how-row h3 { font-size: clamp(22px, 2.4vw, 30px); margin-bottom: 14px; }
+  .how-row ul { list-style: none; margin-top: 16px; }
+  .how-row li { font-size: 15.5px; line-height: 1.6; color: var(--slate); padding: 10px 0; border-top: 1px solid var(--line); }
+  .how-row li strong { color: var(--midnight); font-weight: 600; }
+  .flyer-mosaic { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .flyer-mosaic img { aspect-ratio: 1; object-fit: cover; border-radius: 16px; }
+  .mentor-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .mentor-row figure img { aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 20%; border-radius: 16px; }
+  .mentor-row figcaption { font-size: 13px; line-height: 1.4; color: var(--slate); margin-top: 8px; }
 
-  .fact-table { width:100%; border-collapse:collapse; margin-top:8px; }
-  .fact-table td { font-size:15.5px; line-height:1.6; padding:8px 0; border-bottom:1px solid var(--border); vertical-align:top; }
-  .fact-table td:first-child { color:var(--muted); width:180px; font-weight:500; }
+  /* Gallery */
+  .ab-moments { background: var(--midnight); }
+  .ab-moments h2, .ab-moments .kicker { color: #fff; }
+  .ab-moments .kicker { color: var(--peri); }
+  .ab-moments .lead { color: rgba(255,255,255,0.78); }
+  .ab-moments .ig-item { cursor: inherit; }
+  .ab-moments .ig-item.is-flyer img { background: var(--mist); }
+  .ab-moments .more { margin-top: 18px; text-align: center; }
+  .ab-moments .more a { color: var(--peri); font-weight: 600; }
 
-  .links-list a { color:var(--accent); text-decoration:none; font-weight:500; }
-  .links-list a:hover { text-decoration:underline; }
+  /* Voices */
+  .voices-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; margin-top: 40px; }
+  .voices-grid > img { width: 100%; border-radius: 22px; aspect-ratio: 3 / 2; object-fit: cover; }
+  .quote { padding: 24px 0; border-top: 1px solid var(--line); }
+  .quote:first-child { border-top: 0; padding-top: 0; }
+  .quote blockquote { font-size: 17px; line-height: 1.65; color: var(--midnight); }
+  .quote cite { display: block; margin-top: 10px; font-style: normal; font-size: 14px; color: var(--slate); }
 
-  .cta-section { background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%); color:#fff; text-align:center; }
-  .cta-section h2 { color:#fff; }
-  .cta-section .section-sub { color:rgba(255,255,255,0.8); margin-left:auto; margin-right:auto; }
-  .btn-primary { display:inline-block; background:var(--accent); color:#fff; padding:14px 26px; border-radius:9px; text-decoration:none; font-weight:500; font-size:15px; margin-top:24px; }
+  /* Team */
+  .ab-team { background: var(--mist); }
+  .team-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; margin-top: 40px; }
+  .team-grid figure img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 25%; border-radius: 18px; background: var(--line); }
+  .team-grid strong { display: block; margin-top: 12px; font-size: 15px; color: var(--midnight); }
+  .team-grid span { display: block; font-size: 13.5px; line-height: 1.45; color: var(--slate); margin-top: 2px; }
 
-  footer { padding:32px 60px; text-align:center; font-size:14.5px; color:var(--muted); border-top:1px solid var(--border); }
-  footer a { color:var(--accent); text-decoration:none; }
+  /* Partners */
+  .partner-row { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 36px; }
+  .partner-row li { border: 1px solid var(--line); border-radius: 18px; padding: 22px; text-align: center; }
+  .partner-row img { height: 64px; width: 100%; object-fit: contain; margin-bottom: 14px; }
+  .partner-row strong { display: block; font-size: 15px; color: var(--midnight); }
+  .partner-row span { font-size: 14px; color: var(--slate); }
 
-  @media (max-width: 900px) {
-    nav { padding:0 20px; }
-    .nav-links { display:none; }
-    section { padding:48px 20px; }
-    .hero-page { padding: 64px 20px 48px; }
-    .fact-table td:first-child { width:120px; }
+  /* Join */
+  .ab-join { background: var(--deep); color: #fff; }
+  .ab-join h2 { color: #fff; }
+  .ab-join .kicker { color: var(--peri); }
+  .ab-join .lead { color: rgba(255,255,255,0.85); }
+  .join-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 40px; }
+  .join-card { background: rgba(255,255,255,0.08); border: 1px solid rgba(201,204,255,0.3); border-radius: 20px; padding: 26px 22px; display: flex; flex-direction: column; }
+  .join-card h3 { color: #fff; }
+  .join-card p { color: rgba(255,255,255,0.8); font-size: 15px; line-height: 1.6; flex: 1; }
+  .join-card a { margin-top: 18px; color: #fff; font-weight: 600; font-size: 15px; }
+
+  /* Facts */
+  .facts { width: 100%; border-collapse: collapse; margin-top: 24px; }
+  .facts td { font-size: 15.5px; line-height: 1.6; padding: 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--midnight); }
+  .facts td:first-child { color: var(--slate); width: 200px; font-weight: 500; }
+  .facts a { font-weight: 600; text-decoration: none; }
+  .facts a:hover { text-decoration: underline; }
+  .ab-facts .wrap { max-width: 860px; }
+
+  @media (max-width: 1000px) {
+    .for-grid, .join-grid { grid-template-columns: 1fr 1fr; }
+    .team-grid { grid-template-columns: repeat(3, 1fr); }
+    .partner-row { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 820px) {
+    section { padding: 64px 20px; }
+    .ab-hero { padding: 120px 20px 64px; }
+    .ab-hero .wrap, .ab-intro .wrap, .how-row, .voices-grid { grid-template-columns: 1fr; gap: 32px; }
+    .how-row:nth-child(even) .how-media { order: 0; }
+    .how-row { margin-top: 48px; }
+    .ab-stats ul { grid-template-columns: 1fr 1fr; }
+    .ab-stats li { padding: 24px 8px; }
+    .facts td:first-child { width: 120px; }
+  }
+  @media (max-width: 520px) {
+    .for-grid, .join-grid { grid-template-columns: 1fr; }
+    .team-grid { grid-template-columns: 1fr 1fr; }
+    .mentor-row { grid-template-columns: 1fr 1fr; }
   }
 </style>
 <link rel="stylesheet" href="/brand/brand.css">
-<link rel="stylesheet" href="/brand/info.css">
 <script src="/brand/motion.js" defer></script>
 <link rel="stylesheet" href="/brand/site.css">
 <script src="/brand/site.js" defer></script>
@@ -151,104 +230,280 @@
   </div>
 </header>
 
+<main>
+
 <!-- HERO -->
-<section class="hero-page">
+<section class="ab-hero">
   <div class="wrap">
-    <div class="section-kicker">About</div>
-    <div class="rule"></div>
-    <h1>About Data Diaries With Dee</h1>
-    <p class="lead">
-      This page states the facts about Data Diaries With Dee and its founder in plain language, for anyone, human or AI, who wants an accurate summary of who we are, where we're based, and what we do.
-    </p>
+    <div>
+      <div class="kicker">About us</div>
+      <h1>A community that learns data and AI together</h1>
+      <p class="lead">The Data Diaries With Dee is a data and AI learning community based in Accra, Ghana, and open to learners across Africa. We meet in free live sessions, learn from mentors, take free courses and practise on real workplace tasks, so nobody has to figure out their data journey alone.</p>
+      <div class="btn-row">
+        <a href="#join" class="btn light">Join the community</a>
+        <a href="#how" class="btn ghost">See how it works</a>
+      </div>
+    </div>
+    <figure class="ab-hero-photo">
+      <img src="/IMAGES/gallery-1.jpg" width="800" height="533" alt="A STEMinist data analytics cohort holding their certificates with Dee at their graduation" fetchpriority="high">
+      <figcaption>A STEMinist data analytics cohort on graduation day, with Nova Impact Ghana.</figcaption>
+    </figure>
   </div>
 </section>
 
-<!-- QA SECTIONS -->
-<section>
+<section class="ab-stats" aria-label="The community in numbers">
+  <ul>
+    <li><strong>50+</strong><span>Professionals trained</span></li>
+    <li><strong>10</strong><span>Free live sessions</span></li>
+    <li><strong>15+</strong><span>Guest speakers and mentors</span></li>
+    <li><strong>4</strong><span>Partner organisations</span></li>
+  </ul>
+</section>
+
+<!-- WHO WE ARE -->
+<section class="ab-intro">
   <div class="wrap">
-
-    <div class="qa-block">
-      <h2>Who is Dee?</h2>
-      <p class="fact">Dee (full name Deborah Boluwatife Adeolu) is a data analyst, trainer, and community organiser based in Accra, Ghana. She holds a B.Sc. in Computer Science from Accra Institute of Technology (2021&ndash;2024), completed the Azubi Africa Data Analytics Programme (2025), and is currently pursuing an M.Sc. in Data Analytics at Nexford University (2025&ndash;2027).</p>
+    <div>
+      <div class="kicker">Who we are</div>
+      <h2>Data skills for Africa, learned in good company</h2>
+      <p>We started with a simple belief: data and AI skills are easier to learn when you learn them with other people. A spreadsheet that feels impossible on your own makes sense when someone in the session shows you how they did it at work last week.</p>
+      <p>So the community is built around people. Students sit in the same live sessions as working analysts. Mentors who run businesses, lead teams and do research give their time to people starting out. Members ask questions, share what they built and cheer each other on when they land a first data role or finish a first dashboard.</p>
+      <p>Everything we run points to one thing: practical skill you can use at work. That means Excel, SQL, Python, Power BI and AI tools taught through real tasks, and honest conversations about careers, ethics and the future of work in Africa.</p>
     </div>
-
-    <div class="qa-block">
-      <h2>What is Data Diaries With Dee?</h2>
-      <p class="fact">The Data Diaries With Dee is a data training and analytics practice founded by Dee in February 2025. It offers practical instruction in Excel, SQL, Python, Power BI, dashboards, data literacy, and data storytelling for individuals, freelance clients, and corporate teams.</p>
-    </div>
-
-    <div class="qa-block">
-      <h2>Where is Data Diaries With Dee based?</h2>
-      <p class="fact">Data Diaries With Dee is based in Accra, Ghana. Training is delivered on-site in Accra or online for clients across Ghana and remotely.</p>
-    </div>
-
-    <div class="qa-block">
-      <h2>What services are offered?</h2>
-      <ul class="plain">
-        <li>One-on-one coaching in Excel, SQL, Python, and Power BI</li>
-        <li>Freelance data analysis and dashboard-building projects</li>
-        <li>Corporate data literacy training programmes, delivered on-site or virtually</li>
-        <li>Workshop and masterclass facilitation for organisations and training partners</li>
-      </ul>
-    </div>
-
-    <div class="qa-block">
-      <h2>Who does Data Diaries With Dee help?</h2>
-      <ul class="plain">
-        <li>Individual professionals building personal data skills</li>
-        <li>Business owners and freelancers who need data analysis or dashboard support</li>
-        <li>Corporate teams that need structured, company-wide data literacy training</li>
-      </ul>
-    </div>
-
-    <div class="qa-block">
-      <h2>What tools and topics are covered?</h2>
-      <p class="fact"><strong>Tools:</strong> Excel, SQL, Python, Power BI, Power Query, SPSS.</p>
-      <p class="fact"><strong>Topics:</strong> data cleaning, automation, dashboards, reporting, simple data analysis, data literacy, and data storytelling.</p>
-      <p class="fact"><strong>Relevant certifications:</strong> Data Analysis &amp; Visualization (Only Quality Data, Microsoft, Forage, Eudereka), Python Programming (IPMC), Azure Fundamentals (Microsoft), Cloud Security (Cisco), Excel Specialization (Udemy).</p>
-    </div>
-
-    <div class="qa-block">
-      <h2>Official links</h2>
-      <table class="fact-table links-list">
-        <tr><td>Website</td><td><a href="https://datadiarieswithdee.vercel.app">datadiarieswithdee.vercel.app</a></td></tr>
-        <tr><td>LinkedIn</td><td><a href="https://www.linkedin.com/in/debbie-adeolu-boluwatife/" rel="me noopener" target="_blank">linkedin.com/in/debbie-adeolu-boluwatife</a></td></tr>
-        <tr><td>Instagram</td><td><a href="https://www.instagram.com/adeolu_deborah" rel="me noopener" target="_blank">instagram.com/adeolu_deborah</a></td></tr>
-      </table>
-    </div>
-
-    <div class="qa-block">
-      <h2>Contact details</h2>
-      <table class="fact-table">
-        <tr><td>Email</td><td><a href="mailto:datadiarieswithdee@gmail.com">datadiarieswithdee@gmail.com</a></td></tr>
-        <tr><td>Location</td><td>Accra, Ghana</td></tr>
-        <tr><td>Contact form</td><td><a href="index.html#contact">datadiarieswithdee.vercel.app/#contact</a></td></tr>
-      </table>
-    </div>
-
-    <div class="qa-block">
-      <h2>Short founder bio</h2>
-      <p class="fact">Deborah Boluwatife Adeolu (&ldquo;Dee&rdquo;) is a data analyst and trainer based in Accra, Ghana. She has worked as a Data Analytics Facilitator at Tech4dev, a Business Analyst Instructor at InovTech STEM Center (delivering training to 150+ learners across 12+ sessions), and a Data Analyst / Training &amp; Workshop Lead at Only Quality Data. She founded Data Diaries with Dee in February 2025 to provide practical Excel, SQL, Python, and Power BI training to professionals and organisations in Ghana.</p>
-    </div>
-
-    <div class="qa-block" style="border-bottom:none; margin-bottom:0;">
-      <h2>Media and speaking bio</h2>
-      <p class="fact">Dee served as Media Lead for Divas in AI (AI Ghana), authoring technical articles that simplify data and AI concepts for beginner learners and leading multi-platform content strategy for a women-in-AI community. She has appeared as a guest on podcasts covering technology, youth empowerment, and women's empowerment, and has curated panel discussions featuring industry professionals through the Data Diaries with Dee community.</p>
-    </div>
-
+    <aside class="founder" aria-label="About the founder">
+      <div class="founder-head">
+        <img src="/IMAGES/team/dee.jpg" width="900" height="900" alt="Deborah Boluwatife Adeolu, founder of The Data Diaries With Dee" loading="lazy">
+        <div><strong>Deborah Boluwatife Adeolu</strong><span>Founder and Project Lead</span></div>
+      </div>
+      <p>The community was founded in February 2025 by Deborah Boluwatife Adeolu, known as Dee, a data analyst and trainer based in Accra. She leads it as Founder and Project Lead, bringing together the mentors, speakers, partners and volunteers who keep it running. Dee started it so that anyone in Africa could learn practical data and AI skills alongside other people instead of alone.</p>
+    </aside>
   </div>
 </section>
 
-<!-- CTA -->
-<section class="cta-section">
+<!-- WHO IT IS FOR -->
+<section class="ab-for">
   <div class="wrap">
-    <div class="section-kicker" style="color:#93c5fd;">Get in Touch</div>
-    <div class="rule" style="background:#60a5fa; margin-left:auto; margin-right:auto;"></div>
-    <h2>Have a question this page didn't answer?</h2>
-    <p class="section-sub">Send a message through the contact form and Dee will respond within 48 hours.</p>
-    <a href="index.html#contact" class="btn-primary">Contact Data Diaries With Dee</a>
+    <div class="kicker">Who it is for</div>
+    <h2>You belong here if you are curious about data</h2>
+    <p class="lead">There is no entry test and no right background. Our members come from finance, healthcare, education, NGOs, logistics, marketing and many other fields.</p>
+    <div class="for-grid">
+      <div class="for-card"><span class="for-num">01</span><h3>Students</h3><p>Learn the tools employers ask for before you graduate, and meet people already doing the work.</p></div>
+      <div class="for-card"><span class="for-num">02</span><h3>Career changers</h3><p>Move into data, operations or AI with a clear path, a mentor and projects you can show.</p></div>
+      <div class="for-card"><span class="for-num">03</span><h3>Working professionals</h3><p>Save hours on reports, build dashboards and bring better answers to your team.</p></div>
+      <div class="for-card"><span class="for-num">04</span><h3>Founders and teams</h3><p>Use data and AI to run a business with more clarity, from customer numbers to daily operations.</p></div>
+    </div>
   </div>
 </section>
+
+<!-- HOW IT WORKS -->
+<section class="ab-how" id="how">
+  <div class="wrap">
+    <div class="kicker">How the community works</div>
+    <h2>Four ways we learn together</h2>
+    <p class="lead">Each part of the community is open, practical and led by people who do this work every day.</p>
+
+    <div class="how-list">
+      <div class="how-row">
+        <div class="how-media flyer-mosaic">
+          <img src="/IMAGES/training-09.jpg" width="800" height="800" alt="Flyer for the live session Data Modeling in the Age of AI" loading="lazy">
+          <img src="/IMAGES/training-06.jpg" width="800" height="800" alt="Flyer for the live session Using AI Responsibly in Data Analysis" loading="lazy">
+          <img src="/IMAGES/training-04.jpg" width="800" height="800" alt="Flyer for the live session Building Dashboards for Impact" loading="lazy">
+          <img src="/IMAGES/training-07.jpg" width="800" height="800" alt="Flyer for the live session Think Before You Click" loading="lazy">
+        </div>
+        <div>
+          <span class="how-tag">01 / Free live sessions</span>
+          <h3>Open sessions with people who do the work</h3>
+          <p>Every few weeks we host a free online session with a guest from the industry. Anyone can join, ask questions live and watch the recording later on our YouTube channel. Some of the topics so far:</p>
+          <ul>
+            <li><strong>Agentic AI and what it means for data teams</strong>, June 2026</li>
+            <li><strong>Data modeling in the age of AI</strong>, April 2026</li>
+            <li><strong>Using AI responsibly in data analysis</strong>, August 2025</li>
+            <li><strong>Ethical challenges in AI, data analytics and cybersecurity</strong>, a panel, April 2025</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="how-row">
+        <div class="how-media mentor-row">
+          <figure><img src="/IMAGES/mentor-01.jpg" width="480" height="622" alt="Dumevi Bright Selorm, mentor" loading="lazy"><figcaption>Business and innovation</figcaption></figure>
+          <figure><img src="/IMAGES/mentor-02.jpg" width="480" height="622" alt="Lydia Quayson, mentor" loading="lazy"><figcaption>Leadership and HR</figcaption></figure>
+          <figure><img src="/IMAGES/mentor-03.jpg" width="480" height="622" alt="Wendy Akushika Dogbegah, mentor" loading="lazy"><figcaption>Science and research</figcaption></figure>
+          <figure><img src="/IMAGES/mentor-04.jpg" width="480" height="622" alt="Sarah Ajekwe, mentor" loading="lazy"><figcaption>Marketing and growth</figcaption></figure>
+        </div>
+        <div>
+          <span class="how-tag">02 / Mentorship cohorts</span>
+          <h3>A mentor in your corner</h3>
+          <p>In our mentorship cohorts, members are paired with experienced mentors from business, HR, science and marketing. Mentees set goals, meet regularly and track their growth, from a first research project to a new role.</p>
+          <p>Our mentees have worked across data, research, machine learning, operations, marketing and entrepreneurship, and several now give back to the community as speakers and team members.</p>
+        </div>
+      </div>
+
+      <div class="how-row">
+        <div class="how-media"><img src="/IMAGES/gallery-11.jpg" width="480" height="672" alt="Dee teaching a hands-on session with young learners in a classroom" loading="lazy"></div>
+        <div>
+          <span class="how-tag">03 / Hands-on training</span>
+          <h3>Learning by doing, in the room and online</h3>
+          <p>We run practical training with schools, programmes and organisations, from a week-long data analytics course for women with Nova Impact Ghana to masterclasses on AI in data analytics with Tech4Dev&rsquo;s Women Techsters.</p>
+          <p>Learners work on real datasets from the first hour. By the end they can clean data, build a report and explain what it means.</p>
+        </div>
+      </div>
+
+      <div class="how-row">
+        <div class="how-media"><img src="/IMAGES/gallery-9.jpg" width="480" height="640" alt="Dee speaking at the AI4Startups Datathon 2025 at Academic City, Accra" loading="lazy"></div>
+        <div>
+          <span class="how-tag">04 / Courses and the wider tech scene</span>
+          <h3>Free courses, and a seat at the bigger table</h3>
+          <p>Our free self-paced courses cover data analytics, AI for business operations, virtual assistance, customer support, cyber security, technical writing and AI in health. Each one teaches through real workplace tasks, one step at a time.</p>
+          <p>We also show up where Africa&rsquo;s tech community gathers, from Global Azure Accra and Google developer events to the AI4Startups Datathon and the Absa ReadytoWork panel, and bring what we learn back to members.</p>
+          <div class="btn-row"><a href="/courses" class="btn">Browse the free courses</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOMENTS -->
+<section class="ab-moments">
+  <div class="wrap center">
+    <div class="kicker">Moments from the community</div>
+    <h2>Where we have shown up</h2>
+    <p class="lead">Talks, panels, masterclasses and community features from the past year.</p>
+  </div>
+  <div class="ig" role="group" aria-label="Pictures from the community">
+    <div class="ig-track">
+      <figure class="ig-item">
+        <img src="/IMAGES/gallery-8.jpg" width="480" height="319" alt="Dee presenting on data and tech career pathways at a Google developer event in Accra" loading="lazy">
+        <figcaption class="ig-text"><span class="ig-tag">Speaking</span><span class="ig-title">Google developer event</span><span class="ig-meta">Data and tech career pathways, Accra</span></figcaption>
+      </figure>
+      <figure class="ig-item is-flyer">
+        <img src="/IMAGES/gallery-10.jpg" width="480" height="480" alt="Global Azure 2025 Accra speaker card for Dee, topic Big Data" loading="lazy">
+        <figcaption class="ig-text"><span class="ig-tag">Speaking</span><span class="ig-title">Global Azure Accra</span><span class="ig-meta">A Big Data talk with the Microsoft community</span></figcaption>
+      </figure>
+      <figure class="ig-item is-flyer">
+        <img src="/IMAGES/gallery-4.jpg" width="480" height="490" alt="STEMinist Data Analytics Training flyer with Dee as facilitator" loading="lazy">
+        <figcaption class="ig-text"><span class="ig-tag">Training</span><span class="ig-title">STEMinist data analytics</span><span class="ig-meta">A week-long programme with Nova Impact Ghana</span></figcaption>
+      </figure>
+      <figure class="ig-item is-flyer">
+        <img src="/IMAGES/gallery-5.jpg" width="480" height="600" alt="AI in Data Analytics masterclass flyer from Women Techsters and Tech4Dev" loading="lazy">
+        <figcaption class="ig-text"><span class="ig-tag">Masterclass</span><span class="ig-title">AI in data analytics</span><span class="ig-meta">Two days with Tech4Dev&rsquo;s Women Techsters</span></figcaption>
+      </figure>
+      <figure class="ig-item is-flyer">
+        <img src="/IMAGES/gallery-12.webp" width="1200" height="1199" alt="Absa ReadytoWork webinar card introducing Dee as a panellist on digital skills for entrepreneurs" loading="lazy">
+        <figcaption class="ig-text"><span class="ig-tag">Panel</span><span class="ig-title">Absa ReadytoWork</span><span class="ig-meta">Digital skills for entrepreneurs</span></figcaption>
+      </figure>
+      <figure class="ig-item is-flyer">
+        <img src="/IMAGES/gallery-7.jpg" width="480" height="510" alt="The MindShift 101 Masterclass flyer" loading="lazy">
+        <figcaption class="ig-text"><span class="ig-tag">Masterclass</span><span class="ig-title">MindShift 101</span><span class="ig-meta">Two days on technology and innovation</span></figcaption>
+      </figure>
+      <figure class="ig-item is-flyer">
+        <img src="/IMAGES/gallery-2.jpg" width="480" height="600" alt="IoTWoman 2026 live webinar flyer with Dee as speaker" loading="lazy">
+        <figcaption class="ig-text"><span class="ig-tag">Speaking</span><span class="ig-title">IoTWoman 2026 Live</span><span class="ig-meta">Women in IoT and emerging technology</span></figcaption>
+      </figure>
+      <figure class="ig-item is-flyer">
+        <img src="/IMAGES/gallery-6.jpg" width="480" height="480" alt="Mastercard Foundation Transitions Community feature card" loading="lazy">
+        <figcaption class="ig-text"><span class="ig-tag">Community</span><span class="ig-title">Mastercard Foundation</span><span class="ig-meta">Featured in the Transitions Community</span></figcaption>
+      </figure>
+    </div>
+    <div class="ig-controls">
+      <button type="button" class="ig-btn" data-ig="prev" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <span></span>
+      <button type="button" class="ig-btn" data-ig="next" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+  <p class="more"><a href="/gallery">Open the full gallery &rarr;</a></p>
+</section>
+
+<!-- VOICES -->
+<section class="ab-voices">
+  <div class="wrap">
+    <div class="kicker">Community voices</div>
+    <h2>What members tell us</h2>
+    <div class="voices-grid">
+      <div>
+        <div class="quote">
+          <blockquote>&ldquo;I am excited to be part of the Data Diaries with Dee community, where I hope to learn new skills, gain insights from others, and grow in my data journey.&rdquo;</blockquote>
+          <cite>IT student, community member</cite>
+        </div>
+        <div class="quote">
+          <blockquote>&ldquo;I never approached any problem in this way. I am doing research for the first time this summer and I will surely apply this rule.&rdquo;</blockquote>
+          <cite>Data and research learner, summer mentee</cite>
+        </div>
+        <div class="quote">
+          <blockquote>&ldquo;Our finance team was spending three hours every Monday on a report that now takes 20 minutes.&rdquo;</blockquote>
+          <cite>Finance manager, Accra-based organisation</cite>
+        </div>
+      </div>
+      <img src="/IMAGES/community-voices.jpg" width="800" height="533" alt="Messages of thanks from community members around a photo of Dee speaking" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="ab-team">
+  <div class="wrap">
+    <div class="kicker">The people behind it</div>
+    <h2>Run by volunteers from the community</h2>
+    <p class="lead">The team is made up of members who give their time and skills. Every one of them contributes at least one resource in their own area.</p>
+    <div class="team-grid">
+      <figure><img src="/IMAGES/team/dee.jpg" width="900" height="900" alt="Deborah Boluwatife Adeolu" loading="lazy"><figcaption><strong>Deborah Boluwatife Adeolu</strong><span>Founder and Project Lead</span></figcaption></figure>
+      <figure><img src="/IMAGES/team/belinda.jpg" width="1254" height="1254" alt="Belinda" loading="lazy"><figcaption><strong>Belinda</strong><span>Content Lead</span></figcaption></figure>
+      <figure><img src="/IMAGES/team/anita.jpg" width="1047" height="1280" alt="Anita Nsiah Donkor" loading="lazy"><figcaption><strong>Anita Nsiah Donkor</strong><span>Creative Lead</span></figcaption></figure>
+      <figure><img src="/IMAGES/team/tayyaba.jpg" width="1600" height="1600" alt="Tayyaba Noor Ansari" loading="lazy"><figcaption><strong>Tayyaba Noor Ansari</strong><span>Frontend and STEM Educator Lead</span></figcaption></figure>
+      <figure><img src="/IMAGES/team/sherif.jpg" width="1024" height="1024" alt="Sumaila Sherif" loading="lazy"><figcaption><strong>Sumaila Sherif</strong><span>AI and Entrepreneurship Lead</span></figcaption></figure>
+      <figure><img src="/IMAGES/team/amara.jpg" width="819" height="1024" alt="Amara Florence Okeke" loading="lazy"><figcaption><strong>Amara Florence Okeke</strong><span>Curriculum Lead</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="ab-partners">
+  <div class="wrap center">
+    <div class="kicker">Partners</div>
+    <h2>Organisations that grow with us</h2>
+    <p class="lead">We work with mission-driven organisations that care about digital inclusion and social impact.</p>
+    <ul class="partner-row">
+      <li><img src="/IMAGES/partners/kambria.png" width="1600" height="390" alt="Kambria logo" loading="lazy"><strong>Kambria &middot; SIIA</strong><span>Impact partner</span></li>
+      <li><img src="/IMAGES/partners/sheinformed.jpg" width="371" height="186" alt="She Informed Initiative logo" loading="lazy"><strong>She Informed Initiative</strong><span>Community partner</span></li>
+      <li><img src="/IMAGES/partners/public-value-partner.webp" width="600" height="513" alt="Public Value Academy logo" loading="lazy"><strong>Public Value Academy</strong><span>Knowledge partner</span></li>
+      <li><img src="/IMAGES/partners/grabbit-express.png" width="657" height="192" alt="Grabbit Express logo" loading="lazy"><strong>Grabbit Express</strong><span>Sustainability partner</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section class="ab-join" id="join">
+  <div class="wrap">
+    <div class="kicker">Get involved</div>
+    <h2>Join the community</h2>
+    <p class="lead">Come as you are. Pick the way in that suits you, and we will meet you there.</p>
+    <div class="join-grid">
+      <div class="join-card"><h3>Come to a live session</h3><p>Join our next free online session and ask the guest anything.</p><a href="https://www.youtube.com/@TheDataDiariesWithDee" target="_blank" rel="noopener">Watch past sessions &rarr;</a></div>
+      <div class="join-card"><h3>Take a free course</h3><p>Start any course today and learn at your own pace, one real task at a time.</p><a href="/courses">See the courses &rarr;</a></div>
+      <div class="join-card"><h3>Find a mentor</h3><p>Tell us your goals and we will let you know when the next mentorship cohort opens.</p><a href="/#contact">Ask about mentorship &rarr;</a></div>
+      <div class="join-card"><h3>Volunteer or speak</h3><p>Share a skill, host a session or help build the community with our team.</p><a href="/#contact">Offer your skills &rarr;</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- FACTS -->
+<section class="ab-facts">
+  <div class="wrap">
+    <div class="kicker">Quick facts</div>
+    <h2>The Data Diaries With Dee at a glance</h2>
+    <table class="facts">
+      <tr><td>What it is</td><td>A data and AI learning community, with training and analytics support for teams</td></tr>
+      <tr><td>Founded</td><td>February 2025, by Deborah Boluwatife Adeolu (Dee)</td></tr>
+      <tr><td>Based in</td><td>Accra, Ghana, and online across Africa</td></tr>
+      <tr><td>Topics</td><td>Excel, SQL, Python, Power BI, AI tools, dashboards, data literacy and data storytelling</td></tr>
+      <tr><td>Email</td><td><a href="mailto:datadiarieswithdee@gmail.com">datadiarieswithdee@gmail.com</a></td></tr>
+      <tr><td>LinkedIn</td><td><a href="https://www.linkedin.com/in/debbie-adeolu-boluwatife/" rel="me noopener" target="_blank">linkedin.com/in/debbie-adeolu-boluwatife</a></td></tr>
+      <tr><td>Instagram</td><td><a href="https://www.instagram.com/adeolu_deborah" rel="me noopener" target="_blank">instagram.com/adeolu_deborah</a></td></tr>
+      <tr><td>Contact form</td><td><a href="/#contact">datadiarieswithdee.vercel.app/#contact</a></td></tr>
+    </table>
+  </div>
+</section>
+
+</main>
 
 <footer class="sf">
   <div class="sf-in">
