@@ -80,11 +80,9 @@ function initUniversalSavannaModule() {
     const anchor = `#${rawId}`;
     const h2 = sec.querySelector("h2");
     const numEl = sec.querySelector(".lesson-num b");
-    const timeEl = sec.querySelector(".lesson-num .label");
     const isDrill = sec.classList.contains("drill-sec") || rawId === "drill";
     const title = h2 ? h2.textContent.trim() : numEl ? numEl.textContent.trim() : `Lesson ${idx + 1}`;
     const code = numEl ? numEl.textContent.trim() : isDrill ? "Drill" : `Lesson ${idx + 1}`;
-    const duration = timeEl ? timeEl.textContent.trim() : "10 min";
     const flowNode = sec.querySelector(".flow") || sec;
     const inlineRefs = Array.from(flowNode.querySelectorAll('a[href^="http"]'))
       .slice(0, 4)
@@ -115,7 +113,6 @@ function initUniversalSavannaModule() {
       order: idx + 1,
       code,
       title,
-      duration,
       isDrill,
       video,
       inlineRefs,
@@ -251,7 +248,7 @@ function initUniversalSavannaModule() {
   function renderReadingPage(lesson) {
     return `
       ${renderLessonHeader({
-        place: [modMeta.code, lesson.code, lesson.duration],
+        place: [modMeta.code, lesson.code],
         title: lesson.title,
         // The page's opening text describes the whole module, so it belongs on the first lesson.
         intro: lesson === lessons[0] ? standfirst : "",
@@ -305,7 +302,6 @@ function initUniversalSavannaModule() {
                     : `${modMeta.code} Milestone: ${lesson.title}`,
                   taskLabel: isCapstone && lessons.length > 1 ? `Part ${lessonIdx + 1} of ${lessons.length}: ${lesson.code}` : isCapstone ? "Capstone task" : lesson.code,
                   guideTitle: isCapstone && lessons.length > 1 ? lesson.title : `How to complete this ${isCapstone ? "capstone" : "milestone"}`,
-                  duration: isCapstone ? "" : lesson.duration,
                   weight: isCapstone ? 230 : 150,
                   nextModule,
                   modCompleted,
@@ -502,7 +498,7 @@ function initUniversalSavannaModule() {
                               <span class="lms-lesson-state-icon" aria-hidden="true">${icon}</span>
                               <span class="lms-lesson-item-text">
                                 <span>${escapeHtml(l.title)}</span>
-                                <span class="lms-lesson-item-meta lms-tabular">${escapeHtml(l.code)} · ${escapeHtml(l.duration)}</span>
+                                <span class="lms-lesson-item-meta lms-tabular">${escapeHtml(l.code)}</span>
                               </span>
                             </button>
                           </li>`;

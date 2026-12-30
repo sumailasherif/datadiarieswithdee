@@ -75,7 +75,7 @@ const BASE_LESSONS = [
     banner: {
       eyebrow: "COURSE 03 · MODULE 01 · LESSON 1.1",
       title: "What a company is paying an analyst to do",
-      subtitle: "Four lessons, about 35 minutes. Turn a vague manager request into a scoped question with a metric, a time window, and a decision attached.",
+      subtitle: "Four lessons. Turn a vague manager request into a scoped question with a metric, a time window, and a decision attached.",
       variant: "dark-geometric",
     },
     hookIntro: [
@@ -799,7 +799,7 @@ function initCourseApp() {
 
   function renderBanner(lesson) {
     return renderLessonHeader({
-      place: [MOD_META.code, lesson.code, `${lesson.estimatedMinutes} minutes`],
+      place: [MOD_META.code, lesson.code],
       title: lesson.banner.title,
       intro: lesson.banner.subtitle,
       jumpLabel: "Jump to field example",
@@ -1279,7 +1279,6 @@ function initCourseApp() {
                     heading: `${MOD_META.code} Milestone: ${lesson.title}`,
                     taskLabel: lesson.code,
                     guideTitle: "How to complete this milestone",
-                    duration: `${lesson.estimatedMinutes} minutes`,
                     weight: 150,
                     nextModule: NEXT_MODULE,
                     modCompleted: isModuleCompleted(store, MODULE_ID),

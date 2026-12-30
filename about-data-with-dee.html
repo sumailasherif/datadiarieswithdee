@@ -181,7 +181,8 @@
 
   /* Facts */
   .facts { width: 100%; border-collapse: collapse; margin-top: 24px; }
-  .facts td { font-size: 15.5px; line-height: 1.6; padding: 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--midnight); }
+  .facts { table-layout: fixed; }
+  .facts td { overflow-wrap: anywhere; font-size: 15.5px; line-height: 1.6; padding: 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--midnight); }
   .facts td:first-child { color: var(--slate); width: 200px; font-weight: 500; }
   .facts a { font-weight: 600; text-decoration: none; }
   .facts a:hover { text-decoration: underline; }

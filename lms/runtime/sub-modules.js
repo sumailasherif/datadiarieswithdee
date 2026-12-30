@@ -115,7 +115,7 @@ export function renderSubModules({ groups, openId, activeId, isDone, store }) {
   const row = (l) => {
     const done = isDone(l);
     const active = l.id === activeId;
-    const meta = [l.isCheck ? "Quiz" : l.code, l.duration || (l.estimatedMinutes ? `${l.estimatedMinutes} minutes` : "")].filter(Boolean).join(" · ");
+    const meta = [l.isCheck ? "Quiz" : l.code, l.isCheck ? l.duration : ""].filter(Boolean).join(" · ");
     return `
       <li>
         <button type="button" class="lms-lesson-item"
