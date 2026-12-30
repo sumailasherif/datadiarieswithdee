@@ -352,7 +352,7 @@ section:has(> .ig) {
 
 .ig-tag {
   color: #162f82;
-  font: 500 13px/1.5 "JetBrains Mono", "Courier New", monospace;
+  font: 500 14.5px/1.5 "JetBrains Mono", "Courier New", monospace;
 }
 
 .ig-title {

@@ -11,7 +11,6 @@ import {
   detectCourseIdFromModuleId,
   escapeHtml,
   getAdjacentModules,
-  getAvatarInitials,
   getCourseConfig,
   getCourseSummary,
   getModuleMeta,
@@ -440,39 +439,22 @@ function initUniversalSavannaModule() {
               aria-label="Toggle course navigation"
               aria-expanded="${state.mobileMenuOpen ? "true" : "false"}"
             >☰</button>
-            <div class="lms-brand-block">
-              <div class="lms-track-eyebrow">
-                <a href="${courseConfig.portalHref}">← Portal</a>
-                <span>·</span>
-                <span>${isWelcome ? "Welcome" : `${escapeHtml(modMeta.code)} of ${metrics.totalModules}`}</span>
-              </div>
-              <div class="lms-course-title-row">
-                <span class="lms-course-title">${escapeHtml(courseConfig.courseTitle)}</span>
-                <span class="lms-status-pill">${modCompleted ? "Completed" : escapeHtml(modMeta.code)}</span>
-              </div>
-            </div>
+            <a class="lms-home-link" href="${courseConfig.portalHref}" aria-label="Home: all courses" title="Home">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.8V20h4.7v-5.5h3.6V20h4.7V9.8"/></svg>
+            </a>
+            <span class="lms-status-pill">${escapeHtml(modMeta.code)}${modCompleted ? " ✓" : ""}</span>
           </div>
 
           <div class="lms-topbar-progress" aria-label="Course and module completion progress">
-            <div class="lms-progress-meta lms-tabular">
-              <span>${escapeHtml(modMeta.code)}: <strong>${metrics.modPercent}%</strong> (${metrics.doneCount}/${metrics.totalLessons})</span>
-              <span class="lms-progress-target">Course: ${metrics.completedModulesCount}/${metrics.totalModules}</span>
-            </div>
+            <span class="lms-progress-meta lms-tabular">${metrics.doneCount} of ${metrics.totalLessons} done</span>
             <div class="lms-progress-track" role="progressbar" aria-valuenow="${metrics.modPercent}" aria-valuemin="0" aria-valuemax="100">
               <div class="lms-progress-fill" style="width:${metrics.modPercent}%"></div>
             </div>
           </div>
 
           <div class="lms-topbar-right">
-            <span class="lms-xp-badge lms-tabular">
-              <span class="lms-xp-dot" aria-hidden="true"></span>
-              ${metrics.earnedCourseXp} pts
-            </span>
-            <a id="dd-nav" class="lms-auth-link" href="${window.DD && window.DD.user ? "/account" : "/login"}">
-              ${window.DD && window.DD.user ? "My courses" : "Sign in"}
-            </a>
-            <a class="lms-avatar-pill" href="${window.DD && window.DD.user ? "/account" : "/login"}" title="Account">
-              ${escapeHtml(getAvatarInitials())}
+            <a id="dd-nav" class="lms-auth-link" href="/account">
+              My courses
             </a>
           </div>
         </div>

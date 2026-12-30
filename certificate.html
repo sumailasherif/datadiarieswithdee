@@ -172,11 +172,14 @@ document.addEventListener('DOMContentLoaded', function () {
     line(FOUNDER, 530, 1424, 34, 700, INK, 520);
     line(ROLE, 530, 1466, 28, 500, STONE, 520);
 
-    line('CERTIFICATE ID', 1760, 1420, 28, 700, INK, 400, 2);
-    line(award ? award.id : 'SAMPLE', 1760, 1466, 34, 600, DARK_RUST, 400, 2);
+    // Without accounts there is no ID, because nobody could look it up.
+    var noId = award && !award.id;
+    line(noId ? 'STUDIED ON' : 'CERTIFICATE ID', 1760, 1420, 28, 700, INK, 400, 2);
+    line(noId ? 'Emberlern' : award ? award.id : 'SAMPLE', 1760, 1466, 34, 600, DARK_RUST, 400, 2);
 
+    if (noId) return;
     if (award) line('Check this certificate at ' + location.host + '/certificate?id=' + award.id, mid, 1548, 26, 500, STONE, 1100);
-    else line('SAMPLE. Made with the demo pass. Not a real award.', mid, 1548, 30, 700, DARK_RUST, 1000);
+    else line('SAMPLE. Not a real award.', mid, 1548, 30, 700, DARK_RUST, 1000);
   }
 
   // A one-page A4 landscape PDF that holds the picture of the certificate.
@@ -246,13 +249,38 @@ document.addEventListener('DOMContentLoaded', function () {
   function verify(certId) {
     document.querySelector('h1').textContent = 'Check a certificate';
     $('note').textContent = 'Checking...';
-    if (DD.demo || !DD.client) { $('note').textContent = 'We could not check this certificate right now. Please try again later.'; return; }
+    if (DD.demo || DD.local || !DD.client) { $('note').textContent = 'We could not check this certificate right now. Please try again later.'; return; }
     DD.client.rpc('verify_certificate', { p_id: certId }).then(function (r) {
       var c = r.data && r.data[0];
       if (r.error) $('note').textContent = 'We could not check this certificate right now. Please try again later.';
       else if (!c) $('note').textContent = 'No certificate has this ID. Check that you typed all of it.';
       else $('note').textContent = 'This certificate is real. It was awarded to ' + c.learner_name + ' for ' + (DD.config.COURSES[c.course] || { title: 'a course' }).title +
         ' on ' + new Date(c.issued_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + '.';
+    });
+  }
+
+  // Without accounts: made from the progress in this browser. The name and the date are kept for next time.
+  function localCertificate(id, course) {
+    DD.myProgress().then(function (r) {
+      var done = r.data.filter(function (p) { return p.course === id && p.unit !== 'welcome'; }).length;
+      if (done < course.modules + 1) {
+        show(id, 'Your Name', course, null, 'This is a sample. Mark every module and the capstone as complete, and your own certificate is ready here.');
+        return;
+      }
+      var KEY = 'ddd_certificates', all = {};
+      try { all = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { /* none yet */ }
+      $('full-name').value = (all[id] || {}).name || all.lastName || '';
+      $('note').textContent = 'Well done. You finished the course. Type your name to get your certificate.';
+      $('ask').hidden = false;
+      $('ask').onsubmit = function (e) {
+        e.preventDefault();
+        var name = $('full-name').value.trim().replace(/\s+/g, ' ');
+        if (name.length < 2) { $('note').textContent = WHY.NAME; return; }
+        all[id] = { name: name, date: (all[id] || {}).date || new Date().toISOString() };
+        all.lastName = name;
+        try { localStorage.setItem(KEY, JSON.stringify(all)); } catch (x) { /* the download still works */ }
+        show(id, name, course, { date: all[id].date }, 'Well done. Download your certificate and keep it safe.');
+      };
     });
   }
 
@@ -265,6 +293,8 @@ document.addEventListener('DOMContentLoaded', function () {
     var course = Object.prototype.hasOwnProperty.call(DD.config.COURSES, id) && DD.config.COURSES[id];
     if (!course) { $('note').textContent = 'Choose a course from My courses to see its certificate.'; return; }
     if (DD.demo) { show(id, DD.demo.name, course, null, 'This is a sample from the demo pass, so you can check the design and the download.'); return; }
+
+    if (DD.local) { localCertificate(id, course); return; }
 
     function award(c) {
       return show(id, c.learner_name, course, { id: c.id, date: c.issued_at }, 'Well done. Your certificate ID is ' + c.id + '. Anyone can use it to check that the certificate is real.');

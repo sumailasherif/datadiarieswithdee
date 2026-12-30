@@ -45,7 +45,7 @@
   .hub-brand img { width: 30px; height: 30px; border-radius: 8px; }
   .hub-brand em { font-style: normal; color: var(--brand); font-weight: 600; }
   .hub-nav-right { display: flex; align-items: center; gap: 14px; }
-  .hub-nav-link { font-size: 13.5px; font-weight: 600; color: var(--muted); text-decoration: none; }
+  .hub-nav-link { font-size: 14.5px; font-weight: 600; color: var(--muted); text-decoration: none; }
   .hub-nav-link:hover { color: var(--brand); }
 
   main { max-width: 820px; margin: 0 auto; padding: clamp(32px, 5vw, 56px) 20px; }
@@ -62,10 +62,10 @@
   }
   .bar { height: 8px; background: var(--border); border-radius: 999px; overflow: hidden; margin: 12px 0 8px; }
   .bar i { display: block; height: 100%; background: var(--brand); border-radius: 999px; }
-  .small { font-size: 13.5px; color: var(--muted); }
+  .small { font-size: 14.5px; color: var(--muted); }
   .btn, button.alt {
     display: inline-block; border-radius: 999px; padding: 9px 18px;
-    font: 700 13.5px var(--sans); cursor: pointer; text-decoration: none;
+    font: 700 14.5px var(--sans); cursor: pointer; text-decoration: none;
     background: var(--brand-soft); color: var(--brand); border: 1px solid rgba(169, 99, 71, 0.35);
   }
   .btn:hover, button.alt:hover { background: var(--brand); color: #ffffff; }
@@ -111,8 +111,10 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!DD.user) { location.replace('/login?next=/account'); return; }
     var meta = DD.user.user_metadata || {};
     var displayName = meta.full_name || meta.name || '';
-    $('who').textContent = displayName ? ('Signed in as ' + displayName + ' (' + DD.user.email + ')') : ('Signed in as ' + DD.user.email);
-    $('out').hidden = false;
+    if (DD.local) $('who').textContent = 'Your progress is saved in this browser. Come back to it here any time.';
+    else $('who').textContent = displayName ? ('Signed in as ' + displayName + ' (' + DD.user.email + ')') : ('Signed in as ' + DD.user.email);
+    $('out').hidden = !!DD.local;
+    if (DD.local) $('sh').textContent = 'My saved work';
     if (DD.demo) $('out').textContent = 'End demo and clear its progress';
     $('out').onclick = function () { DD.signOut().then(function () { location.replace('/'); }); };
     Promise.all([DD.myProgress(), DD.mySubmissions()]).then(function (rs) {
@@ -129,8 +131,8 @@ document.addEventListener('DOMContentLoaded', function () {
         var b = E('div', 'bar'); var i = E('i'); i.style.width = pct + '%'; b.appendChild(i); d.appendChild(b);
         d.appendChild(E('div', 'small', done + ' of ' + total + ' steps complete (modules + capstone)'));
         var a = E('a', 'btn', done ? 'Continue' : 'Start'); a.href = done ? c.url : c.url + '-welcome'; a.style.marginTop = '12px'; d.appendChild(a);
-        if (DD.demo || done >= total) {
-          var cert = E('a', 'btn', DD.demo ? 'Sample certificate' : 'Get certificate'); cert.href = '/certificate?course=' + k; cert.style.margin = '12px 0 0 10px'; d.appendChild(cert);
+        if (DD.demo || DD.local || done >= total) {
+          var cert = E('a', 'btn', done >= total && !DD.demo ? 'Get certificate' : 'Sample certificate'); cert.href = '/certificate?course=' + k; cert.style.margin = '12px 0 0 10px'; d.appendChild(cert);
         } $('courses').appendChild(d);
       });
       if (subs.some(function (s) { return s.content || s.file_path; })) {
@@ -141,7 +143,7 @@ document.addEventListener('DOMContentLoaded', function () {
           var d = E('div', 'course');
           d.appendChild(E('div', 'small', (C[ck] ? C[ck].title : ck) + ' · ' + s.unit + ' · ' + new Date(s.updated_at).toLocaleString()));
           if (s.file_path) {
-            var row = E('p', '', 'File: ' + s.file_name + '. Submitted ' + new Date(s.submitted_at).toLocaleString() + ' ');
+            var row = E('p', '', 'File: ' + s.file_name + (DD.local ? '. Saved ' : '. Submitted ') + new Date(s.submitted_at).toLocaleString() + ' ');
             var get = E('button', 'alt', 'Download');
             get.onclick = function () {
               DD.downloadSubmission(s).then(function (r) { if (r.error) get.textContent = 'Could not download. Try again'; else location.assign(r.url); });

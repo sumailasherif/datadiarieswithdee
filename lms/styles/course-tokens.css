@@ -198,7 +198,7 @@ body.savanna-lms :focus-visible {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--lms-muted);
   white-space: nowrap;
@@ -240,7 +240,7 @@ body.savanna-lms :focus-visible {
   border-radius: 999px;
   background: var(--lms-green);
   color: #ffffff;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.02em;
 }
@@ -258,7 +258,7 @@ body.savanna-lms :focus-visible {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--lms-ink);
 }
@@ -301,7 +301,7 @@ body.savanna-lms :focus-visible {
   border-radius: 999px;
   background: var(--lms-surface-subtle);
   border: 1px solid var(--lms-border);
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--lms-ink);
   white-space: nowrap;
@@ -322,7 +322,7 @@ body.savanna-lms :focus-visible {
   border: 1px solid var(--lms-border-strong);
   background: var(--lms-canvas);
   color: var(--lms-ink);
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
@@ -372,7 +372,7 @@ body.savanna-lms :focus-visible {
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  font-size: 9.5px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1.15;
   text-align: center;
@@ -406,7 +406,7 @@ body.savanna-lms :focus-visible {
   border-radius: 50%;
   background: var(--lms-banner-dark);
   color: #ffffff;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.04em;
   text-decoration: none;
@@ -438,7 +438,7 @@ body.savanna-lms :focus-visible {
   border: 1px solid var(--lms-border);
   background: var(--lms-canvas);
   color: var(--lms-body);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   text-decoration: none;
 }
@@ -550,7 +550,7 @@ body.savanna-lms :focus-visible {
 .lms-subgroup-meta,
 .lms-lesson-item-meta {
   color: var(--lms-muted);
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 500;
 }
 
@@ -623,7 +623,7 @@ body.savanna-lms :focus-visible {
   border-radius: 50%;
   background: var(--lms-canvas);
   color: #ffffff;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 800;
   line-height: 1;
 }
@@ -672,7 +672,7 @@ body.savanna-lms :focus-visible {
 
 .lms-next-mod-eyebrow {
   color: var(--lms-muted);
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 600;
 }
 
@@ -690,7 +690,7 @@ body.savanna-lms :focus-visible {
 .lms-next-mod-copy {
   margin: 0;
   color: var(--lms-muted);
-  font-size: 13.5px;
+  font-size: 14.5px;
   line-height: 1.5;
 }
 
@@ -728,7 +728,7 @@ body.savanna-lms #dd-bar .row {
   justify-content: space-between;
   padding: 9px 10px;
   border-radius: var(--lms-radius-sm);
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: 600;
   color: var(--lms-teal);
   text-decoration: none;
@@ -812,7 +812,7 @@ body.savanna-lms #dd-bar .row {
   align-items: center;
   gap: 8px;
   font-family: var(--lms-font-mono);
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -825,7 +825,7 @@ body.savanna-lms #dd-bar .row {
   background: var(--lms-surface-muted);
   border: 1px solid var(--lms-border);
   color: var(--lms-muted);
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .lms-editorial-h1 {
@@ -930,7 +930,7 @@ body.savanna-lms #dd-bar .row {
 
 .lms-deadline-footnote {
   margin: 2px 0 0;
-  font-size: 13px;
+  font-size: 14.5px;
   color: #96523a;
 }
 
@@ -987,7 +987,7 @@ body.savanna-lms #dd-bar .row {
 
 .lms-inst-eyebrow {
   font-family: var(--lms-font-mono);
-  font-size: 10.5px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1003,7 +1003,7 @@ body.savanna-lms #dd-bar .row {
 }
 
 .lms-inst-sub {
-  font-size: 13.5px;
+  font-size: 14.5px;
   color: #e5e1da;
   line-height: 1.6;
   text-wrap: pretty;
@@ -1011,7 +1011,7 @@ body.savanna-lms #dd-bar .row {
 
 .lms-inst-cta {
   flex-shrink: 0;
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: 700;
   color: #d9a58d;
   white-space: nowrap;
@@ -1047,7 +1047,7 @@ body.savanna-lms #dd-bar .row {
 
 .lms-step-pill {
   font-family: var(--lms-font-mono);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -1119,7 +1119,7 @@ body.savanna-lms #dd-bar .row {
 
 .lms-banner-eyebrow {
   font-family: var(--lms-font-mono);
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1131,7 +1131,7 @@ body.savanna-lms #dd-bar .row {
   align-items: center;
   gap: 8px;
   font-family: var(--lms-font-mono);
-  font-size: 11.5px;
+  font-size: 13px;
   color: #e5e1da;
 }
 
@@ -1211,7 +1211,7 @@ body.savanna-lms #dd-bar .row {
 
 .lms-case-eyebrow {
   font-family: var(--lms-font-mono);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1277,7 +1277,7 @@ body.savanna-lms #dd-bar .row {
 
 .lms-comparison-label {
   font-family: var(--lms-font-mono);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1390,7 +1390,7 @@ body.savanna-lms #dd-bar .row {
 }
 
 .lms-pillar-question-label {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -1430,7 +1430,7 @@ body.savanna-lms #dd-bar .row {
   background: var(--lms-surface-subtle);
   border-bottom: 1px solid var(--lms-border);
   font-family: var(--lms-font-mono);
-  font-size: 12px;
+  font-size: 14px;
   color: var(--lms-muted);
 }
 
@@ -1454,7 +1454,7 @@ body.savanna-lms #dd-bar .row {
 
 .lms-drill-hint {
   font-family: var(--lms-font-mono);
-  font-size: 12.5px;
+  font-size: 14px;
   color: var(--lms-teal);
 }
 
@@ -1472,7 +1472,7 @@ body.savanna-lms #dd-bar .row {
 
 .lms-aside-note-eyebrow {
   font-family: var(--lms-font-mono);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1516,7 +1516,7 @@ body.savanna-lms #dd-bar .row {
   border-radius: 50%;
   background: var(--lms-indigo);
   color: #ffffff;
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: 800;
   display: inline-flex;
   align-items: center;
@@ -1576,7 +1576,7 @@ body.savanna-lms #dd-bar .row {
 .lms-action-strip-label {
   display: block;
   font-family: var(--lms-font-mono);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1594,14 +1594,14 @@ body.savanna-lms #dd-bar .row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: 700;
   color: var(--lms-ink);
 }
 
 .lms-note-saved {
   font-family: var(--lms-font-mono);
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--lms-green);
 }
@@ -1704,7 +1704,7 @@ body.savanna-lms #dd-bar .row {
 
 .lms-next-preview-eyebrow {
   font-family: var(--lms-font-mono);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -2203,7 +2203,7 @@ body.savanna-lms #dd-bar .row {
   background: #202943;
   color: #e5e1da;
   overflow-x: auto;
-  font-size: 13.5px;
+  font-size: 14.5px;
   line-height: 1.55;
 }
 
@@ -2231,7 +2231,7 @@ body.savanna-lms #dd-bar .row {
   border: 1px solid rgba(255, 255, 255, 0.28);
   color: #ffffff;
   font-family: var(--lms-font-mono);
-  font-size: 10.5px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -2251,7 +2251,7 @@ body.savanna-lms #dd-bar .row {
   align-items: flex-start;
   gap: 10px;
   padding: 10px 14px;
-  font-size: 13.5px;
+  font-size: 14.5px;
   line-height: 1.45;
   color: var(--lms-body);
   border-bottom: 1px solid var(--lms-border);
@@ -2289,7 +2289,7 @@ body.savanna-lms #dd-bar .row {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 13px;
+  font-size: 14.5px;
   color: var(--lms-muted);
 }
 
@@ -2421,7 +2421,7 @@ body.savanna-lms #dd-bar .row {
 }
 
 .lms-overall-comment-label {
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: 800;
   color: var(--lms-ink);
 }
@@ -2432,7 +2432,7 @@ body.savanna-lms #dd-bar .row {
   padding: 2px 8px;
   border-radius: 999px;
   font-family: var(--lms-font-mono);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -2512,7 +2512,7 @@ body.savanna-lms #dd-bar .row {
   padding: 2px 8px;
   border-radius: 6px;
   font-family: var(--lms-font-mono);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   text-transform: lowercase;
   background: var(--lms-surface-muted);
@@ -2538,7 +2538,7 @@ body.savanna-lms #dd-bar .row {
   align-items: center;
   gap: 6px 10px;
   font-family: var(--lms-font-mono);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--lms-ink);
 }
@@ -2553,7 +2553,7 @@ body.savanna-lms #dd-bar .row {
   color: var(--lms-ink);
   white-space: nowrap;
   flex: none;
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: 600;
 }
 
@@ -2626,7 +2626,7 @@ body.savanna-lms #dd-bar .row {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 800;
 }
 
@@ -2639,7 +2639,7 @@ body.savanna-lms #dd-bar .row {
 @media (max-width: 480px) {
   .lms-meta-strip {
     padding: 9px 12px;
-    font-size: 13px;
+    font-size: 14.5px;
   }
 
   .lms-nutshell-header,
@@ -2725,7 +2725,7 @@ body.savanna-lms #dd-bar .row {
 }
 
 .lms-dropzone-sub {
-  font-size: 12.5px;
+  font-size: 14px;
   color: var(--lms-muted);
 }
 
@@ -2757,13 +2757,13 @@ body.savanna-lms #dd-bar .row {
 
 .lms-file-size {
   font-family: var(--lms-font-mono);
-  font-size: 11.5px;
+  font-size: 13px;
   color: var(--lms-green);
 }
 
 .lms-btn-sm {
   padding: 6px 11px;
-  font-size: 12.5px;
+  font-size: 14px;
 }
 
 .lms-submission-actions {
@@ -2805,7 +2805,7 @@ body.savanna-lms #dd-bar .row {
 
 .lms-video-eyebrow {
   font-family: var(--lms-font-mono);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -2831,7 +2831,7 @@ body.savanna-lms #dd-bar .row {
   background: var(--lms-surface-muted);
   border: 1px solid var(--lms-border);
   font-family: var(--lms-font-mono);
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--lms-body);
   white-space: nowrap;
@@ -2845,7 +2845,7 @@ body.savanna-lms #dd-bar .row {
 
 .lms-video-prompts-lead {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 14.5px;
   font-weight: 700;
   color: var(--lms-ink);
 }
@@ -2887,7 +2887,7 @@ body.savanna-lms #dd-bar .row {
   justify-content: space-between;
   gap: 8px 14px;
   padding-top: 2px;
-  font-size: 13.5px;
+  font-size: 14.5px;
   line-height: 1.5;
   color: var(--lms-muted);
 }
@@ -2965,7 +2965,7 @@ body.savanna-lms #dd-bar .row {
   background: var(--lms-canvas);
   border: 1px solid var(--lms-border);
   font-family: var(--lms-font-mono);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--lms-muted);
 }
@@ -3026,14 +3026,14 @@ body.savanna-lms #dd-bar .row {
 
 .lms-reference-source {
   font-family: var(--lms-font-mono);
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--lms-muted);
 }
 
 .lms-reference-note {
   margin: 4px 0 0;
-  font-size: 13.5px;
+  font-size: 14.5px;
   line-height: 1.5;
   color: var(--lms-muted);
   overflow-wrap: anywhere;
@@ -3166,7 +3166,7 @@ body.savanna-lms #dd-bar .row {
   background: var(--lms-crimson);
   color: #ffffff;
   font-family: var(--lms-font-mono);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -4016,7 +4016,7 @@ body.savanna-lms #dd-bar .row {
 .flip-hint {
   margin-top: auto;
   color: #d9a58d;
-  font-size: 13.5px;
+  font-size: 14.5px;
   font-weight: 600;
 }
 
@@ -4122,7 +4122,7 @@ body.savanna-lms #dd-bar .row {
   display: block;
   margin-bottom: 4px;
   color: var(--lms-link);
-  font-size: 13.5px;
+  font-size: 14.5px;
   font-weight: 600;
 }
 
@@ -4620,7 +4620,7 @@ body.savanna-lms #dd-bar .row {
 
 .lms-outline-head > .lms-tabular {
   color: var(--lms-muted);
-  font-size: 13.5px;
+  font-size: 14.5px;
 }
 
 .lms-outline-bar {
@@ -4786,7 +4786,7 @@ body.savanna-lms #dd-bar .row {
 
 .lms-other-locked p {
   margin: 8px 0 0;
-  font-size: 13.5px;
+  font-size: 14.5px;
 }
 
 .lms-row-icon {
@@ -5008,7 +5008,7 @@ body.savanna-lms #dd-bar .row {
   .lms-course-title { font-size: 14.5px; }
   .lms-xp-badge { padding: 5px 9px; }
   .lms-topbar-progress { gap: 4px; }
-  .lms-progress-meta { font-size: 12px; line-height: 1.3; }
+  .lms-progress-meta { font-size: 14px; line-height: 1.3; }
   .lms-progress-track { height: 5px; }
   .lms-reading-column [id] { scroll-margin-top: 112px; }
   .lms-anchor-sentinel { scroll-margin-top: 150px; }
@@ -5036,3 +5036,38 @@ body.savanna-lms #dd-bar .row {
   .lms-pager-controls .lms-btn { min-height: 46px; padding-inline: 16px; }
   .lms-pager-controls .lms-btn-back { align-self: start; }
 }
+
+/* ---------- Course header: home, module, progress, account. Nothing else. ---------- */
+.lms-home-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--lms-banner-dark);
+  transition: background 160ms ease;
+}
+.lms-home-link:hover { background: var(--lms-teal-bright); }
+.lms-home-link:focus-visible { outline: 3px solid var(--lms-teal-bright); outline-offset: 2px; }
+.lms-home-link svg { width: 26px; height: 26px; }
+.lms-topbar .lms-status-pill { padding: 8px 16px; font-size: 16px; line-height: 1.2; letter-spacing: 0; white-space: nowrap; }
+.lms-topbar-progress { flex-direction: row; align-items: center; gap: 14px; }
+.lms-topbar .lms-progress-meta { order: 2; flex: none; font-size: 15px; color: #ffffff; white-space: nowrap; }
+.lms-topbar .lms-progress-track { flex: 1; height: 9px; }
+.lms-topbar .lms-auth-link { min-height: 44px; padding: 8px 18px; font-size: 15px; }
+@media (max-width: 760px) {
+  .lms-topbar-inner { flex-wrap: nowrap; }
+  .lms-topbar-left { flex: none; }
+  .lms-home-link { width: 44px; height: 44px; }
+  .lms-topbar .lms-status-pill { display: inline-flex; padding: 7px 12px; font-size: 14.5px; }
+  .lms-mobile-toggle { font-size: 20px; }
+  .lms-topbar-progress { order: 0; flex: 1 1 0; flex-direction: column; align-items: stretch; gap: 6px; }
+  .lms-topbar .lms-progress-meta { order: 0; font-size: 14px; text-align: right; }
+  .lms-topbar .lms-progress-track { flex: none; height: 6px; }
+  .lms-topbar-right { display: none; }
+}
+/* Some boxes in the figures are dark, so names there keep the colour of the text around them. */
+.savanna-lms .lf-fig .lf-name { color: inherit; }

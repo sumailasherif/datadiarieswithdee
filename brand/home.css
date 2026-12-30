@@ -364,11 +364,7 @@ nav.scrolled {
 }
 
 .courses-banner p {
-  color: rgba(201, 204, 255,0.82);
-}
-
-.courses-banner-pill {
-  color: #d9dcf2;
+  color: #e8eaff;
 }
 
 .courses-banner-actions .btn-primary {
@@ -770,6 +766,34 @@ footer.site-footer {
 }
 nav .nav-cta, .mobile-menu .nav-cta { background: #ffffff !important; color: #162f82 !important; box-shadow: none; }
 nav .nav-cta:hover, .mobile-menu .nav-cta:hover { background: #c9ccff !important; color: #060a3d !important; }
+
+/* The numbers panel and the courses banner sit close together: one gap, set here. */
+section.bento-about { padding-bottom: 0; }
+.track-strip { margin-bottom: 0; }
+.track-stat-label { margin-bottom: 0; font-size: 15px; }
+section.courses-banner-sec { padding-top: clamp(28px, 3.5vw, 52px); }
+
+/* Courses banner: every course as a small picture tile, seven in a row on a computer. */
+.courses-banner p { max-width: 680px; font-size: 17px; margin-bottom: 0; text-wrap: pretty; }
+.cb-courses { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.cb-course { display: flex; flex-direction: column; height: 100%; color: #ffffff; text-decoration: none; }
+.cb-art { display: grid; place-items: center; padding: 14px 8px; border-radius: 14px; background: #c9ccff; transition: background 180ms ease; }
+.cb-art img { display: block; width: 100%; height: auto; }
+.cb-course:hover .cb-art { background: #ffffff; }
+.cb-course:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.cb-course:focus-visible { outline: 3px solid #ffffff; outline-offset: 4px; border-radius: 14px; }
+.cb-course strong { margin: 12px 0 6px; font-size: 16px; font-weight: 700; line-height: 1.3; }
+.cb-facts { display: flex; flex-direction: column; color: #d9dcf2; font-size: 15px; line-height: 1.45; }
+@media (max-width: 1080px) {
+  .cb-courses { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 14px; }
+}
+@media (max-width: 640px) {
+  .cb-courses { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .cb-course { display: grid; grid-template-columns: 92px minmax(0, 1fr); column-gap: 14px; align-items: center; }
+  .cb-art { grid-row: 1 / 3; padding: 8px 6px; }
+  .cb-course strong { align-self: end; margin: 0; }
+  .cb-facts { flex-direction: row; gap: 14px; align-self: start; }
+}
 
 /* Phones: less empty space, smaller photos, numbers in pairs. */
 @media (max-width: 640px) {

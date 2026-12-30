@@ -109,7 +109,7 @@ export function finishModule({ modMeta, nextModule, courseId }) {
   showBadge({ modMeta, nextModule, courseId }).then(async (goOn) => {
     const result = await saving;
     if (result?.error) window.DDMotion?.toast("Not saved to your account yet. Check your connection, then choose “Save to my account” below.");
-    else if (goOn && busy) window.DDMotion?.toast(`Submit your work first, then start ${nextModule.code}.`);
+    else if (goOn && busy) window.DDMotion?.toast(`Save your work first, then start ${nextModule.code}.`);
     else if (goOn) window.location.assign(nextModule.href);
   });
 }

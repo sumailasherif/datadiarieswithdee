@@ -77,7 +77,7 @@
   .aside-brand img { width: 32px; height: 32px; border-radius: 8px; }
   .aside-brand em { font-style: normal; color: #93c5fd; font-weight: 600; }
   .aside-back {
-    font-size: 13px;
+    font-size: 14.5px;
     font-weight: 600;
     color: #bfdbfe;
     text-decoration: none;
@@ -92,7 +92,7 @@
   .aside-main { max-width: 480px; }
   .aside-kicker {
     font-family: var(--mono);
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -133,7 +133,7 @@
     inset: auto 0 0 0;
     padding: 16px 18px 14px;
     background: linear-gradient(180deg, transparent 0%, rgba(5, 10, 36, 0.9) 100%);
-    font-size: 13px;
+    font-size: 14.5px;
     color: rgba(255, 255, 255, 0.92);
     font-weight: 500;
   }
@@ -153,7 +153,7 @@
     letter-spacing: -0.02em;
   }
   .aside-stat span {
-    font-size: 12px;
+    font-size: 14px;
     color: #bfdbfe;
   }
 
@@ -172,7 +172,7 @@
     margin-bottom: 20px;
   }
   .auth-topbar-link {
-    font-size: 13.5px;
+    font-size: 14.5px;
     font-weight: 600;
     color: var(--muted);
     text-decoration: none;
@@ -267,7 +267,7 @@
     align-items: center;
     gap: 12px;
     margin: 18px 0;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 600;
     color: var(--muted);
     text-transform: uppercase;
@@ -282,7 +282,7 @@
 
   label {
     display: block;
-    font-size: 13.5px;
+    font-size: 14.5px;
     font-weight: 600;
     color: var(--ink);
     margin: 14px 0 6px;
@@ -326,7 +326,7 @@
     align-items: center;
     justify-content: space-between;
     margin-top: 14px;
-    font-size: 13.5px;
+    font-size: 14.5px;
   }
   .text-link {
     background: none;
@@ -334,14 +334,14 @@
     padding: 0;
     color: var(--brand);
     font-family: var(--sans);
-    font-size: 13.5px;
+    font-size: 14.5px;
     font-weight: 600;
     cursor: pointer;
     text-decoration: none;
   }
   .text-link:hover { text-decoration: underline; }
 
-  .msg { margin-top: 14px; font-size: 13.5px; line-height: 1.5; min-height: 1.4em; font-weight: 500; }
+  .msg { margin-top: 14px; font-size: 14.5px; line-height: 1.5; min-height: 1.4em; font-weight: 500; }
   .msg.err { color: #dc2626; }
   .msg.ok { color: #16a34a; }
   .msg.info { color: var(--brand); }
@@ -455,9 +455,12 @@
 
 <script src="/auth.js" defer></script>
 <script>
+document.body.style.visibility = 'hidden'; // shown below, unless accounts are switched off
 // Read now: the accounts service clears the address as soon as it starts.
 var LANDED_WITH = location.hash;
 document.addEventListener('DOMContentLoaded', function () {
+  if (window.DD && DD.local) { location.replace(DD.safeNext(new URLSearchParams(location.search).get('next'))); return; }
+  document.body.style.visibility = '';
   var $ = function (i) { return document.getElementById(i); };
   var mode = 'in', msg = $('msg');
   var next = new URLSearchParams(location.search).get('next');

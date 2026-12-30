@@ -2,7 +2,7 @@
    The interactive road map in every Welcome module.
    The stops come from lms/content/welcome.js. Each stop is a module; its sign
    shows the lessons inside. Choosing a stop opens a pop-up with its topics and
-   assessment (sub-modules come from lms/content/). Status and points come from the learner's progress.
+   assessment (sub-modules come from lms/content/). Status comes from the learner's progress.
    ========================================================================== */
 
 import { LOCKS_ON,
@@ -16,7 +16,6 @@ import { renderBar } from "./milestone-page.js";
 import { getSubs } from "./sub-modules.js";
 
 const FREE_MODULES = 3; // same as FREE_MODULES in auth.js
-const MILESTONE_POINTS = 150; // the weight shown on every milestone page
 
 let stops = [];
 let activeIndex = 0;
@@ -43,7 +42,6 @@ function toStops(content, { courseId, store }) {
       make,
       status,
       isCapstone,
-      xp: meta?.xp || 0,
       number,
       href: status === "Open now" || status === "Done" ? meta?.href || `/${id}` : "",
     };
@@ -102,7 +100,7 @@ function renderStop(stop) {
 
 const gem = (mark) => `<svg class="rm-pop-gem" viewBox="0 0 56 56" aria-hidden="true"><path d="M28 3 53 28 28 53 3 28z"/><text x="28" y="35" text-anchor="middle">${mark}</text></svg>`;
 
-/* view: the number of a stop, or "points" for how the course is assessed. */
+/* view: the number of a stop, or "assessment" for how the course is assessed. */
 function renderPop(view) {
   const stop = stops[view];
   return `
@@ -111,7 +109,7 @@ function renderPop(view) {
       <h2 id="rm-pop-title">${escapeHtml(stop ? stop.title : "How You Finish the Course")}</h2>
       <button type="button" class="rm-pop-close" data-rm-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </header>
-    <div class="rm-pop-body" tabindex="0" role="region" aria-labelledby="rm-pop-title">${stop ? renderStop(stop) : `<div class="rm-pop-points">${renderBreakdown()}</div>`}</div>
+    <div class="rm-pop-body" tabindex="0" role="region" aria-labelledby="rm-pop-title">${stop ? renderStop(stop) : `<div class="rm-pop-assessment">${renderBreakdown()}</div>`}</div>
     ${
       stop
         ? `<footer class="rm-pop-foot">
@@ -123,30 +121,22 @@ function renderPop(view) {
     }`;
 }
 
-/* The points shown here are the same ones the course header adds up. */
+/* What a learner does to finish. No points or percentages: nothing here is graded. */
 function renderBreakdown() {
   const ready = stops.filter((s) => s.id);
-  const modules = ready.filter((s) => !s.isCapstone);
-  const milestones = modules.length * MILESTONE_POINTS;
-  const lessons = modules.reduce((sum, s) => sum + s.xp, 0) - milestones;
-  const capstone = ready.filter((s) => s.isCapstone).reduce((sum, s) => sum + s.xp, 0);
-  const total = lessons + milestones + capstone;
-  const row = (name, points, note) => {
-    const share = Math.round((points / total) * 100);
-    return `
+  const count = ready.filter((s) => !s.isCapstone).length;
+  const row = (name, note) => `
       <li>
-        <span class="rm-bar-name"><strong>${name}</strong><span class="lms-tabular">${share}% · ${points.toLocaleString("en")} points</span></span>
-        <span class="rm-bar"><span style="--share:${share / 100}"></span></span>
+        <strong class="rm-bar-name">${name}</strong>
         <small>${note}</small>
       </li>`;
-  };
   return `
     <ul class="rm-bars">
-      ${row("Lessons and Knowledge Checks", lessons, "Pass every check with two thirds of the answers right.")}
-      ${row("Milestones", milestones, `${modules.length} practical ${modules.length === 1 ? "task" : "tasks"}, one at the end of each module.`)}
-      ${row("Capstone", capstone, "One larger project that brings everything together.")}
+      ${row("Lessons and Knowledge Checks", "Pass every check with two thirds of the answers right.")}
+      ${row("Milestones", `${count} practical ${count === 1 ? "task" : "tasks"}, one at the end of each module.`)}
+      ${row("Capstone", "One larger project that brings everything together.")}
     </ul>
-    <p>Points show your effort. They are not a grade.${stops.length > ready.length ? " Modules that are still being written will be added later." : ""}</p>`;
+    <p>Milestones and the capstone are not graded.${stops.length > ready.length ? " Modules that are still being written will be added later." : ""}</p>`;
 }
 
 export function renderRoadMap(content, ctx) {
@@ -193,7 +183,7 @@ export function renderRoadMap(content, ctx) {
             .join("")}
         </ol>
       </div>
-      <p class="rm-more"><button type="button" class="lms-btn" data-rm-points aria-haspopup="dialog">How your work is assessed</button></p>
+      <p class="rm-more"><button type="button" class="lms-btn" data-rm-assessment aria-haspopup="dialog">How your work is assessed</button></p>
       <dialog class="rm-pop" aria-labelledby="rm-pop-title"></dialog>
     </section>`;
 }
@@ -290,8 +280,8 @@ function openPop(root, view, source) {
 async function closePop(root) {
   const pop = root.querySelector(".rm-pop");
   if (!pop.open || pop.classList.contains("is-closing")) return;
-  const isPoints = !pop.querySelector("[data-rm-step]");
-  const source = root.querySelector(isPoints ? "[data-rm-points]" : `[data-rm-stop="${activeIndex}"]`);
+  const isAssessment = !pop.querySelector("[data-rm-step]");
+  const source = root.querySelector(isAssessment ? "[data-rm-assessment]" : `[data-rm-stop="${activeIndex}"]`);
   // After "Next" the chosen stop may be off the screen, so bring it back into view first.
   source.scrollIntoView({ block: "nearest", behavior: "instant" });
   if (!isStill()) {
@@ -330,12 +320,12 @@ export function handleRoadMapClick(event, root) {
   const target = event.target;
   const stop = target.closest?.("[data-rm-stop]");
   const step = target.closest?.("[data-rm-step]");
-  const points = target.closest?.("[data-rm-points]");
+  const assessment = target.closest?.("[data-rm-assessment]");
   if (stop) {
     choose(root, Number(stop.dataset.rmStop));
     openPop(root, activeIndex, stop);
   } else if (step) stepPop(root, Number(step.dataset.rmStep));
-  else if (points) openPop(root, "points", points);
+  else if (assessment) openPop(root, "assessment", assessment);
   else if (target.closest?.("[data-rm-close]") || target.matches?.(".rm-pop")) closePop(root); // the cross, or outside the window
   else return false;
   return true;

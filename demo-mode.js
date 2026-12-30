@@ -1,8 +1,9 @@
-/* Demo pass: stands in for the accounts service so every page can be tried without signing in.
-   auth.js loads this file only while a demo is running. Everything stays in this browser. */
+/* Stands in for the accounts service when nobody signs in: always while ACCOUNTS is false in auth.js,
+   and during a demo when it is true. auth.js loads this file. Everything stays in this browser. */
 (function () {
   'use strict';
-  var DATA = 'ddd_demo_data', FILES = 'ddd-demo-files';
+  var local = window.DD && window.DD.local;
+  var DATA = local ? 'ddd_local_data' : 'ddd_demo_data', FILES = local ? 'ddd-local-files' : 'ddd-demo-files';
 
   function read() {
     try { return JSON.parse(localStorage.getItem(DATA)) || {}; } catch (e) { return {}; }
@@ -47,7 +48,7 @@
 
   var address = function (path) { return '/demo-files/' + encodeURIComponent(path); };
   var openFiles = function () { return caches.open(FILES); };
-  var failed = function () { return { data: null, error: { message: 'This browser could not open the demo file.' } }; };
+  var failed = function () { return { data: null, error: { message: 'This browser could not open the file.' } }; };
   var bucket = {
     upload: function (path, file) {
       return openFiles().then(function (c) { return c.put(address(path), new Response(file)); })

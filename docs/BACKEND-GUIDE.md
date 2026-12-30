@@ -4,7 +4,7 @@ This guide takes the site from "pages only" to a working backend, using free pla
 
 ## 1. Where things stand
 
-**Sign-in does not work on the live site today.** The Supabase project named in `auth.js` (`agudnmzrbvrqtpsxcugl`) no longer has a web address, so it was most likely paused for a long time or deleted. Until Step 3 is done, nobody can create an account, save progress to an account or upload a file.
+**Sign-in does not work on the live site today.** The Supabase project named in `auth.js` (`agudnmzrbvrqtpsxcugl`) no longer has a web address, so it was most likely paused for a long time or deleted. Until Step 3 is done the site runs without sign-in (`ACCOUNTS: false` in `auth.js`): every course is open, and progress, files and certificates stay in each learner's browser.
 
 Everything else works without it. Learners can open every module, and their progress is kept in their own browser.
 
@@ -72,7 +72,7 @@ Limits change. Check each service's pricing page on the day you sign up.
 ### Step 3. Connect the website
 
 1. In Supabase, open **Project Settings > API**.
-2. In `auth.js`, near the top, replace two values:
+2. In `auth.js`, near the top, set `ACCOUNTS: true` (it is `false` today, so the site runs without sign-in) and replace two values:
 
 ```js
 SUPABASE_URL: 'https://YOUR-PROJECT.supabase.co',

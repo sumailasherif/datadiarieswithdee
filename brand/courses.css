@@ -35,7 +35,7 @@ strong { color: var(--em-ink); }
 /* ---------- Bar: the shared floating bar in Ink ---------- */
 .sh, .sh-links { border-color: rgba(217, 165, 141, 0.28); background: var(--em-ink); box-shadow: 0 14px 36px rgba(32, 41, 67, 0.28); }
 .sh-brand { line-height: 1.15; }
-.sh-brand small { display: block; font-size: 11px; font-weight: 500; letter-spacing: 0; color: var(--em-sand); }
+.sh-brand small { display: block; font-size: 13px; font-weight: 500; letter-spacing: 0; color: var(--em-sand); }
 .sh-links a.sh-cta { background: var(--em-terracotta); color: #ffffff; }
 .sh-links a.sh-cta:hover { background: var(--em-terracotta-dark); color: #ffffff; }
 .sh :focus-visible, .welcome :focus-visible { outline-color: var(--em-clay); }
@@ -81,7 +81,7 @@ strong { color: var(--em-ink); }
 /* The course's own diagram, set into the corner of its photo */
 .art { position: absolute; right: 12px; bottom: 12px; width: 31%; max-width: 170px; overflow: hidden; border: 3px solid #ffffff; border-radius: 12px; }
 .art img { width: 100%; height: auto; }
-.flag { position: absolute; left: 12px; top: 12px; padding: 6px 12px; border-radius: 999px; background: #ffffff; color: var(--em-terracotta-dark); font-size: 0.82rem; font-weight: 700; }
+.flag { position: absolute; left: 12px; top: 12px; padding: 6px 12px; border-radius: 999px; background: #ffffff; color: var(--em-terracotta-dark); font-size: 0.90625rem; font-weight: 700; }
 .course-body { display: flex; flex: 1; flex-direction: column; gap: 10px; padding: 18px 8px 6px; }
 .cat { display: flex; justify-content: space-between; gap: 12px; color: var(--em-terracotta-dark); font-size: 0.9rem; font-weight: 700; }
 .mode { color: var(--em-stone); font-weight: 500; }
@@ -108,7 +108,7 @@ strong { color: var(--em-ink); }
 .step-card { position: relative; padding: 26px; border: 1px solid var(--line); border-radius: 18px; background: var(--em-paper); transition: background-color 420ms, border-color 420ms; }
 .step-card h3 { margin-bottom: 6px; }
 .step-card > * { transition: color 420ms, background-color 420ms; }
-.step-num { display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: 14px; border-radius: 10px; background: var(--em-terracotta); color: #ffffff; font: 600 0.85rem "JetBrains Mono", monospace; }
+.step-num { display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: 14px; border-radius: 10px; background: var(--em-terracotta); color: #ffffff; font: 600 0.90625rem "JetBrains Mono", monospace; }
 .dd-steps .step-card:not(.is-now, .is-done) { background: #ffffff; }
 .dd-steps .step-card:not(.is-now, .is-done) .step-num { background: var(--em-sand); color: var(--em-ink); }
 .dd-steps .step-card.is-now { border-color: var(--em-ink); background: var(--em-ink); color: var(--em-sand); }
@@ -151,7 +151,7 @@ strong { color: var(--em-ink); }
 .teams-photo { position: relative; min-height: 100%; }
 .teams-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 .teams-body { padding: clamp(32px, 5vw, 64px); }
-.teams-eyebrow { margin: 0 0 14px; color: var(--em-clay); font: 500 0.8rem "JetBrains Mono", monospace; letter-spacing: 0.08em; text-transform: uppercase; }
+.teams-eyebrow { margin: 0 0 14px; color: var(--em-clay); font: 500 0.875rem "JetBrains Mono", monospace; letter-spacing: 0.08em; text-transform: uppercase; }
 .teams h2 { color: #ffffff; font-size: clamp(1.9rem, 3.4vw, 2.7rem); }
 .teams-lead { max-width: 54ch; margin: 16px 0 28px; font-size: 1.05rem; }
 .teams-formats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 32px; padding: 0; list-style: none; }
@@ -236,7 +236,7 @@ footer.sf { position: relative; overflow: hidden; padding: 0; background: var(--
   .welcome-photo img { aspect-ratio: 16 / 9; border-radius: 18px; }
   .tiles { grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 12px; padding-top: 20px; }
   .tile b { font-size: 1.35rem; }
-  .tile span { display: block; max-width: 11ch; font-size: 0.8rem; line-height: 1.35; }
+  .tile span { display: block; max-width: 11ch; font-size: 0.875rem; line-height: 1.35; }
 
   .course-grid { gap: 16px; }
   .course-card { padding: 10px; border-radius: 20px; }
@@ -245,7 +245,7 @@ footer.sf { position: relative; overflow: hidden; padding: 0; background: var(--
   .course-body { gap: 7px; padding: 12px 6px 4px; }
   .course-body h3 { font-size: 1.2rem; }
   .course-body > p { font-size: 0.95rem; line-height: 1.5; }
-  .meta { gap: 4px 14px; padding: 2px 0; font-size: 0.84rem; }
+  .meta { gap: 4px 14px; padding: 2px 0; font-size: 0.90625rem; }
   .meta .ico { width: 16px; height: 16px; }
   .course-foot { padding-top: 10px; }
   .course-foot .btn { flex: 1; padding: 0 12px; }

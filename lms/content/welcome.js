@@ -89,7 +89,7 @@ const support = {
   quiz: [
     ["What is this course mainly teaching you to do?", "Keep customers by using good judgement", "Reply faster than a chatbot", "Memorise scripts for every question", "Close as many tickets as possible", "Fast replies help, but brands pay people for the judgement that keeps customers."],
     ["When does the next module open?", "When you pass the Knowledge Checks and mark the module complete", "After seven days", "As soon as you open the first lesson", "When someone grades your work", "You move at your own pace, and the Knowledge Checks show you are ready."],
-    ["What do you do at the end of each module?", "Make something practical and submit it", "Sit a timed exam", "Pay for the next module", "Watch a long video", "Every module ends with a milestone based on a realistic situation."],
+    ["What do you do at the end of each module?", "Make something practical", "Sit a timed exam", "Pay for the next module", "Watch a long video", "Every module ends with a milestone based on a realistic situation."],
     ["What should you leave out of anything you share or submit?", "Real customer details and passwords", "Your own opinions", "Any mistakes you made", "The reasons for your decisions", "Private information stays private. Use made-up names instead."],
   ],
 };
@@ -178,7 +178,7 @@ export default {
     quiz: [
       ["What do clients pay a good assistant for?", "Time and peace of mind", "Fast typing", "Being online all day", "Saying yes to every request", "The tasks are how you help. What the client wants is time and fewer worries."],
       ["When does the next module open?", "When you pass the Knowledge Checks and mark the module complete", "After seven days", "As soon as you open the first lesson", "When someone grades your work", "You move at your own pace, and the Knowledge Checks show you are ready."],
-      ["What do you do at the end of each module?", "Make something practical and submit it", "Sit a timed exam", "Pay for the next module", "Watch a long video", "Every module ends with a milestone based on a realistic, untidy situation."],
+      ["What do you do at the end of each module?", "Make something practical", "Sit a timed exam", "Pay for the next module", "Watch a long video", "Every module ends with a milestone based on a realistic, untidy situation."],
       ["What should you leave out of anything you share or submit?", "Real client details and passwords", "Your own opinions", "Any mistakes you made", "The reasons for your decisions", "Private information stays private. Use made-up names instead."],
     ],
   },
@@ -294,7 +294,7 @@ export default {
       headline: "You are about to learn how to protect your phone, your money and your work.",
       intro: [
         "Welcome. This is a beginner course, so there is ==no technical background needed==. You will use the accounts and devices you already have.",
-        "There are ==eight modules and a capstone==. Every module is open, and you only need a free account to save and submit your work.",
+        "There are ==eight modules and a capstone==. Every module is open, and your progress saves in the browser you study in.",
       ],
       build: [
         ["A map of your digital life", "The accounts, devices and files that matter most to you."],
@@ -354,7 +354,7 @@ export default {
     quiz: [
       ["Who do most attackers target?", "Thousands of people at once, waiting for an easy one", "Only rich people", "Only large companies", "Only people who work in technology", "Being small or having little money does not protect you."],
       ["Which two things should you protect first?", "Your email and your phone number", "Your photos and your music", "Your games and your wallpapers", "Your browser tabs and bookmarks", "They give access to most of your other accounts."],
-      ["What do you do at the end of Module 01?", "Make something practical and submit it", "Sit a timed exam", "Pay for the next module", "Watch a long video", "Every finished module ends with a milestone based on a real situation."],
+      ["What do you do at the end of Module 01?", "Make something practical", "Sit a timed exam", "Pay for the next module", "Watch a long video", "Every finished module ends with a milestone based on a real situation."],
       ["What should you leave out of anything you share or submit?", "Real passwords, PINs and customer details", "Your own opinions", "Any mistakes you made", "The reasons for your decisions", "Never write a real password or PIN in your work. Use made-up names too."],
     ],
   },
@@ -378,7 +378,7 @@ export default {
       headline: "You are about to learn how to write so that people can use your work.",
       intro: [
         "Welcome. This is a beginner course, so ==you need no writing experience==. If you can write a message to a friend, you can start.",
-        "There is ==one module with five lessons, and a capstone==. Allow three to four hours in total. Everything is open, and you only need a free account to save and submit your work.",
+        "There is ==one module with five lessons, and a capstone==. Allow three to four hours in total. Everything is open, and your progress saves in the browser you study in.",
       ],
       build: [
         ["A purpose line", "One sentence that tells you what to include and what to remove."],
@@ -455,7 +455,7 @@ export default {
       headline: "You are about to learn how to judge AI in health work, calmly and responsibly.",
       intro: [
         "Welcome. This is a beginner course with ==no coding and no clinical decisions==. If you can open a spreadsheet, you can take part.",
-        "There are ==five modules and a capstone==. Every module is open, and you only need a free account to save and submit your work.",
+        "There are ==five modules and a capstone==. Every module is open, and your progress saves in the browser you study in.",
         "**This course gives no medical advice.** Every patient and clinic in the exercises is invented. If you are ill, speak to a health worker.",
       ],
       build: [
@@ -513,7 +513,7 @@ export default {
     quiz: [
       ["What does this course not teach?", "Diagnosis or treatment", "Checking an AI answer", "Protecting health data", "Comparing groups", "It teaches you to judge tools. It gives no medical advice."],
       ["Which data will you use in the tasks?", "Invented data only", "Records from your clinic", "Your family's test results", "Photos of a real register", "Real details must never be used, even with the names changed."],
-      ["What do you do at the end of Module 01?", "Make something practical and submit it", "Sit a timed exam", "Pay for the next module", "Watch a long video", "Every finished module ends with a milestone based on a real situation."],
+      ["What do you do at the end of Module 01?", "Make something practical", "Sit a timed exam", "Pay for the next module", "Watch a long video", "Every finished module ends with a milestone based on a real situation."],
       ["An AI answer sounds confident. What should you do?", "Check it against a trusted source", "Use it straight away", "Ask the same tool if it is sure", "Share it with a friend", "A confident tone is not evidence."],
     ],
   },
@@ -537,7 +537,7 @@ export default {
       headline: "You are about to improve one real process, and prove whether it worked.",
       intro: [
         "Welcome. This course is for people who own a process that eats their week. ==You need no coding==, only a process that you know well, or our invented one.",
-        "There are ==eight modules and a capstone==. Every module is open, and you only need a free account to save and submit your work.",
+        "There are ==eight modules and a capstone==. Every module is open, and your progress saves in the browser you study in.",
       ],
       build: [
         ["A one-page choice", "One process, one problem and clear limits."],
@@ -598,7 +598,7 @@ export default {
     quiz: [
       ["What do you start with in this course?", "A process that wastes time", "An AI tool", "A large budget", "A programming language", "The tool comes in the middle, not at the beginning."],
       ["What do you carry through all eight modules?", "The same process", "A new company each week", "A list of tools", "A textbook", "Each module uses what you made in the one before."],
-      ["What do you do at the end of Module 01?", "Make something practical and submit it", "Sit a timed exam", "Pay for the next module", "Watch a long video", "Every finished module ends with a milestone based on a real situation."],
+      ["What do you do at the end of Module 01?", "Make something practical", "Sit a timed exam", "Pay for the next module", "Watch a long video", "Every finished module ends with a milestone based on a real situation."],
       ["The evidence says that you do not need AI. What is that?", "A good result", "A failed course", "A mistake in the lesson", "A reason to buy a bigger tool", "A simpler answer that works is a success."],
     ],
   },

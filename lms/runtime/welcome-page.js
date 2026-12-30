@@ -245,7 +245,7 @@ const PAGES = [
         <li><a href="https://www.youtube.com/@thedatadiarieswithdee" target="_blank" rel="noopener">${icon("play")}<span><strong>YouTube</strong>Recorded sessions and tutorials</span></a></li>
         <li><a href="https://www.instagram.com/adeolu_deborah" target="_blank" rel="noopener">${icon("camera")}<span><strong>Instagram</strong>Short updates and event news</span></a></li>
         <li><a href="https://www.linkedin.com/in/debbie-adeolu-boluwatife/" target="_blank" rel="noopener">${icon("link")}<span><strong>LinkedIn</strong>Career posts and announcements</span></a></li>
-        <li><a href="mailto:datadiarieswithdee@gmail.com">${icon("mail")}<span><strong>Email</strong>Questions about a lesson or your account</span></a></li>
+        <li><a href="mailto:datadiarieswithdee@gmail.com">${icon("mail")}<span><strong>Email</strong>Questions about a lesson or your progress</span></a></li>
       </ul>
       ${banner("Good to know", "There are no deadlines. Choose a regular study time and put it in your calendar now.", "bottom")}`,
   },
@@ -257,7 +257,7 @@ const PAGES = [
       ${cards([
         ["Knowledge Checks", "Three or four questions after each sub-module. You need ==two thirds== right, and you can retry.", "quiz"],
         ["Activities", "Two or three short reflections before each milestone. They are for you, and your answers stay on your device.", "book"],
-        ["Milestones", "One practical task per module. You need a free account to submit it.", "flag"],
+        ["Milestones", "One practical task per module, based on real work.", "flag"],
         ["Capstone", "One larger project at the end that uses everything you learned.", "map"],
       ])}
       <section class="wl-block">
@@ -266,11 +266,11 @@ const PAGES = [
           <li>Pass every Knowledge Check.</li>
           <li>Complete the milestone for each module.</li>
           <li>Mark every module complete.</li>
-          <li>Finish and submit the capstone.</li>
+          <li>Finish the capstone.</li>
         </ul>
         ${isPlanned(c) ? "<p>Some modules are still being written. You can finish the ones that are open now and come back for the rest.</p>" : ""}
       </section>
-      <p>Every module is ==open to everyone==, and the whole course is free. You only need a free account to save and submit your work.</p>`,
+      <p>Every module is ==open to everyone==, and the whole course is free. Your progress saves in the browser you study in.</p>`,
   },
   {
     rawId: "toolkit",
@@ -297,7 +297,7 @@ const PAGES = [
       <p>People who learn together ==keep going for longer==. Share your work, ask questions and help someone who is one step behind you.</p>
       ${flipPair("How We Treat Each Other", [
         ["Be kind", "Comment on the work, not the person. Everyone here was a beginner once."],
-        ["Be honest", "Submit your own work. If AI or a friend helped, say so."],
+        ["Be honest", "Share your own work. If AI or a friend helped, say so."],
         ["Protect privacy", "Never share real client details, passwords or private messages."],
         ["Ask early", "Say what you tried and where you stopped. That makes it easier to help you."],
       ])}
@@ -331,7 +331,7 @@ const PAGES = [
       </section>
       <section class="wl-block">
         <h2>Email Us</h2>
-        <p>Write to us about your account, your progress, a file you submitted or anything private.</p>
+        <p>Write to us about your progress, a lesson or anything private.</p>
         <ul class="wl-links">
           <li><a href="mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(`Help with ${c.short}`)}">${icon("mail")}<span><strong>Our official email</strong>${SUPPORT_EMAIL}</span></a></li>
         </ul>

@@ -73,7 +73,7 @@ export function renderMilestonePage({
   showSubmission = true,
 }) {
   const isCapstone = moduleId.endsWith("-capstone");
-  const windowLabel = modCompleted ? "Completed. You can still submit or replace your work." : "Self-paced. Open for submission.";
+  const windowLabel = modCompleted ? "Completed. You can still change your work." : "Self-paced. Open now.";
   const unlockLabel = nextModule
     ? `Next: <strong>${escapeHtml(nextModule.code)}: ${escapeHtml(nextModule.title)}</strong>`
     : "Finish it to complete the course";

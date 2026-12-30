@@ -1,7 +1,8 @@
 /* ==========================================================================
    Milestone submissions, shared by every course.
    Sends a learner's file to their account through window.DD (auth.js) and shows
-   the result. "Submitted" appears only after the account confirms it.
+   the result. "Submitted" appears only after the account confirms it. Without accounts
+   (ACCOUNTS is false in auth.js) the file stays in this browser and the page says "Saved".
    Only the submission box and the status text are redrawn, so a learner who is
    writing notes is never interrupted.
    ========================================================================== */
@@ -20,8 +21,10 @@ const explain = (problem) =>
 
 /* `root` is the page the box is drawn in. `onSignIn` runs just before leaving to sign in. */
 export function createSubmission({ root, isCapstone = false, onSignIn }) {
-  const barName = isCapstone ? "Submit capstone" : "Submit drill answer";
   let account = null;
+  const isLocal = () => !!account?.local;
+  const sent = () => (isLocal() ? "Saved" : "Submitted");
+  const barName = () => (isLocal() ? "Write my answer" : isCapstone ? "Submit capstone" : "Submit drill answer");
   // view: loading | signedOut | unavailable | loadFailed | ready
   let view = "loading";
   let record = null;
@@ -37,14 +40,14 @@ export function createSubmission({ root, isCapstone = false, onSignIn }) {
     if (view === "loading") return "Checking…";
     if (view === "signedOut") return "Not submitted (sign in to submit)";
     if (view === "loadFailed") return "Could not check. Try again below.";
-    if (hasFile()) return `Submitted ${formatDate(record.submitted_at)}`;
-    return hasText() ? "Submitted (written answer)" : "Not submitted";
+    if (hasFile()) return `${sent()} ${formatDate(record.submitted_at)}`;
+    return hasText() ? `${sent()} (written answer)` : isLocal() ? "Not saved yet" : "Not submitted";
   }
 
   function renderBox() {
-    const heading = `<h2 class="ms-submit-title" tabindex="-1" data-submission-title>Submit your work</h2>`;
-    const written = `<p class="ms-submit-note">You can also write your answer in the “${barName}” bar at the bottom of the page.</p>`;
-    if (view === "loading") return `${heading}<p class="ms-submit-note">Checking your account…</p>`;
+    const heading = `<h2 class="ms-submit-title" tabindex="-1" data-submission-title>${isLocal() ? "Save your work" : "Submit your work"}</h2>`;
+    const written = `<p class="ms-submit-note">You can also write your answer in the “${barName()}” bar at the bottom of the page.${isLocal() ? " Your work stays in this browser. It is not sent to anyone." : ""}</p>`;
+    if (view === "loading") return `${heading}<p class="ms-submit-note">Checking…</p>`;
     if (view === "signedOut") {
       return `${heading}
         <p class="ms-submit-note">Sign in to submit your work. It is free, and your file goes to your own private folder.</p>
@@ -59,14 +62,14 @@ export function createSubmission({ root, isCapstone = false, onSignIn }) {
     }
     if (view === "unavailable") {
       return `${heading}<p class="ms-submit-note">File uploads are not available right now. ${
-        account?.user ? `Write your answer, or paste a link to it, in the “${barName}” bar at the bottom of the page.` : "Please try again later."
+        account?.user ? `Write your answer, or paste a link to it, in the “${barName()}” bar at the bottom of the page.` : "Please try again later."
       }</p>`;
     }
 
     const current = hasFile()
       ? `<div class="lms-file-row ms-file-sent">
            <div class="lms-file-meta">
-             <strong class="ms-sent-title">Submitted ${escapeHtml(formatDate(record.submitted_at))}</strong>
+             <strong class="ms-sent-title">${sent()} ${escapeHtml(formatDate(record.submitted_at))}</strong>
              <span class="lms-file-name">${escapeHtml(record.file_name || "Your file")}</span>
              ${record.file_size ? `<span class="ms-file-size">${escapeHtml(formatFileSize(record.file_size))}</span>` : ""}
            </div>
@@ -80,12 +83,12 @@ export function createSubmission({ root, isCapstone = false, onSignIn }) {
       ? `<div class="lms-file-row">
            <div class="lms-file-meta">
              <span class="lms-file-name">${escapeHtml(picked.name)}</span>
-             <span class="ms-file-size">${escapeHtml(formatFileSize(picked.size))}. Not submitted yet.</span>
+             <span class="ms-file-size">${escapeHtml(formatFileSize(picked.size))}. ${isLocal() ? "Not saved yet." : "Not submitted yet."}</span>
            </div>
            <div class="ms-file-actions">
              <button type="button" class="lms-btn lms-btn-sm" data-submission-action="clear" ${busy ? "disabled" : ""}>Choose another</button>
              <button type="button" class="lms-btn lms-btn-primary lms-btn-sm" data-submission-action="submit" ${busy ? "disabled" : ""}>${
-               busy === "submit" ? "Uploading…" : failedAction === "submit" ? "Try again" : hasFile() ? "Replace my file" : "Submit"
+               busy === "submit" ? (isLocal() ? "Saving…" : "Uploading…") : failedAction === "submit" ? "Try again" : hasFile() ? "Replace my file" : isLocal() ? "Save" : "Submit"
              }</button>
            </div>
          </div>`
@@ -131,14 +134,14 @@ export function createSubmission({ root, isCapstone = false, onSignIn }) {
     else if (file.size > MAX_BYTES) error = `“${file.name}” is ${formatFileSize(file.size)}. The limit is 5 MB.`;
     else if (!file.size) error = `“${file.name}” is empty. Choose another file.`;
     picked = error ? null : file;
-    paint({ announce: error || `${file.name} chosen. Not submitted yet.`, focusTitle: true });
+    paint({ announce: error || `${file.name} chosen. ${isLocal() ? "Not saved yet." : "Not submitted yet."}`, focusTitle: true });
   }
 
   async function run(action, work, doneMessage) {
     busy = action;
     error = "";
     failedAction = "";
-    paint({ announce: action === "submit" ? "Uploading…" : "", focusTitle: true });
+    paint({ announce: action === "submit" ? (isLocal() ? "Saving…" : "Uploading…") : "", focusTitle: true });
     let result;
     try {
       result = await work();
@@ -148,7 +151,7 @@ export function createSubmission({ root, isCapstone = false, onSignIn }) {
     busy = "";
     if (result.error) {
       failedAction = action;
-      error = `${action === "submit" ? "Your file was not submitted." : "That did not work."} ${explain(result.error)} Please try again.`;
+      error = `${action === "submit" ? `Your file was not ${isLocal() ? "saved" : "submitted"}.` : "That did not work."} ${explain(result.error)} Please try again.`;
       paint({ announce: error, focusTitle: true });
       return;
     }
@@ -175,7 +178,7 @@ export function createSubmission({ root, isCapstone = false, onSignIn }) {
       failedAction = "";
       paint({ focusTitle: true });
     }
-    if (action === "submit" && picked && !busy) run("submit", () => account.submitFile(picked), "Your work is submitted.");
+    if (action === "submit" && picked && !busy) run("submit", () => account.submitFile(picked), `Your work is ${isLocal() ? "saved" : "submitted"}.`);
     if (action === "download" && !busy) {
       run("download", async () => {
         const link = await account.downloadSubmission(record);
@@ -184,7 +187,7 @@ export function createSubmission({ root, isCapstone = false, onSignIn }) {
         return {};
       }, "Your download is starting.");
     }
-    if (action === "remove" && !busy && window.confirm("Remove your submitted file? You can submit it again later.")) {
+    if (action === "remove" && !busy && window.confirm("Remove your file? You can add it again later.")) {
       run("remove", () => account.removeFile(record), "Your file was removed.");
     }
     return true;
