@@ -16,6 +16,11 @@
   p{margin:0 0 18px;color:#41495b}
   canvas{display:block;width:100%;height:auto;border:1px solid #e5e1da;border-radius:8px;background:#fff}
   .dd-shine{border-radius:8px}
+  form{max-width:460px}
+  form[hidden]{display:none}
+  label{display:block;margin-bottom:6px;font-weight:600}
+  input{width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid #b5ada1;border-radius:10px;background:#fff;color:#202943;font:16px "Plus Jakarta Sans",system-ui,sans-serif}
+  input:focus-visible{outline:3px solid #202943;outline-offset:2px}
   button{margin-top:20px;padding:13px 24px;border:0;border-radius:10px;background:#a96347;color:#fff;font:700 15px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}
   button:hover{background:#96523a}
   button:focus-visible,a:focus-visible{outline:3px solid #202943;outline-offset:3px}
@@ -26,6 +31,11 @@
   <a href="/account">&larr; My courses</a>
   <h1>Your certificate</h1>
   <p id="note" role="status">Preparing your certificate...</p>
+  <form id="ask" hidden>
+    <label for="full-name">Your full name, as it should appear on the certificate</label>
+    <input id="full-name" type="text" autocomplete="name" minlength="2" maxlength="60" required>
+    <button type="submit">Get my certificate</button>
+  </form>
   <div id="result" hidden>
     <div class="dd-shine"><canvas id="cert" width="2339" height="1654" role="img"></canvas></div>
     <button type="button" id="save">Download PDF</button>
@@ -107,7 +117,8 @@ document.addEventListener('DOMContentLoaded', function () {
     c.restore();
   }
 
-  function draw(name, course, icon) {
+  // `award` is { id, date }. Without one, this is a sample.
+  function draw(name, course, icon, award) {
     var c = canvas.getContext('2d'), mid = W / 2;
     // Shrinks the words until they fit in the width.
     function line(text, x, y, size, weight, colour, max, spacing) {
@@ -142,7 +153,7 @@ document.addEventListener('DOMContentLoaded', function () {
     line('for successfully completing the course', mid, 912, 36, 500, STONE, 1300);
     line(course.title, mid, 996, 66, 800, DARK_RUST, 1560);
 
-    var facts = [course.modules + (course.modules === 1 ? ' module' : ' modules'), 'Capstone project', new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })];
+    var facts = [course.modules + (course.modules === 1 ? ' module' : ' modules'), 'Capstone project', (award ? new Date(award.date) : new Date()).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })];
     c.font = '600 34px ' + FONT;
     var gap = 76, sizes = facts.map(function (f) { return c.measureText(f).width; });
     var left = mid - (sizes.reduce(function (a, b) { return a + b; }, 0) + gap * 2 + 30) / 2;
@@ -162,9 +173,10 @@ document.addEventListener('DOMContentLoaded', function () {
     line(ROLE, 530, 1466, 28, 500, STONE, 520);
 
     line('CERTIFICATE ID', 1760, 1420, 28, 700, INK, 400, 2);
-    line('SAMPLE', 1760, 1466, 34, 600, DARK_RUST, 400, 2);
+    line(award ? award.id : 'SAMPLE', 1760, 1466, 34, 600, DARK_RUST, 400, 2);
 
-    line('SAMPLE. Made with the demo pass. Not a real award.', mid, 1548, 30, 700, DARK_RUST, 1000);
+    if (award) line('Check this certificate at ' + location.host + '/certificate?id=' + award.id, mid, 1548, 26, 500, STONE, 1100);
+    else line('SAMPLE. Made with the demo pass. Not a real award.', mid, 1548, 30, 700, DARK_RUST, 1000);
   }
 
   // A one-page A4 landscape PDF that holds the picture of the certificate.
@@ -195,29 +207,83 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  DD.ready.then(function () {
-    if (!DD.demo) { $('note').textContent = 'Certificates are not available yet.'; return; }
-    var id = new URLSearchParams(location.search).get('course');
-    id = DD.config.COURSE_ALIASES[id] || id;
-    var course = Object.prototype.hasOwnProperty.call(DD.config.COURSES, id) && DD.config.COURSES[id];
-    if (!course) { $('note').textContent = 'Choose a course from My courses to see its certificate.'; return; }
-    var name = DD.demo.name;
+  // Draws the certificate, then shows it with its download button.
+  function show(id, name, course, award, note) {
     var fonts = Promise.all([500, 600, 700, 800].map(function (w) { return document.fonts.load(w + ' 40px "Plus Jakarta Sans"'); })).catch(function () {});
-    Promise.all([loadIcon(), fonts]).then(function (r) {
-      draw(name, course, r[0]);
-      canvas.setAttribute('aria-label', 'Sample certificate of completion for ' + name + ', ' + course.title);
-      $('note').textContent = 'This is a sample from the demo pass, so you can check the design and the download.';
+    return Promise.all([loadIcon(), fonts]).then(function (r) {
+      draw(name, course, r[0], award);
+      canvas.setAttribute('aria-label', (award ? 'Certificate' : 'Sample certificate') + ' of completion for ' + name + ', ' + course.title);
+      $('note').textContent = note;
+      $('ask').hidden = true;
       $('result').hidden = false;
       $('save').onclick = function () {
         canvas.toBlob(function (blob) {
           blob.arrayBuffer().then(function (buffer) {
             var a = document.createElement('a');
             a.href = URL.createObjectURL(makePdf(new Uint8Array(buffer)));
-            a.download = 'sample-certificate-course-' + id + '.pdf';
+            a.download = (award ? 'emberlern-certificate-' : 'sample-certificate-') + 'course-' + id + '.pdf';
             a.click();
             setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
           });
         }, 'image/jpeg', 0.93);
+      };
+    });
+  }
+
+  // The checks are in issue_certificate, section 6 of supabase/schema.sql.
+  var WHY = {
+    NOT_FINISHED: 'Mark every module and the capstone as complete first. Then your certificate is ready here.',
+    NO_CAPSTONE: 'Submit your capstone first. Then your certificate is ready here.',
+    NAME: 'Type your full name, between 2 and 60 letters.'
+  };
+  var LATER = 'We could not open your certificate right now. Your progress is safe. Please try again later.';
+  function explain(error) {
+    var code = Object.keys(WHY).filter(function (k) { return (error.message || '').indexOf(k) !== -1; })[0];
+    return code ? WHY[code] : LATER;
+  }
+
+  // Someone checking a certificate from its ID.
+  function verify(certId) {
+    document.querySelector('h1').textContent = 'Check a certificate';
+    $('note').textContent = 'Checking...';
+    if (DD.demo || !DD.client) { $('note').textContent = 'We could not check this certificate right now. Please try again later.'; return; }
+    DD.client.rpc('verify_certificate', { p_id: certId }).then(function (r) {
+      var c = r.data && r.data[0];
+      if (r.error) $('note').textContent = 'We could not check this certificate right now. Please try again later.';
+      else if (!c) $('note').textContent = 'No certificate has this ID. Check that you typed all of it.';
+      else $('note').textContent = 'This certificate is real. It was awarded to ' + c.learner_name + ' for ' + (DD.config.COURSES[c.course] || { title: 'a course' }).title +
+        ' on ' + new Date(c.issued_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + '.';
+    });
+  }
+
+  DD.ready.then(function () {
+    var query = new URLSearchParams(location.search), id = query.get('course');
+    if (query.get('id')) { verify(query.get('id')); return; }
+    if (!DD.client) { $('note').textContent = LATER; return; }
+    if (!DD.user) { location.replace('/login?next=' + encodeURIComponent(location.pathname + location.search)); return; }
+    id = DD.config.COURSE_ALIASES[id] || id;
+    var course = Object.prototype.hasOwnProperty.call(DD.config.COURSES, id) && DD.config.COURSES[id];
+    if (!course) { $('note').textContent = 'Choose a course from My courses to see its certificate.'; return; }
+    if (DD.demo) { show(id, DD.demo.name, course, null, 'This is a sample from the demo pass, so you can check the design and the download.'); return; }
+
+    function award(c) {
+      return show(id, c.learner_name, course, { id: c.id, date: c.issued_at }, 'Well done. Your certificate ID is ' + c.id + '. Anyone can use it to check that the certificate is real.');
+    }
+    DD.client.from('certificates').select('id,learner_name,issued_at').eq('course', id).maybeSingle().then(function (r) {
+      if (r.error) { $('note').textContent = LATER; return; }
+      if (r.data) return award(r.data);
+      var meta = DD.user.user_metadata || {};
+      $('full-name').value = meta.full_name || meta.name || '';
+      $('note').textContent = 'Check the spelling. The name cannot be changed afterwards.';
+      $('ask').hidden = false;
+      $('ask').onsubmit = function (e) {
+        e.preventDefault();
+        var button = $('ask').querySelector('button');
+        button.disabled = true;
+        DD.client.rpc('issue_certificate', { p_course: id, p_name: $('full-name').value }).then(function (made) {
+          button.disabled = false;
+          if (made.error) $('note').textContent = explain(made.error); else award(made.data);
+        });
       };
     });
   });

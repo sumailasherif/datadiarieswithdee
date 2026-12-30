@@ -398,7 +398,7 @@
         <h2 id="title">Welcome back</h2>
         <p class="auth-sub" id="lead">Sign in to save your progress and submit drills.</p>
 
-        <div id="setup" class="msg err" style="display:none">Accounts are being configured. You can still browse free starter modules right now.</div>
+        <div id="setup" class="msg err" style="display:none">Accounts are not switched on yet. You can still open every module.</div>
 
         <div id="main-form">
           <div class="tabs" role="tablist">
@@ -455,6 +455,8 @@
 
 <script src="/auth.js" defer></script>
 <script>
+// Read now: the accounts service clears the address as soon as it starts.
+var LANDED_WITH = location.hash;
 document.addEventListener('DOMContentLoaded', function () {
   var $ = function (i) { return document.getElementById(i); };
   var mode = 'in', msg = $('msg');
@@ -463,7 +465,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function say(t, c) { msg.textContent = t; msg.className = 'msg ' + (c || ''); }
 
   // When the accounts service can't be reached, say so plainly instead of "Failed to fetch".
-  var OFFLINE = 'We can\u2019t reach the sign-in service right now. Check your connection and try again in a few minutes. The free lessons still work without an account.';
+  var OFFLINE = 'We can\u2019t reach the sign-in service right now. Check your connection and try again in a few minutes. Every lesson still works without an account.';
   function why(error) {
     return error.name === 'AuthRetryableFetchError' || /failed to fetch|networkerror|load failed/i.test(error.message || '') ? OFFLINE : error.message;
   }
@@ -506,14 +508,14 @@ document.addEventListener('DOMContentLoaded', function () {
       }).then(function (r) {
         if (r && r.error) {
           $('g').disabled = false;
-          say('Google Sign-In is not enabled in Supabase yet (' + r.error.message + '). Please use email sign-in or enable Google in Supabase Auth Providers.', 'err');
+          say('Google sign-in is not working right now. Please use your email instead.', 'err');
         }
       }).catch(function () {
         $('g').disabled = false;
         say('Could not connect to Google Sign-In right now. Please try email sign-in.', 'err');
       });
     } else {
-      say('Google Sign-In is ready on the frontend — enable Google OAuth in Supabase to activate it. You can sign in with email or start the first modules right away.', 'info');
+      say('Google sign-in is not available right now. You can use your email, or open any module without an account.', 'info');
     }
   };
 
@@ -540,7 +542,7 @@ document.addEventListener('DOMContentLoaded', function () {
       say('Sign-in service is currently offline. You can still open every module.', 'err');
       return;
     }
-    if (/type=recovery/.test(location.hash)) {
+    if (/type=recovery/.test(LANDED_WITH) && DD.user) {
       $('main-form').style.display = 'none';
       $('f2').style.display = 'block';
       $('title').textContent = 'Reset your password';
@@ -550,6 +552,11 @@ document.addEventListener('DOMContentLoaded', function () {
     if (DD.user) {
       location.replace(DD.safeNext(next));
       return;
+    }
+    if (/error_code=otp_expired|error=access_denied/.test(LANDED_WITH)) {
+      say('That link has expired or was already used. Type your email, then choose “Forgot your password?” or sign in again for a new one.', 'err');
+    } else {
+      serviceAnswers().then(function (ok) { if (!ok && !msg.textContent) say(OFFLINE, 'err'); });
     }
     $('f').onsubmit = function (e) {
       e.preventDefault();

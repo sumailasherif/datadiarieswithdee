@@ -132,7 +132,13 @@
     for (var k in (attrs || {})) e.setAttribute(k, attrs[k]);
     if (text) e.textContent = text; return e;
   }
-  function safeNext(n) { return (n && n.charAt(0) === '/' && n.charAt(1) !== '/') ? n : '/account'; }
+  // Only addresses on this site. "/\\other.com" looks local but browsers read it as another site.
+  function safeNext(n) {
+    try {
+      if (n && n.charAt(0) === '/' && new URL(n, location.origin).origin === location.origin) return n;
+    } catch (e) { /* not an address */ }
+    return '/account';
+  }
 
   // Demo pass: { name } while a demo is running, otherwise null. lms/runtime/course-sync.js reads the same key.
   var DEMO_KEY = 'ddd_demo_pass', demo = null;
@@ -206,7 +212,8 @@
   // Has this page's module been marked complete in this browser? Same key as lms/runtime/course-sync.js.
   function isDoneHere() {
     try {
-      var saved = JSON.parse(localStorage.getItem('ddd_lms_course_v2:' + (demo ? 'demo:' : '') + 'course-' + rawCourse));
+      var home = path === '/course-04-module-01' ? '02' : rawCourse; // Module 01 of course 02 has an old address
+      var saved = JSON.parse(localStorage.getItem('ddd_lms_course_v2:' + (demo ? 'demo:' : '') + 'course-' + home));
       return saved.completedModules.indexOf(path.slice(1)) !== -1;
     } catch (e) { return false; }
   }

@@ -68,7 +68,7 @@ export const COURSES_CATALOG = {
       },
     ],
     modules: [
-      // Module 01 is shared with Course 04, so its page and its progress live there. See readSharedModule.
+      // Module 01 keeps its old Course 04 address. See SHARED_MODULE_ID.
       { id: "course-04-module-01", code: "Module 01", title: "What a Support Rep Is Paid to Do", href: "/course-04-module-01", xp: 550 },
       { id: "course-02-module-02", code: "Module 02", title: "The Ticket Queue", href: "/course-02-module-02", xp: 600 },
       { id: "course-02-module-03", code: "Module 03", title: "The Angry Customer", href: "/course-02-module-03", xp: 600 },
@@ -333,6 +333,7 @@ export const COURSE_03_TRACK = COURSES_CATALOG["course-03"];
 export const COURSE_03_SEQUENCE = COURSES_CATALOG["course-03"].modules;
 
 export function detectCourseIdFromModuleId(moduleId) {
+  if (moduleId === SHARED_MODULE_ID) return "course-02";
   const m = String(moduleId || "").match(/^(course-(?:01|02|03|04|cyber|writing|health|ai))/);
   return m ? m[1] : "course-03";
 }
@@ -361,7 +362,8 @@ export function getWelcomeMeta(courseId = "course-03") {
 
 const getSequence = (courseId) => [getWelcomeMeta(courseId), ...getCourseConfig(courseId).modules];
 
-/* Course 02 and Course 04 share Module 01 and the same Welcome. */
+/* Module 01 of Course 02 sits at an old Course 04 address. It belongs to Course 02, so learners see one
+   course of ten modules. Course 04's own pages forward to Course 02 (vercel.json). */
 const SHARED_WITH = { "course-02": "course-04", "course-04": "course-02" };
 const SHARED_MODULE_ID = "course-04-module-01";
 
@@ -415,12 +417,10 @@ export function getModuleMeta(moduleId, courseId = detectCourseIdFromModuleId(mo
 export function getAdjacentModules(moduleId, courseId = detectCourseIdFromModuleId(moduleId)) {
   const seq = getSequence(courseId);
   const idx = seq.findIndex((m) => m.id === moduleId);
-  // After the shared Module 01, the lessons continue in Course 02.
-  const sharedNext = moduleId === SHARED_MODULE_ID && courseId === "course-04" ? getCourseConfig("course-02").modules[1] : null;
   return {
     index: idx,
     prevModule: idx > 0 ? seq[idx - 1] : null,
-    nextModule: sharedNext || (idx >= 0 && idx < seq.length - 1 ? seq[idx + 1] : null),
+    nextModule: idx >= 0 && idx < seq.length - 1 ? seq[idx + 1] : null,
   };
 }
 
@@ -437,7 +437,22 @@ function defaultStore(courseId = "course-03") {
   };
 }
 
+/* Lessons, notes and quiz results saved for Module 01 while it still belonged to Course 04. */
+function addOldSharedLessons(store, courseId) {
+  const old = courseId === "course-02" ? readTwinStore(courseId) : null;
+  if (!old) return store;
+  const lessons = old.completedLessonsByModule?.[SHARED_MODULE_ID];
+  if (Array.isArray(lessons) && !store.completedLessonsByModule[SHARED_MODULE_ID]) store.completedLessonsByModule[SHARED_MODULE_ID] = lessons;
+  store.notesByLessonId = { ...old.notesByLessonId, ...store.notesByLessonId };
+  store.quizResults = { ...old.quizResults, ...store.quizResults };
+  return store;
+}
+
 export function loadCourseStore(courseId = "course-03") {
+  return addOldSharedLessons(readCourseStore(courseId), courseId);
+}
+
+function readCourseStore(courseId) {
   const key = getStorageKey(courseId);
   try {
     const raw = window.localStorage.getItem(key);
@@ -1643,7 +1658,7 @@ export function resolveLessonVideo({
   htmlVideoId = "",
   htmlVideoTitle = "",
 } = {}) {
-  const courseEntry = COURSE_VIDEO_CONFIG[courseId] || COURSE_VIDEO_CONFIG["course-03"];
+  const courseEntry = COURSE_VIDEO_CONFIG[moduleId === SHARED_MODULE_ID ? "course-04" : courseId] || COURSE_VIDEO_CONFIG["course-03"];
   const base = courseEntry.defaultVideo;
 
   const customYtId = extractYouTubeVideoId(htmlVideoId);

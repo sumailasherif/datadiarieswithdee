@@ -2,7 +2,10 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/emberlern", "destination": "/courses", "permanent": true }
+    { "source": "/emberlern", "destination": "/courses", "permanent": true },
+    { "source": "/course-04", "destination": "/course-02", "permanent": true },
+    { "source": "/course-04-welcome", "destination": "/course-02-welcome", "permanent": true },
+    { "source": "/course-04-capstone", "destination": "/course-02-capstone", "permanent": true }
   ],
   "headers": [
     {

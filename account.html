@@ -66,7 +66,7 @@
   .btn, button.alt {
     display: inline-block; border-radius: 999px; padding: 9px 18px;
     font: 700 13.5px var(--sans); cursor: pointer; text-decoration: none;
-    background: var(--brand-soft); color: var(--brand); border: 1px solid rgba(27, 35, 230, 0.24);
+    background: var(--brand-soft); color: var(--brand); border: 1px solid rgba(169, 99, 71, 0.35);
   }
   .btn:hover, button.alt:hover { background: var(--brand); color: #ffffff; }
   .msg.err { color: #dc2626; font-weight: 600; }
@@ -116,6 +116,10 @@ document.addEventListener('DOMContentLoaded', function () {
     if (DD.demo) $('out').textContent = 'End demo and clear its progress';
     $('out').onclick = function () { DD.signOut().then(function () { location.replace('/'); }); };
     Promise.all([DD.myProgress(), DD.mySubmissions()]).then(function (rs) {
+      if (rs[0].error) { // never show 0% when the progress simply could not be read
+        $('courses').appendChild(E('p', 'msg err', 'We could not load your progress right now. It is not lost. Refresh the page, or open a course and carry on.'));
+        return;
+      }
       var prog = (rs[0].data || []).filter(function (p) { return p.unit !== 'welcome'; }), // the Welcome is not counted as a step
          subs = rs[1].data || [], C = DD.config.COURSES, A = DD.config.COURSE_ALIASES || {};
       Object.keys(C).forEach(function (k) {
@@ -125,8 +129,8 @@ document.addEventListener('DOMContentLoaded', function () {
         var b = E('div', 'bar'); var i = E('i'); i.style.width = pct + '%'; b.appendChild(i); d.appendChild(b);
         d.appendChild(E('div', 'small', done + ' of ' + total + ' steps complete (modules + capstone)'));
         var a = E('a', 'btn', done ? 'Continue' : 'Start'); a.href = done ? c.url : c.url + '-welcome'; a.style.marginTop = '12px'; d.appendChild(a);
-        if (DD.demo) {
-          var cert = E('a', 'btn', 'Sample certificate'); cert.href = '/certificate?course=' + k; cert.style.margin = '12px 0 0 10px'; d.appendChild(cert);
+        if (DD.demo || done >= total) {
+          var cert = E('a', 'btn', DD.demo ? 'Sample certificate' : 'Get certificate'); cert.href = '/certificate?course=' + k; cert.style.margin = '12px 0 0 10px'; d.appendChild(cert);
         } $('courses').appendChild(d);
       });
       if (subs.some(function (s) { return s.content || s.file_path; })) {
